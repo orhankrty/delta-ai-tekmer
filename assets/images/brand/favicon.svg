@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07122e"/>
+      <stop offset="100%" stop-color="#0e1d61"/>
+    </linearGradient>
+    <linearGradient id="favArc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00a0e0"/>
+      <stop offset="100%" stop-color="#4dd4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favBg)"/>
+  <path d="M 10 54 C 34 42, 54 20, 56 10 C 57 5, 49 7, 39 13 C 47 9, 51 10, 50 14 C 48 24, 30 42, 10 54 Z" fill="url(#favArc)"/>
+  <path d="M 14 26 C 24 10, 46 9, 54 25 C 58 32, 57 42, 53 49 C 55 40, 54 32, 50 26 C 42 14, 24 15, 14 26 Z" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="15" y="45" font-family="'Poppins', 'Segoe UI', sans-serif" font-weight="700" font-size="24" fill="#ffffff">T</text>
+</svg>

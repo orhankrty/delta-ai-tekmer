@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="rgba(255,255,255,0.22)" d="M0,36 C280,110 540,4 860,64 C1120,112 1310,42 1440,18 L1440,120 L0,120 Z"/>
+  <path fill="rgba(255,255,255,0.48)" d="M0,58 C320,120 620,24 940,76 C1180,116 1340,66 1440,44 L1440,120 L0,120 Z"/>
+  <path fill="#ffffff" d="M0,80 C340,126 680,38 1020,86 C1220,114 1360,88 1440,68 L1440,120 L0,120 Z"/>
+</svg>

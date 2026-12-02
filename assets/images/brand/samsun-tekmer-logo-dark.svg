@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 130" width="420" height="130" role="img" aria-labelledby="logoDarkTitle">
+  <title id="logoDarkTitle">Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi</title>
+  <defs>
+    <linearGradient id="tekmerCyanGradDark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0080c6"/>
+      <stop offset="100%" stop-color="#00b4f0"/>
+    </linearGradient>
+    <linearGradient id="tekmerNavyGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1d61"/>
+      <stop offset="100%" stop-color="#1e358f"/>
+    </linearGradient>
+  </defs>
+  <!-- Intersecting Orbital Arcs Emblem (TEKMER Visual DNA) -->
+  <g transform="translate(270, 4)">
+    <path d="M 10 120 C 72 92, 126 36, 134 10 C 138 -2, 118 2, 92 16 C 112 8, 124 8, 122 18 C 116 44, 68 92, 10 120 Z" fill="url(#tekmerCyanGradDark)"/>
+    <path d="M 18 44 C 44 6, 106 2, 132 42 C 144 60, 142 84, 132 104 C 137 82, 136 60, 123 44 C 98 13, 46 15, 18 44 Z" fill="url(#tekmerNavyGradDark)"/>
+  </g>
+  <!-- Futuristic Geometric Wordmark -->
+  <text x="6" y="64" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="52" letter-spacing="4.5" fill="#0e1d61">TEKMER</text>
+  <!-- Branch Title -->
+  <text x="8" y="90" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="13.5" letter-spacing="1.4" fill="#0e1d61">SAMSUN TEKNOLOJİ GELİŞTİRME MERKEZİ</text>
+  <!-- Slogan -->
+  <text x="8" y="112" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="400" font-style="italic" font-size="12.5" letter-spacing="0.4" fill="#007eb3">"Yeni Dünyada Yerini Al"</text>
+</svg>
