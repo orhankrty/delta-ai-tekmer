@@ -49,7 +49,7 @@ const DYNAMIC_RULES = [
     ar: (m) => `${m[1]} أشخاص`
   },
   {
-    re: /^(\d+)\s+kişilik\s+(.+?)\s+ekibinde 5746 sayılı Kanun kapsamında %(\d+) gelir vergisi stopaj teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnalarından yararlanabilirsiniz\.$/,
+    re: /^(\d+)\s+kişilik\s+(.+?)\s+ekibinde 5746 sayılı Kanun kapsamında %(\d+) gelir vergisi stopaj[ıi]? teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnalarından yararlanabilirsiniz\.$/,
     en: (m) =>
       `With a ${m[1]}-person ${translatePhrase(m[2], 'en')} team under Law No. 5746, you qualify for ${m[3]}% income tax withholding exemption, 50% SSI employer support, 100% R&D deduction, plus stamp and customs duty exemptions.`,
     de: (m) =>
@@ -148,6 +148,7 @@ const INLINE_FRAGMENTS = {
     'Animasyonları Aç': 'Enable Animations',
     'Akışı Duraklat': 'Pause Stream',
     'Akışı Devam Ettir': 'Resume Stream',
+    'Detaylı Bilgi': 'Learn More',
     'Samsun TEKMER': 'Samsun TEKMER'
   },
   de: {
@@ -159,6 +160,7 @@ const INLINE_FRAGMENTS = {
     'Animasyonları Aç': 'Animationen aktivieren',
     'Akışı Duraklat': 'Laufband pausieren',
     'Akışı Devam Ettir': 'Laufband fortsetzen',
+    'Detaylı Bilgi': 'Mehr erfahren',
     'Samsun TEKMER': 'Samsun TEKMER'
   },
   ar: {
@@ -170,6 +172,7 @@ const INLINE_FRAGMENTS = {
     'Animasyonları Aç': 'تفعيل الحركات',
     'Akışı Duraklat': 'إيقاف الشريط مؤقتاً',
     'Akışı Devam Ettir': 'استئناف الشريط',
+    'Detaylı Bilgi': 'مزيد من التفاصيل',
     'Samsun TEKMER': 'سامسون تيكمر',
     KOSGEB: 'كوسغيب (KOSGEB)'
   }
