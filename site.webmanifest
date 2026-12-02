@@ -1,0 +1,18 @@
+{
+  "name": "Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi",
+  "short_name": "Samsun TEKMER",
+  "description": "KOSGEB İŞGEM/TEKMER programı ve 5746 sayılı Kanun teşvikleriyle girişimci ve yatırımcıların Samsun Ballıca Kampüsü buluşma noktası.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#0e1d61",
+  "icons": [
+    {
+      "src": "assets/images/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
