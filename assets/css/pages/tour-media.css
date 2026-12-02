@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Samsun TEKMER — 360° Sanal Ofis Turu & Video/Fotoğraf Medya Merkezi Stilleri
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 360° Sanal Tur Sahnesi & Erişilebilir Oda Rehberi
+   -------------------------------------------------------------------------- */
+.tour-shell {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-lg);
+}
+
+.tour-stage-wrap {
+  position: relative;
+  background: var(--tekmer-primary-deep);
+  min-height: clamp(380px, 56vh, 560px);
+  height: 100%;
+}
+
+#tekmerTourViewer {
+  width: 100%;
+  height: clamp(380px, 56vh, 560px);
+  background: var(--tekmer-grad-dark);
+}
+
+.tour-hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.tour-hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(6, 16, 41, 0.84);
+  border: 1px solid rgba(41, 189, 245, 0.42);
+  color: var(--palette-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.tour-hud-pill--demo {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+}
+
+.tour-fallback {
+  position: relative;
+  height: clamp(380px, 56vh, 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  color: var(--palette-white);
+  overflow: hidden;
+}
+
+.tour-fallback__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+}
+
+.tour-fallback__body {
+  position: relative;
+  z-index: 2;
+  max-width: 34rem;
+}
+
+/* Sağ / Alt Erişilebilir Oda Rehberi Paneli */
+.tour-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--tekmer-surface);
+  border-left: 1px solid var(--tekmer-border);
+}
+
+@media (max-width: 991.98px) {
+  .tour-sidebar {
+    border-left: 0;
+    border-top: 1px solid var(--tekmer-border);
+  }
+}
+
+.tour-sidebar__header {
+  padding: 1.25rem 1.35rem;
+  background: var(--tekmer-card-bg);
+  border-bottom: 1px solid var(--tekmer-border);
+}
+
+.tour-room-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.tour-room-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  min-height: 46px;
+  border-radius: var(--tekmer-radius-md);
+  border: 1.5px solid transparent;
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-900);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.tour-room-btn:hover {
+  border-color: var(--tekmer-accent);
+  color: var(--tekmer-primary);
+}
+
+.tour-room-btn[aria-current="true"] {
+  background: var(--tekmer-primary);
+  color: var(--palette-white);
+  border-color: var(--tekmer-primary);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.tour-room-btn[aria-current="true"] .tour-room-btn__cat {
+  color: var(--tekmer-accent-light);
+}
+
+.tour-room-btn__cat {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--tekmer-ink-600);
+}
+
+.tour-scene-detail {
+  padding: 1.15rem 1.35rem;
+  border-top: 1px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  margin-top: auto;
+}
+
+.tour-hotspot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid var(--tekmer-border);
+  background: var(--tekmer-surface);
+  color: var(--tekmer-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.tour-hotspot-chip:hover {
+  background: var(--tekmer-accent);
+  border-color: var(--tekmer-accent);
+  color: var(--palette-white);
+}
+
+/* Özel Photo Sphere Viewer Bilgi Noktası (Marker) */
+.tekmer-psv-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 160, 224, 0.94);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(6, 16, 41, 0.45);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   2. Video & Fotoğraf Medya Galerisi
+   -------------------------------------------------------------------------- */
+.media-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--tekmer-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out-expo),
+              border-color var(--dur-fast) ease,
+              box-shadow var(--dur-med) ease;
+}
+
+.media-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--tekmer-accent);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.media-card__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--tekmer-primary-deep);
+}
+
+.media-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.media-card:hover .media-card__thumb img {
+  transform: scale(1.05);
+}
+
+.media-card__type-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(6, 16, 41, 0.84);
+  color: var(--palette-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.media-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(0, 160, 224, 0.92);
+  color: var(--palette-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 0 0 10px rgba(41, 189, 245, 0.22);
+  transition: transform var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.media-card:hover .media-card__play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--tekmer-primary);
+}
+
+.media-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.media-slot-guide {
+  background: var(--tekmer-card-bg);
+  border: 1.5px dashed rgba(var(--tekmer-accent-rgb), 0.55);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.5rem;
+}
