@@ -67,13 +67,16 @@ let tickerPausedByUser = false;
 export function initKineticEngine() {
   if (!engineInitialized) {
     injectSymmetricalAmbientDecor();
+    injectInnerPageSatellites();
     initGyroscopeOrbits();
     upgradeInnerHeroWaves();
+    initDelegatedSpotlight();
     initNavbarKineticPill();
     initDesktopDropdownHover();
     initAmbientCursorHalo();
     initSplitTitleReveal();
     initSlidingFilterPills();
+    initLegalTocSpy();
     injectMotionResumeChip();
     initMouseParallax();
     initScrollParallaxFallback();
@@ -88,6 +91,10 @@ export function initKineticEngine() {
         startHeroTicker();
         document.getElementById('a11yOsMotionChip')?.remove();
       }
+    });
+
+    window.addEventListener('tekmer:langchange', () => {
+      requestAnimationFrame(() => syncAllSlidingFilterPills());
     });
 
     engineInitialized = true;
@@ -128,11 +135,16 @@ function injectSymmetricalAmbientDecor() {
     hero.insertBefore(stage, hero.firstChild);
   });
 
-  // Açık & yüzey bölümlerine (sırayla sol/sağ simetrik) hafif aurora + geometri ekle
+  // Açık & yüzey bölümlerine (sırayla sol/sağ simetrik) hafif aurora + geometri + bölüm ışık ayırıcısı ekle
   const sections = document.querySelectorAll('main > section.section-pad, main > section.section-pad-sm');
   sections.forEach((sec, idx) => {
     if (sec.querySelector('.kinetic-stage')) return;
     sec.classList.add('kinetic-section');
+
+    const divider = document.createElement('div');
+    divider.className = 'section-beam-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    sec.prepend(divider);
 
     const isEven = idx % 2 === 0;
     const stage = document.createElement('div');
@@ -153,6 +165,96 @@ function injectSymmetricalAmbientDecor() {
       `;
     sec.insertBefore(stage, sec.firstChild);
   });
+}
+
+/**
+ * 1b. 11 İç Sayfa .page-hero Sağ Tarafına Bağlamsal İkiz Yüzen Cam Uydu Kartları
+ */
+const PAGE_SATELLITES = {
+  'biz-kimiz.html': [
+    { icon: 'bi-percent', kicker: '5746 Kanun', val: '%100 Ar-Ge İndirimi' },
+    { icon: 'bi-award-fill', kicker: 'KOSGEB Programı', val: 'Özel Sektör TEKMER' }
+  ],
+  'yonetim-kurulu.html': [
+    { icon: 'bi-shield-check', kicker: 'Kurumsal Yönetişim', val: 'Şeffaf & Denetlenebilir' },
+    { icon: 'bi-diagram-3-fill', kicker: 'Stratejik Liderlik', val: 'Üniversite – Sanayi' }
+  ],
+  'degerlendirme-kurulu.html': [
+    { icon: 'bi-mortarboard-fill', kicker: 'Bilimsel Hakemlik', val: 'Seçici & Değerlendirme' },
+    { icon: 'bi-clock-history', kicker: 'Hızlı Süreç', val: 'Ortalama 10 İş Günü' }
+  ],
+  'hizmetlerimiz.html': [
+    { icon: 'bi-building-check', kicker: 'Fiziksel Altyapı', val: '9 Tam Hizmet Alanı' },
+    { icon: 'bi-key-fill', kicker: 'Kesintisiz Çalışma', val: '7/24 Kartlı Erişim' }
+  ],
+  'programlarimiz.html': [
+    { icon: 'bi-rocket-takeoff-fill', kicker: 'Gelişim Rotaları', val: '5 Aktif Program' },
+    { icon: 'bi-people-fill', kicker: 'Uzman Desteği', val: 'Ücretsiz Mentorluk' }
+  ],
+  'leap.html': [
+    { icon: 'bi-graph-up-arrow', kicker: 'Akıllı Sermaye', val: 'LEAP Yatırım Ağı' },
+    { icon: 'bi-lightning-charge-fill', kicker: 'Yıllık Zirve', val: 'Invest-Up Samsun' }
+  ],
+  'firmalar.html': [
+    { icon: 'bi-grid-1x2-fill', kicker: 'Büyüyen Topluluk', val: '12+ Teknoloji Girişimi' },
+    { icon: 'bi-cpu-fill', kicker: 'Geniş Yelpaze', val: '7 Ar-Ge Sektörü' }
+  ],
+  'sanal-tur.html': [
+    { icon: 'bi-badge-vr-fill', kicker: 'Etkileşimli Gezi', val: '8 Farklı 360° Mekân' },
+    { icon: 'bi-camera-reels-fill', kicker: 'Medya Arşivi', val: 'HD Video & Fotoğraf' }
+  ],
+  'basvuru.html': [
+    { icon: 'bi-send-check-fill', kicker: 'Hızlı Ön Başvuru', val: '3 Basit Bölüm' },
+    { icon: 'bi-shield-lock-fill', kicker: 'Ücretsiz İnceleme', val: 'Gizlilik Güvencesi' }
+  ],
+  'iletisim.html': [
+    { icon: 'bi-geo-alt-fill', kicker: 'Yerleşke Konumu', val: 'Ballıca Kampüsü' },
+    { icon: 'bi-clock-fill', kicker: 'Çalışma Saatleri', val: 'Hafta İçi 08:30–18:00' }
+  ],
+  'kvkk.html': [
+    { icon: 'bi-file-earmark-lock-fill', kicker: 'Yasal Uyumluluk', val: '6698 Sayılı KVKK' },
+    { icon: 'bi-eye-slash-fill', kicker: 'Şeffaf Gizlilik', val: 'Sıfır Takip Çerezi' }
+  ]
+};
+
+function injectInnerPageSatellites() {
+  const file = window.location.pathname.split('/').pop() || 'index.html';
+  const pair = PAGE_SATELLITES[file];
+  if (!pair) return;
+
+  const container = document.querySelector('.page-hero > .container');
+  if (!container || container.querySelector('.page-hero-satellites')) return;
+
+  const existing = Array.from(container.childNodes);
+  const row = document.createElement('div');
+  row.className = 'row align-items-center g-4';
+
+  const leftCol = document.createElement('div');
+  leftCol.className = 'col-lg-8';
+  existing.forEach((n) => leftCol.appendChild(n));
+
+  const rightCol = document.createElement('div');
+  rightCol.className = 'col-lg-4 d-none d-lg-flex justify-content-end';
+  rightCol.innerHTML = `
+    <div class="page-hero-satellites">
+      ${pair
+        .map(
+          (s) => `
+        <div class="page-hero-sat">
+          <span class="page-hero-sat__icon" aria-hidden="true"><i class="bi ${s.icon}"></i></span>
+          <span>
+            <span class="page-hero-sat__kicker">${s.kicker}</span>
+            <span class="page-hero-sat__val">${s.val}</span>
+          </span>
+        </div>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  row.append(leftCol, rightCol);
+  container.appendChild(row);
 }
 
 /**
@@ -184,12 +286,56 @@ function upgradeInnerHeroWaves() {
 }
 
 /**
- * 3. Fareyi izleyen @property radial spotlight parıltısı (Tüm kart aileleri)
+ * 3. Tek Delege Pointer Spotlight Yöneticisi (WeakMap Rect Önbellekli — 0 Layout Thrash)
  */
-function bindSpotlightCards(scope) {
-  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  const cards = scope.querySelectorAll(SPOTLIGHT_SELECTORS);
+const spotRectCache = new WeakMap();
 
+function initDelegatedSpotlight() {
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (!isFinePointer) return;
+
+  let currentCard = null;
+  let raf = 0;
+  let lastX = 0;
+  let lastY = 0;
+
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (prefersReducedMotion()) return;
+      const card = e.target?.closest?.('.kinetic-spot');
+      if (!card) {
+        currentCard = null;
+        return;
+      }
+      if (card !== currentCard) {
+        currentCard = card;
+        spotRectCache.set(card, card.getBoundingClientRect());
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!currentCard) return;
+        const rect = spotRectCache.get(currentCard) || currentCard.getBoundingClientRect();
+        currentCard.style.setProperty('--spot-x', `${(lastX - rect.left).toFixed(1)}px`);
+        currentCard.style.setProperty('--spot-y', `${(lastY - rect.top).toFixed(1)}px`);
+      });
+    },
+    { passive: true }
+  );
+
+  // Scroll veya resize sonrasında önbellek tazele
+  const clearCurrent = () => {
+    currentCard = null;
+  };
+  window.addEventListener('scroll', clearCurrent, { passive: true });
+  window.addEventListener('resize', clearCurrent, { passive: true });
+}
+
+function bindSpotlightCards(scope) {
+  const cards = scope.querySelectorAll(SPOTLIGHT_SELECTORS);
   cards.forEach((card) => {
     if (card.dataset.spotBound) return;
     card.dataset.spotBound = '1';
@@ -197,26 +343,6 @@ function bindSpotlightCards(scope) {
     if (card.matches(DARK_SPOTLIGHT_SELECTORS)) {
       card.classList.add('kinetic-spot--dark');
     }
-
-    if (!isFinePointer) return;
-
-    let raf = 0;
-    card.addEventListener(
-      'pointermove',
-      (e) => {
-        if (prefersReducedMotion()) return;
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
-          card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
-          raf = 0;
-        });
-      },
-      { passive: true }
-    );
   });
 }
 
@@ -810,4 +936,34 @@ function injectMotionResumeChip() {
     btn.remove();
   });
   topbarActions.prepend(btn);
+}
+
+/**
+ * 18. KVKK Sayfası Sticky İçindekiler ScrollSpy (Aktif Madde Vurgusu)
+ */
+function initLegalTocSpy() {
+  const links = Array.from(document.querySelectorAll('.legal-toc__link'));
+  const sections = Array.from(document.querySelectorAll('.legal-section[id]'));
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+
+  const setActive = (id) => {
+    links.forEach((a) => {
+      a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
+    });
+  };
+
+  setActive(sections[0].id);
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
+  );
+
+  sections.forEach((sec) => obs.observe(sec));
 }

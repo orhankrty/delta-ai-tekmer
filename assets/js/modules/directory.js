@@ -67,7 +67,7 @@ function initCompanyDirectory() {
     grid.innerHTML = filtered
       .map(
         (c, idx) => `
-        <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="${(idx % 3) * 55}">
+        <div class="col-md-6 col-lg-4 filter-pop-in" style="animation-delay:${(idx % 3) * 45}ms" data-reveal data-reveal-delay="${(idx % 3) * 55}">
           <article class="company-card">
             <div class="d-flex align-items-center gap-3">
               <div class="company-card__logo" aria-hidden="true">

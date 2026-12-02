@@ -42,7 +42,7 @@ function initMediaGallery() {
       .map((item, idx) => {
         const isVideo = item.type === 'video';
         return `
-          <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="${(idx % 3) * 60}">
+          <div class="col-md-6 col-lg-4 filter-pop-in" style="animation-delay:${(idx % 3) * 45}ms" data-reveal data-reveal-delay="${(idx % 3) * 60}">
             <article class="media-card">
               <a
                 href="${item.src}"
