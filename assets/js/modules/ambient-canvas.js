@@ -14,11 +14,11 @@ const instances = new Map();
 let globalListenersBound = false;
 
 const HOST_CONFIGS = [
-  { selector: '.hero-section', nodes: 42, meteors: true, density: 1.0 },
-  { selector: '.page-hero', nodes: 26, meteors: true, density: 0.8 },
-  { selector: '.cta-showcase', nodes: 20, meteors: true, density: 0.72 },
-  { selector: '.investup-banner', nodes: 24, meteors: true, density: 0.78 },
-  { selector: '.newsletter-band', nodes: 18, meteors: false, density: 0.65 }
+  { selector: '.hero-section', nodes: 28, meteors: true, density: 1.0 },
+  { selector: '.page-hero', nodes: 18, meteors: true, density: 0.8 },
+  { selector: '.cta-showcase', nodes: 14, meteors: true, density: 0.72 },
+  { selector: '.investup-banner', nodes: 18, meteors: true, density: 0.78 },
+  { selector: '.newsletter-band', nodes: 12, meteors: false, density: 0.65 }
 ];
 
 export function initAmbientCanvases() {
@@ -91,7 +91,7 @@ function createConstellationInstance(host, opts) {
 
   let width = 0;
   let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   let rafId = null;
   let isVisible = true;
   let destroyed = false;
@@ -107,7 +107,7 @@ function createConstellationInstance(host, opts) {
     const rect = host.getBoundingClientRect();
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -390,6 +390,14 @@ function createConstellationInstance(host, opts) {
   );
   io.observe(host);
 
+  const onContentVisibility = (e) => {
+    isVisible = !e.skipped;
+    if (isVisible && !rafId && !destroyed && !document.hidden && !prefersReducedMotion()) {
+      rafId = requestAnimationFrame(step);
+    }
+  };
+  host.addEventListener('contentvisibilityautostatechange', onContentVisibility);
+
   host.addEventListener('pointermove', onPointerMove, { passive: true });
   host.addEventListener('pointerdown', onPointerDown, { passive: true });
   host.addEventListener('pointerleave', onPointerLeave, { passive: true });
@@ -417,6 +425,7 @@ function createConstellationInstance(host, opts) {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      host.removeEventListener('contentvisibilityautostatechange', onContentVisibility);
       host.removeEventListener('pointermove', onPointerMove);
       host.removeEventListener('pointerdown', onPointerDown);
       host.removeEventListener('pointerleave', onPointerLeave);
