@@ -49,6 +49,17 @@ const TILT_SELECTORS = [
 
 const MAGNETIC_SELECTORS = '.btn-tekmer-accent, .btn-tekmer, .back-to-top';
 
+const BEAM_BORDER_SELECTORS = [
+  '.hero-showcase-card',
+  '.incentive-sim',
+  '.bento-card--featured',
+  '.cta-showcase',
+  '.investup-banner',
+  '.tour-shell',
+  '.form-card',
+  '.newsletter-band'
+].join(', ');
+
 let engineInitialized = false;
 let tickerTimer = null;
 let tickerPausedByUser = false;
@@ -56,8 +67,14 @@ let tickerPausedByUser = false;
 export function initKineticEngine() {
   if (!engineInitialized) {
     injectSymmetricalAmbientDecor();
+    initGyroscopeOrbits();
     upgradeInnerHeroWaves();
     initNavbarKineticPill();
+    initDesktopDropdownHover();
+    initAmbientCursorHalo();
+    initSplitTitleReveal();
+    initSlidingFilterPills();
+    injectMotionResumeChip();
     initMouseParallax();
     initScrollParallaxFallback();
     initProcessBeam();
@@ -69,6 +86,7 @@ export function initKineticEngine() {
         resetAllTransforms();
       } else {
         startHeroTicker();
+        document.getElementById('a11yOsMotionChip')?.remove();
       }
     });
 
@@ -80,12 +98,14 @@ export function initKineticEngine() {
 
 /**
  * Dinamik olarak DOM'a eklenen kartlara (home.js, boards.js, directory.js vb.)
- * spotlight, soft-tilt ve manyetik bağları idempotent biçimde ekler.
+ * spotlight, dönen çerçeve huzmesi, soft-tilt ve manyetik bağları idempotent biçimde ekler.
  */
 export function refreshKineticBindings(scope = document) {
   bindSpotlightCards(scope);
+  bindBeamBorders(scope);
   bindSoftTilt(scope);
   bindMagneticButtons(scope);
+  syncAllSlidingFilterPills();
 }
 
 /**
@@ -525,4 +545,256 @@ function resetAllTransforms() {
     el.style.transform = '';
     el.classList.remove('is-tilting', 'is-magnetic-active');
   });
+}
+
+/**
+ * 11. Amiral kartlara dönen ışıklı cyan çerçeve huzmesi (.kinetic-beam-border) ekler
+ */
+function bindBeamBorders(scope) {
+  scope.querySelectorAll(BEAM_BORDER_SELECTORS).forEach((el) => {
+    el.classList.add('kinetic-beam-border');
+  });
+}
+
+/**
+ * 12. Hero & tüm iç sayfa .page-hero alanlarına 3D jiroskopik yörünge halkaları enjekte eder
+ */
+function initGyroscopeOrbits() {
+  document.querySelectorAll('.hero-section, .page-hero').forEach((host) => {
+    if (host.querySelector('.kinetic-gyro')) return;
+    const gyro = document.createElement('div');
+    gyro.className = 'kinetic-gyro';
+    gyro.setAttribute('aria-hidden', 'true');
+    gyro.innerHTML = `
+      <div class="kinetic-gyro__ring kinetic-gyro__ring--a"><span class="kinetic-gyro__dot"></span></div>
+      <div class="kinetic-gyro__ring kinetic-gyro__ring--b"><span class="kinetic-gyro__dot"></span></div>
+      <div class="kinetic-gyro__ring kinetic-gyro__ring--c"></div>
+    `;
+    host.appendChild(gyro);
+  });
+}
+
+/**
+ * 13. Masaüstü Yumuşak İmleç Halesi (Fine-pointer only; OS imlecini gizlemez)
+ */
+function initAmbientCursorHalo() {
+  const isFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (!isFine || document.querySelector('.kinetic-cursor-ring')) return;
+
+  const ring = document.createElement('div');
+  ring.className = 'kinetic-cursor-ring';
+  ring.setAttribute('aria-hidden', 'true');
+
+  const dot = document.createElement('div');
+  dot.className = 'kinetic-cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  document.body.append(ring, dot);
+
+  let targetX = -100;
+  let targetY = -100;
+  let curX = -100;
+  let curY = -100;
+  let active = false;
+  let rafId = 0;
+
+  const hoverSelector = 'a, button, .bento-card, .flip-card, .company-card, .media-card, .tour-room-btn, input[type="range"]';
+
+  const tick = () => {
+    if (!active || prefersReducedMotion()) {
+      rafId = 0;
+      return;
+    }
+    curX += (targetX - curX) * 0.16;
+    curY += (targetY - curY) * 0.16;
+    ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+    dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
+    rafId = requestAnimationFrame(tick);
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        curX = targetX;
+        curY = targetY;
+        active = true;
+        ring.classList.add('is-visible');
+        dot.classList.add('is-visible');
+      }
+      const hovering = Boolean(e.target?.closest?.(hoverSelector));
+      ring.classList.toggle('is-hovering', hovering);
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'pointerleave',
+    () => {
+      active = false;
+      ring.classList.remove('is-visible', 'is-hovering');
+      dot.classList.remove('is-visible');
+    },
+    { passive: true }
+  );
+}
+
+/**
+ * 14. Kelime Bazlı Kinetik Başlık Girişi (aria-label korunarak tam erişilebilir)
+ */
+function initSplitTitleReveal() {
+  const titles = document.querySelectorAll('.hero-title, .page-hero__title');
+  if (!titles.length) return;
+
+  document.documentElement.classList.add('js-split-ready');
+
+  titles.forEach((h1) => {
+    if (h1.dataset.splitBound) return;
+    h1.dataset.splitBound = '1';
+    const plainText = h1.textContent.replace(/\s+/g, ' ').trim();
+    if (plainText) h1.setAttribute('aria-label', plainText);
+
+    let wordIdx = 0;
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement('span');
+            mask.className = 'split-word-mask';
+            mask.setAttribute('aria-hidden', 'true');
+            const span = document.createElement('span');
+            span.className = 'split-word';
+            span.style.setProperty('--word-delay', `${wordIdx * 55}ms`);
+            span.textContent = part;
+            mask.appendChild(span);
+            frag.appendChild(mask);
+            wordIdx += 1;
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    };
+
+    Array.from(h1.childNodes).forEach(walk);
+  });
+}
+
+/**
+ * 15. 5 Öğeli Soft Mega-Navbar — Masaüstü Hover-Preview + Klavye/Tıklama Erişilebilirliği
+ */
+function initDesktopDropdownHover() {
+  const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  if (!canHover) return;
+
+  const dropdownItems = document.querySelectorAll('.tekmer-navbar .nav-item.dropdown');
+  dropdownItems.forEach((item) => {
+    const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
+    if (!toggle) return;
+
+    let closeTimer = null;
+
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
+      clearTimeout(closeTimer);
+      if (window.bootstrap?.Dropdown) {
+        const inst = window.bootstrap.Dropdown.getOrCreateInstance(toggle);
+        inst.show();
+      }
+    });
+
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
+      closeTimer = setTimeout(() => {
+        if (window.bootstrap?.Dropdown) {
+          const inst = window.bootstrap.Dropdown.getOrCreateInstance(toggle);
+          inst.hide();
+        }
+      }, 140);
+    });
+  });
+}
+
+/**
+ * 16. Tüm Sekme & Filtre Çubuklarında Kayan Yaylı Kapsül Göstergesi
+ */
+const slidingPillGroups = [];
+
+function initSlidingFilterPills() {
+  const selectors = ['.tekmer-tabs', '#companySectorFilters', '#mediaFilters'];
+  selectors.forEach((sel) => {
+    const group = document.querySelector(sel);
+    if (!group || group.dataset.slidingBound) return;
+    group.dataset.slidingBound = '1';
+    group.classList.add('has-sliding-pill');
+
+    const pill = document.createElement('span');
+    pill.className = 'filter-kinetic-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    group.prepend(pill);
+
+    const sync = () => {
+      const active = group.querySelector('[aria-pressed="true"], .nav-link.active');
+      if (!active) {
+        pill.classList.remove('is-visible');
+        return;
+      }
+      const gRect = group.getBoundingClientRect();
+      const aRect = active.getBoundingClientRect();
+      if (aRect.width === 0) return;
+      pill.style.width = `${aRect.width}px`;
+      pill.style.height = `${aRect.height}px`;
+      pill.style.transform = `translate3d(${(aRect.left - gRect.left).toFixed(1)}px, ${(aRect.top - gRect.top).toFixed(1)}px, 0)`;
+      pill.classList.add('is-visible');
+    };
+
+    group.addEventListener('click', () => requestAnimationFrame(() => requestAnimationFrame(sync)));
+    group.addEventListener('shown.bs.tab', sync);
+    window.addEventListener('resize', sync, { passive: true });
+    slidingPillGroups.push(sync);
+    requestAnimationFrame(sync);
+  });
+}
+
+function syncAllSlidingFilterPills() {
+  requestAnimationFrame(() => {
+    slidingPillGroups.forEach((fn) => fn());
+  });
+}
+
+/**
+ * 17. İşletim sistemi reduced-motion aktifken tek tıkla tam hareketi açan kibar TopBar çipi
+ */
+function injectMotionResumeChip() {
+  const userChoice = document.documentElement.getAttribute('data-reduced-motion');
+  const osReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!osReduced || userChoice === 'false' || userChoice === 'true') return;
+
+  const topbarActions = document.querySelector('.tekmer-topbar .ms-auto');
+  if (!topbarActions || document.getElementById('a11yOsMotionChip')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'a11yOsMotionChip';
+  btn.className = 'a11y-motion-chip';
+  btn.innerHTML = '<i class="bi bi-stars" aria-hidden="true"></i><span>Animasyonları Aç</span>';
+  btn.addEventListener('click', () => {
+    document.documentElement.setAttribute('data-reduced-motion', 'false');
+    localStorage.setItem('tekmer_a11y_reduced_motion', 'false');
+    const sw = document.getElementById('a11yReducedMotion');
+    if (sw) sw.checked = false;
+    window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: false } }));
+    btn.remove();
+  });
+  topbarActions.prepend(btn);
 }
