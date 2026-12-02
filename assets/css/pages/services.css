@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Samsun TEKMER — Faz 4 Sayfa Stilleri
+   (Hizmetlerimiz, Programlarımız, LEAP & Yatırım, Ekosistem Firmaları)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hizmetlerimiz — Sticky Alt Navigasyon & Zig-Zag Hizmet Blokları
+   -------------------------------------------------------------------------- */
+.services-subnav {
+  position: sticky;
+  top: 66px;
+  z-index: calc(var(--z-navbar) - 5);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--tekmer-border);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.services-subnav__track {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-block: 0.75rem;
+  scrollbar-width: thin;
+}
+
+.services-subnav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.95rem;
+  min-height: 40px;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-700);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--dur-fast) ease;
+}
+
+.services-subnav__link:hover {
+  border-color: var(--tekmer-accent);
+  color: var(--tekmer-primary);
+}
+
+.services-subnav__link.is-active {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.service-block {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+  scroll-margin-top: 9.5rem;
+  border-bottom: 1px solid var(--tekmer-border);
+}
+
+.service-block:nth-of-type(even) {
+  background-color: var(--tekmer-surface);
+}
+
+.service-block:last-of-type {
+  border-bottom: 0;
+}
+
+.service-media-card {
+  position: relative;
+  display: block;
+  border-radius: var(--tekmer-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-lg);
+  background: var(--tekmer-primary-deep);
+}
+
+.service-media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.service-media-card:hover img {
+  transform: scale(1.04);
+}
+
+.service-media-card__zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(6, 16, 41, 0.82);
+  color: var(--palette-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.service-features {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--tekmer-ink-900);
+}
+
+.service-features i {
+  color: var(--tekmer-accent-hover);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Programlarımız — Program Kartları & Erişilebilir SSS Akordeonu
+   -------------------------------------------------------------------------- */
+.program-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 2rem 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--tekmer-shadow-sm);
+  scroll-margin-top: 8.5rem;
+  transition: transform var(--dur-med) var(--ease-out-expo),
+              border-color var(--dur-fast) ease,
+              box-shadow var(--dur-med) ease;
+}
+
+.program-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--tekmer-accent);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.program-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.program-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--tekmer-radius-md);
+  background: var(--tekmer-grad-dark);
+  color: var(--tekmer-accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+}
+
+.tekmer-accordion .accordion-item {
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md) !important;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  background: var(--tekmer-card-bg);
+}
+
+.tekmer-accordion .accordion-button {
+  font-weight: 600;
+  color: var(--tekmer-ink-900);
+  padding: 1.15rem 1.35rem;
+  background: var(--tekmer-card-bg);
+}
+
+.tekmer-accordion .accordion-button:not(.collapsed) {
+  background: var(--tekmer-surface);
+  color: var(--tekmer-primary);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. LEAP & Invest-Up Samsun Zirve Vitrini
+   -------------------------------------------------------------------------- */
+.investup-banner {
+  background: var(--tekmer-grad-dark);
+  border-radius: var(--tekmer-radius-xl);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  color: var(--palette-white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-lg);
+}
+
+.investup-stat {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--tekmer-radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.investup-stat__val {
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--tekmer-accent-light);
+  line-height: 1.1;
+}
+
+.investup-stat__lbl {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Ekosistem Firmaları — Canlı Arama, Filtreler & Firma Kartları
+   -------------------------------------------------------------------------- */
+.directory-toolbar {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.sector-filter-btn {
+  min-height: 40px;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1.5px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-700);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.sector-filter-btn:hover {
+  border-color: var(--tekmer-accent);
+  color: var(--tekmer-primary);
+}
+
+.sector-filter-btn[aria-pressed="true"] {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.company-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--tekmer-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out-expo),
+              border-color var(--dur-fast) ease,
+              box-shadow var(--dur-med) ease;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--tekmer-accent);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.company-card__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--tekmer-radius-md);
+  background: var(--tekmer-grad-dark);
+  color: var(--tekmer-accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.company-card__name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.company-card__desc {
+  font-size: 0.88rem;
+  color: var(--tekmer-ink-600);
+  margin: 0.85rem 0 1.15rem;
+  flex: 1;
+}
+
+.company-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--tekmer-border);
+  font-size: 0.83rem;
+}
