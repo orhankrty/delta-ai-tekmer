@@ -1291,5 +1291,13 @@ export const DICT = {
   "Ana Sayfaya Dön": "العودة إلى الرئيسية",
   "Site İçi Arama Yap": "فتح البحث في الموقع",
   "Hızlı Erişim Bağlantıları": "روابط الوصول السريع",
-  "404 — Sayfa Bulunamadı | Samsun TEKMER": "404 — الصفحة غير موجودة | سامسون تيكمر"
+  "404 — Sayfa Bulunamadı | Samsun TEKMER": "404 — الصفحة غير موجودة | سامسون تيكمر",
+  "Kurul Yapısı Bilgilendirmesi:": "تنويه حول هيكل اللجان:",
+  "Ekosistem Rehberi Bilgilendirmesi:": "تنويه حول دليل المنظومة:",
+  "Yatırım Ağı Bilgilendirmesi:": "تنويه حول شبكة الاستثمار:",
+  "9 fiziksel imkan, FabLab ve ücretsiz danışmanlıklar.": "9 مرافق فعلية، ومختبر FabLab، واستشارات مجانية.",
+  "8 mekanı çevrimiçi 360° deneyimleyin.": "استكشف 8 مساحات عبر الإنترنت بتقنية 360°.",
+  "3 adımda hızlı ofis ve 5746 ön başvurusu.": "طلب سريع من 3 خطوات للمكاتب وحوافز القانون 5746.",
+  "Ballıca Kampüsü haritası ve iletişim kanalları.": "خريطة حرم باليجا وقنوات التواصل المباشر.",
+  "404 • Samsun TEKMER": "404 • سامسون تيكمر"
 };

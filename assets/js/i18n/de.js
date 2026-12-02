@@ -1291,5 +1291,13 @@ export const DICT = {
   "Ana Sayfaya Dön": "Zur Startseite",
   "Site İçi Arama Yap": "Websitesuche öffnen",
   "Hızlı Erişim Bağlantıları": "Schnellzugriff",
-  "404 — Sayfa Bulunamadı | Samsun TEKMER": "404 — Seite nicht gefunden | Samsun TEKMER"
+  "404 — Sayfa Bulunamadı | Samsun TEKMER": "404 — Seite nicht gefunden | Samsun TEKMER",
+  "Kurul Yapısı Bilgilendirmesi:": "Hinweis zur Gremienstruktur:",
+  "Ekosistem Rehberi Bilgilendirmesi:": "Hinweis zum Ökosystem-Verzeichnis:",
+  "Yatırım Ağı Bilgilendirmesi:": "Hinweis zum Investitionsnetzwerk:",
+  "9 fiziksel imkan, FabLab ve ücretsiz danışmanlıklar.": "9 physische Bereiche, FabLab und kostenlose Beratung.",
+  "8 mekanı çevrimiçi 360° deneyimleyin.": "Entdecken Sie 8 Räume online in 360°.",
+  "3 adımda hızlı ofis ve 5746 ön başvurusu.": "Schnelle 3-Schritte-Bewerbung für Büros & Gesetz 5746.",
+  "Ballıca Kampüsü haritası ve iletişim kanalları.": "Ballıca-Campus-Karte und direkte Kontaktkanäle.",
+  "404 • Samsun TEKMER": "404 • Samsun TEKMER"
 };
