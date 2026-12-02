@@ -42,7 +42,13 @@ const DYNAMIC_RULES = [
   { re: /^Formda (\d+) adet düzeltilmesi gereken alan bulunuyor\. Hata özetine odaklanıldı\.$/, en: (m) => `There are ${m[1]} fields that need attention. Focus moved to error summary.`, de: (m) => `${m[1]} Felder müssen überprüft werden. Fokus auf die Fehlerübersicht gesetzt.`, ar: (m) => `يوجد ${m[1]} حقول تحتاج إلى تصحيح. تم نقل التركيز إلى ملخص الأخطاء.` },
   { re: /^Lütfen en az (\d+) karakter açıklama yazın \(şu an (\d+)\)\.$/, en: (m) => `Please write at least ${m[1]} characters (currently ${m[2]}).`, de: (m) => `Bitte geben Sie mindestens ${m[1]} Zeichen ein (aktuell ${m[2]}).`, ar: (m) => `يرجى كتابة ${m[1]} حرفاً على الأقل (حالياً ${m[2]}).` },
   { re: /^©\s*(\d{4})\s*Samsun TEKMER\. Tüm hakları saklıdır\.$/, en: (m) => `© ${m[1]} Samsun TEKMER. All rights reserved.`, de: (m) => `© ${m[1]} Samsun TEKMER. Alle Rechte vorbehalten.`, ar: (m) => `© ${m[1]} سامسون تيكمر. جميع الحقوق محفوظة.` },
-  { re: /^(\d{2}:\d{2})\s+\(Örnek\)$/, en: (m) => `${m[1]} (Sample)`, de: (m) => `${m[1]} (Beispiel)`, ar: (m) => `${m[1]} (نموذج)` },
+  { re: /^(\d+)\s*\/\s*(\d+)\s+Keşfedildi$/, en: (m) => `${m[1]} / ${m[2]} Explored`, de: (m) => `${m[1]} / ${m[2]} Erkundet`, ar: (m) => `تم استكشاف ${m[1]} / ${m[2]}` },
+  {
+    re: /^(K|KD|D|GD|G|GB|B|KB)\s*•\s*(\d+)°$/,
+    en: (m) => `${({ K: 'N', KD: 'NE', D: 'E', GD: 'SE', G: 'S', GB: 'SW', B: 'W', KB: 'NW' })[m[1]]} • ${m[2]}°`,
+    de: (m) => `${({ K: 'N', KD: 'NO', D: 'O', GD: 'SO', G: 'S', GB: 'SW', B: 'W', KB: 'NW' })[m[1]]} • ${m[2]}°`,
+    ar: (m) => `${({ K: 'ش', KD: 'ش.ق', D: 'ق', GD: 'ج.ق', G: 'ج', GB: 'ج.غ', B: 'غ', KB: 'ش.غ' })[m[1]]} • ${m[2]}°`
+  },
   { re: /^(.+)\s+web sitesini yeni sekmede aç$/, en: (m) => `Open ${m[1]} website in a new tab`, de: (m) => `${m[1]} Website in neuem Tab öffnen`, ar: (m) => `فتح موقع ${m[1]} في علامة تبويب جديدة` },
   { re: /^(.+)\s+videosunu aç$/, en: (m) => `Open ${translatePhrase(m[1], 'en')} video`, de: (m) => `Video „${translatePhrase(m[1], 'de')}“ öffnen`, ar: (m) => `تشغيل فيديو ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+fotoğrafını büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} photo`, de: (m) => `Foto „${translatePhrase(m[1], 'de')}“ vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
