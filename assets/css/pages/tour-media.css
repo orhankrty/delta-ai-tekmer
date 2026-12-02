@@ -327,7 +327,12 @@ html[dir="rtl"] .tour-sidebar {
   border-radius: 999px;
 }
 
-.tour-visited-progress::-webkit-progress-value,
+.tour-visited-progress::-webkit-progress-value {
+  background: var(--tekmer-grad-accent);
+  border-radius: 999px;
+  transition: width 320ms var(--ease-out-expo);
+}
+
 .tour-visited-progress::-moz-progress-bar {
   background: var(--tekmer-grad-accent);
   border-radius: 999px;

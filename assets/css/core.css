@@ -514,7 +514,12 @@ html[data-contrast="high"] .bento-card {
   border-radius: 999px;
 }
 
-.tekmer-preloader__bar::-webkit-progress-value,
+.tekmer-preloader__bar::-webkit-progress-value {
+  background: linear-gradient(90deg, #0077b3 0%, #29bdf5 55%, #ffffff 100%);
+  border-radius: 999px;
+  transition: width 260ms ease;
+}
+
 .tekmer-preloader__bar::-moz-progress-bar {
   background: linear-gradient(90deg, #0077b3 0%, #29bdf5 55%, #ffffff 100%);
   border-radius: 999px;

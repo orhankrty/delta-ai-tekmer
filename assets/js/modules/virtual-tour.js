@@ -70,58 +70,55 @@ async function buildPhotorealisticPanorama(scene) {
     const bandY = Math.round(height * 0.14);
     const bandH = Math.round(height * 0.72);
     const halfW = width / 2;
+    const qW = width / 4;
 
     ctx.save();
-    ctx.drawImage(img, 0, bandY, halfW, bandH);
-    ctx.translate(width, 0);
+    ctx.drawImage(img, qW, bandY, halfW, bandH);
+    ctx.save();
+    ctx.translate(qW, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(img, 0, bandY, halfW, bandH);
     ctx.restore();
+    ctx.save();
+    ctx.translate(width + qW, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, 0, bandY, halfW, bandH);
+    ctx.restore();
+    ctx.restore();
 
-    const topShade = ctx.createLinearGradient(0, 0, 0, height * 0.32);
+    const topShade = ctx.createLinearGradient(0, 0, 0, height * 0.30);
     topShade.addColorStop(0, 'rgba(5, 13, 35, 0.96)');
-    topShade.addColorStop(0.52, 'rgba(8, 22, 58, 0.62)');
+    topShade.addColorStop(0.54, 'rgba(8, 22, 58, 0.58)');
     topShade.addColorStop(1, 'rgba(8, 22, 58, 0)');
     ctx.fillStyle = topShade;
-    ctx.fillRect(0, 0, width, height * 0.34);
+    ctx.fillRect(0, 0, width, height * 0.32);
 
-    const botShade = ctx.createLinearGradient(0, height * 0.68, 0, height);
+    const botShade = ctx.createLinearGradient(0, height * 0.70, 0, height);
     botShade.addColorStop(0, 'rgba(5, 13, 35, 0)');
-    botShade.addColorStop(0.5, 'rgba(5, 13, 35, 0.68)');
+    botShade.addColorStop(0.5, 'rgba(5, 13, 35, 0.65)');
     botShade.addColorStop(1, 'rgba(4, 10, 26, 0.98)');
     ctx.fillStyle = botShade;
-    ctx.fillRect(0, height * 0.66, width, height * 0.34);
+    ctx.fillRect(0, height * 0.68, width, height * 0.32);
   }
 
-  ctx.strokeStyle = 'rgba(108, 214, 255, 0.22)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(108, 214, 255, 0.16)';
+  ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(0, height / 2);
   ctx.lineTo(width, height / 2);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(108, 214, 255, 0.35)';
-  for (let i = 0; i < 24; i += 1) {
-    const x = (width / 24) * i;
-    const major = i % 6 === 0;
+  ctx.strokeStyle = 'rgba(108, 214, 255, 0.28)';
+  for (let i = 0; i < 36; i += 1) {
+    const x = (width / 36) * i;
+    const major = i % 9 === 0;
     ctx.beginPath();
-    ctx.moveTo(x, height / 2 - (major ? 10 : 5));
-    ctx.lineTo(x, height / 2 + (major ? 10 : 5));
+    ctx.moveTo(x, height / 2 - (major ? 7 : 3));
+    ctx.lineTo(x, height / 2 + (major ? 7 : 3));
     ctx.stroke();
   }
 
-  const cardinals = [
-    [width * 0.5, 'K • 0°'],
-    [width * 0.75, 'D • 90°'],
-    [width * 0.04, 'G • 180°'],
-    [width * 0.25, 'B • 270°']
-  ];
-  ctx.font = '600 15px Poppins, Segoe UI, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(186, 230, 253, 0.72)';
-  cardinals.forEach(([x, lbl]) => ctx.fillText(lbl, x, height / 2 + 28));
-
-  const url = canvas.toDataURL('image/jpeg', 0.86);
+  const url = canvas.toDataURL('image/jpeg', 0.88);
   panoCache.set(scene.id, url);
   return url;
 }
