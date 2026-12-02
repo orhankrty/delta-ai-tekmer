@@ -1,10 +1,27 @@
 /* ==========================================================================
    Samsun TEKMER — Modern Hareket Koreografisi & Motion Safety (WCAG 2.2)
    1) Native MPA View Transitions
-   2) Opt-in Scroll Reveal (İçerik varsayılan görünürdür; JS + no-preference ile aktif)
-   3) CSS Scroll-Driven Progress + Orbital Motif Animasyonları
-   4) Tam prefers-reduced-motion & kullanıcı Hareketi Azalt koruması
+   2) Opt-in Blur-to-Crisp Yaylı Scroll Reveal (İçerik varsayılan görünürdür)
+   3) CSS Scroll-Driven Reading Progress + Orbital / Ken Burns / Pulse
+   4) Modern Web Guidance uyumlu kural bazlı reduced-motion kalkanı
    ========================================================================== */
+
+/* Physics-based CSS linear() spring yükseltmesi (Destekleyen tarayıcılarda) */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring-soft: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+      1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
+      1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+      0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+    );
+    --ease-spring-snappy: linear(
+      0, 0.014, 0.056 2.3%, 0.22 6.1%, 0.725 14.3%, 0.97 19.6%,
+      1.06 23.2%, 1.092 26.7%, 1.084 31%, 1.016 42.5%, 0.992 50.8%,
+      0.991 58.6%, 1.002 74.2%, 1
+    );
+  }
+}
 
 /* 1. Native Cross-Document MPA View Transitions */
 @view-transition {
@@ -13,7 +30,7 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 280ms;
+  animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -32,83 +49,102 @@
   to   { transform: scaleX(1); }
 }
 
-/* 3. Marquee Akışı */
+/* 3. Karşıt Yönlü Marquee Akışı */
 @keyframes tekmerMarquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
 }
 
-/* 4. Orbital SVG & Hero Ken Burns Hareketi */
+@keyframes tekmerMarqueeReverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* 4. Orbital SVG, Ken Burns & Pulse Hareketleri */
 @keyframes tekmerOrbitFloat {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%      { transform: translate3d(0, -10px, 0) rotate(3deg); }
+  50%      { transform: translate3d(0, -14px, 0) rotate(4.5deg); }
 }
 
 @keyframes tekmerKenBurns {
   0%   { transform: scale(1); }
-  100% { transform: scale(1.07); }
+  100% { transform: scale(1.08); }
 }
 
 @keyframes tekmerPulseRing {
-  0%   { box-shadow: 0 0 0 0 rgba(41, 189, 245, 0.45); }
-  70%  { box-shadow: 0 0 0 18px rgba(41, 189, 245, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(41, 189, 245, 0.48); }
+  70%  { box-shadow: 0 0 0 20px rgba(41, 189, 245, 0); }
   100% { box-shadow: 0 0 0 0 rgba(41, 189, 245, 0); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-reduced-motion="true"]) .orbital-float {
-    animation: tekmerOrbitFloat 11s ease-in-out infinite;
+    animation: tekmerOrbitFloat 12s ease-in-out infinite;
   }
 
   html:not([data-reduced-motion="true"]) .swiper-slide-active .hero-slide__img {
-    animation: tekmerKenBurns 9s ease-out forwards;
+    animation: tekmerKenBurns 9.5s ease-out forwards;
   }
 
   html:not([data-reduced-motion="true"]) .pulse-ring {
     animation: tekmerPulseRing 2.6s ease-out infinite;
   }
 
-  /* Opt-in Scroll Reveal: Yalnızca JS yüklü ve reduced-motion kapalıyken başlangıç ofseti verilir */
+  /* Opt-in Blur-to-Crisp Yaylı Scroll Reveal */
   html.js-motion-ready:not([data-reduced-motion="true"]) [data-reveal] {
     opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 640ms var(--ease-out-expo), transform 640ms var(--ease-out-expo);
+    filter: blur(4px);
+    transform: translate3d(0, 28px, 0) scale(0.975);
+    transition:
+      opacity 660ms var(--ease-out-expo),
+      filter 660ms var(--ease-out-expo),
+      transform 760ms var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   html.js-motion-ready:not([data-reduced-motion="true"]) [data-reveal="left"] {
-    transform: translateX(-28px);
+    transform: translate3d(-32px, 0, 0) scale(0.98);
   }
 
   html.js-motion-ready:not([data-reduced-motion="true"]) [data-reveal="right"] {
-    transform: translateX(28px);
+    transform: translate3d(32px, 0, 0) scale(0.98);
+  }
+
+  html.js-motion-ready:not([data-reduced-motion="true"]) [data-reveal="zoom"] {
+    transform: translate3d(0, 14px, 0) scale(0.93);
   }
 
   html.js-motion-ready:not([data-reduced-motion="true"]) [data-reveal].is-visible {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-/* 5. Kesin Hareket Azaltma Kalkanı (Sistem Tercihi veya Kullanıcı Anahtarı) */
+/* 5. Modern Web Guidance Uyumlu Kural Bazlı Hareket Azaltma Kalkanı
+      (Renk ve odak geçişleri korunur; uzamsal ve sürekli animasyonlar zarifçe durur) */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+
+  .orbital-float,
+  .pulse-ring,
+  .hero-slide__img,
+  .scroll-progress__bar {
+    animation: none !important;
   }
 
   [data-reveal] {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
+    transition: none !important;
   }
 
   .marquee-track {
@@ -123,18 +159,22 @@
   }
 }
 
-html[data-reduced-motion="true"] *,
-html[data-reduced-motion="true"] *::before,
-html[data-reduced-motion="true"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+html[data-reduced-motion="true"] {
   scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="true"] .orbital-float,
+html[data-reduced-motion="true"] .pulse-ring,
+html[data-reduced-motion="true"] .hero-slide__img,
+html[data-reduced-motion="true"] .scroll-progress__bar {
+  animation: none !important;
 }
 
 html[data-reduced-motion="true"] [data-reveal] {
   opacity: 1 !important;
+  filter: none !important;
   transform: none !important;
+  transition: none !important;
 }
 
 html[data-reduced-motion="true"] .marquee-track {
