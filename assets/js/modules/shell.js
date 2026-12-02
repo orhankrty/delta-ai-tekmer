@@ -33,7 +33,7 @@ const ddRows = (rows) =>
   rows
     .map(
       ([href, icon, title, desc]) =>
-        `<li><a class="dropdown-item" href="${href}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${icon}"></i></span><span><span class="dd-item__title">${title}</span><span class="dd-item__desc">${desc}</span></span></a></li>`
+        `<li><a class="dropdown-item" href="${href}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${icon}"></i></span><span class="dd-item__content"><span class="dd-item__title">${title}</span><span class="dd-item__desc">${desc}</span></span><i class="bi bi-arrow-right-short dd-item__arrow" aria-hidden="true"></i></a></li>`
     )
     .join('');
 
@@ -111,22 +111,32 @@ export function mountSiteShell() {
                 <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal</a>
-                  <ul class="dropdown-menu">${ddRows(CORP_ITEMS)}</ul>
+                  <ul class="dropdown-menu tekmer-dd-panel">
+                    <li class="dd-menu__eyebrow" role="presentation">Kurumsal Yapı</li>
+                    ${ddRows(CORP_ITEMS)}
+                    <li class="dd-menu__footer-wrap" role="presentation">
+                      <a class="dd-menu__footer" href="biz-kimiz.html#tesvikler">
+                        <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-calculator text-info" aria-hidden="true"></i><span>5746 Teşvik Simülatörünü İncele</span></span>
+                        <i class="bi bi-arrow-right-short dd-menu__footer-arrow" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                  </ul>
                 </li>
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">İmkânlar</a>
                   <div class="dropdown-menu tekmer-mega-menu">
                     <div class="mega-menu-grid">
-                      <div>
-                        <div class="mega-menu__eyebrow">Fiziksel Hizmetler (9 Alan)</div>
-                        <div class="mega-services-list">
-                          ${MEGA_SERVICES.map(([h, i, t]) => `<a class="dropdown-item" href="${h}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${i}"></i></span><span>${t}</span></a>`).join('')}
+                      <div class="mega-menu-col--services">
+                        <div>
+                          <div class="mega-menu__eyebrow">Fiziksel Hizmetler (9 Alan)</div>
+                          <div class="mega-services-list">
+                            ${MEGA_SERVICES.map(([h, i, t]) => `<a class="dropdown-item" href="${h}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${i}"></i></span><span class="mega-service-label">${t}</span><i class="bi bi-arrow-right-short dd-item__arrow" aria-hidden="true"></i></a>`).join('')}
+                          </div>
                         </div>
-                        <div class="pt-2 mt-2 border-top px-2">
-                          <a href="hizmetlerimiz.html" class="small fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
-                            <span>Tüm Hizmet Detaylarını Gör</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
-                          </a>
-                        </div>
+                        <a href="hizmetlerimiz.html" class="dd-menu__footer mt-3">
+                          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap text-info" aria-hidden="true"></i><span>Tüm Hizmet Detaylarını Gör</span></span>
+                          <i class="bi bi-arrow-right-short dd-menu__footer-arrow" aria-hidden="true"></i>
+                        </a>
                       </div>
                       <a href="sanal-tur.html" class="mega-featured-card">
                         <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
@@ -134,7 +144,7 @@ export function mountSiteShell() {
                           <span class="mega-featured-card__pill"><i class="bi bi-badge-vr-fill" aria-hidden="true"></i><span>360° İnteraktif Tur</span></span>
                           <div class="fw-bold text-white mb-1">Sanal Ofis Turu &amp; Medya</div>
                           <div class="small text-white-50 mb-2">8 mekanı 360° gezin, videoları inceleyin.</div>
-                          <span class="small fw-semibold text-info d-inline-flex align-items-center gap-1"><span>Turu Başlat</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                          <span class="mega-featured-card__cta"><span>Turu Başlat</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </div>
                       </a>
                     </div>
@@ -142,7 +152,16 @@ export function mountSiteShell() {
                 </li>
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ekosistem</a>
-                  <ul class="dropdown-menu">${ddRows(ECO_ITEMS)}</ul>
+                  <ul class="dropdown-menu tekmer-dd-panel">
+                    <li class="dd-menu__eyebrow" role="presentation">Girişim &amp; Yatırım Ağı</li>
+                    ${ddRows(ECO_ITEMS)}
+                    <li class="dd-menu__footer-wrap" role="presentation">
+                      <a class="dd-menu__footer" href="basvuru.html">
+                        <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-send-check text-info" aria-hidden="true"></i><span>Girişim Başvurusu Oluştur</span></span>
+                        <i class="bi bi-arrow-right-short dd-menu__footer-arrow" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                  </ul>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
               </ul>
@@ -158,7 +177,7 @@ export function mountSiteShell() {
                     <span data-current-lang-code>TR</span>
                   </button>
                   <ul class="dropdown-menu dropdown-menu-end tekmer-lang-menu">
-                    ${LANGS.map(([c, l, u], i) => `<li><button type="button" class="dropdown-item${i === 0 ? ' active' : ''}" data-set-lang="${c}"><span>${l}</span><span class="lang-code-pill">${u}</span></button></li>`).join('')}
+                    ${LANGS.map(([c, l, u], i) => `<li><button type="button" class="dropdown-item${i === 0 ? ' active' : ''}" data-set-lang="${c}"><span>${l}</span><span class="lang-item-end"><span class="lang-code-pill">${u}</span><i class="bi bi-check2 lang-item-check" aria-hidden="true"></i></span></button></li>`).join('')}
                   </ul>
                 </div>
                 <a href="basvuru.html" class="btn-tekmer-accent"><span>Başvuru Yap</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
@@ -177,15 +196,15 @@ export function mountSiteShell() {
             <ul class="navbar-nav gap-1">
               <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
               <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false"><span>Kurumsal</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false"><span>Kurumsal</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
                 <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; 5746</a><a href="yonetim-kurulu.html">Yönetim Kurulu</a><a href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a><a href="kvkk.html">KVKK &amp; Aydınlatma</a></div></div>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>İmkânlar &amp; 360°</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>İmkânlar &amp; 360°</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
                 <div class="collapse" id="mobImkanlar"><div class="offcanvas-sublinks"><a href="hizmetlerimiz.html">Tüm Hizmetlerimiz (9 Alan)</a><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></div></div>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false"><span>Ekosistem</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false"><span>Ekosistem</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
                 <div class="collapse" id="mobEkosistem"><div class="offcanvas-sublinks"><a href="programlarimiz.html">Programlarımız</a><a href="leap.html">LEAP &amp; Yatırım Ağı</a><a href="firmalar.html">Yerleşik Firmalar</a></div></div>
               </li>
               <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>

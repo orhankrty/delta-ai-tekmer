@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   hydrateSiteConfig();
   markActiveNavigation();
   initStickyHeader();
+  initSmartNavDropdowns();
   initBackToTop();
   initA11yToolbar();
   initMotion();
@@ -129,6 +130,72 @@ function initStickyHeader() {
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 36);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function initSmartNavDropdowns() {
+  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+  const items = Array.from(document.querySelectorAll('.tekmer-navbar .navbar-nav > .nav-item.dropdown'));
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const toggle = item.querySelector(':scope > .dropdown-toggle');
+    if (!toggle) return;
+    let enterTimer = 0;
+    let leaveTimer = 0;
+    let previewed = false;
+    let pinned = false;
+
+    const getApi = () => window.bootstrap?.Dropdown?.getOrCreateInstance(toggle);
+
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
+      clearTimeout(leaveTimer);
+      enterTimer = setTimeout(() => {
+        items.forEach((other) => {
+          if (other === item) return;
+          const ot = other.querySelector(':scope > .dropdown-toggle');
+          if (ot?.getAttribute('aria-expanded') === 'true') window.bootstrap?.Dropdown?.getInstance(ot)?.hide();
+        });
+        if (toggle.getAttribute('aria-expanded') !== 'true') {
+          previewed = true;
+          getApi()?.show();
+        }
+      }, 90);
+    });
+
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
+      clearTimeout(enterTimer);
+      if (pinned) return;
+      leaveTimer = setTimeout(() => {
+        if (previewed && !pinned) getApi()?.hide();
+      }, 160);
+    });
+
+    toggle.addEventListener(
+      'click',
+      (e) => {
+        if (previewed && !pinned && toggle.getAttribute('aria-expanded') === 'true') {
+          pinned = true;
+          previewed = false;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      true
+    );
+
+    item.addEventListener('hidden.bs.dropdown', () => {
+      previewed = false;
+      pinned = false;
+    });
+
+    item.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !item.contains(e.relatedTarget) && toggle.getAttribute('aria-expanded') === 'true') {
+        getApi()?.hide();
+      }
+    });
+  });
 }
 
 function initBackToTop() {
