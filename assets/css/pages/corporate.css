@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Samsun TEKMER — Kurumsal İç Sayfa Stilleri & Ortak İç Sayfa Hero Bandı
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Ortak İç Sayfa Hero Bandı (Tüm Alt Sayfalarda Yeniden Kullanılır)
-   -------------------------------------------------------------------------- */
 .page-hero {
   position: relative;
   background: var(--tekmer-grad-dark);
@@ -69,9 +62,6 @@
   display: block;
 }
 
-/* --------------------------------------------------------------------------
-   2. Misyon / Vizyon / Değerler Kartları
-   -------------------------------------------------------------------------- */
 .mv-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -124,9 +114,6 @@
   margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   3. 5746 Mevzuat Detay & Erişilebilir Karşılaştırma Tablosu
-   -------------------------------------------------------------------------- */
 .law-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -191,9 +178,6 @@
   font-weight: 500;
 }
 
-/* --------------------------------------------------------------------------
-   4. Kurul Profil Kartları (Yönetim, Değerlendirme & Seçici Kurul)
-   -------------------------------------------------------------------------- */
 .board-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -297,7 +281,6 @@
   color: var(--tekmer-accent-hover);
 }
 
-/* Sekme Çubuğu (Değerlendirme & Seçici Kurul) */
 .tekmer-tabs {
   display: inline-flex;
   flex-wrap: wrap;
@@ -332,7 +315,6 @@
   box-shadow: var(--tekmer-shadow-sm);
 }
 
-/* Mock Bilgilendirme Şeridi */
 .mock-notice {
   display: flex;
   align-items: flex-start;
@@ -352,7 +334,6 @@
   margin-top: 0.1rem;
 }
 
-/* Kurumsal Hızlı Geçiş Kartları */
 .quick-nav-card {
   display: flex;
   align-items: center;

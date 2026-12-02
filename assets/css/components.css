@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Samsun TEKMER — Yeniden Kullanılabilir Kurumsal & Dinamik Bileşenler
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Butonlar (Bootstrap 5.3.9 Token Köprüsü + 44px Dokunmatik Hedef)
-   -------------------------------------------------------------------------- */
 .btn-tekmer,
 .btn-tekmer-accent,
 .btn-tekmer-outline,
@@ -80,7 +73,6 @@
   transform: translateY(-2px);
 }
 
-/* Bootstrap .btn-primary doğrudan marka tokenlarına bağlanır */
 .btn-primary {
   --bs-btn-bg: var(--tekmer-primary);
   --bs-btn-border-color: var(--tekmer-primary);
@@ -90,9 +82,6 @@
   --bs-btn-active-border-color: var(--tekmer-primary-deep);
 }
 
-/* --------------------------------------------------------------------------
-   2. Etki Sayaç Kartları (Impact Stats)
-   -------------------------------------------------------------------------- */
 .stat-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -144,9 +133,6 @@
   margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   3. 4 Değer Önerisi (Pillar Cards)
-   -------------------------------------------------------------------------- */
 .pillar-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -209,9 +195,6 @@
   margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   4. Etkileşimli 5746 Teşvik Simülatörü
-   -------------------------------------------------------------------------- */
 .incentive-sim {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -267,9 +250,6 @@
   box-shadow: var(--tekmer-shadow-sm);
 }
 
-/* --------------------------------------------------------------------------
-   5. Erişilebilir 3D Flip Hizmet Kartları (Hover + Klavye/Tıklama)
-   -------------------------------------------------------------------------- */
 .flip-card {
   perspective: 1100px;
   height: 202px;
@@ -377,7 +357,6 @@
   font-size: 0.85rem;
 }
 
-/* Reduced Motion durumunda 3D dönüş yerine düz/yumuşak crossfade */
 @media (prefers-reduced-motion: reduce) {
   html:not([data-reduced-motion="false"]) .flip-card__inner {
     transform: none !important;
@@ -412,9 +391,6 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
   pointer-events: auto;
 }
 
-/* --------------------------------------------------------------------------
-   6. 5 Adımda Kabul Süreci Zaman Çizelgesi (Stepper)
-   -------------------------------------------------------------------------- */
 .process-timeline {
   list-style: none;
   padding: 0;
@@ -504,9 +480,6 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
   }
 }
 
-/* --------------------------------------------------------------------------
-   7. Bento Medya & 360° Tur Vitrin Kartları
-   -------------------------------------------------------------------------- */
 .bento-card {
   position: relative;
   border-radius: var(--tekmer-radius-lg);
@@ -590,9 +563,6 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
   background: var(--tekmer-primary);
 }
 
-/* --------------------------------------------------------------------------
-   8. Duraklatılabilir Ekosistem Logo Marquee (WCAG 2.2.2)
-   -------------------------------------------------------------------------- */
 .marquee-viewport {
   overflow: hidden;
   position: relative;
@@ -633,9 +603,6 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
   font-size: 1.15rem;
 }
 
-/* --------------------------------------------------------------------------
-   9. E-Bülten Bandı & Haber Kartları
-   -------------------------------------------------------------------------- */
 .news-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);

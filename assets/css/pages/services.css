@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Samsun TEKMER — Faz 4 Sayfa Stilleri
-   (Hizmetlerimiz, Programlarımız, LEAP & Yatırım, Ekosistem Firmaları)
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Hizmetlerimiz — Sticky Alt Navigasyon & Zig-Zag Hizmet Blokları
-   -------------------------------------------------------------------------- */
 .services-subnav {
   position: sticky;
   top: 66px;
@@ -134,9 +126,6 @@
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   2. Programlarımız — Program Kartları & Erişilebilir SSS Akordeonu
-   -------------------------------------------------------------------------- */
 .program-card {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
@@ -199,9 +188,6 @@
   box-shadow: none;
 }
 
-/* --------------------------------------------------------------------------
-   3. LEAP & Invest-Up Samsun Zirve Vitrini
-   -------------------------------------------------------------------------- */
 .investup-banner {
   background: var(--tekmer-grad-dark);
   border-radius: var(--tekmer-radius-xl);
@@ -234,9 +220,6 @@
   margin-top: 0.35rem;
 }
 
-/* --------------------------------------------------------------------------
-   4. Ekosistem Firmaları — Canlı Arama, Filtreler & Firma Kartları
-   -------------------------------------------------------------------------- */
 .directory-toolbar {
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);

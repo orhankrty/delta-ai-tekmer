@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Samsun TEKMER — Layout: TopBar, A11y Çubuğu, Sticky Glass Navbar & Footer
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   Üst Scroll Okuma İlerleme Çubuğu
-   -------------------------------------------------------------------------- */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -25,9 +18,6 @@
   will-change: transform;
 }
 
-/* --------------------------------------------------------------------------
-   Üst Bilgi & Erişilebilirlik Çubuğu (İnce & Sakin TopBar)
-   -------------------------------------------------------------------------- */
 .tekmer-topbar {
   background-color: var(--tekmer-primary-deep);
   color: var(--palette-white);
@@ -95,7 +85,6 @@
   background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* A11y Hızlı Erişilebilirlik Menüsü */
 .a11y-trigger {
   display: inline-flex;
   align-items: center;
@@ -142,9 +131,6 @@
   font-size: 0.85rem;
 }
 
-/* --------------------------------------------------------------------------
-   Ana Soft Glassmorphism Mega-Navigasyon Çubuğu (5 Temiz Ana Öğe)
-   -------------------------------------------------------------------------- */
 .tekmer-header {
   position: sticky;
   top: 0;
@@ -233,7 +219,6 @@
   background: var(--tekmer-grad-accent);
 }
 
-/* Soft Frosted-Glass Açılır Menü & 2 Sütunlu Mega-Menü */
 .tekmer-navbar .dropdown-menu {
   border: 1px solid rgba(14, 29, 97, 0.08);
   border-radius: var(--tekmer-radius-xl);
@@ -247,7 +232,6 @@
   transform-origin: top center;
 }
 
-/* İmleç köprüsü: üst menüden açılır panele geçerken hover'ın düşmesini engeller */
 .tekmer-navbar .dropdown-menu::before {
   content: "";
   position: absolute;
@@ -458,7 +442,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   background: var(--tekmer-surface);
 }
 
-/* Mobil Offcanvas (5 Gruplu Temiz Akordeon) */
 .tekmer-offcanvas {
   --bs-offcanvas-width: min(86vw, 350px);
 }
@@ -508,9 +491,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   color: var(--tekmer-primary);
 }
 
-/* --------------------------------------------------------------------------
-   Kurumsal Footer & İşbirliği Şeridi
-   -------------------------------------------------------------------------- */
 .tekmer-footer {
   background: var(--tekmer-primary-deep);
   color: rgba(255, 255, 255, 0.82);
@@ -597,7 +577,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   transform: translateY(-2px);
 }
 
-/* İşbirliği Şeridi (KOSGEB & Paydaşlar) */
 .tekmer-cooperation {
   background-color: var(--tekmer-surface);
   border-top: 1px solid var(--tekmer-border);
@@ -623,7 +602,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* Başa Dön Düğmesi */
 .back-to-top {
   position: fixed;
   right: 1.25rem;
@@ -656,9 +634,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   color: var(--palette-white);
 }
 
-/* --------------------------------------------------------------------------
-   Navbar Kompakt Arama & 4 Dil Seçici Aksiyonları + Native <dialog> Paleti
-   -------------------------------------------------------------------------- */
 .nav-actions-group {
   display: inline-flex;
   align-items: center;
@@ -740,7 +715,6 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   color: var(--tekmer-primary);
 }
 
-/* Native <dialog> Site İçi Arama Komut Paleti (Modern Web Guidance Top-Layer @starting-style) */
 dialog.tekmer-search-dialog {
   width: min(688px, calc(100vw - 1.5rem));
   max-height: min(80dvh, 640px);
@@ -1147,7 +1121,6 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing]))::backdrop {
   color: var(--tekmer-ink-900);
 }
 
-/* Global Yumuşak Yüzen Bildirim Çipi (Soft Toast) */
 .tekmer-toast {
   position: fixed;
   left: 50%;

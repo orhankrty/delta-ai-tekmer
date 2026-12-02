@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Samsun TEKMER — Ana Sayfa Özel Stilleri (Hero, Hakkımızda, Particles, Vitrin)
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Çift Modlu Dinamik Hero Sahnesi (Swiper 14 + Orbital SVG + Dalga Geçiş)
-   -------------------------------------------------------------------------- */
 .hero-section {
   position: relative;
   min-height: clamp(520px, 76vh, 740px);
@@ -102,7 +95,6 @@
   margin-bottom: 2rem;
 }
 
-/* Sağda / Alt Köşede Hero Kontrol & 360° Kısayol Kartı */
 .hero-showcase-card {
   background: rgba(6, 16, 41, 0.68);
   border: 1px solid rgba(108, 214, 255, 0.24);
@@ -209,9 +201,6 @@
   display: block;
 }
 
-/* --------------------------------------------------------------------------
-   2. Hakkımızda Medya Kompozisyonu
-   -------------------------------------------------------------------------- */
 .about-media-frame {
   position: relative;
   border-radius: var(--tekmer-radius-xl);
@@ -263,9 +252,6 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   3. tsParticles Slim Hizmetler Koyu Vitrin Bandı
-   -------------------------------------------------------------------------- */
 .services-showcase {
   position: relative;
   background: var(--tekmer-grad-dark);
@@ -285,9 +271,6 @@
   z-index: 2;
 }
 
-/* --------------------------------------------------------------------------
-   4. Dönüşüm CTA Bandı
-   -------------------------------------------------------------------------- */
 .cta-showcase {
   background: var(--tekmer-grad-dark);
   border-radius: var(--tekmer-radius-xl);
@@ -307,7 +290,6 @@
   pointer-events: none;
 }
 
-/* Duyurular Swiper Okları */
 .tekmer-swiper-nav {
   display: inline-flex;
   gap: 0.5rem;
