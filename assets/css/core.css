@@ -173,6 +173,7 @@ html {
 
 html[data-motion="on"] {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
 }
 
 body {
@@ -182,8 +183,13 @@ body {
   background-color: var(--tekmer-bg);
   line-height: 1.65;
   overflow-x: clip;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -237,6 +243,14 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.22;
   letter-spacing: -0.02em;
   color: var(--tekmer-ink-900);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .section-pad {
@@ -342,6 +356,8 @@ html[data-contrast="high"] .bento-card {
 .tekmer-preloader {
   position: fixed;
   inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   z-index: 9999;
   display: grid;
   place-items: center;
@@ -622,4 +638,107 @@ html[dir="rtl"] .hero-swiper {
 
 html[dir="rtl"] .marquee-logo-chip {
   direction: rtl;
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.tekmer-hscroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  --fade-size: 2.25rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  mask:
+    linear-gradient(#000, #000) no-clip subtract,
+    linear-gradient(to var(--fade-dir), #000, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, #000) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  transition: --fade-start 180ms ease, --fade-end 180ms ease;
+}
+
+.tekmer-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tekmer-hscroll > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+html[dir="rtl"] .tekmer-hscroll {
+  --fade-dir: left;
+  --fade-start-pos: 100%;
+  --fade-end-pos: 0;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .tekmer-hscroll {
+    animation: hscrollFadeStart linear both, hscrollFadeEnd linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+.tekmer-hscroll.more-start {
+  --fade-start: var(--fade-size);
+}
+
+.tekmer-hscroll.more-end {
+  --fade-end: var(--fade-size);
+}
+
+@keyframes hscrollFadeStart {
+  to { --fade-start: var(--fade-size); }
+}
+
+@keyframes hscrollFadeEnd {
+  from { --fade-end: var(--fade-size); }
+}
+
+@media (pointer: coarse) {
+  .topbar-social a,
+  .footer-social a {
+    position: relative;
+  }
+
+  .topbar-social a::after,
+  .footer-social a::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .topbar-social {
+    gap: 0.65rem;
+  }
+
+  .a11y-trigger,
+  .nav-search-btn,
+  .nav-lang-btn,
+  .contact-copy-btn,
+  .topic-chip,
+  .tour-hotspot-chip,
+  .sector-filter-btn,
+  .tour-hud-btn,
+  .tour-dock-btn,
+  .btn-sm {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
 }

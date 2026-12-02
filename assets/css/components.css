@@ -196,11 +196,19 @@
 }
 
 .incentive-sim {
+  container: incentive / inline-size;
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-xl);
-  padding: clamp(1.35rem, 2.5vw, 2rem);
+  padding: clamp(1.2rem, 2.5vw, 2rem);
   box-shadow: var(--tekmer-shadow-md);
+}
+
+@container incentive (max-width: 480px) {
+  .edu-pill-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
 
 .incentive-meter {
@@ -252,7 +260,8 @@
 
 .flip-card {
   perspective: 1100px;
-  height: 202px;
+  min-height: 206px;
+  height: 212px;
   position: relative;
 }
 

@@ -10,12 +10,9 @@
 }
 
 .services-subnav__track {
-  display: flex;
   align-items: center;
   gap: 0.45rem;
-  overflow-x: auto;
-  padding-block: 0.75rem;
-  scrollbar-width: thin;
+  padding-block: 0.72rem;
 }
 
 .services-subnav__link {
@@ -48,9 +45,16 @@
 }
 
 .service-block {
-  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  container: svc-block / inline-size;
+  padding-block: clamp(2.15rem, 4vw, 3.25rem);
   scroll-margin-top: 9.5rem;
   border-bottom: 1px solid var(--tekmer-border);
+}
+
+@container svc-block (max-width: 440px) {
+  .service-features {
+    grid-template-columns: 1fr;
+  }
 }
 
 .service-block:nth-of-type(even) {

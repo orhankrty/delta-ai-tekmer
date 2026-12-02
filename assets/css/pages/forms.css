@@ -675,6 +675,57 @@
   font-size: 0.9rem;
 }
 
+@media (max-width: 991.98px) {
+  .legal-toc {
+    position: static;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .legal-toc__list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.2rem;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+  }
+
+  .legal-toc__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .legal-toc__list li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .legal-toc__link {
+    white-space: nowrap;
+    border: 1px solid var(--tekmer-border);
+    background: var(--tekmer-surface);
+    border-radius: var(--tekmer-radius-pill);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+  }
+}
+
+.form-card {
+  container: form-card / inline-size;
+}
+
+@container form-card (max-width: 420px) {
+  .topic-chips {
+    gap: 0.35rem;
+  }
+
+  .contact-map-card__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 [data-contrast="high"] .apply-stepper__item,
 [data-contrast="high"] .form-card,
 [data-contrast="high"] .contact-info-card,

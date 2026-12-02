@@ -1124,7 +1124,8 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing]))::backdrop {
 .tekmer-toast {
   position: fixed;
   left: 50%;
-  bottom: 1.5rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 2rem);
   z-index: 1090;
   display: inline-flex;
   align-items: center;
@@ -1151,4 +1152,40 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing]))::backdrop {
 .tekmer-toast i {
   color: var(--tekmer-accent-light);
   font-size: 0.95rem;
+}
+
+@media (max-width: 575.98px) {
+  .tekmer-navbar .navbar-brand img {
+    max-width: min(172px, 46vw);
+    height: auto;
+  }
+
+  .tekmer-search-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 86dvh;
+    margin-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    border-radius: 18px;
+  }
+
+  .tekmer-search__foot {
+    display: none;
+  }
+
+  .tekmer-search__item-cat {
+    display: none;
+  }
+
+  .back-to-top {
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  html[dir="rtl"] .back-to-top {
+    right: auto;
+    left: max(1rem, env(safe-area-inset-left, 0px));
+  }
+}
+
+.tekmer-offcanvas {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

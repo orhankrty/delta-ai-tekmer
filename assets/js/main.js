@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyToClipboard();
   initNewsletterForm();
   initMarqueeControls();
+  initHScrollHints();
 });
 
 export { showToast };
@@ -180,5 +181,25 @@ function initMarqueeControls() {
     toggleBtn.innerHTML = nextPaused
       ? '<i class="bi bi-play-fill" aria-hidden="true"></i><span>Akışı Devam Ettir</span>'
       : '<i class="bi bi-pause-fill" aria-hidden="true"></i><span>Akışı Duraklat</span>';
+  });
+}
+
+function initHScrollHints() {
+  document.querySelectorAll('.services-subnav__track').forEach((el) => el.classList.add('tekmer-hscroll'));
+  if (window.CSS?.supports?.('animation-timeline', 'scroll(self inline)')) return;
+  document.querySelectorAll('.tekmer-hscroll').forEach((scroller) => {
+    const first = scroller.firstElementChild;
+    const last = scroller.lastElementChild;
+    if (!first || !last || first === last) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, intersectionRatio }) => {
+          scroller.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+        });
+      },
+      { root: scroller, threshold: 1, rootMargin: '1px' }
+    );
+    io.observe(first);
+    io.observe(last);
   });
 }
