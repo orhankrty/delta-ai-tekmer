@@ -1067,5 +1067,10 @@ export const DICT = {
   "Şirket / Şube Tescili": "Company / Branch Registration",
   "Şirketler & Yatırım Hukuku": "Corporate & Investment Law",
   "Şirketleşmiş Erken Aşama (Şahıs / Ltd. / A.Ş.)": "Incorporated Early Stage (Sole Prop. / Ltd. / Inc.)",
-  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— The Black Sea’s new technology hub featuring Law No. 5746 R&D exemptions, modern leased offices, FabLab, complimentary expert advisory, and a strong investor network."
+  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— The Black Sea’s new technology hub featuring Law No. 5746 R&D exemptions, modern leased offices, FabLab, complimentary expert advisory, and a strong investor network.",
+  "Buluşma Noktası": "Hub of Innovation",
+  "Yazı Boyutu": "Font Size",
+  "Varsayılana Sıfırla": "Reset to Default",
+  "Ana Navigasyon": "Main Navigation",
+  "Site içi arama": "Site Search"
 };
