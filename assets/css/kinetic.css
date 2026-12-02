@@ -28,6 +28,12 @@
   initial-value: 0%;
 }
 
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 /* --------------------------------------------------------------------------
    1. Canlı Canvas Arka Plan Hostu (Hero, İç Sayfa Hero & Koyu Bantlar)
    -------------------------------------------------------------------------- */
@@ -92,14 +98,20 @@
   z-index: var(--z-ambient);
 }
 
-/* Yumuşak Nefes Alan Aurora Işık Küreleri */
+/* Yumuşak Nefes Alan & Sıvı Form Değiştiren Aurora Işık Küreleri */
 .aurora-orb {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(72px);
+  border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  filter: blur(70px);
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, border-radius;
   opacity: 0.72;
+}
+
+@keyframes liquidMorph {
+  0%, 100% { border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%; }
+  33%      { border-radius: 62% 38% 46% 54% / 38% 60% 40% 62%; }
+  66%      { border-radius: 38% 62% 54% 46% / 58% 44% 56% 42%; }
 }
 
 .aurora-orb--cyan {
@@ -252,10 +264,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-reduced-motion="true"]) .aurora-orb--drift-a {
-    animation: auroraDriftA 22s ease-in-out infinite;
+    animation: auroraDriftA 22s ease-in-out infinite, liquidMorph 18s ease-in-out infinite;
   }
   html:not([data-reduced-motion="true"]) .aurora-orb--drift-b {
-    animation: auroraDriftB 26s ease-in-out infinite;
+    animation: auroraDriftB 26s ease-in-out infinite, liquidMorph 23s ease-in-out infinite reverse;
   }
   html:not([data-reduced-motion="true"]) .float-geo--drift-a {
     animation: geoFloatA 13s ease-in-out infinite;
@@ -842,10 +854,275 @@
 }
 
 /* --------------------------------------------------------------------------
+   12b. v4 İleri Kinetik Katmanlar:
+        - Dönen Işıklı Çerçeve Huzmesi (.kinetic-beam-border)
+        - 3D Çok Eksenli Jiroskopik Yörünge Halkaları (.kinetic-gyro)
+        - Yumuşak İmleç Halesi (.kinetic-cursor-ring / .kinetic-cursor-dot)
+        - Kelime Bazlı Kinetik Başlık Girişi (.split-word)
+        - Filtre & Sekme Kayan Yaylı Kapsülü (.filter-kinetic-pill)
+   -------------------------------------------------------------------------- */
+.kinetic-beam-border {
+  position: relative;
+}
+
+.kinetic-beam-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 245deg,
+    rgba(41, 189, 245, 0.25) 280deg,
+    rgba(108, 214, 255, 0.92) 325deg,
+    rgba(255, 255, 255, 0.96) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.78;
+}
+
+@keyframes beamOrbitSpin {
+  from { --beam-angle: 0deg; }
+  to   { --beam-angle: 360deg; }
+}
+
+/* 3D Jiroskopik Yörünge Halkaları (Hero & İç Sayfa Hero) */
+.kinetic-gyro {
+  position: absolute;
+  right: -4%;
+  top: 50%;
+  width: clamp(240px, 30vw, 430px);
+  height: clamp(240px, 30vw, 430px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  perspective: 900px;
+  z-index: 1;
+  opacity: 0.48;
+}
+
+.page-hero .kinetic-gyro {
+  right: 2%;
+  width: clamp(190px, 22vw, 310px);
+  height: clamp(190px, 22vw, 310px);
+  opacity: 0.42;
+}
+
+.kinetic-gyro__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(108, 214, 255, 0.32);
+  transform-style: preserve-3d;
+}
+
+.kinetic-gyro__ring--a {
+  transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg);
+}
+
+.kinetic-gyro__ring--b {
+  inset: 14%;
+  border-style: dashed;
+  border-color: rgba(41, 189, 245, 0.40);
+  transform: rotateX(54deg) rotateY(-34deg) rotateZ(0deg);
+}
+
+.kinetic-gyro__ring--c {
+  inset: 28%;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: rotateX(72deg) rotateY(42deg) rotateZ(0deg);
+}
+
+.kinetic-gyro__dot {
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(41, 189, 245, 0.92);
+}
+
+@keyframes gyroSpinA {
+  from { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+  to   { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+}
+
+@keyframes gyroSpinB {
+  from { transform: rotateX(54deg) rotateY(-34deg) rotateZ(360deg); }
+  to   { transform: rotateX(54deg) rotateY(-34deg) rotateZ(0deg); }
+}
+
+@keyframes gyroSpinC {
+  from { transform: rotateX(72deg) rotateY(42deg) rotateZ(0deg); }
+  to   { transform: rotateX(72deg) rotateY(42deg) rotateZ(360deg); }
+}
+
+/* Masaüstü Yumuşak İmleç Halesi (Gerçek OS İmleci Her Zaman Görünür Kalır) */
+.kinetic-cursor-ring,
+.kinetic-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9990;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.kinetic-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(0, 160, 224, 0.46);
+  background: rgba(41, 189, 245, 0.05);
+  backdrop-filter: blur(1px);
+  transition:
+    width 240ms var(--ease-out-expo),
+    height 240ms var(--ease-out-expo),
+    margin 240ms var(--ease-out-expo),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    opacity 220ms ease;
+}
+
+.kinetic-cursor-ring.is-hovering {
+  width: 50px;
+  height: 50px;
+  margin: -25px 0 0 -25px;
+  border-color: rgba(41, 189, 245, 0.80);
+  background: rgba(41, 189, 245, 0.11);
+}
+
+.kinetic-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--tekmer-accent);
+  box-shadow: 0 0 10px rgba(41, 189, 245, 0.85);
+  transition: opacity 200ms ease;
+}
+
+.kinetic-cursor-ring.is-visible,
+.kinetic-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+/* Kelime Bazlı Kinetik Başlık Girişi */
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word {
+  display: inline-block;
+}
+
+/* Filtre & Sekme Kayan Yaylı Kapsül Göstergesi */
+.has-sliding-pill {
+  position: relative;
+}
+
+.filter-kinetic-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--tekmer-radius-pill);
+  background: var(--tekmer-primary);
+  box-shadow: 0 6px 18px rgba(14, 29, 97, 0.22);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 380ms var(--ease-spring-snappy),
+    width 340ms var(--ease-out-expo),
+    height 340ms var(--ease-out-expo),
+    opacity 180ms ease;
+}
+
+.filter-kinetic-pill.is-visible {
+  opacity: 1;
+}
+
+.has-sliding-pill > button,
+.has-sliding-pill > a,
+.has-sliding-pill > .nav-item {
+  position: relative;
+  z-index: 1;
+}
+
+.has-sliding-pill .sector-filter-btn[aria-pressed="true"],
+.has-sliding-pill .nav-link.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--palette-white) !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .kinetic-beam-border::before {
+    animation: beamOrbitSpin 7.5s linear infinite;
+  }
+  html:not([data-reduced-motion="true"]) .kinetic-gyro__ring--a {
+    animation: gyroSpinA 20s linear infinite;
+  }
+  html:not([data-reduced-motion="true"]) .kinetic-gyro__ring--b {
+    animation: gyroSpinB 27s linear infinite;
+  }
+  html:not([data-reduced-motion="true"]) .kinetic-gyro__ring--c {
+    animation: gyroSpinC 16s linear infinite;
+  }
+  html.js-split-ready:not([data-reduced-motion="true"]) .split-word {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+    filter: blur(4px);
+    transition:
+      transform 680ms var(--ease-out-expo),
+      opacity 540ms ease,
+      filter 540ms ease;
+    transition-delay: var(--word-delay, 0ms);
+  }
+  html.js-split-ready.is-preloader-done:not([data-reduced-motion="true"]) .split-word {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
    13. Erişilebilirlik: Hareketi Azalt, Kullanıcı Override & Yüksek Kontrast Kalkanı
    -------------------------------------------------------------------------- */
-html[data-reduced-motion="false"] .aurora-orb--drift-a { animation: auroraDriftA 22s ease-in-out infinite; }
-html[data-reduced-motion="false"] .aurora-orb--drift-b { animation: auroraDriftB 26s ease-in-out infinite; }
+html[data-reduced-motion="false"] .aurora-orb--drift-a { animation: auroraDriftA 22s ease-in-out infinite, liquidMorph 18s ease-in-out infinite; }
+html[data-reduced-motion="false"] .aurora-orb--drift-b { animation: auroraDriftB 26s ease-in-out infinite, liquidMorph 23s ease-in-out infinite reverse; }
+html[data-reduced-motion="false"] .kinetic-beam-border::before { animation: beamOrbitSpin 7.5s linear infinite; }
+html[data-reduced-motion="false"] .kinetic-gyro__ring--a { animation: gyroSpinA 20s linear infinite; }
+html[data-reduced-motion="false"] .kinetic-gyro__ring--b { animation: gyroSpinB 27s linear infinite; }
+html[data-reduced-motion="false"] .kinetic-gyro__ring--c { animation: gyroSpinC 16s linear infinite; }
+html.js-split-ready[data-reduced-motion="false"] .split-word {
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  filter: blur(4px);
+  transition: transform 680ms var(--ease-out-expo), opacity 540ms ease, filter 540ms ease;
+  transition-delay: var(--word-delay, 0ms);
+}
+html.js-split-ready.is-preloader-done[data-reduced-motion="false"] .split-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
 html[data-reduced-motion="false"] .float-geo--drift-a { animation: geoFloatA 13s ease-in-out infinite; }
 html[data-reduced-motion="false"] .float-geo--drift-b { animation: geoFloatB 16s ease-in-out infinite; }
 html[data-reduced-motion="false"] .float-geo--spin { animation: geoSpinSlow 38s linear infinite; }
@@ -862,7 +1139,10 @@ html[data-reduced-motion="false"] .text-gradient {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-reduced-motion="false"]) .ambient-canvas {
+  html:not([data-reduced-motion="false"]) .ambient-canvas,
+  html:not([data-reduced-motion="false"]) .kinetic-cursor-ring,
+  html:not([data-reduced-motion="false"]) .kinetic-cursor-dot,
+  html:not([data-reduced-motion="false"]) .kinetic-beam-border::before {
     display: none !important;
   }
   html:not([data-reduced-motion="false"]) .aurora-orb,
@@ -870,8 +1150,14 @@ html[data-reduced-motion="false"] .text-gradient {
   html:not([data-reduced-motion="false"]) .services-aurora,
   html:not([data-reduced-motion="false"]) .living-wave__layer,
   html:not([data-reduced-motion="false"]) .hero-satellite__bob,
+  html:not([data-reduced-motion="false"]) .kinetic-gyro__ring,
   html:not([data-reduced-motion="false"]) .text-gradient {
     animation: none !important;
+  }
+  html:not([data-reduced-motion="false"]) .split-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
   html:not([data-reduced-motion="false"]) .kinetic-spot,
   html:not([data-reduced-motion="false"]) .kinetic-tilt,
@@ -893,7 +1179,10 @@ html[data-reduced-motion="false"] .text-gradient {
   }
 }
 
-html[data-reduced-motion="true"] .ambient-canvas {
+html[data-reduced-motion="true"] .ambient-canvas,
+html[data-reduced-motion="true"] .kinetic-cursor-ring,
+html[data-reduced-motion="true"] .kinetic-cursor-dot,
+html[data-reduced-motion="true"] .kinetic-beam-border::before {
   display: none !important;
 }
 
@@ -902,8 +1191,15 @@ html[data-reduced-motion="true"] .float-geo,
 html[data-reduced-motion="true"] .services-aurora,
 html[data-reduced-motion="true"] .living-wave__layer,
 html[data-reduced-motion="true"] .hero-satellite__bob,
+html[data-reduced-motion="true"] .kinetic-gyro__ring,
 html[data-reduced-motion="true"] .text-gradient {
   animation: none !important;
+}
+
+html[data-reduced-motion="true"] .split-word {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
 }
 
 html[data-reduced-motion="true"] .kinetic-spot,
@@ -932,6 +1228,10 @@ html[data-contrast="high"] .ambient-canvas,
 html[data-contrast="high"] .aurora-orb,
 html[data-contrast="high"] .float-geo,
 html[data-contrast="high"] .services-aurora,
+html[data-contrast="high"] .kinetic-gyro,
+html[data-contrast="high"] .kinetic-cursor-ring,
+html[data-contrast="high"] .kinetic-cursor-dot,
+html[data-contrast="high"] .kinetic-beam-border::before,
 html[data-contrast="high"] .kinetic-spot::after {
   display: none !important;
 }
