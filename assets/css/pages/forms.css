@@ -23,9 +23,9 @@
   border-radius: var(--tekmer-radius-lg);
   background: var(--tekmer-card-bg);
   border: 1.5px solid var(--tekmer-border);
-  transition: border-color var(--motion-fast) var(--ease-standard),
-              background-color var(--motion-fast) var(--ease-standard),
-              box-shadow var(--motion-fast) var(--ease-standard);
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
 }
 
 .apply-stepper__item.is-active {
@@ -49,7 +49,7 @@
   justify-content: center;
   font-weight: 700;
   font-size: 0.88rem;
-  background: var(--tekmer-bg-alt);
+  background: var(--tekmer-surface);
   color: var(--tekmer-primary);
   border: 1.5px solid var(--tekmer-border);
 }
@@ -72,7 +72,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--tekmer-text-muted);
+  color: var(--tekmer-ink-600);
   line-height: 1.1;
 }
 
@@ -145,14 +145,14 @@
 .tekmer-form .form-label {
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--tekmer-text);
+  color: var(--tekmer-ink-900);
   margin-bottom: 0.4rem;
 }
 
 .form-optional-tag {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--tekmer-text-muted);
+  color: var(--tekmer-ink-600);
   margin-left: 0.25rem;
 }
 
@@ -165,13 +165,22 @@
 .tekmer-form .form-control,
 .tekmer-form .form-select {
   border-radius: var(--tekmer-radius-md);
-  border: 1.5px solid var(--tekmer-border-strong);
+  border: 1.5px solid #c3d0e4;
   padding: 0.68rem 0.92rem;
   font-size: 0.94rem;
   background-color: var(--tekmer-card-bg);
-  color: var(--tekmer-text);
-  transition: border-color var(--motion-fast) var(--ease-standard),
-              box-shadow var(--motion-fast) var(--ease-standard);
+  color: var(--tekmer-ink-900);
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.tekmer-form .form-control::placeholder {
+  color: #64748b;
+  opacity: 0.9;
+}
+
+.tekmer-form .form-check-input {
+  border: 1.5px solid #94a3b8;
 }
 
 .tekmer-form .form-control:focus,
@@ -194,7 +203,7 @@
 
 .char-counter {
   font-size: 0.78rem;
-  color: var(--tekmer-text-muted);
+  color: var(--tekmer-ink-600);
   font-variant-numeric: tabular-nums;
 }
 
@@ -241,7 +250,7 @@
 
 /* KVKK Onay Kutuları */
 .consent-box {
-  background: var(--tekmer-bg-alt);
+  background: var(--tekmer-surface);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-lg);
   padding: 1rem 1.15rem;
@@ -257,7 +266,7 @@
 .consent-box .form-check-label {
   font-size: 0.88rem;
   line-height: 1.55;
-  color: var(--tekmer-text-secondary);
+  color: var(--tekmer-ink-700);
   cursor: pointer;
 }
 
@@ -353,9 +362,9 @@
   border-radius: var(--tekmer-radius-lg);
   padding: 1.4rem;
   box-shadow: var(--tekmer-shadow-sm);
-  transition: transform var(--motion-fast) var(--ease-standard),
-              border-color var(--motion-fast) var(--ease-standard),
-              box-shadow var(--motion-fast) var(--ease-standard);
+  transition: transform var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard),
+              box-shadow var(--dur-fast) var(--ease-standard);
 }
 
 .contact-info-card:hover {
@@ -390,6 +399,7 @@
   width: 100%;
   height: clamp(320px, 42vh, 430px);
   border: 0;
+  background: var(--tekmer-surface);
 }
 
 .directions-grid {
@@ -403,13 +413,13 @@
   gap: 0.8rem;
   padding: 0.85rem 1rem;
   border-radius: var(--tekmer-radius-md);
-  background: var(--tekmer-bg-alt);
+  background: var(--tekmer-surface);
   border: 1px solid var(--tekmer-border);
 }
 
 .directions-item i {
   font-size: 1.2rem;
-  color: var(--tekmer-accent-dark);
+  color: var(--tekmer-accent-hover);
   margin-top: 0.1rem;
   flex-shrink: 0;
 }
@@ -443,10 +453,10 @@
   border-radius: var(--tekmer-radius-md);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--tekmer-text-secondary);
+  color: var(--tekmer-ink-700);
   text-decoration: none;
-  transition: background-color var(--motion-fast) var(--ease-standard),
-              color var(--motion-fast) var(--ease-standard);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
 }
 
 .legal-toc__link:hover,
@@ -486,13 +496,13 @@
 .legal-section p,
 .legal-section li {
   max-width: 72ch;
-  color: var(--tekmer-text-secondary);
+  color: var(--tekmer-ink-700);
   line-height: 1.75;
   font-size: 0.95rem;
 }
 
 .legal-callout {
-  background: var(--tekmer-bg-alt);
+  background: var(--tekmer-surface);
   border-left: 4px solid var(--tekmer-accent);
   border-radius: 0 var(--tekmer-radius-md) var(--tekmer-radius-md) 0;
   padding: 1rem 1.2rem;
@@ -511,8 +521,14 @@
 [data-contrast="high"] .legal-article,
 [data-contrast="high"] .consent-box,
 [data-contrast="high"] .directions-item {
-  border: 2px solid var(--tekmer-border-strong);
+  border: 2px solid var(--tekmer-border);
   box-shadow: none;
+}
+
+[data-contrast="high"] .tekmer-form .form-control,
+[data-contrast="high"] .tekmer-form .form-select,
+[data-contrast="high"] .tekmer-form .form-check-input {
+  border: 2px solid var(--tekmer-border);
 }
 
 [data-contrast="high"] .apply-stepper__item.is-active {
