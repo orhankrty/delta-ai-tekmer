@@ -42,6 +42,16 @@ function hydrateSiteConfig() {
     el.textContent = contact.fullAddress;
   });
 
+  document.querySelectorAll('[data-site-hours]').forEach((el) => {
+    el.textContent = contact.workingHours;
+  });
+
+  document.querySelectorAll('[data-site-map]').forEach((iframe) => {
+    if (iframe.tagName === 'IFRAME' && contact.mapEmbedUrl) {
+      iframe.setAttribute('src', contact.mapEmbedUrl);
+    }
+  });
+
   document.querySelectorAll('[data-site-year]').forEach((el) => {
     el.textContent = String(brand.year);
   });
