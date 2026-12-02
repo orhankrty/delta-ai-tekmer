@@ -27,9 +27,63 @@ document.addEventListener('DOMContentLoaded', () => {
   initKineticEngine();
   initSiteSearch();
   initI18n();
+  initCopyToClipboard();
   initNewsletterForm();
   initMarqueeControls();
 });
+
+let toastTimer = null;
+
+export function showToast(message, icon = 'bi-check-circle-fill') {
+  let el = document.getElementById('tekmerToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'tekmerToast';
+    el.className = 'tekmer-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<i class="bi ${icon}" aria-hidden="true"></i><span>${message}</span>`;
+  requestAnimationFrame(() => el.classList.add('is-visible'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+}
+
+function initCopyToClipboard() {
+  const COPIED_BY_LANG = {
+    tr: 'Panoya kopyalandı',
+    en: 'Copied to clipboard',
+    de: 'In die Zwischenablage kopiert',
+    ar: 'تم النسخ إلى الحافظة'
+  };
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-text]');
+    if (!btn) return;
+    const text = btn.dataset.copyText || '';
+    if (!text) return;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const lang = document.documentElement.lang || 'tr';
+      showToast(`${COPIED_BY_LANG[lang] || COPIED_BY_LANG.tr}: ${text}`, 'bi-check2-circle');
+    } catch {
+      showToast(text, 'bi-info-circle');
+    }
+  });
+}
 
 function hydrateSiteConfig() {
   const { contact, brand, cooperation, socials } = SITE_CONFIG;

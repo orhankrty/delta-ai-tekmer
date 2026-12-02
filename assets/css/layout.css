@@ -1146,3 +1146,36 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing]))::backdrop {
   border: 1px solid rgba(14, 29, 97, 0.15);
   color: var(--tekmer-ink-900);
 }
+
+/* Global Yumuşak Yüzen Bildirim Çipi (Soft Toast) */
+.tekmer-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1090;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(10, 22, 62, 0.94);
+  color: var(--palette-white);
+  border: 1px solid rgba(108, 214, 255, 0.34);
+  box-shadow: 0 16px 38px rgba(6, 16, 41, 0.28);
+  font-size: 0.84rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition: opacity 220ms ease, transform 260ms var(--ease-out-expo);
+}
+
+.tekmer-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.tekmer-toast i {
+  color: var(--tekmer-accent-light);
+  font-size: 0.95rem;
+}
