@@ -141,10 +141,26 @@
   color: rgba(186, 230, 253, 0.85);
 }
 
+.tekmer-preloader__progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tekmer-preloader__pct {
+  font-family: var(--tekmer-font-sans, 'Poppins', system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #6cd6ff;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Semantik <progress> ince cyan yükleme çizgisi */
 .tekmer-preloader__bar {
-  width: 150px;
-  height: 3px;
+  width: 170px;
+  height: 3.5px;
   appearance: none;
   -webkit-appearance: none;
   border: 0;
