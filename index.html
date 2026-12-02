@@ -56,6 +56,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/kinetic.css">
   <link rel="stylesheet" href="assets/css/pages/home.css">
 
   <!-- Yapısal Veri (JSON-LD) -->
@@ -359,9 +360,13 @@
         </div>
       </div>
 
-      <!-- Kontrast Kalkanı & TEKMER Yörünge Geometrisi -->
+      <!-- Kontrast Kalkanı, Aurora Işığı & TEKMER Yörünge Geometrisi -->
       <div class="hero-scrim" aria-hidden="true"></div>
-      <img src="assets/images/brand/orbital-bg.svg" alt="" class="hero-orbital orbital-float" aria-hidden="true">
+      <div class="kinetic-stage" aria-hidden="true">
+        <div class="aurora-orb aurora-orb--cyan aurora-orb--tl aurora-orb--drift-a"></div>
+        <div class="aurora-orb aurora-orb--sky aurora-orb--br aurora-orb--drift-b"></div>
+      </div>
+      <img src="assets/images/brand/orbital-bg.svg" alt="" class="hero-orbital orbital-float" data-mouse-parallax="18" aria-hidden="true">
 
       <div class="container hero-content">
         <div class="row align-items-center g-4 g-lg-5">
@@ -380,6 +385,19 @@
               modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla
               Karadeniz’in yeni teknoloji üssü.
             </p>
+
+            <!-- Dikey Kayan Odak Teknoloji Alanları Şeridi -->
+            <div id="heroWordTicker" class="hero-ticker" aria-label="Öne çıkan teknoloji odak alanları">
+              <i class="bi bi-cpu-fill text-info" aria-hidden="true"></i>
+              <span class="hero-ticker__label">Odak Alanları:</span>
+              <span class="hero-ticker__window">
+                <span class="hero-ticker__word is-active">Yapay Zeka &amp; Veri Bilimi</span>
+                <span class="hero-ticker__word">Havacılık, Savunma &amp; İHA</span>
+                <span class="hero-ticker__word">Sağlık Teknolojileri (MedTech)</span>
+                <span class="hero-ticker__word">FabLab, Donanım &amp; IoT</span>
+                <span class="hero-ticker__word">FinTech &amp; Siber Güvenlik</span>
+              </span>
+            </div>
 
             <div class="d-flex flex-wrap gap-3">
               <a href="basvuru.html" class="btn-tekmer-accent">
@@ -419,9 +437,20 @@
             </div>
           </div>
 
-          <!-- Sağ Kurumsal Hızlı Özet Kartı -->
+          <!-- Sağ Kurumsal Hızlı Özet Kartı + Simetrik Yüzen Cam Uydu Rozetleri -->
           <div class="col-lg-5 d-none d-lg-block">
-            <aside class="hero-showcase-card" aria-label="Samsun TEKMER Öne Çıkan Avantajlar">
+            <div class="hero-sat-wrap">
+              <div class="hero-satellite hero-satellite--tl" data-mouse-parallax="14" aria-hidden="true">
+                <div class="hero-satellite__bob">
+                  <span class="hero-satellite__icon"><i class="bi bi-percent"></i></span>
+                  <div>
+                    <span class="hero-satellite__kicker">5746 Kanun</span>
+                    <span class="hero-satellite__val">%100 Ar-Ge İndirimi</span>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="hero-showcase-card" aria-label="Samsun TEKMER Öne Çıkan Avantajlar">
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <span class="badge rounded-pill text-bg-info text-white px-3 py-2">TEKMER Ekosistemi</span>
                 <a href="sanal-tur.html" class="text-info small text-decoration-none fw-semibold">
@@ -453,18 +482,36 @@
               <a href="#tesvik-simulatoru" class="btn btn-sm btn-outline-light rounded-pill w-100 py-2 fw-semibold">
                 <i class="bi bi-calculator me-1" aria-hidden="true"></i>5746 Avantajını Hemen Hesapla
               </a>
-            </aside>
+              </aside>
+
+              <div class="hero-satellite hero-satellite--br" data-mouse-parallax="-12" aria-hidden="true">
+                <div class="hero-satellite__bob">
+                  <span class="hero-satellite__icon"><i class="bi bi-badge-vr-fill"></i></span>
+                  <div>
+                    <span class="hero-satellite__kicker">Ballıca Kampüsü</span>
+                    <span class="hero-satellite__val">360° Etkileşimli Tur</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Dalgalı SVG Bölüm Geçişi -->
-      <div class="hero-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path fill="rgba(255,255,255,0.22)" d="M0,36 C280,110 540,4 860,64 C1120,112 1310,42 1440,18 L1440,120 L0,120 Z"/>
-          <path fill="rgba(255,255,255,0.48)" d="M0,58 C320,120 620,24 940,76 C1180,116 1340,66 1440,44 L1440,120 L0,120 Z"/>
-          <path fill="var(--tekmer-bg)" d="M0,80 C340,126 680,38 1020,86 C1220,114 1360,88 1440,68 L1440,120 L0,120 Z"/>
-        </svg>
+      <!-- 3 Hızlı Yaşayan Karadeniz SVG Dalga Geçişi -->
+      <div class="hero-wave living-wave" aria-hidden="true">
+        <div class="living-wave__layer living-wave__layer--back">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.20)" d="M0,48 C240,104 480,10 720,48 C960,86 1200,12 1440,48 L1440,120 L0,120 Z"/></svg>
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.20)" d="M0,48 C240,104 480,10 720,48 C960,86 1200,12 1440,48 L1440,120 L0,120 Z"/></svg>
+        </div>
+        <div class="living-wave__layer living-wave__layer--mid">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.44)" d="M0,66 C280,16 520,110 760,62 C1000,18 1220,106 1440,66 L1440,120 L0,120 Z"/></svg>
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.44)" d="M0,66 C280,16 520,110 760,62 C1000,18 1220,106 1440,66 L1440,120 L0,120 Z"/></svg>
+        </div>
+        <div class="living-wave__layer living-wave__layer--front">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--tekmer-bg)" d="M0,80 C340,124 680,36 1020,84 C1220,110 1360,86 1440,80 L1440,120 L0,120 Z"/></svg>
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--tekmer-bg)" d="M0,80 C340,124 680,36 1020,84 C1220,110 1360,86 1440,80 L1440,120 L0,120 Z"/></svg>
+        </div>
       </div>
     </section>
 
@@ -476,6 +523,10 @@
         <div class="row align-items-center g-5">
           <div class="col-lg-6" data-reveal="left">
             <div class="about-media-frame">
+              <div class="about-floating-badge--top" data-parallax="slow" aria-hidden="true">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Ballıca Kampüsü • 19 Mayıs / Samsun</span>
+              </div>
               <img
                 src="assets/images/services/about-campus.jpg"
                 alt="Samsun TEKMER modern ortak çalışma alanı ve cam bölmeli girişim ofisleri"
@@ -707,6 +758,7 @@
          BÖLÜM 4: HİZMETLERİMİZ & İMKANLAR (tsParticles Slim + 9'lu 3D Flip)
          ==================================================================== -->
     <section class="services-showcase section-dark" aria-labelledby="servicesHeading">
+      <div class="services-aurora" aria-hidden="true"></div>
       <div id="tekmerParticles" aria-hidden="true"></div>
 
       <div class="container services-showcase__inner">
@@ -752,7 +804,11 @@
           </p>
         </div>
 
-        <ol class="process-timeline">
+        <div class="process-timeline-wrap">
+          <div class="process-beam" aria-hidden="true">
+            <div id="processBeamFill" class="process-beam__fill"></div>
+          </div>
+          <ol class="process-timeline">
           <li class="process-step" data-reveal data-reveal-delay="0">
             <div class="process-step__badge" aria-hidden="true">1</div>
             <div>
@@ -788,7 +844,8 @@
               <p>Vergisel muafiyetler, ücretsiz uzman danışmanlıkları, FabLab ve yatırımcı ağına anında erişin.</p>
             </div>
           </li>
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -990,7 +1047,6 @@
               type="button"
               id="marqueePauseBtn"
               class="btn btn-sm btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-1 px-3 py-2"
-              aria-pressed="false"
             >
               <i class="bi bi-pause-fill" aria-hidden="true"></i>
               <span>Akışı Duraklat</span>
@@ -1001,8 +1057,13 @@
           </div>
         </div>
 
-        <div id="ecosystemMarquee" class="marquee-viewport py-2" aria-label="Ekosistem firma şeridi">
-          <div id="ecosystemMarqueeTrack" class="marquee-track"></div>
+        <div class="marquee-dual">
+          <div id="ecosystemMarquee" class="marquee-viewport py-2" data-marquee-viewport aria-label="Ekosistem firma şeridi">
+            <div id="ecosystemMarqueeTrack" class="marquee-track"></div>
+          </div>
+          <div id="ecosystemMarqueeReverse" class="marquee-viewport py-2" data-marquee-viewport aria-label="Samsun TEKMER ayrıcalıklar ve destek şeridi">
+            <div id="ecosystemMarqueeReverseTrack" class="marquee-track marquee-track--reverse"></div>
+          </div>
         </div>
       </div>
     </section>
