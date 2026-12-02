@@ -315,7 +315,7 @@ img {
 }
 
 .fs-xs { font-size: 0.75rem; }
-.text-white-85 { color: rgba(255, 255, 255, 0.84); }
+.text-white-85 { color: rgba(255, 255, 255, 0.84) !important; }
 .mw-34 { max-width: 34rem; }
 .mw-44 { max-width: 44rem; }
 .w-80 { width: 80%; }
