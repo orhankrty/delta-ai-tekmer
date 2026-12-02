@@ -237,10 +237,10 @@
 .tekmer-navbar .dropdown-menu {
   border: 1px solid rgba(14, 29, 97, 0.08);
   border-radius: var(--tekmer-radius-xl);
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.99);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 22px 54px rgba(6, 16, 41, 0.13), 0 2px 8px rgba(14, 29, 97, 0.05);
+  box-shadow: 0 24px 56px rgba(6, 16, 41, 0.16), 0 2px 10px rgba(14, 29, 97, 0.06);
   padding: 0.7rem;
   margin-top: 0.65rem;
   min-width: 19rem;
@@ -340,6 +340,15 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
 .mega-featured-card:hover .mega-featured-card__img {
   transform: scale(1.06);
   opacity: 0.56;
+}
+
+.mega-featured-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 16, 41, 0.16) 0%, rgba(6, 16, 41, 0.88) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .mega-featured-card__body {
