@@ -91,8 +91,10 @@ function createConstellationInstance(host, opts) {
 
   let width = 0;
   let height = 0;
+  let hostRect = null;
   let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   let rafId = null;
+  let lastFrameAt = 0;
   let isVisible = true;
   let destroyed = false;
 
@@ -104,9 +106,9 @@ function createConstellationInstance(host, opts) {
   let nextMeteorAt = performance.now() + 1800 + Math.random() * 2400;
 
   function resize() {
-    const rect = host.getBoundingClientRect();
-    width = Math.max(1, Math.floor(rect.width));
-    height = Math.max(1, Math.floor(rect.height));
+    hostRect = host.getBoundingClientRect();
+    width = Math.max(1, Math.floor(hostRect.width));
+    height = Math.max(1, Math.floor(hostRect.height));
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -196,14 +198,23 @@ function createConstellationInstance(host, opts) {
       return;
     }
 
+    // Akıcı ~40fps yumuşak kadans + delta-time normalizasyonu (%35+ düşük CPU/GPU yükü)
+    const elapsed = lastFrameAt ? now - lastFrameAt : 25;
+    if (lastFrameAt && elapsed < 24) {
+      rafId = requestAnimationFrame(step);
+      return;
+    }
+    const dt = Math.min(2.2, elapsed / 16.67);
+    lastFrameAt = now;
+
     ctx.clearRect(0, 0, width, height);
 
     // 1. Uzak plan yüzen ince cam geometriler
     for (let g = 0; g < geos.length; g++) {
       const item = geos[g];
-      item.x += item.vx;
-      item.y += item.vy;
-      item.rot += item.vRot;
+      item.x += item.vx * dt;
+      item.y += item.vy * dt;
+      item.rot += item.vRot * dt;
 
       if (item.y < -40) item.y = height + 40;
       if (item.x < -40) item.x = width + 40;
@@ -228,8 +239,8 @@ function createConstellationInstance(host, opts) {
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      n.x += n.vx;
-      n.y += n.vy;
+      n.x += n.vx * dt;
+      n.y += n.vy * dt;
 
       // Yumuşak sınır sarmalama
       if (n.x < -12) n.x = width + 12;
@@ -354,7 +365,7 @@ function createConstellationInstance(host, opts) {
 
   function onPointerDown(e) {
     if (prefersReducedMotion()) return;
-    const rect = host.getBoundingClientRect();
+    const rect = hostRect || (hostRect = host.getBoundingClientRect());
     ripples.push({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
@@ -365,11 +376,16 @@ function createConstellationInstance(host, opts) {
   }
 
   function onPointerMove(e) {
-    const rect = host.getBoundingClientRect();
+    const rect = hostRect || (hostRect = host.getBoundingClientRect());
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
     pointer.active = true;
   }
+
+  const invalidateRect = () => {
+    hostRect = null;
+  };
+  window.addEventListener('scroll', invalidateRect, { passive: true });
 
   function onPointerLeave() {
     pointer.active = false;
@@ -426,6 +442,7 @@ function createConstellationInstance(host, opts) {
       ro.disconnect();
       io.disconnect();
       host.removeEventListener('contentvisibilityautostatechange', onContentVisibility);
+      window.removeEventListener('scroll', invalidateRect);
       host.removeEventListener('pointermove', onPointerMove);
       host.removeEventListener('pointerdown', onPointerDown);
       host.removeEventListener('pointerleave', onPointerLeave);

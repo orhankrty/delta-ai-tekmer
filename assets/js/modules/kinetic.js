@@ -70,15 +70,15 @@ export function initKineticEngine() {
     injectInnerPageSatellites();
     initGyroscopeOrbits();
     upgradeInnerHeroWaves();
-    initDelegatedSpotlight();
+    initUnifiedPointerEngine();
+    initViewportAnimationGate();
+    initHashSpotlight();
     initNavbarKineticPill();
     initDesktopDropdownHover();
-    initAmbientCursorHalo();
     initSplitTitleReveal();
     initSlidingFilterPills();
     initLegalTocSpy();
     injectMotionResumeChip();
-    initMouseParallax();
     initScrollParallaxFallback();
     initProcessBeam();
     initHeroWordTicker();
@@ -286,52 +286,246 @@ function upgradeInnerHeroWaves() {
 }
 
 /**
- * 3. Tek Delege Pointer Spotlight Yöneticisi (WeakMap Rect Önbellekli — 0 Layout Thrash)
+ * 3. Tek Birleşik Pasif Pointer Koordinatörü (Spotlight + Soft-Tilt + Manyetik CTA +
+ *    Hero Mouse-Parallax + Yumuşak İmleç Halesi — Tek Dinleyici, WeakMap Rect Önbelleği)
  */
-const spotRectCache = new WeakMap();
+const rectCache = new WeakMap();
 
-function initDelegatedSpotlight() {
-  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (!isFinePointer) return;
+function getCachedRect(el) {
+  let r = rectCache.get(el);
+  if (!r) {
+    r = el.getBoundingClientRect();
+    rectCache.set(el, r);
+  }
+  return r;
+}
 
-  let currentCard = null;
-  let raf = 0;
-  let lastX = 0;
-  let lastY = 0;
+function initUnifiedPointerEngine() {
+  const isFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (!isFine) return;
+
+  // Yumuşak imleç halesi elemanları
+  let ring = document.querySelector('.kinetic-cursor-ring');
+  let dot = document.querySelector('.kinetic-cursor-dot');
+  if (!ring) {
+    ring = document.createElement('div');
+    ring.className = 'kinetic-cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    dot = document.createElement('div');
+    dot.className = 'kinetic-cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.append(ring, dot);
+  }
+
+  const hero = document.querySelector('.hero-section');
+  const parallaxLayers = hero ? Array.from(hero.querySelectorAll('[data-mouse-parallax]')) : [];
+  const hoverSelector = 'a, button, .bento-card, .flip-card, .company-card, .media-card, .tour-room-btn, input[type="range"]';
+
+  let activeSpot = null;
+  let activeTilt = null;
+  let activeMag = null;
+  let cursorActive = false;
+  let targetX = -100;
+  let targetY = -100;
+  let curX = -100;
+  let curY = -100;
+  let pointerRaf = 0;
+  let haloRaf = 0;
+  let lastEventTarget = null;
+
+  const clearHoverTargets = () => {
+    if (activeTilt) {
+      activeTilt.classList.remove('is-tilting');
+      activeTilt.style.transform = '';
+      activeTilt = null;
+    }
+    if (activeMag) {
+      activeMag.classList.remove('is-magnetic-active');
+      activeMag.style.transform = '';
+      activeMag = null;
+    }
+    activeSpot = null;
+  };
+
+  const invalidateRects = () => {
+    clearHoverTargets();
+    if (hero) rectCache.delete(hero);
+  };
+
+  window.addEventListener('scroll', invalidateRects, { passive: true });
+  window.addEventListener('resize', invalidateRects, { passive: true });
+
+  const tickHalo = () => {
+    if (!cursorActive || prefersReducedMotion()) {
+      haloRaf = 0;
+      return;
+    }
+    const dx = targetX - curX;
+    const dy = targetY - curY;
+    curX += dx * 0.18;
+    curY += dy * 0.18;
+    ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+    dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
+
+    if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+      haloRaf = requestAnimationFrame(tickHalo);
+    } else {
+      curX = targetX;
+      curY = targetY;
+      ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+      haloRaf = 0;
+    }
+  };
+
+  const processPointerFrame = () => {
+    pointerRaf = 0;
+    if (prefersReducedMotion()) return;
+    const t = lastEventTarget;
+
+    // 1) Spotlight
+    const spot = t?.closest?.('.kinetic-spot') || null;
+    if (spot !== activeSpot) {
+      if (spot) rectCache.set(spot, spot.getBoundingClientRect());
+      activeSpot = spot;
+    }
+    if (activeSpot) {
+      const r = getCachedRect(activeSpot);
+      activeSpot.style.setProperty('--spot-x', `${(targetX - r.left).toFixed(1)}px`);
+      activeSpot.style.setProperty('--spot-y', `${(targetY - r.top).toFixed(1)}px`);
+    }
+
+    // 2) Soft 3D Tilt
+    const tilt = t?.closest?.('.kinetic-tilt') || null;
+    if (tilt !== activeTilt) {
+      if (activeTilt) {
+        activeTilt.classList.remove('is-tilting');
+        activeTilt.style.transform = '';
+      }
+      if (tilt) rectCache.set(tilt, tilt.getBoundingClientRect());
+      activeTilt = tilt;
+    }
+    if (activeTilt) {
+      const r = getCachedRect(activeTilt);
+      const maxTilt = activeTilt.classList.contains('hero-showcase-card') ? 3.5 : 4.2;
+      const rx = ((targetY - r.top) / r.height - 0.5) * -2 * maxTilt;
+      const ry = ((targetX - r.left) / r.width - 0.5) * 2 * maxTilt;
+      activeTilt.classList.add('is-tilting');
+      activeTilt.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    }
+
+    // 3) Manyetik CTA
+    const mag = t?.closest?.('[data-magnetic-bound]') || null;
+    if (mag !== activeMag) {
+      if (activeMag) {
+        activeMag.classList.remove('is-magnetic-active');
+        activeMag.style.transform = '';
+      }
+      if (mag) rectCache.set(mag, mag.getBoundingClientRect());
+      activeMag = mag;
+    }
+    if (activeMag) {
+      const r = getCachedRect(activeMag);
+      const dx = ((targetX - r.left) / r.width - 0.5) * 10;
+      const dy = ((targetY - r.top) / r.height - 0.5) * 10;
+      activeMag.classList.add('is-magnetic-active');
+      activeMag.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1.5).toFixed(1)}px, 0)`;
+    }
+
+    // 4) Hero Mouse Parallax
+    if (hero && parallaxLayers.length) {
+      const inHero = Boolean(t?.closest?.('.hero-section'));
+      if (inHero) {
+        const r = getCachedRect(hero);
+        const nx = (targetX - r.left) / r.width - 0.5;
+        const ny = (targetY - r.top) / r.height - 0.5;
+        for (let i = 0; i < parallaxLayers.length; i++) {
+          const el = parallaxLayers[i];
+          const depth = Number(el.dataset.mouseParallax) || 12;
+          el.style.transform = `translate3d(${(nx * depth * -1).toFixed(1)}px, ${(ny * depth * -1).toFixed(1)}px, 0)`;
+        }
+      }
+    }
+  };
 
   document.addEventListener(
     'pointermove',
     (e) => {
-      if (prefersReducedMotion()) return;
-      const card = e.target?.closest?.('.kinetic-spot');
-      if (!card) {
-        currentCard = null;
-        return;
+      if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      lastEventTarget = e.target;
+
+      if (!cursorActive) {
+        curX = targetX;
+        curY = targetY;
+        cursorActive = true;
+        ring.classList.add('is-visible');
+        dot.classList.add('is-visible');
       }
-      if (card !== currentCard) {
-        currentCard = card;
-        spotRectCache.set(card, card.getBoundingClientRect());
-      }
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!currentCard) return;
-        const rect = spotRectCache.get(currentCard) || currentCard.getBoundingClientRect();
-        currentCard.style.setProperty('--spot-x', `${(lastX - rect.left).toFixed(1)}px`);
-        currentCard.style.setProperty('--spot-y', `${(lastY - rect.top).toFixed(1)}px`);
-      });
+      ring.classList.toggle('is-hovering', Boolean(e.target?.closest?.(hoverSelector)));
+
+      if (!pointerRaf) pointerRaf = requestAnimationFrame(processPointerFrame);
+      if (!haloRaf) haloRaf = requestAnimationFrame(tickHalo);
     },
     { passive: true }
   );
 
-  // Scroll veya resize sonrasında önbellek tazele
-  const clearCurrent = () => {
-    currentCard = null;
+  document.addEventListener(
+    'pointerleave',
+    () => {
+      cursorActive = false;
+      ring.classList.remove('is-visible', 'is-hovering');
+      dot.classList.remove('is-visible');
+      clearHoverTargets();
+      parallaxLayers.forEach((el) => {
+        el.style.transform = '';
+      });
+    },
+    { passive: true }
+  );
+}
+
+/**
+ * 3b. Ekran Dışı Bölümlerin Sonsuz CSS Animasyonlarını Otomatik Uyutma (GPU Tasarrufu)
+ */
+function initViewportAnimationGate() {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll(
+    '.hero-section, .page-hero, .kinetic-section, .section-dark, .cta-showcase, .investup-banner, .newsletter-band'
+  );
+  if (!targets.length) return;
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    },
+    { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+  );
+
+  targets.forEach((el) => obs.observe(el));
+}
+
+/**
+ * 3c. Arama / Mega-Menü #hash Hedefine Atlandığında Yumuşak Cyan Işık Vurgusu
+ */
+function initHashSpotlight() {
+  const pulseTarget = () => {
+    const id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el || prefersReducedMotion()) return;
+    el.classList.remove('search-target-pulse');
+    void el.offsetWidth;
+    el.classList.add('search-target-pulse');
+    setTimeout(() => el.classList.remove('search-target-pulse'), 1800);
   };
-  window.addEventListener('scroll', clearCurrent, { passive: true });
-  window.addEventListener('resize', clearCurrent, { passive: true });
+
+  window.addEventListener('hashchange', pulseTarget);
+  if (window.location.hash) {
+    setTimeout(pulseTarget, 450);
+  }
 }
 
 function bindSpotlightCards(scope) {
@@ -346,9 +540,6 @@ function bindSpotlightCards(scope) {
   });
 }
 
-/**
- * 4. Yumuşak 3D Perspektif Tilt (±4.5° — kurumsal sakinlikte, sadece masaüstü)
- */
 function bindSoftTilt(scope) {
   const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   if (!isFinePointer) return;
@@ -357,45 +548,9 @@ function bindSoftTilt(scope) {
     if (card.dataset.tiltBound) return;
     card.dataset.tiltBound = '1';
     card.classList.add('kinetic-tilt');
-
-    const maxTilt = card.classList.contains('hero-showcase-card') ? 3.8 : 4.5;
-    let raf = 0;
-
-    card.addEventListener(
-      'pointermove',
-      (e) => {
-        if (prefersReducedMotion()) return;
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -2 * maxTilt;
-          const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 2 * maxTilt;
-          card.classList.add('is-tilting');
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-          raf = 0;
-        });
-      },
-      { passive: true }
-    );
-
-    card.addEventListener(
-      'pointerleave',
-      () => {
-        if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
-        card.classList.remove('is-tilting');
-        card.style.transform = '';
-      },
-      { passive: true }
-    );
   });
 }
 
-/**
- * 5. Manyetik CTA Butonları (±5px yumuşak çekim + yaylı dönüş)
- */
 function bindMagneticButtons(scope) {
   const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   if (!isFinePointer) return;
@@ -403,39 +558,6 @@ function bindMagneticButtons(scope) {
   scope.querySelectorAll(MAGNETIC_SELECTORS).forEach((btn) => {
     if (btn.dataset.magneticBound) return;
     btn.dataset.magneticBound = '1';
-
-    const strength = 5.5;
-    let raf = 0;
-
-    btn.addEventListener(
-      'pointermove',
-      (e) => {
-        if (prefersReducedMotion()) return;
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          const rect = btn.getBoundingClientRect();
-          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2 * strength;
-          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2 * strength;
-          btn.classList.add('is-magnetic-active');
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1.5).toFixed(1)}px, 0)`;
-          raf = 0;
-        });
-      },
-      { passive: true }
-    );
-
-    btn.addEventListener(
-      'pointerleave',
-      () => {
-        if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
-        btn.classList.remove('is-magnetic-active');
-        btn.style.transform = '';
-      },
-      { passive: true }
-    );
   });
 }
 
@@ -479,54 +601,7 @@ function initNavbarKineticPill() {
 }
 
 /**
- * 7. Hero Yüzen Uydu Rozetleri & Orbital Halkalar için İmleç Paralaksı
- */
-function initMouseParallax() {
-  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (!isFinePointer) return;
-
-  const hero = document.querySelector('.hero-section');
-  if (!hero) return;
-
-  const layers = hero.querySelectorAll('[data-mouse-parallax]');
-  if (!layers.length) return;
-
-  let raf = 0;
-  hero.addEventListener(
-    'pointermove',
-    (e) => {
-      if (prefersReducedMotion()) return;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        const rect = hero.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-
-        layers.forEach((el) => {
-          const depth = Number(el.dataset.mouseParallax) || 12;
-          const tx = (nx * depth * -1).toFixed(1);
-          const ty = (ny * depth * -1).toFixed(1);
-          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        });
-        raf = 0;
-      });
-    },
-    { passive: true }
-  );
-
-  hero.addEventListener(
-    'pointerleave',
-    () => {
-      layers.forEach((el) => {
-        el.style.transform = '';
-      });
-    },
-    { passive: true }
-  );
-}
-
-/**
- * 8. CSS animation-timeline: view() desteklemeyen tarayıcılar için hafif Scroll Parallax yedeği
+ * 7. Hero Yüzen Uydu Rozetleri (Unified Pointer Engine ile yönetilir)
  */
 function initScrollParallaxFallback() {
   const supportsViewTimeline =
@@ -698,75 +773,6 @@ function initGyroscopeOrbits() {
     `;
     host.appendChild(gyro);
   });
-}
-
-/**
- * 13. Masaüstü Yumuşak İmleç Halesi (Fine-pointer only; OS imlecini gizlemez)
- */
-function initAmbientCursorHalo() {
-  const isFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (!isFine || document.querySelector('.kinetic-cursor-ring')) return;
-
-  const ring = document.createElement('div');
-  ring.className = 'kinetic-cursor-ring';
-  ring.setAttribute('aria-hidden', 'true');
-
-  const dot = document.createElement('div');
-  dot.className = 'kinetic-cursor-dot';
-  dot.setAttribute('aria-hidden', 'true');
-
-  document.body.append(ring, dot);
-
-  let targetX = -100;
-  let targetY = -100;
-  let curX = -100;
-  let curY = -100;
-  let active = false;
-  let rafId = 0;
-
-  const hoverSelector = 'a, button, .bento-card, .flip-card, .company-card, .media-card, .tour-room-btn, input[type="range"]';
-
-  const tick = () => {
-    if (!active || prefersReducedMotion()) {
-      rafId = 0;
-      return;
-    }
-    curX += (targetX - curX) * 0.16;
-    curY += (targetY - curY) * 0.16;
-    ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
-    dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
-    rafId = requestAnimationFrame(tick);
-  };
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse' || prefersReducedMotion()) return;
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!active) {
-        curX = targetX;
-        curY = targetY;
-        active = true;
-        ring.classList.add('is-visible');
-        dot.classList.add('is-visible');
-      }
-      const hovering = Boolean(e.target?.closest?.(hoverSelector));
-      ring.classList.toggle('is-hovering', hovering);
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    },
-    { passive: true }
-  );
-
-  document.addEventListener(
-    'pointerleave',
-    () => {
-      active = false;
-      ring.classList.remove('is-visible', 'is-hovering');
-      dot.classList.remove('is-visible');
-    },
-    { passive: true }
-  );
 }
 
 /**
