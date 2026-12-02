@@ -16,7 +16,7 @@
     if (lg === 'ar') {
       d.setAttribute('dir', 'rtl');
       var bs = document.getElementById('tekmerBootstrapCss');
-      if (bs) bs.setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+      if (bs) bs.setAttribute('href', 'assets/css/bootstrap-5.3.9-dist/css/bootstrap.rtl.min.css');
     }
   }
 })();

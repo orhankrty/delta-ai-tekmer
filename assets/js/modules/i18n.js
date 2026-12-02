@@ -2,8 +2,8 @@ import { announceA11y } from '../core/utils.js';
 
 const STORAGE_KEY = 'tekmer_lang';
 const SUPPORTED = ['tr', 'en', 'de', 'ar'];
-const BS_LTR_URL = 'assets/css/bootstrap.min.css';
-const BS_RTL_URL = 'assets/css/bootstrap.rtl.min.css';
+const BS_LTR_URL = 'assets/css/bootstrap-5.3.9-dist/css/bootstrap.min.css';
+const BS_RTL_URL = 'assets/css/bootstrap-5.3.9-dist/css/bootstrap.rtl.min.css';
 const CAIRO_FONT_URL = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap';
 
 const LANG_META = {
