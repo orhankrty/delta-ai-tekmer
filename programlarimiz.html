@@ -12,6 +12,8 @@
   <meta property="og:title" content="Programlarımız | Samsun TEKMER">
   <meta property="og:description" content="Ön kuluçkadan global ölçeklenmeye Samsun TEKMER girişimcilik programları.">
 
+  <link rel="canonical" href="https://samsuntekmer.com.tr/programlarimiz.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
@@ -24,6 +26,11 @@
       if (rm === 'true' || rm === 'false') d.setAttribute('data-reduced-motion', rm);
       if (ct === 'high') d.setAttribute('data-contrast', 'high');
       if (sc === 'lg' || sc === 'xl') d.setAttribute('data-text-scale', sc);
+      var lg = localStorage.getItem('tekmer_lang');
+      if (lg === 'en' || lg === 'de' || lg === 'ar') {
+        d.setAttribute('lang', lg);
+        if (lg === 'ar') d.setAttribute('dir', 'rtl');
+      }
     })();
   </script>
 
@@ -49,6 +56,39 @@
   <link rel="stylesheet" href="assets/css/rtl.css">
   <link rel="stylesheet" href="assets/css/pages/corporate.css">
   <link rel="stylesheet" href="assets/css/pages/services.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Samsun TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Girişimcilik Kampı ve Hackathon gibi ön kuluçka etkinliklerine bireysel veya ekip olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun muafiyetlerinden ve kapalı ofis kiralama imkanından yararlanmak için Değerlendirme Kurulu onayı sonrası Samsun TEKMER adresinde şirket veya şube tescili yapılır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hangi sektörlerdeki projeler Samsun TEKMER’e kabul ediliyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yazılım, yapay zeka, veri analitiği, FinTech, sağlık teknolojileri, tarım teknolojileri, havacılık-savunma, IoT/donanım, oyun ve yüksek katma değerli Ar-Ge/tasarım içeren tüm teknoloji projeleri başvurabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Danışmanlık ve mentorluk hizmetleri ücretli mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Samsun TEKMER bünyesine kabul edilen girişimlere sunulan hukuk, 5746 mali müşavirlik, Ar-Ge teşvik proje yazımı ve temel mentorluk hizmetleri ücretsiz olarak sağlanmaktadır."
+          }
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <!-- Markalı Orbital Preloader -->
@@ -258,7 +298,7 @@
                   </div>
 
                   <a href="sanal-tur.html" class="mega-featured-card">
-                    <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy">
+                    <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
                     <div class="mega-featured-card__body">
                       <span class="mega-featured-card__pill">
                         <i class="bi bi-badge-vr-fill" aria-hidden="true"></i>
@@ -590,7 +630,7 @@
           <div class="cooperation-badge">
             <i class="bi bi-mortarboard-fill text-info fs-5" aria-hidden="true"></i>
             <div>
-              <div class="fw-bold small text-primary lh-1">Akademik Paydaş (Mock)</div>
+              <div class="fw-bold small text-primary lh-1">Akademik Paydaşlar</div>
               <div class="text-secondary" style="font-size: 0.75rem;">Üniversite – Sanayi İş Birliği</div>
             </div>
           </div>
