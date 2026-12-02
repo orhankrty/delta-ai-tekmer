@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Samsun TEKMER — Layout: TopBar, A11y Çubuğu, Sticky Glass Navbar & Footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Üst Scroll Okuma İlerleme Çubuğu
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: var(--z-progress);
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--tekmer-grad-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Üst Bilgi & Erişilebilirlik Çubuğu (TopBar)
+   -------------------------------------------------------------------------- */
+.tekmer-topbar {
+  background-color: var(--tekmer-primary-deep);
+  color: var(--palette-white);
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  position: relative;
+  z-index: var(--z-topbar);
+}
+
+.tekmer-topbar a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.tekmer-topbar a:hover {
+  color: var(--tekmer-accent-light);
+}
+
+.topbar-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topbar-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.topbar-social a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* A11y Hızlı Erişilebilirlik Menüsü */
+.a11y-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--palette-white);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 2rem;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.a11y-trigger:hover {
+  background: rgba(41, 189, 245, 0.22);
+  border-color: var(--tekmer-accent-light);
+}
+
+.a11y-menu {
+  min-width: 18rem;
+  padding: 1rem;
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  box-shadow: var(--tekmer-shadow-lg);
+  background-color: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-900);
+}
+
+.a11y-menu__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tekmer-ink-600);
+  margin-bottom: 0.75rem;
+}
+
+.a11y-scale-group .btn {
+  min-height: 2.35rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Ana Sticky Glassmorphism Navigasyon Çubuğu
+   -------------------------------------------------------------------------- */
+.tekmer-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  transition: background-color var(--dur-med) var(--ease-standard),
+              box-shadow var(--dur-med) var(--ease-standard),
+              padding var(--dur-med) var(--ease-standard);
+}
+
+.tekmer-navbar {
+  padding-block: 0.85rem;
+  background-color: var(--tekmer-grad-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(14, 29, 97, 0.08);
+  transition: padding var(--dur-med) var(--ease-standard),
+              background-color var(--dur-med) var(--ease-standard),
+              box-shadow var(--dur-med) var(--ease-standard);
+}
+
+.tekmer-header.is-scrolled .tekmer-navbar {
+  padding-block: 0.55rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.tekmer-navbar .navbar-brand img {
+  height: 46px;
+  width: auto;
+  display: block;
+  transition: height var(--dur-med) var(--ease-standard);
+}
+
+.tekmer-header.is-scrolled .navbar-brand img {
+  height: 40px;
+}
+
+.tekmer-navbar .nav-link {
+  color: var(--tekmer-ink-900);
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--tekmer-radius-sm);
+  position: relative;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.tekmer-navbar .nav-link:hover,
+.tekmer-navbar .nav-link:focus-visible,
+.tekmer-navbar .nav-link[aria-current="page"],
+.tekmer-navbar .nav-link.is-parent-active {
+  color: var(--tekmer-primary);
+  background-color: rgba(var(--tekmer-primary-rgb), 0.06);
+}
+
+.tekmer-navbar .nav-link[aria-current="page"]::before,
+.tekmer-navbar .nav-link.is-parent-active::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--tekmer-grad-accent);
+}
+
+.tekmer-navbar .dropdown-menu {
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  box-shadow: var(--tekmer-shadow-lg);
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  min-width: 15.5rem;
+}
+
+.tekmer-navbar .dropdown-item {
+  border-radius: var(--tekmer-radius-sm);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--tekmer-ink-700);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.tekmer-navbar .dropdown-item:hover,
+.tekmer-navbar .dropdown-item:focus-visible {
+  background-color: var(--tekmer-surface);
+  color: var(--tekmer-primary);
+}
+
+.tekmer-navbar .dropdown-item i {
+  color: var(--tekmer-accent);
+  font-size: 1rem;
+}
+
+.navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-sm);
+  color: var(--tekmer-primary);
+}
+
+/* Mobil Offcanvas */
+.tekmer-offcanvas {
+  --bs-offcanvas-width: min(86vw, 360px);
+}
+
+.tekmer-offcanvas .offcanvas-header {
+  border-bottom: 1px solid var(--tekmer-border);
+}
+
+.tekmer-offcanvas .nav-link {
+  padding: 0.7rem 0.75rem;
+  font-weight: 600;
+  color: var(--tekmer-ink-900);
+  border-radius: var(--tekmer-radius-sm);
+}
+
+.tekmer-offcanvas .nav-link:hover {
+  background-color: var(--tekmer-surface);
+  color: var(--tekmer-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Kurumsal Footer & İşbirliği Şeridi
+   -------------------------------------------------------------------------- */
+.tekmer-footer {
+  background: var(--tekmer-primary-deep);
+  color: rgba(255, 255, 255, 0.82);
+  position: relative;
+  overflow: hidden;
+}
+
+.tekmer-footer__top {
+  padding-block: 4rem 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.tekmer-footer__heading {
+  color: var(--palette-white);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.15rem;
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+
+.tekmer-footer__heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.25rem;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--tekmer-grad-accent);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.15rem;
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.footer-links a:hover {
+  color: var(--tekmer-accent-light);
+  transform: translateX(3px);
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--palette-white);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.footer-social a:hover {
+  background-color: var(--tekmer-accent);
+  border-color: var(--tekmer-accent);
+  transform: translateY(-2px);
+}
+
+/* İşbirliği Şeridi (KOSGEB & Paydaşlar) */
+.tekmer-cooperation {
+  background-color: var(--tekmer-surface);
+  border-top: 1px solid var(--tekmer-border);
+  padding-block: 1.5rem;
+  color: var(--tekmer-ink-700);
+}
+
+.cooperation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.15rem;
+  background-color: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.tekmer-footer__bottom {
+  background-color: #040b1d;
+  padding-block: 1rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Başa Dön Düğmesi */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: var(--z-sticky);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--tekmer-primary);
+  color: var(--palette-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--tekmer-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--dur-med) ease, transform var(--dur-med) var(--ease-out-expo), background-color var(--dur-fast) ease, visibility var(--dur-med);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--tekmer-accent);
+  color: var(--palette-white);
+}
