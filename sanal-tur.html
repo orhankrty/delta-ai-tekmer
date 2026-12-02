@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/kinetic.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
   <link rel="stylesheet" href="assets/css/pages/corporate.css">
   <link rel="stylesheet" href="assets/css/pages/services.css">
   <link rel="stylesheet" href="assets/css/pages/tour-media.css">
@@ -84,7 +85,10 @@
         <span class="tekmer-preloader__title">SAMSUN TEKMER</span>
         <span class="tekmer-preloader__sub">Yeni Dünyada Yerinizi Alın</span>
       </div>
-      <progress class="tekmer-preloader__bar" max="100" value="35" aria-label="Sayfa yükleniyor"></progress>
+      <div class="tekmer-preloader__progress-wrap">
+        <progress class="tekmer-preloader__bar" max="100" value="0" aria-label="Sayfa yükleniyor"></progress>
+        <span class="tekmer-preloader__pct">0%</span>
+      </div>
     </div>
   </div>
 
@@ -162,7 +166,9 @@
           >
         </a>
 
-        <button
+        <div class="d-flex align-items-center gap-2 d-xl-none">
+          <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
+          <button
           class="navbar-toggler"
           type="button"
           data-bs-toggle="offcanvas"
@@ -172,6 +178,7 @@
         >
           <i class="bi bi-list fs-4" aria-hidden="true"></i>
         </button>
+        </div>
 
         <div class="collapse navbar-collapse" id="desktopNavbar">
           <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-2">
@@ -329,7 +336,38 @@
             </li>
           </ul>
 
-          <div class="d-flex align-items-center gap-2">
+          <div class="nav-actions-group">
+            <button
+              type="button"
+              class="nav-search-btn"
+              data-open-search
+              aria-label="Site içi arama"
+              title="Site içi arama (Ctrl+K)"
+            >
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <span class="d-none d-xxl-inline">Ara</span>
+              <kbd class="d-none d-xl-inline">Ctrl K</kbd>
+            </button>
+
+            <div class="dropdown" data-no-i18n>
+              <button
+                type="button"
+                class="nav-lang-btn dropdown-toggle"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Dil Seçimi"
+              >
+                <i class="bi bi-globe2 text-info" aria-hidden="true"></i>
+                <span data-current-lang-code>TR</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end tekmer-lang-menu">
+                <li><button type="button" class="dropdown-item active" data-set-lang="tr"><span>Türkçe</span><span class="lang-code-pill">TR</span></button></li>
+                <li><button type="button" class="dropdown-item" data-set-lang="en"><span>English</span><span class="lang-code-pill">EN</span></button></li>
+                <li><button type="button" class="dropdown-item" data-set-lang="de"><span>Deutsch</span><span class="lang-code-pill">DE</span></button></li>
+                <li><button type="button" class="dropdown-item" data-set-lang="ar"><span>العربية</span><span class="lang-code-pill">AR</span></button></li>
+              </ul>
+            </div>
+
             <a href="basvuru.html" class="btn-tekmer-accent">
               <span>Başvuru Yap</span>
               <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -403,6 +441,18 @@
         </ul>
       </nav>
       <div class="pt-3 border-top mt-3 d-grid gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="nav-search-btn flex-grow-1 justify-content-center" data-open-search>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <span>Site İçi Arama</span>
+          </button>
+        </div>
+        <div class="btn-group w-100" role="group" aria-label="Dil Seçimi" data-no-i18n>
+          <button type="button" class="btn btn-sm btn-outline-primary fw-semibold active" data-set-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" data-set-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" data-set-lang="ar" aria-pressed="false">AR</button>
+        </div>
         <a href="basvuru.html" class="btn-tekmer-accent w-100">
           <span>Girişim Başvurusu Yap</span>
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
