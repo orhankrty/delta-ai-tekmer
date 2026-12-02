@@ -6,7 +6,7 @@
  */
 
 import { SERVICES_DATA } from './services.js';
-import { PROGRAMS_DATA } from './programs.js';
+import { PROGRAMS_TRACKS } from './programs.js';
 import { COMPANIES_DATA } from './companies.js';
 import { TOUR_SCENES } from './tour-scenes.js';
 
@@ -124,16 +124,16 @@ export function buildSearchIndex() {
     desc: s.shortDesc,
     url: `hizmetlerimiz.html#${s.id}`,
     icon: s.icon,
-    keywords: `${s.badge || ''} ${(s.features || []).join(' ')} hizmet service`
+    keywords: `${s.category || ''} ${s.highlight || ''} ${(s.features || []).join(' ')} hizmet service`
   }));
 
-  const programs = PROGRAMS_DATA.map((p) => ({
+  const programs = PROGRAMS_TRACKS.map((p) => ({
     category: 'programs',
     title: p.title,
-    desc: p.summary,
+    desc: p.description,
     url: 'programlarimiz.html',
     icon: p.icon,
-    keywords: `${p.stage || ''} ${p.duration || ''} program`
+    keywords: `${p.badge || ''} ${p.duration || ''} ${(p.outcomes || []).join(' ')} program`
   }));
 
   const companies = COMPANIES_DATA.map((c) => ({
