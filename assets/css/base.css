@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Samsun TEKMER — Temel Stiller, Tipografi & WCAG 2.2 AA Erişilebilirlik
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 7.5rem;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--tekmer-font-sans);
+  color: var(--tekmer-ink-900);
+  background-color: var(--tekmer-bg);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(var(--tekmer-accent-rgb), 0.22);
+  color: var(--tekmer-primary-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip-link);
+  padding: 0.75rem 1.25rem;
+  background-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: var(--tekmer-radius-pill);
+  box-shadow: var(--tekmer-shadow-lg);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--palette-white);
+  outline: 3px solid var(--tekmer-accent-light);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Global Klavye Odak Göstergesi (WCAG 2.4.7 & 2.4.13)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--tekmer-focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--tekmer-focus-ring);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Semantik Tipografi & Bölüm Başlık Hiyerarşisi
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--tekmer-ink-900);
+}
+
+.section-pad {
+  padding-block: var(--tekmer-section-py);
+  position: relative;
+}
+
+.section-surface {
+  background-color: var(--tekmer-surface);
+}
+
+.section-dark {
+  background: var(--tekmer-grad-dark);
+  color: var(--tekmer-ink-on-dark);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--tekmer-ink-on-dark);
+}
+
+.section-dark p {
+  color: var(--tekmer-ink-on-dark-muted);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--tekmer-radius-pill);
+  background-color: rgba(var(--tekmer-accent-rgb), 0.12);
+  color: var(--tekmer-accent-hover);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.875rem;
+}
+
+.section-dark .section-eyebrow {
+  background-color: rgba(41, 189, 245, 0.16);
+  color: var(--tekmer-accent-light);
+  border: 1px solid rgba(41, 189, 245, 0.28);
+}
+
+.section-title {
+  font-size: var(--tekmer-text-h2);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: var(--tekmer-text-lead);
+  color: var(--tekmer-ink-600);
+  max-width: 44rem;
+}
+
+.section-dark .section-lead {
+  color: var(--tekmer-ink-on-dark-muted);
+}
+
+.text-gradient {
+  background: var(--tekmer-grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-contrast="high"] .text-gradient {
+  background: none;
+  color: var(--tekmer-accent-light);
+}
+
+/* Medya Güvenlik Varsayılanları (CLS = 0 için) */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Yüksek Kontrast Ek Sınır Netliği */
+html[data-contrast="high"] .card,
+html[data-contrast="high"] .stat-card,
+html[data-contrast="high"] .pillar-card,
+html[data-contrast="high"] .bento-card {
+  border: 2px solid var(--tekmer-border) !important;
+  box-shadow: none !important;
+}
