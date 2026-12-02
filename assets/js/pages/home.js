@@ -85,20 +85,49 @@ function renderAnnouncements() {
 
 function renderEcosystemMarquee() {
   const track = document.getElementById('ecosystemMarqueeTrack');
-  if (!track) return;
+  if (track) {
+    const chips = SITE_CONFIG.ecosystemStrip
+      .map(
+        (item) => `
+        <div class="marquee-logo-chip">
+          <i class="bi ${item.icon}" aria-hidden="true"></i>
+          <span>${item.name}</span>
+          <span class="badge text-bg-light border fw-normal">${item.sector}</span>
+        </div>
+      `
+      )
+      .join('');
 
-  const chips = SITE_CONFIG.ecosystemStrip
-    .map(
-      (item) => `
-      <div class="marquee-logo-chip">
-        <i class="bi ${item.icon}" aria-hidden="true"></i>
-        <span>${item.name}</span>
-        <span class="badge text-bg-light border fw-normal">${item.sector}</span>
-      </div>
-    `
-    )
-    .join('');
+    track.innerHTML = `${chips}<div class="marquee-clone d-flex gap-3" aria-hidden="true">${chips}</div>`;
+  }
 
-  // Kesintisiz döngü için 2. kopya (ekran okuyuculardan ve hareket-azaltma modundan gizli)
-  track.innerHTML = `${chips}<div class="marquee-clone d-flex gap-3" aria-hidden="true">${chips}</div>`;
+  const reverseTrack = document.getElementById('ecosystemMarqueeReverseTrack');
+  if (reverseTrack) {
+    const pillars = [
+      { icon: 'bi-percent', label: '5746 Ar-Ge İndirimi', tag: '%100 Matrah' },
+      { icon: 'bi-award-fill', label: 'KOSGEB İŞGEM/TEKMER', tag: 'Resmi Destek' },
+      { icon: 'bi-cpu-fill', label: 'FabLab Prototipleme', tag: '3D & CNC' },
+      { icon: 'bi-graph-up-arrow', label: 'LEAP Yatırım Ağı', tag: 'Akıllı Sermaye' },
+      { icon: 'bi-badge-vr-fill', label: '360° Sanal Ofis Turu', tag: '8 Mekan' },
+      { icon: 'bi-mic-fill', label: 'Podcast & Medya Stüdyosu', tag: 'Yayın Hazır' },
+      { icon: 'bi-geo-alt-fill', label: 'Ballıca Kampüsü', tag: '19 Mayıs / Samsun' },
+      { icon: 'bi-shield-check', label: 'Ücretsiz Danışmanlık', tag: 'Hukuk & Mali' },
+      { icon: 'bi-lightning-charge-fill', label: 'Invest-Up Samsun', tag: 'Demo Day' },
+      { icon: 'bi-clock-history', label: '7/24 Kartlı Erişim', tag: 'Güvenli Ofis' }
+    ];
+
+    const revChips = pillars
+      .map(
+        (p) => `
+        <div class="marquee-logo-chip marquee-logo-chip--accent">
+          <i class="bi ${p.icon}" aria-hidden="true"></i>
+          <span>${p.label}</span>
+          <span class="badge border fw-normal">${p.tag}</span>
+        </div>
+      `
+      )
+      .join('');
+
+    reverseTrack.innerHTML = `${revChips}<div class="marquee-clone d-flex gap-3" aria-hidden="true">${revChips}</div>`;
+  }
 }
