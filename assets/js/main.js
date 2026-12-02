@@ -47,7 +47,7 @@ function hydrateSiteConfig() {
   });
 
   document.querySelectorAll('[data-site-map]').forEach((iframe) => {
-    if (iframe.tagName === 'IFRAME' && contact.mapEmbedUrl) {
+    if (iframe.tagName === 'IFRAME' && contact.mapEmbedUrl && iframe.getAttribute('src') !== contact.mapEmbedUrl) {
       iframe.setAttribute('src', contact.mapEmbedUrl);
     }
   });

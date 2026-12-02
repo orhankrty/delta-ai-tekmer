@@ -30,7 +30,7 @@ export const SITE_CONFIG = {
     email: 'info@samsuntekmer.com.tr',
     workingHours: 'Pazartesi – Cuma: 08:30 – 18:00',
     mapEmbedUrl:
-      'https://www.google.com/maps?q=41.5137,36.1094&hl=tr&z=15&output=embed'
+      'https://www.openstreetmap.org/export/embed.html?bbox=36.0940%2C41.5050%2C36.1250%2C41.5220&layer=mapnik&marker=41.5137%2C36.1094'
   },
 
   socials: [
