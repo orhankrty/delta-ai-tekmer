@@ -381,18 +381,18 @@
 
 /* Reduced Motion durumunda 3D dönüş yerine düz/yumuşak crossfade */
 @media (prefers-reduced-motion: reduce) {
-  .flip-card__inner {
+  html:not([data-reduced-motion="false"]) .flip-card__inner {
     transform: none !important;
     transition: none !important;
   }
-  .flip-card__back {
+  html:not([data-reduced-motion="false"]) .flip-card__back {
     transform: none !important;
     opacity: 0;
     pointer-events: none;
   }
-  .flip-card:hover .flip-card__back,
-  .flip-card.is-flipped .flip-card__back,
-  .flip-card:focus-within .flip-card__back {
+  html:not([data-reduced-motion="false"]) .flip-card:hover .flip-card__back,
+  html:not([data-reduced-motion="false"]) .flip-card.is-flipped .flip-card__back,
+  html:not([data-reduced-motion="false"]) .flip-card:focus-within .flip-card__back {
     opacity: 1;
     pointer-events: auto;
   }

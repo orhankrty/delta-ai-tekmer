@@ -122,41 +122,74 @@
 }
 
 /* 5. Modern Web Guidance Uyumlu Kural Bazlı Hareket Azaltma Kalkanı
-      (Renk ve odak geçişleri korunur; uzamsal ve sürekli animasyonlar zarifçe durur) */
+      (Renk ve odak geçişleri korunur; kullanıcı data-reduced-motion="false" ile açıkça etkinleştirebilir) */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
-  html {
+  html:not([data-reduced-motion="false"]) {
     scroll-behavior: auto !important;
   }
 
-  .orbital-float,
-  .pulse-ring,
-  .hero-slide__img,
-  .scroll-progress__bar {
+  html:not([data-reduced-motion="false"]) .orbital-float,
+  html:not([data-reduced-motion="false"]) .pulse-ring,
+  html:not([data-reduced-motion="false"]) .hero-slide__img,
+  html:not([data-reduced-motion="false"]) .scroll-progress__bar {
     animation: none !important;
   }
 
-  [data-reveal] {
+  html:not([data-reduced-motion="false"]) [data-reveal] {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
     transition: none !important;
   }
 
-  .marquee-track {
+  html:not([data-reduced-motion="false"]) .marquee-track {
     animation: none !important;
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
   }
 
-  .marquee-clone {
+  html:not([data-reduced-motion="false"]) .marquee-clone {
     display: none !important;
   }
+}
+
+/* Kullanıcının Erişilebilirlik panelinden açıkça animasyonları etkinleştirmesi (OS reduced-motion override) */
+html[data-reduced-motion="false"] .orbital-float {
+  animation: tekmerOrbitFloat 12s ease-in-out infinite;
+}
+
+html[data-reduced-motion="false"] .swiper-slide-active .hero-slide__img {
+  animation: tekmerKenBurns 9.5s ease-out forwards;
+}
+
+html[data-reduced-motion="false"] .pulse-ring {
+  animation: tekmerPulseRing 2.6s ease-out infinite;
+}
+
+html.js-motion-ready[data-reduced-motion="false"] [data-reveal] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 28px, 0) scale(0.975);
+  transition:
+    opacity 660ms var(--ease-out-expo),
+    filter 660ms var(--ease-out-expo),
+    transform 760ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion-ready[data-reduced-motion="false"] [data-reveal="left"] {
+  transform: translate3d(-32px, 0, 0) scale(0.98);
+}
+
+html.js-motion-ready[data-reduced-motion="false"] [data-reveal="right"] {
+  transform: translate3d(32px, 0, 0) scale(0.98);
+}
+
+html.js-motion-ready[data-reduced-motion="false"] [data-reveal].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 html[data-reduced-motion="true"] {

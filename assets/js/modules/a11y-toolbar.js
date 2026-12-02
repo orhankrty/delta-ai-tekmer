@@ -27,7 +27,7 @@ export function initA11yToolbar() {
   };
 
   const syncUI = () => {
-    const isReduced = root.getAttribute('data-reduced-motion') === 'true';
+    const isReduced = prefersReducedMotion();
     const isHighContrast = root.getAttribute('data-contrast') === 'high';
     const currentScale = root.getAttribute('data-text-scale') || 'md';
 
