@@ -232,7 +232,7 @@
 .media-card__thumb {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--tekmer-primary-deep);
 }
@@ -289,7 +289,7 @@
 }
 
 .media-card__body {
-  padding: 1.25rem;
+  padding: 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
   flex: 1;
