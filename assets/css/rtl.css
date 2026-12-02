@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Samsun TEKMER — Arapça Tam RTL (Sağdan Sola) Uyumluluk Stilleri
+   Yalnızca <html dir="rtl"> aktif olduğunda devreye girer.
+   ========================================================================== */
+
+html[dir="rtl"] {
+  --tekmer-font-sans: 'Cairo', 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--tekmer-font-sans);
+  letter-spacing: 0 !important;
+}
+
+/* Yön belirten ikonları RTL yönüne aynala */
+html[dir="rtl"] .bi-arrow-right,
+html[dir="rtl"] .bi-arrow-left,
+html[dir="rtl"] .bi-chevron-right,
+html[dir="rtl"] .bi-chevron-left,
+html[dir="rtl"] .bi-arrow-up-right {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Navbar & Mega-Menü RTL Hizalama */
+html[dir="rtl"] .tekmer-navbar .navbar-brand {
+  margin-right: 0;
+  margin-left: 1.5rem;
+}
+
+html[dir="rtl"] .tekmer-navbar .dropdown-item:hover {
+  transform: translateX(-2px);
+}
+
+html[dir="rtl"] .offcanvas-sublinks {
+  border-left: 0;
+  border-right: 2px solid rgba(var(--tekmer-accent-rgb), 0.25);
+  margin-left: 0;
+  margin-right: 0.85rem;
+  padding: 0.25rem 0.85rem 0.45rem 0;
+}
+
+/* Hero & İç Sayfa Uyduları + Jiroskop RTL Aynalama */
+html[dir="rtl"] .hero-orbital,
+html[dir="rtl"] .kinetic-gyro {
+  right: auto;
+  left: -4%;
+}
+
+html[dir="rtl"] .page-hero .kinetic-gyro {
+  right: auto;
+  left: 2%;
+}
+
+html[dir="rtl"] .page-hero-satellites {
+  align-items: flex-start;
+}
+
+html[dir="rtl"] .page-hero-sat:nth-child(2) {
+  margin-right: 0;
+  margin-left: 1.75rem;
+}
+
+html[dir="rtl"] .hero-satellite--tl {
+  left: auto;
+  right: 0.75rem;
+}
+
+html[dir="rtl"] .hero-satellite--br {
+  right: auto;
+  left: 0.75rem;
+}
+
+/* Footer, Süreç Çizgisi & Hukuki Metin RTL Düzeltmeleri */
+html[dir="rtl"] .tekmer-footer__heading::after {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .footer-links a:hover {
+  transform: translateX(-3px);
+}
+
+html[dir="rtl"] .process-beam__fill {
+  transform-origin: right center;
+}
+
+html[dir="rtl"] .scroll-progress__bar {
+  transform-origin: right center;
+}
+
+html[dir="rtl"] .legal-callout {
+  border-left: 0;
+  border-right: 4px solid var(--tekmer-accent);
+  border-radius: var(--tekmer-radius-md) 0 0 var(--tekmer-radius-md);
+}
+
+html[dir="rtl"] .legal-toc__link.is-active {
+  border-left: 0;
+  border-right: 3px solid var(--tekmer-accent);
+}
+
+html[dir="rtl"] .back-to-top {
+  right: auto;
+  left: 1.25rem;
+}
+
+/* Marquee Şeritlerini RTL'de de Bozulmadan Koru */
+html[dir="rtl"] .marquee-viewport {
+  direction: ltr;
+}
+
+html[dir="rtl"] .marquee-logo-chip {
+  direction: rtl;
+}
