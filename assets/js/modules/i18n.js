@@ -462,10 +462,11 @@ function translateSplitHeading(h1, lang) {
   const plainTrans = plainTr ? translatePhrase(plainTr, lang) : '';
   const gradTrans = gradTr ? translatePhrase(gradTr, lang) : '';
 
-  // Her iki parça da çevrildiyse gradyan vurgusunu koru; değilse tam başlığı bütün olarak çevir
-  const plainOk = !plainTr || plainTrans !== plainTr;
-  const gradOk = !gradTr || gradTrans !== gradTr;
-  const useSplit = Boolean((plainTr || gradTr) && plainOk && gradOk);
+  // Her iki parça da sözlükte tanımlı veya çevrildiyse gradyan vurgusunu koru (özel isimler dahil)
+  const dict = dictCache.get(lang) || {};
+  const isHandled = (src, out) =>
+    !src || out !== src || Object.prototype.hasOwnProperty.call(dict, src) || Boolean(INLINE_FRAGMENTS[lang]?.[src]);
+  const useSplit = Boolean((plainTr || gradTr) && isHandled(plainTr, plainTrans) && isHandled(gradTr, gradTrans));
   const fullTrans = translatePhrase(fullOrig, lang);
 
   if (useSplit) {

@@ -27,6 +27,10 @@ export function initMotion() {
       }
     });
 
+    window.addEventListener('tekmer:langchange', () => {
+      finalizeAllCounters(document);
+    });
+
     initialized = true;
   }
 
@@ -97,13 +101,42 @@ function bindScrollReveal(scope) {
   });
 }
 
-const formatNumber = (n) => new Intl.NumberFormat('tr-TR').format(Math.round(n));
+const LOCALE_BY_LANG = {
+  tr: 'tr-TR',
+  en: 'en-US',
+  de: 'de-DE',
+  ar: 'ar-EG'
+};
+
+const formatNumber = (n) => {
+  const lang = document.documentElement.lang || 'tr';
+  return new Intl.NumberFormat(LOCALE_BY_LANG[lang] || 'tr-TR').format(Math.round(n));
+};
+
+function formatCounterDisplay(value, prefix, suffix) {
+  const lang = document.documentElement.lang || 'tr';
+  const num = formatNumber(value);
+  if (prefix === '%' && suffix === "'e kadar") {
+    if (lang === 'en') return `Up to ${num}%`;
+    if (lang === 'de') return `Bis zu ${num} %`;
+    if (lang === 'ar') return `حتى ${num}%`;
+  }
+  if (prefix === '%' && !suffix) {
+    if (lang === 'en') return `${num}%`;
+    if (lang === 'de') return `${num} %`;
+    if (lang === 'ar') return `${num}%`;
+  }
+  if (suffix === ' m²' && lang === 'ar') {
+    return `${num} م²`;
+  }
+  return `${prefix}${num}${suffix}`;
+}
 
 function setFinalCounter(el) {
   const target = Number(el.dataset.counter || 0);
   const prefix = el.dataset.prefix || '';
   const suffix = el.dataset.suffix || '';
-  el.textContent = `${prefix}${formatNumber(target)}${suffix}`;
+  el.textContent = formatCounterDisplay(target, prefix, suffix);
 }
 
 function finalizeAllCounters(scope) {
@@ -124,7 +157,7 @@ function animateCounter(el) {
     }
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = `${prefix}${formatNumber(target * eased)}${suffix}`;
+    el.textContent = formatCounterDisplay(target * eased, prefix, suffix);
     if (progress < 1) {
       requestAnimationFrame(tick);
     } else {
