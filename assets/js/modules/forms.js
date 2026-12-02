@@ -47,7 +47,6 @@ function initTopicChips() {
     select.value = chip.dataset.topicValue;
     select.dispatchEvent(new Event('change', { bubbles: true }));
     syncFromSelect();
-    document.getElementById('contactMessage')?.focus();
   });
 
   select.addEventListener('change', syncFromSelect);
