@@ -163,7 +163,6 @@
 .float-geo {
   position: absolute;
   pointer-events: none;
-  will-change: transform;
   opacity: 0.55;
 }
 
@@ -189,7 +188,6 @@
   border: 1px solid rgba(var(--tekmer-accent-rgb), 0.28);
   border-radius: 14px;
   transform: rotate(22deg);
-  backdrop-filter: blur(2px);
 }
 
 .float-geo--dot-grid {
@@ -369,7 +367,6 @@
   box-shadow: 0 14px 34px rgba(6, 16, 41, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
   pointer-events: none;
   white-space: nowrap;
-  will-change: transform;
 }
 
 .hero-satellite__icon {
@@ -603,11 +600,11 @@
    -------------------------------------------------------------------------- */
 .kinetic-tilt {
   transform-style: preserve-3d;
-  will-change: transform;
   transition: transform 360ms var(--ease-out-expo), box-shadow var(--dur-med) ease;
 }
 
 .kinetic-tilt.is-tilting {
+  will-change: transform;
   transition: transform 90ms linear, box-shadow var(--dur-fast) ease;
 }
 
@@ -618,7 +615,6 @@
 .btn-tekmer {
   position: relative;
   overflow: hidden;
-  will-change: transform;
   transition:
     transform 420ms var(--ease-spring-snappy),
     box-shadow var(--dur-fast) ease,
@@ -629,6 +625,7 @@
 .btn-tekmer-accent.is-magnetic-active,
 .btn-tekmer.is-magnetic-active,
 .back-to-top.is-magnetic-active {
+  will-change: transform;
   transition: transform 80ms linear, box-shadow var(--dur-fast) ease;
 }
 
@@ -698,11 +695,11 @@
 }
 
 .tekmer-header.is-scrolled .tekmer-navbar {
-  background-color: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom-color: rgba(var(--tekmer-accent-rgb), 0.18);
-  box-shadow: 0 12px 36px rgba(6, 16, 41, 0.10);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border-bottom-color: rgba(var(--tekmer-accent-rgb), 0.16);
+  box-shadow: 0 10px 30px rgba(6, 16, 41, 0.08);
 }
 
 /* --------------------------------------------------------------------------
@@ -787,7 +784,6 @@
    11. CSS Scroll-Driven Paralaks Katmanları + Fallback
    -------------------------------------------------------------------------- */
 [data-parallax] {
-  will-change: transform;
   transform: translate3d(0, var(--parallax-y, 0px), 0);
 }
 
@@ -1357,6 +1353,37 @@ html[data-reduced-motion="true"] .btn-tekmer::before {
 
 html[data-reduced-motion="true"] .process-beam__fill {
   transform: scaleX(1) !important;
+}
+
+/* v6 Ekran Dışı Sonsuz Animasyon Uyutma Kapısı + Containment Yedeği + Hedef Işık Halesi */
+.is-offscreen .aurora-orb,
+.is-offscreen .float-geo,
+.is-offscreen .living-wave__layer,
+.is-offscreen .kinetic-gyro__ring,
+.is-offscreen .services-aurora,
+.is-offscreen .kinetic-beam-border::before,
+.is-offscreen .hero-satellite__bob,
+.is-offscreen .page-hero-sat {
+  animation-play-state: paused !important;
+}
+
+@supports not (content-visibility: auto) {
+  main > section.section-pad,
+  main > section.section-pad-sm,
+  .tekmer-footer {
+    contain: layout style paint;
+  }
+}
+
+@keyframes searchTargetHalo {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 160, 224, 0.42), 0 0 0 2px rgba(41, 189, 245, 0.55); }
+  55%  { box-shadow: 0 0 0 14px rgba(0, 160, 224, 0), 0 0 0 2px rgba(41, 189, 245, 0.32); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 160, 224, 0), 0 0 0 0 rgba(41, 189, 245, 0); }
+}
+
+.search-target-pulse {
+  border-radius: var(--tekmer-radius-xl);
+  animation: searchTargetHalo 1.7s var(--ease-out-expo) 1;
 }
 
 /* Yüksek Kontrast (WCAG AAA) — Dekoratif parlama ve blur tamamen temizlenir */
