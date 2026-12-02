@@ -213,6 +213,7 @@ export function initI18n() {
         }
       });
     } finally {
+      observer?.takeRecords();
       isApplying = false;
     }
   });
@@ -269,6 +270,7 @@ export async function setLanguage(lang) {
 
     translateSubtree(document.body, lang);
   } finally {
+    observer?.takeRecords();
     isApplying = false;
   }
 
@@ -380,7 +382,10 @@ function translateSubtree(root, lang) {
 
     Object.entries(saved).forEach(([attr, orig]) => {
       if (!orig) return;
-      el.setAttribute(attr, lang === 'tr' ? orig : translatePhrase(orig, lang));
+      const nextAttr = lang === 'tr' ? orig : translatePhrase(orig, lang);
+      if (el.getAttribute(attr) !== nextAttr) {
+        el.setAttribute(attr, nextAttr);
+      }
     });
   });
 }
@@ -411,7 +416,10 @@ function translateTextNode(node, lang) {
   const core = orig.trim();
   const translated = translatePhrase(core, lang);
   if (translated !== core) {
-    node.nodeValue = `${leading}${translated}${trailing}`;
+    const nextVal = `${leading}${translated}${trailing}`;
+    if (node.nodeValue !== nextVal) {
+      node.nodeValue = nextVal;
+    }
   }
 }
 
