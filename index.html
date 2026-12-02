@@ -14,6 +14,8 @@
   <meta property="og:description" content="5746 sayılı Kanun Ar-Ge teşvikleri, KOSGEB destekleri, FabLab, modern ofisler ve yatırımcı ağıyla Samsun Teknoloji Geliştirme Merkezi.">
   <meta property="og:image" content="assets/images/hero/hero-hub.jpg">
 
+  <link rel="canonical" href="https://samsuntekmer.com.tr/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
@@ -27,6 +29,11 @@
       if (rm === 'true' || rm === 'false') d.setAttribute('data-reduced-motion', rm);
       if (ct === 'high') d.setAttribute('data-contrast', 'high');
       if (sc === 'lg' || sc === 'xl') d.setAttribute('data-text-scale', sc);
+      var lg = localStorage.getItem('tekmer_lang');
+      if (lg === 'en' || lg === 'de' || lg === 'ar') {
+        d.setAttribute('lang', lg);
+        if (lg === 'ar') d.setAttribute('dir', 'rtl');
+      }
     })();
   </script>
 
@@ -302,7 +309,7 @@
                   </div>
 
                   <a href="sanal-tur.html" class="mega-featured-card">
-                    <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy">
+                    <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
                     <div class="mega-featured-card__body">
                       <span class="mega-featured-card__pill">
                         <i class="bi bi-badge-vr-fill" aria-hidden="true"></i>
@@ -1210,7 +1217,7 @@
           <div data-reveal>
             <span class="section-eyebrow">
               <i class="bi bi-diagram-3" aria-hidden="true"></i>
-              <span>Büyüyen Teknoloji Topluluğu (Mock)</span>
+              <span>Büyüyen Teknoloji Topluluğu</span>
             </span>
             <h2 id="ecosystemHeading" class="section-title mb-0">
               Ekosistem Firmaları &amp; Stratejik Ağ
@@ -1407,7 +1414,7 @@
           <div class="cooperation-badge">
             <i class="bi bi-mortarboard-fill text-info fs-5" aria-hidden="true"></i>
             <div>
-              <div class="fw-bold small text-primary lh-1">Akademik Paydaş (Mock)</div>
+              <div class="fw-bold small text-primary lh-1">Akademik Paydaşlar</div>
               <div class="text-secondary" style="font-size: 0.75rem;">Üniversite – Sanayi İş Birliği</div>
             </div>
           </div>
