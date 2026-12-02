@@ -272,7 +272,7 @@
    -------------------------------------------------------------------------- */
 .flip-card {
   perspective: 1100px;
-  height: 214px;
+  height: 202px;
   position: relative;
 }
 
@@ -306,10 +306,8 @@
 }
 
 .flip-card__front {
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(14, 29, 97, 0.44) 100%);
+  border: 1px solid rgba(108, 214, 255, 0.18);
   color: var(--palette-white);
 }
 
@@ -514,7 +512,7 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
   border-radius: var(--tekmer-radius-lg);
   overflow: hidden;
   background: var(--tekmer-primary-deep);
-  min-height: 184px;
+  min-height: 168px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -525,7 +523,7 @@ html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
 }
 
 .bento-card--featured {
-  min-height: 364px;
+  min-height: 344px;
 }
 
 .bento-card__img {
