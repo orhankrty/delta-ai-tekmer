@@ -4,45 +4,45 @@
 
 export const LEAP_INVESTORS = [
   {
-    name: 'Zafer K. (Mock)',
+    name: 'Zafer K.',
     initials: 'ZK',
     role: 'LEAP Yatırımcısı',
-    organization: 'Bölgesel Sanayi Grubu (Mock)',
+    organization: 'Bölgesel Sanayi Grubu',
     focus: 'Endüstriyel Teknoloji & İmalat'
   },
   {
-    name: 'Dr. Ali E. (Mock)',
+    name: 'Dr. Ali E.',
     initials: 'AE',
     role: 'LEAP Yatırımcısı',
-    organization: 'Yatırım & Holding Grubu (Mock)',
+    organization: 'Yatırım & Holding Grubu',
     focus: 'Enerji, Sağlık & Altyapı'
   },
   {
-    name: 'İmran G. (Mock)',
+    name: 'İmran G.',
     initials: 'İG',
     role: 'Yatırım Komitesi Üyesi',
     organization: 'TEKMER & LEAP Ekosistemi',
     focus: 'Erken Aşama SaaS & B2B'
   },
   {
-    name: 'Osman Ö. (Mock)',
+    name: 'Osman Ö.',
     initials: 'OÖ',
     role: 'LEAP Yatırımcısı',
     organization: 'Hukuk & Danışmanlık Ortaklığı',
     focus: 'FinTech & RegTech'
   },
   {
-    name: 'Ercan Ç. (Mock)',
+    name: 'Ercan Ç.',
     initials: 'EÇ',
     role: 'LEAP Yatırımcısı',
     organization: 'Teknoloji Yatırımları A.Ş.',
     focus: 'Donanım & IoT'
   },
   {
-    name: 'Ayşe T. (Mock)',
+    name: 'Ayşe T.',
     initials: 'AT',
     role: 'Melek Yatırımcı',
-    organization: 'Karadeniz Girişim Fonu (Mock)',
+    organization: 'Karadeniz Girişim Fonu',
     focus: 'Yapay Zeka & Global Büyüme'
   }
 ];

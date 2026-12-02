@@ -20,7 +20,7 @@ export const COMPANIES_DATA = [
     sector: 'ai-software',
     sectorLabel: 'Yazılım & Yapay Zeka',
     icon: 'bi-cpu',
-    stage: 'Kuluçka (Mock)',
+    stage: 'Kuluçka',
     summary: 'Endüstriyel üretim hatları için gerçek zamanlı görüntü işleme ve kestirimci bakım yapay zeka modelleri geliştirir.',
     website: 'https://example.com'
   },
@@ -30,7 +30,7 @@ export const COMPANIES_DATA = [
     sector: 'medtech',
     sectorLabel: 'Sağlık & MedTech',
     icon: 'bi-heart-pulse',
-    stage: 'Ar-Ge Firması (Mock)',
+    stage: 'Ar-Ge Firması',
     summary: 'Cerrahi aletler ve akıllı tanı destek sistemleri üzerine 5746 destekli tıbbi cihaz Ar-Ge projeleri yürütür.',
     website: 'https://example.com'
   },
@@ -40,7 +40,7 @@ export const COMPANIES_DATA = [
     sector: 'hardware-iot',
     sectorLabel: 'Donanım, İHA & IoT',
     icon: 'bi-airplane',
-    stage: 'FabLab Üyesi (Mock)',
+    stage: 'FabLab Üyesi',
     summary: 'Otonom insansız hava araçları için hafif kompozit gövde ve yerli uçuş kontrol kartları tasarlar.',
     website: 'https://example.com'
   },
@@ -50,7 +50,7 @@ export const COMPANIES_DATA = [
     sector: 'fintech',
     sectorLabel: 'FinTech & SaaS',
     icon: 'bi-bank',
-    stage: 'Büyüme Aşaması (Mock)',
+    stage: 'Büyüme Aşaması',
     summary: 'KOBİ ve ihracatçı firmalar için yapay zeka destekli nakit akışı tahmini ve çoklu banka entegrasyon platformu.',
     website: 'https://example.com'
   },
@@ -60,7 +60,7 @@ export const COMPANIES_DATA = [
     sector: 'agritech',
     sectorLabel: 'Tarım & Lojistik',
     icon: 'bi-flower1',
-    stage: 'Kuluçka (Mock)',
+    stage: 'Kuluçka',
     summary: 'Bafra ve Çarşamba ovalarına özel toprak nem sensörleri ve uydu verisiyle hassas sulama otomasyonu sunar.',
     website: 'https://example.com'
   },
@@ -70,7 +70,7 @@ export const COMPANIES_DATA = [
     sector: 'gaming-cyber',
     sectorLabel: 'Oyun & Siber Güvenlik',
     icon: 'bi-shield-check',
-    stage: 'Ar-Ge Firması (Mock)',
+    stage: 'Ar-Ge Firması',
     summary: 'Kritik altyapılar ve liman lojistik ağları için sıfır güven (Zero-Trust) siber güvenlik izleme çözümleri.',
     website: 'https://example.com'
   },
@@ -80,7 +80,7 @@ export const COMPANIES_DATA = [
     sector: 'hardware-iot',
     sectorLabel: 'Donanım, İHA & IoT',
     icon: 'bi-router',
-    stage: 'FabLab Üyesi (Mock)',
+    stage: 'FabLab Üyesi',
     summary: 'Denizcilik ve enerji tesisleri için düşük güç tüketimli LoRaWAN telemetri sensör düğümleri üretir.',
     website: 'https://example.com'
   },
@@ -90,7 +90,7 @@ export const COMPANIES_DATA = [
     sector: 'agritech',
     sectorLabel: 'Tarım & Lojistik',
     icon: 'bi-box-seam',
-    stage: 'Büyüme Aşaması (Mock)',
+    stage: 'Büyüme Aşaması',
     summary: 'Karadeniz denizyolu ve karayolu taşımacılığı için akıllı konteyner optimizasyonu ve rota planlama yazılımı.',
     website: 'https://example.com'
   },
@@ -100,7 +100,7 @@ export const COMPANIES_DATA = [
     sector: 'gaming-cyber',
     sectorLabel: 'Oyun & Siber Güvenlik',
     icon: 'bi-controller',
-    stage: 'Kuluçka (Mock)',
+    stage: 'Kuluçka',
     summary: 'Global mobil ve PC pazarlarına yönelik çok oyunculu strateji oyunları ve 3D varlık motorları geliştirir.',
     website: 'https://example.com'
   },
@@ -110,7 +110,7 @@ export const COMPANIES_DATA = [
     sector: 'fintech',
     sectorLabel: 'FinTech & SaaS',
     icon: 'bi-cloud-check',
-    stage: 'Büyüme Aşaması (Mock)',
+    stage: 'Büyüme Aşaması',
     summary: 'Ar-Ge merkezleri ve TEKMER firmaları için 5746 proje zaman çizelgesi ve teşvik raporlama bulut platformu.',
     website: 'https://example.com'
   },
@@ -120,7 +120,7 @@ export const COMPANIES_DATA = [
     sector: 'medtech',
     sectorLabel: 'Sağlık & MedTech',
     icon: 'bi-eyedropper',
-    stage: 'Ön Kuluçka (Mock)',
+    stage: 'Ön Kuluçka',
     summary: 'Radyoloji ve patoloji görüntüleri için hızlı anomali tespiti yapan derin öğrenme tabanlı klinik yazılım.',
     website: 'https://example.com'
   },
@@ -130,7 +130,7 @@ export const COMPANIES_DATA = [
     sector: 'ai-software',
     sectorLabel: 'Yazılım & Yapay Zeka',
     icon: 'bi-bar-chart-line',
-    stage: 'Ar-Ge Firması (Mock)',
+    stage: 'Ar-Ge Firması',
     summary: 'E-ticaret ve perakende markaları için talep tahmini, dinamik fiyatlama ve müşteri analitiği motoru.',
     website: 'https://example.com'
   }

@@ -79,12 +79,12 @@ export const SITE_CONFIG = {
         icon: 'bi-award'
       },
       {
-        name: 'Üniversite Paydaşı (Mock)',
+        name: 'Üniversite Paydaşı',
         role: 'Akademik & Ar-Ge İş Birliği',
         icon: 'bi-mortarboard'
       },
       {
-        name: 'LEAP Yatırım Ağı (Mock)',
+        name: 'LEAP Yatırım Ağı',
         role: 'Akıllı Sermaye & Mentorluk',
         icon: 'bi-graph-up-arrow'
       }
@@ -120,7 +120,7 @@ export const SITE_CONFIG = {
       value: 3500,
       prefix: '',
       suffix: ' m²',
-      label: 'Modern İnovasyon Alanı (Mock)',
+      label: 'Modern İnovasyon Alanı',
       sub: 'Ballıca Kampüsü ofis, FabLab ve etkinlik altyapısı'
     }
   ],

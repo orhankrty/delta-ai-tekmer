@@ -54,7 +54,7 @@ export const PROGRAMS_TRACKS = [
   {
     id: 'workup-rise-leap',
     title: 'Workup Rise & LEAP',
-    badge: 'Özel İş Birliği (Mock)',
+    badge: 'Özel İş Birliği',
     duration: 'Dönemlik Program',
     icon: 'bi-stars',
     description:
