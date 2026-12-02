@@ -7,6 +7,7 @@
  */
 
 import { prefersReducedMotion } from './a11y-toolbar.js';
+import { refreshKineticBindings } from './kinetic.js';
 
 let revealObserver = null;
 let counterObserver = null;
@@ -35,6 +36,7 @@ export function initMotion() {
 export function observeMotionElements(scope = document) {
   bindScrollReveal(scope);
   bindCounters(scope);
+  refreshKineticBindings(scope);
 }
 
 function initScrollProgressFallback() {
