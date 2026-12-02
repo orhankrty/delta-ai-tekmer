@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="tr" data-brand-theme="tekmer-default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samsun TEKMER | Girişimci ve Yatırımcıların Buluşma Noktası</title>
+  <meta name="description" content="KOSGEB İŞGEM/TEKMER programı kapsamında desteklenen ve 5746 sayılı Kanun teşvikleriyle girişimcileri ve yatırımcıları Ballıca Kampüsü'nde buluşturan Samsun Teknoloji Geliştirme Merkezi.">
+  <meta name="theme-color" content="#0e1d61">
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Samsun TEKMER | Yeni Dünyada Yerinizi Alın">
+  <meta property="og:description" content="5746 sayılı Kanun Ar-Ge teşvikleri, KOSGEB destekleri, FabLab, modern ofisler ve yatırımcı ağıyla Samsun Teknoloji Geliştirme Merkezi.">
+  <meta property="og:image" content="assets/images/hero/hero-hub.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
+
+  <!-- FOUC Önleyici Erişilebilirlik Tercihi Önyükleyici -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var rm = localStorage.getItem('tekmer_a11y_reduced_motion');
+      var ct = localStorage.getItem('tekmer_a11y_contrast');
+      var sc = localStorage.getItem('tekmer_a11y_text_scale');
+      if (rm === 'true' || rm === 'false') d.setAttribute('data-reduced-motion', rm);
+      if (ct === 'high') d.setAttribute('data-contrast', 'high');
+      if (sc === 'lg' || sc === 'xl') d.setAttribute('data-text-scale', sc);
+    })();
+  </script>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 CSS (SRI Doğrulamalı) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous"
+  >
+
+  <!-- Bootstrap Icons 1.13.2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+  <!-- Swiper 14 & GLightbox CSS (Ana Sayfa Vitrini İçin) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+
+  <!-- Samsun TEKMER Modüler CSS Mimarisi -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+
+  <!-- Yapısal Veri (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Samsun TEKMER",
+      "description": "Girişimci ve Yatırımcıların Buluşma Noktası — Samsun Teknoloji Geliştirme Merkezi",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ballıca Kampüsü, İstiklal Mah.",
+        "addressLocality": "19 Mayıs",
+        "addressRegion": "Samsun",
+        "postalCode": "55420",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.5137,
+        "longitude": 36.1094
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- WCAG 2.4.1 İçeriğe Doğrudan Geçiş -->
+  <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
+
+  <!-- Ekran Okuyucu Canlı Duyuru Bölgesi -->
+  <div id="a11yLiveRegion" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Okuma İlerleme Çubuğu -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- ======================================================================
+       ÜST BİLGİ & ERİŞİLEBİLİRLİK ÇUBUĞU (TopBar)
+       ====================================================================== -->
+  <div class="tekmer-topbar py-2">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <ul class="topbar-social" data-site-socials aria-label="Sosyal medya hesapları"></ul>
+        <span class="d-none d-md-inline-flex align-items-center gap-1 opacity-75">
+          <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
+          <span>Ballıca Kampüsü, 19 Mayıs / Samsun</span>
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+        <a href="tel:+903620000000" class="d-none d-sm-inline-flex align-items-center gap-1 fw-medium" data-site-phone-href>
+          <i class="bi bi-telephone-fill text-info" aria-hidden="true"></i>
+          <span data-site-phone>(0 362) 000 00 00</span>
+        </a>
+
+        <!-- Erişilebilirlik Hızlı Kontrol Menüsü -->
+        <div class="dropdown">
+          <button
+            type="button"
+            class="a11y-trigger dropdown-toggle"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false"
+            aria-label="Erişilebilirlik ayarlarını aç"
+          >
+            <i class="bi bi-universal-access-circle" aria-hidden="true"></i>
+            <span class="d-none d-sm-inline">Erişilebilirlik</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end a11y-menu" role="region" aria-label="Erişilebilirlik Kontrol Paneli">
+            <div class="a11y-menu__title">Görünüm &amp; Hareket Tercihleri</div>
+
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="a11yReducedMotion">
+              <label class="form-check-label small fw-medium" for="a11yReducedMotion">
+                Hareketi Azalt (Animasyonları Durdur)
+              </label>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="a11yHighContrast">
+              <label class="form-check-label small fw-medium" for="a11yHighContrast">
+                Yüksek Kontrast (WCAG AAA)
+              </label>
+            </div>
+
+            <div class="mb-3">
+              <div class="small fw-semibold mb-1">Yazı Boyutu</div>
+              <div class="btn-group w-100 a11y-scale-group" role="group" aria-label="Yazı boyutu seçimi">
+                <button type="button" class="btn btn-primary" data-a11y-scale="md" aria-pressed="true">A</button>
+                <button type="button" class="btn btn-outline-secondary" data-a11y-scale="lg" aria-pressed="false">A+</button>
+                <button type="button" class="btn btn-outline-secondary" data-a11y-scale="xl" aria-pressed="false">A++</button>
+              </div>
+            </div>
+
+            <button type="button" id="a11yReset" class="btn btn-sm btn-link text-decoration-none p-0 small">
+              <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Varsayılana Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <a href="sanal-tur.html" class="badge rounded-pill text-bg-info text-white text-decoration-none px-3 py-2 fw-semibold d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-badge-vr" aria-hidden="true"></i>
+          <span>360° Tur</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ANA STİCKY GLASSMORPHISM HEADER & NAVİGASYON
+       ====================================================================== -->
+  <header class="tekmer-header">
+    <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
+      <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Samsun TEKMER Ana Sayfa">
+          <img
+            src="assets/images/brand/samsun-tekmer-logo-dark.svg"
+            alt="Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi"
+            width="210"
+            height="65"
+          >
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileNavDrawer"
+          aria-controls="mobileNavDrawer"
+          aria-label="Mobil menüyü aç"
+        >
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="desktopNavbar">
+          <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" aria-current="page">Ana Sayfa</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >Kurumsal</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="biz-kimiz.html"><i class="bi bi-building-check" aria-hidden="true"></i>Biz Kimiz &amp; 5746</a></li>
+                <li><a class="dropdown-item" href="yonetim-kurulu.html"><i class="bi bi-person-badge" aria-hidden="true"></i>Yönetim Kurulu</a></li>
+                <li><a class="dropdown-item" href="degerlendirme-kurulu.html"><i class="bi bi-people" aria-hidden="true"></i>Değerlendirme &amp; Seçici Kurul</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >Hizmetlerimiz</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#danismanlik"><i class="bi bi-briefcase" aria-hidden="true"></i>Danışmanlıklar</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#ofisler"><i class="bi bi-building" aria-hidden="true"></i>Kiralık Ofisler</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#fablab"><i class="bi bi-cpu" aria-hidden="true"></i>FabLab</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#etkinlik"><i class="bi bi-easel" aria-hidden="true"></i>Etkinlik Alanları</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#toplantisalonu"><i class="bi bi-people" aria-hidden="true"></i>Toplantı Salonları</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#podcast"><i class="bi bi-mic" aria-hidden="true"></i>Podcast Stüdyosu</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#teras"><i class="bi bi-sun" aria-hidden="true"></i>Teras &amp; Networking</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#kafeterya"><i class="bi bi-cup-hot" aria-hidden="true"></i>Kafeterya</a></li>
+                <li><a class="dropdown-item" href="hizmetlerimiz.html#oyunalani"><i class="bi bi-controller" aria-hidden="true"></i>Oyun Alanı</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="programlarimiz.html">Programlarımız</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="leap.html">LEAP &amp; Yatırım</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="firmalar.html">Firmalar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sanal-tur.html">360° &amp; Medya</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="iletisim.html">İletişim</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="basvuru.html" class="btn-tekmer-accent">
+              <span>Başvuru Yap</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobil Offcanvas Menü (Bootstrap 5.3.9 Odak Tuzaklı) -->
+  <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
+    <div class="offcanvas-header">
+      <img
+        id="mobileNavDrawerLabel"
+        src="assets/images/brand/samsun-tekmer-logo-dark.svg"
+        alt="Samsun TEKMER"
+        width="165"
+        height="51"
+      >
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <nav aria-label="Mobil Navigasyon">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item">
+            <button class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false">
+              <span>Kurumsal</span>
+              <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </button>
+            <div class="collapse ps-3" id="mobKurumsal">
+              <a class="nav-link fw-normal py-2" href="biz-kimiz.html">Biz Kimiz &amp; 5746</a>
+              <a class="nav-link fw-normal py-2" href="yonetim-kurulu.html">Yönetim Kurulu</a>
+              <a class="nav-link fw-normal py-2" href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="hizmetlerimiz.html">Hizmetlerimiz (9 Alan)</a></li>
+          <li class="nav-item"><a class="nav-link" href="programlarimiz.html">Programlarımız</a></li>
+          <li class="nav-item"><a class="nav-link" href="leap.html">LEAP &amp; Yatırım Ağı</a></li>
+          <li class="nav-item"><a class="nav-link" href="firmalar.html">Firmalar</a></li>
+          <li class="nav-item"><a class="nav-link" href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="pt-4 border-top mt-4 d-grid gap-2">
+        <a href="basvuru.html" class="btn-tekmer-accent w-100">
+          <span>Girişim Başvurusu Yap</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="sanal-tur.html" class="btn-tekmer-outline w-100">
+          <i class="bi bi-badge-vr" aria-hidden="true"></i>
+          <span>360° Ofisi Gez</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ANA İÇERİK (Mantık Hiyerarşisine Göre 9 Sıralı Bölüm)
+       ====================================================================== -->
+  <main id="main-content">
+
+    <!-- ====================================================================
+         BÖLÜM 1: ÇİFT MODLU DİNAMİK HERO SAHNESİ (Güven & İlk Yönlendirme)
+         ==================================================================== -->
+    <section class="hero-section" aria-label="Samsun TEKMER Vitrin">
+      <!-- Arka Plan Swiper 14 Sinematik Slayt -->
+      <div class="hero-slider" aria-hidden="true">
+        <div class="swiper" id="heroSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img
+                src="assets/images/hero/hero-hub.jpg"
+                alt=""
+                class="hero-slide__img"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="assets/images/hero/hero-event.jpg"
+                alt=""
+                class="hero-slide__img"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="assets/images/hero/hero-fablab.jpg"
+                alt=""
+                class="hero-slide__img"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrast Kalkanı & TEKMER Yörünge Geometrisi -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <img src="assets/images/brand/orbital-bg.svg" alt="" class="hero-orbital orbital-float" aria-hidden="true">
+
+      <div class="container hero-content">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <div class="hero-pill">
+              <span class="hero-pill__dot" aria-hidden="true"></span>
+              <span>KOSGEB İŞGEM/TEKMER • Ballıca Kampüsü, Samsun</span>
+            </div>
+
+            <h1 class="hero-title">
+              Girişimci ve Yatırımcıların <span class="text-gradient">Buluşma Noktası</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              <strong>"Yeni Dünyada Yerinizi Alın!"</strong> — 5746 sayılı Ar-Ge Kanunu muafiyetleri,
+              modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla
+              Karadeniz’in yeni teknoloji üssü.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="basvuru.html" class="btn-tekmer-accent">
+                <span>Başvuru Yap</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="sanal-tur.html" class="btn-tekmer-glass">
+                <i class="bi bi-badge-vr" aria-hidden="true"></i>
+                <span>360° Ofisi Gez</span>
+              </a>
+              <a
+                href="assets/images/hero/hero-hub.jpg"
+                class="btn-tekmer-glass glightbox"
+                data-gallery="hero-promo"
+                data-title="Samsun TEKMER Tanıtım Vitrini (Örnek Medya)"
+                data-description="Gerçek tanıtım filmi çekildiğinde bu bağlantı tek satırla MP4 veya YouTube videosu oynatacak şekilde hazırdır."
+              >
+                <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
+                <span>Tanıtım Filmi</span>
+              </a>
+            </div>
+
+            <!-- WCAG 2.2.2 Slayt Kontrol Çubuğu -->
+            <div class="hero-controls" role="group" aria-label="Vitrin slayt kontrolleri">
+              <button type="button" id="heroPrev" class="hero-ctrl-btn" aria-label="Önceki görsel">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="heroNext" class="hero-ctrl-btn" aria-label="Sonraki görsel">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="heroAutoplayToggle" class="hero-ctrl-btn" aria-pressed="false">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                <span>Duraklat</span>
+              </button>
+              <div id="heroPagination" class="hero-pagination ms-1"></div>
+              <span id="heroSlideStatus" class="visually-hidden" aria-live="polite">Vitrin görseli 1 / 3</span>
+            </div>
+          </div>
+
+          <!-- Sağ Kurumsal Hızlı Özet Kartı -->
+          <div class="col-lg-5 d-none d-lg-block">
+            <aside class="hero-showcase-card" aria-label="Samsun TEKMER Öne Çıkan Avantajlar">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge rounded-pill text-bg-info text-white px-3 py-2">TEKMER Ekosistemi</span>
+                <a href="sanal-tur.html" class="text-info small text-decoration-none fw-semibold">
+                  360° Önizle <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <h2 class="h4 text-white mb-1">Teknoloji Girişimleri İçin Tam Donanımlı Üs</h2>
+              <p class="small text-white-50 mb-0">Fikir aşamasından global büyümeye tek çatı altında.</p>
+
+              <ul class="hero-showcase-card__list">
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span><strong>5746 Teşvikleri:</strong> %100 Ar-Ge indirimi, %80–95 stopaj, %50 SGK desteği</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span><strong>Ücretsiz Danışmanlık:</strong> Hukuk, mali müşavirlik, teşvik &amp; marka</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span><strong>9 Fiziksel İmkan:</strong> Ofis, FabLab, Podcast Stüdyosu, Teras, Etkinlik Alanı</span>
+                </li>
+                <li>
+                  <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                  <span><strong>Lokasyon:</strong> Ballıca Kampüsü, 19 Mayıs / Samsun</span>
+                </li>
+              </ul>
+
+              <a href="#tesvik-simulatoru" class="btn btn-sm btn-outline-light rounded-pill w-100 py-2 fw-semibold">
+                <i class="bi bi-calculator me-1" aria-hidden="true"></i>5746 Avantajını Hemen Hesapla
+              </a>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dalgalı SVG Bölüm Geçişi -->
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="rgba(255,255,255,0.22)" d="M0,36 C280,110 540,4 860,64 C1120,112 1310,42 1440,18 L1440,120 L0,120 Z"/>
+          <path fill="rgba(255,255,255,0.48)" d="M0,58 C320,120 620,24 940,76 C1180,116 1340,66 1440,44 L1440,120 L0,120 Z"/>
+          <path fill="var(--tekmer-bg)" d="M0,80 C340,126 680,38 1020,86 C1220,114 1360,88 1440,68 L1440,120 L0,120 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 2: HAKKIMIZDA & ETKİ SAYAÇLARI (Kurumsal Konumlandırma)
+         ==================================================================== -->
+    <section class="section-pad" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-reveal="left">
+            <div class="about-media-frame">
+              <img
+                src="assets/images/services/about-campus.jpg"
+                alt="Samsun TEKMER modern ortak çalışma alanı ve cam bölmeli girişim ofisleri"
+                class="about-media-frame__img"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="about-floating-badge">
+                <div class="about-floating-badge__icon" aria-hidden="true">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div>
+                  <div class="fw-bold small text-uppercase text-primary">5746 &amp; KOSGEB Uyumlu</div>
+                  <div class="small text-secondary">Resmi teknoloji geliştirme merkezi standartları</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-reveal="right">
+            <span class="section-eyebrow">
+              <i class="bi bi-compass" aria-hidden="true"></i>
+              <span>Samsun TEKMER Hakkında</span>
+            </span>
+            <h2 id="aboutHeading" class="section-title">
+              Karadeniz Girişimcilik Ekosistemine Yeni Bir Soluk
+            </h2>
+            <p class="section-lead mb-3">
+              <strong>KOSGEB</strong> tarafından <strong>İŞGEM/TEKMER</strong> programı kapsamında desteklenen
+              ve <strong>5746 sayılı Kanun</strong> muafiyetlerinden yararlanılabilen <strong>Samsun TEKMER</strong>,
+              Ankara TEKMER’in kanıtlanmış özel teşebbüs inovasyon modelini Samsun’a taşıyor.
+            </p>
+            <p class="text-secondary mb-4">
+              Ballıca Kampüsü’nde konumlanan merkezimizde; girişimci ve yatırımcıların bir araya geldiği
+              modern kapalı ofisler, esnek kübikler, FabLab prototipleme laboratuvarı, podcast stüdyosu,
+              etkinlik salonları ve sosyal teras alanlarıyla sürdürülebilir büyüme için gereken her şey tek çatıda.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="biz-kimiz.html" class="btn-tekmer">
+                <span>Kurumsal Yapıyı İncele</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="basvuru.html" class="btn-tekmer-outline">
+                <span>Ofis &amp; Proje Başvurusu</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animasyonlu 4 Etki Sayacı -->
+        <div id="homeMetricsGrid" class="row g-3 g-lg-4 mt-5 pt-3" aria-label="Samsun TEKMER Temel Rakamlar"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 3: 4 TEMEL FARKIMIZ & ETKİLEŞİMLİ 5746 TEŞVİK SİMÜLATÖRÜ
+         ==================================================================== -->
+    <section id="tesvik-simulatoru" class="section-pad section-surface" aria-labelledby="pillarsHeading">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-7" data-reveal>
+            <span class="section-eyebrow">
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              <span>Neden Samsun TEKMER?</span>
+            </span>
+            <h2 id="pillarsHeading" class="section-title mb-0">
+              Girişiminizi Hızlandıran 4 Temel Ayrıcalık
+            </h2>
+          </div>
+          <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="80">
+            <a href="biz-kimiz.html#tesvikler" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+              <span>5746 Mevzuat Rehberini Oku</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="0">
+            <article class="pillar-card">
+              <span class="pillar-card__num" aria-hidden="true">01</span>
+              <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-briefcase-fill"></i></div>
+              <h3>Danışmanlık Hizmeti</h3>
+              <p>Hukuk, 5746 mali müşavirlik, ulusal/uluslararası Ar-Ge teşvikleri ve marka danışmanlarından ücretsiz yararlanma imkanı.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="75">
+            <article class="pillar-card">
+              <span class="pillar-card__num" aria-hidden="true">02</span>
+              <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></div>
+              <h3>KOSGEB Erişimi</h3>
+              <p>KOSGEB kuruluş, performans, hızlandırma ve geri ödemesiz hibe desteklerine doğrudan rehberlik ve hızlı erişim.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="150">
+            <article class="pillar-card">
+              <span class="pillar-card__num" aria-hidden="true">03</span>
+              <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-percent"></i></div>
+              <h3>5746 Teşvik &amp; Destekler</h3>
+              <p>%100 Ar-Ge indirimi, %80–95 gelir vergisi stopaj teşviki, %50 SGK işveren desteği, damga ve gümrük vergisi istisnası.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="225">
+            <article class="pillar-card">
+              <span class="pillar-card__num" aria-hidden="true">04</span>
+              <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></div>
+              <h3>LEAP Fonu &amp; Yatırım</h3>
+              <p>Akıllı sermaye, melek yatırımcı buluşmaları, VC/CVC panelleri ve global pazara erişim mentorluğu.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Etkileşimli 5746 Teşvik Simülatörü -->
+        <div id="incentiveSimulator" class="incentive-sim" data-reveal>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <span class="badge rounded-pill text-bg-primary mb-2 px-3 py-2">Etkileşimli Rehber</span>
+              <h3 class="h4 mb-2">5746 Sayılı Kanun Avantajınızı Görün</h3>
+              <p class="small text-secondary mb-4">
+                Ar-Ge ekibinizin büyüklüğünü ve eğitim düzeyini seçerek TEKMER bünyesinde yararlanabileceğiniz
+                yasal teşvik oranlarını anlık inceleyin.
+              </p>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="simTeamSize" class="form-label fw-semibold small mb-0">Ar-Ge Ekip Büyüklüğü</label>
+                  <span id="simTeamValue" class="badge text-bg-info text-white px-3 py-2">5 Ar-Ge Personeli</span>
+                </div>
+                <input
+                  type="range"
+                  class="form-range"
+                  id="simTeamSize"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                  aria-describedby="simLiveSummary"
+                >
+                <div class="d-flex justify-content-between small text-secondary">
+                  <span>1 Kişi</span>
+                  <span>15 Kişi</span>
+                  <span>30 Kişi</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="fw-semibold small mb-2">Ağırlıklı Eğitim Düzeyi</div>
+                <div class="d-flex flex-wrap gap-2" role="group" aria-label="Personel eğitim düzeyi">
+                  <button type="button" class="edu-pill-btn" data-edu-tier="lisans" aria-pressed="false">Lisans (%80)</button>
+                  <button type="button" class="edu-pill-btn" data-edu-tier="yuksek" aria-pressed="true">Yüksek Lisans (%90)</button>
+                  <button type="button" class="edu-pill-btn" data-edu-tier="doktora" aria-pressed="false">Doktora (%95)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="incentive-meter h-100">
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="small fw-semibold">Gelir Vergisi Stopajı</span>
+                      <span id="simStopajRate" class="h4 fw-bold text-primary mb-0">%90</span>
+                    </div>
+                    <div class="incentive-meter__bar">
+                      <div
+                        id="simStopajBar"
+                        class="incentive-meter__fill"
+                        role="progressbar"
+                        aria-label="Gelir vergisi stopajı teşvik oranı"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="90"
+                        style="width: 90%;"
+                      ></div>
+                    </div>
+                    <p id="simTierNote" class="small text-secondary mt-2 mb-0"></p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="incentive-meter h-100">
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="small fw-semibold">SGK İşveren Hissesi</span>
+                      <span class="h4 fw-bold text-primary mb-0">%50</span>
+                    </div>
+                    <div class="incentive-meter__bar">
+                      <div
+                        class="incentive-meter__fill"
+                        role="progressbar"
+                        aria-label="SGK işveren desteği oranı"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="50"
+                        style="width: 50%;"
+                      ></div>
+                    </div>
+                    <p class="small text-secondary mt-2 mb-0">Ar-Ge ve destek personeli SGK işveren payının yarısı Hazine tarafından karşılanır.</p>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="incentive-meter d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                      <div class="fw-bold text-primary small text-uppercase mb-1">
+                        %100 Ar-Ge İndirimi + Damga &amp; Gümrük İstisnası
+                      </div>
+                      <p id="simLiveSummary" class="small text-secondary mb-0" aria-live="polite"></p>
+                    </div>
+                    <a href="basvuru.html" class="btn-tekmer btn-sm flex-shrink-0">
+                      <span>Ön Başvuru Yap</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <p class="small text-secondary mt-2 mb-0 fst-italic">
+                * Bilgilendirme amaçlı mevzuat özetidir; uygulama 5746 sayılı Kanun ve KOSGEB TEKMER onay süreçlerine tabidir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 4: HİZMETLERİMİZ & İMKANLAR (tsParticles Slim + 9'lu 3D Flip)
+         ==================================================================== -->
+    <section class="services-showcase section-dark" aria-labelledby="servicesHeading">
+      <div id="tekmerParticles" aria-hidden="true"></div>
+
+      <div class="container services-showcase__inner">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8" data-reveal>
+            <span class="section-eyebrow">
+              <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+              <span>9 Tam Hizmet &amp; Fiziksel İmkan</span>
+            </span>
+            <h2 id="servicesHeading" class="section-title mb-2">
+              Girişiminizin İhtiyaç Duyduğu Her Alan Tek Çatıda
+            </h2>
+            <p class="section-lead mb-0">
+              Kartların üzerine gelerek veya çevir düğmesini kullanarak her alanın detayını keşfedebilirsiniz.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="80">
+            <a href="hizmetlerimiz.html" class="btn-tekmer-glass">
+              <span>Tüm Hizmetleri İncele</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 9 Erişilebilir 3D Flip Kart (flip-cards.js tarafından render edilir) -->
+        <div id="homeServicesGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 5: BAŞVURUDAN TEŞVİKE 5 ADIMDA KABUL SÜRECİ
+         ==================================================================== -->
+    <section class="section-pad" aria-labelledby="processHeading">
+      <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 44rem;" data-reveal>
+          <span class="section-eyebrow">
+            <i class="bi bi-signpost-split" aria-hidden="true"></i>
+            <span>Şeffaf Kabul Akışı</span>
+          </span>
+          <h2 id="processHeading" class="section-title">5 Adımda Samsun TEKMER’e Katılın</h2>
+          <p class="section-lead mx-auto mb-0">
+            Proje fikrinizle başvurudan 5746 teşviklerinin aktifleşmesine kadar her aşamada yanınızdayız.
+          </p>
+        </div>
+
+        <ol class="process-timeline">
+          <li class="process-step" data-reveal data-reveal-delay="0">
+            <div class="process-step__badge" aria-hidden="true">1</div>
+            <div>
+              <h3>Online Ön Başvuru</h3>
+              <p>Proje özetiniz, ekip yapınız ve beklentilerinizle dakikalar içinde çevrim içi başvurunuzu iletin.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-reveal-delay="75">
+            <div class="process-step__badge" aria-hidden="true">2</div>
+            <div>
+              <h3>Değerlendirme Kurulu</h3>
+              <p>Ar-Ge ve yenilikçi projenizi KOSGEB ve sektör temsilcilerinden oluşan kurula sunun.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-reveal-delay="150">
+            <div class="process-step__badge" aria-hidden="true">3</div>
+            <div>
+              <h3>Sözleşme &amp; Yerleşim</h3>
+              <p>Onay sonrası ekibinize uygun kapalı ofis, kübik veya ortak çalışma alanı sözleşmesini tamamlayın.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-reveal-delay="225">
+            <div class="process-step__badge" aria-hidden="true">4</div>
+            <div>
+              <h3>Şirket / Şube Tescili</h3>
+              <p>Samsun TEKMER Ballıca Kampüsü adresinde şirket kuruluşunuzu veya şube tescilinizi yapın.</p>
+            </div>
+          </li>
+          <li class="process-step" data-reveal data-reveal-delay="300">
+            <div class="process-step__badge" aria-hidden="true">5</div>
+            <div>
+              <h3>5746 &amp; Ekosistem</h3>
+              <p>Vergisel muafiyetler, ücretsiz uzman danışmanlıkları, FabLab ve yatırımcı ağına anında erişin.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 6: MEKÂNI KEŞFET — 360° SANAL TUR, VİDEO & FOTOĞRAF BENTO VİTRİNİ
+         ==================================================================== -->
+    <section class="section-pad section-surface" aria-labelledby="mediaShowcaseHeading">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8" data-reveal>
+            <span class="section-eyebrow">
+              <i class="bi bi-camera-reels" aria-hidden="true"></i>
+              <span>360° Tur, Video &amp; Fotoğraf Vitrini</span>
+            </span>
+            <h2 id="mediaShowcaseHeading" class="section-title mb-2">
+              Samsun TEKMER Mekânlarını Yakından Keşfedin
+            </h2>
+            <p class="section-lead mb-0">
+              360° etkileşimli ofis turu, tanıtım videoları ve çalışma alanlarımızın görsel galerisi tek merkezde.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end" data-reveal data-reveal-delay="80">
+            <a href="sanal-tur.html" class="btn-tekmer">
+              <i class="bi bi-badge-vr" aria-hidden="true"></i>
+              <span>360° Tur &amp; Medya Merkezi</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Sol Büyük 360° Sanal Tur Kartı -->
+          <div class="col-lg-6" data-reveal>
+            <a href="sanal-tur.html" class="bento-card bento-card--featured">
+              <img
+                src="assets/images/hero/hero-hub.jpg"
+                alt="Samsun TEKMER 360 derece sanal ofis turu önizlemesi"
+                class="bento-card__img"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="bento-card__scrim" aria-hidden="true"></div>
+              <div class="bento-play-btn pulse-ring" aria-hidden="true">
+                <i class="bi bi-badge-vr-fill"></i>
+              </div>
+              <div class="bento-card__body">
+                <span class="bento-badge">
+                  <i class="bi bi-compass-fill" aria-hidden="true"></i>
+                  <span>360° İnteraktif Tur • 8 Mekan</span>
+                </span>
+                <h3 class="h3 text-white mb-2">Ofisleri ve Ortak Alanları 360° Gezin</h3>
+                <p class="small text-white-50 mb-0">
+                  Lobi, kiralık ofisler, FabLab, etkinlik salonu, podcast stüdyosu ve terası adım adım inceleyin.
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Sağ 3'lü Video & Fotoğraf Bento Grubu -->
+          <div class="col-lg-6">
+            <div class="row g-4 h-100">
+              <div class="col-12" data-reveal data-reveal-delay="80">
+                <a
+                  href="assets/images/hero/hero-event.jpg"
+                  class="bento-card glightbox"
+                  data-gallery="samsun-showcase"
+                  data-title="Samsun TEKMER Tanıtım Filmi &amp; Etkinlik Salonu"
+                  data-description="Gerçek MP4 veya YouTube tanıtım videosu çekildiğinde doğrudan bu pencerede altyazılı olarak oynatılır."
+                >
+                  <img
+                    src="assets/images/hero/hero-event.jpg"
+                    alt="Samsun TEKMER etkinlik ve lansman salonu tanıtım videosu kapağı"
+                    class="bento-card__img"
+                    width="1408"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="bento-card__scrim" aria-hidden="true"></div>
+                  <div class="bento-play-btn" aria-hidden="true">
+                    <i class="bi bi-play-fill"></i>
+                  </div>
+                  <div class="bento-card__body">
+                    <span class="bento-badge">Tanıtım Videosu Alanı</span>
+                    <h3 class="h5 text-white mb-1">Etkinlik Salonu &amp; Girişimci Hikayeleri</h3>
+                    <p class="small text-white-50 mb-0">70–150 kişilik lansman, demo day ve yatırımcı buluşmaları.</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="col-sm-6" data-reveal data-reveal-delay="140">
+                <a
+                  href="assets/images/services/podcast-studio.jpg"
+                  class="bento-card glightbox"
+                  data-gallery="samsun-showcase"
+                  data-title="Podcast &amp; Medya Stüdyosu"
+                  data-description="Akustik yalıtımlı, yayın kalitesinde mikrofon ve kayıt ekipmanlarıyla girişimcilere özel stüdyo."
+                >
+                  <img
+                    src="assets/images/services/podcast-studio.jpg"
+                    alt="Samsun TEKMER profesyonel podcast kayıt stüdyosu"
+                    class="bento-card__img"
+                    width="1408"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="bento-card__scrim" aria-hidden="true"></div>
+                  <div class="bento-card__body">
+                    <span class="bento-badge">Stüdyo</span>
+                    <h3 class="h6 text-white mb-0">Podcast Stüdyosu</h3>
+                  </div>
+                </a>
+              </div>
+
+              <div class="col-sm-6" data-reveal data-reveal-delay="200">
+                <a
+                  href="assets/images/services/terrace-lounge.jpg"
+                  class="bento-card glightbox"
+                  data-gallery="samsun-showcase"
+                  data-title="Teras &amp; Networking Lounge"
+                  data-description="Karadeniz esintisi eşliğinde açık hava lansmanları ve yatırımcı-girişimci sohbetleri."
+                >
+                  <img
+                    src="assets/images/services/terrace-lounge.jpg"
+                    alt="Samsun TEKMER açık hava networking terası ve kafeterya alanı"
+                    class="bento-card__img"
+                    width="1408"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="bento-card__scrim" aria-hidden="true"></div>
+                  <div class="bento-card__body">
+                    <span class="bento-badge">Sosyal Alan</span>
+                    <h3 class="h6 text-white mb-0">Teras &amp; Kafeterya</h3>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 7: PROGRAMLAR, DUYURULAR & ETKİNLİKLER (Swiper 14)
+         ==================================================================== -->
+    <section class="section-pad" aria-labelledby="newsHeading">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-4 g-3">
+          <div class="col-lg-8" data-reveal>
+            <span class="section-eyebrow">
+              <i class="bi bi-calendar-event" aria-hidden="true"></i>
+              <span>Programlar &amp; Duyurular (Örnek Akış)</span>
+            </span>
+            <h2 id="newsHeading" class="section-title mb-0">
+              Ekosistemde Neler Oluyor?
+            </h2>
+          </div>
+          <div class="col-lg-4 d-flex align-items-center justify-content-lg-end gap-3" data-reveal data-reveal-delay="80">
+            <a href="programlarimiz.html" class="fw-semibold text-decoration-none small">Tüm Programlar</a>
+            <div class="tekmer-swiper-nav">
+              <button type="button" id="newsPrev" class="tekmer-swiper-btn" aria-label="Önceki duyuru">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="newsNext" class="tekmer-swiper-btn" aria-label="Sonraki duyuru">
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swiper pb-2" id="announcementsSwiper">
+          <div id="announcementsWrapper" class="swiper-wrapper"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 8: EKOSİSTEM & İŞBİRLİKLERİ (Duraklatılabilir Marquee)
+         ==================================================================== -->
+    <section class="section-pad section-surface" aria-labelledby="ecosystemHeading">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div data-reveal>
+            <span class="section-eyebrow">
+              <i class="bi bi-diagram-3" aria-hidden="true"></i>
+              <span>Büyüyen Teknoloji Topluluğu (Mock)</span>
+            </span>
+            <h2 id="ecosystemHeading" class="section-title mb-0">
+              Ekosistem Firmaları &amp; Stratejik Ağ
+            </h2>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              id="marqueePauseBtn"
+              class="btn btn-sm btn-outline-secondary rounded-pill d-inline-flex align-items-center gap-1 px-3 py-2"
+              aria-pressed="false"
+            >
+              <i class="bi bi-pause-fill" aria-hidden="true"></i>
+              <span>Akışı Duraklat</span>
+            </button>
+            <a href="firmalar.html" class="btn-tekmer-outline btn-sm py-2 px-3">
+              <span>Tüm Firmalar</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="ecosystemMarquee" class="marquee-viewport py-2" aria-label="Ekosistem firma şeridi">
+          <div id="ecosystemMarqueeTrack" class="marquee-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BÖLÜM 9: OFİS BAŞVURU CTA BANDI & E-BÜLTEN
+         ==================================================================== -->
+    <section class="section-pad" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="cta-showcase mb-5" data-reveal>
+          <img src="assets/images/brand/orbital-bg.svg" alt="" class="cta-showcase__orb" aria-hidden="true">
+          <div class="row align-items-center g-4 position-relative">
+            <div class="col-lg-8">
+              <span class="section-eyebrow">
+                <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+                <span>Yeni Dünyada Yerinizi Alın</span>
+              </span>
+              <h2 id="ctaHeading" class="section-title text-white mb-2">
+                Uygun Koşullarla Ofis Kiralayın, 5746 Ekosistemine Katılın
+              </h2>
+              <p class="mb-0" style="color: rgba(255,255,255,0.84);">
+                Ar-Ge veya teknoloji tabanlı girişiminiz için Samsun TEKMER Ballıca Kampüsü’nde yerinizi hemen ayırtın.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                <a href="basvuru.html" class="btn-tekmer-accent">
+                  <span>Hemen Başvurun</span>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="iletisim.html" class="btn-tekmer-glass">
+                  <span>Bize Ulaşın</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E-Bülten Kayıt Bandı -->
+        <div class="newsletter-band" data-reveal>
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <h2 class="h3 text-white mb-1">Bizden Haberdar Olun</h2>
+              <p class="small mb-0" style="color: rgba(255,255,255,0.8);">
+                Seçici kurul takvimleri, KOSGEB çağrıları, hackathonlar ve yatırımcı buluşmalarından ilk siz haberdar olun.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <form id="newsletterForm" class="row g-2 align-items-center" novalidate aria-label="E-bülten kayıt formu">
+                <div class="col-sm-8">
+                  <label for="newsletterEmail" class="visually-hidden">E-Posta Adresiniz</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="newsletterEmail"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="E-Posta Adresiniz..."
+                    required
+                  >
+                </div>
+                <div class="col-sm-4 d-grid">
+                  <button type="submit" class="btn-tekmer-accent w-100">Kayıt Ol</button>
+                </div>
+                <div class="col-12">
+                  <div id="newsletterFeedback" role="status" aria-live="polite"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       KURUMSAL FOOTER & İŞBİRLİĞİ BANDI
+       ====================================================================== -->
+  <footer class="tekmer-footer">
+    <div class="tekmer-footer__top">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <a href="index.html" class="d-inline-block mb-3" aria-label="Samsun TEKMER Ana Sayfa">
+              <img
+                src="assets/images/brand/samsun-tekmer-logo-light.svg"
+                alt="Samsun TEKMER"
+                width="220"
+                height="68"
+              >
+            </a>
+            <p class="small mb-3">
+              KOSGEB İŞGEM/TEKMER programı kapsamında girişimci ve yatırımcıları bir araya getiren,
+              5746 sayılı Kanun teşvikleriyle büyümeyi hızlandıran teknoloji geliştirme merkezi.
+            </p>
+            <div class="d-grid gap-2 small">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-geo-alt-fill text-info mt-1" aria-hidden="true"></i>
+                <span data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-telephone-fill text-info" aria-hidden="true"></i>
+                <a href="tel:+903620000000" class="text-white text-decoration-none" data-site-phone>(0 362) 000 00 00</a>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-envelope-fill text-info" aria-hidden="true"></i>
+                <a href="mailto:info@samsuntekmer.com.tr" class="text-white text-decoration-none" data-site-email>info@samsuntekmer.com.tr</a>
+              </div>
+            </div>
+            <ul class="footer-social" data-site-socials aria-label="Samsun TEKMER sosyal medya"></ul>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-2">
+            <h2 class="tekmer-footer__heading">Kurumsal</h2>
+            <ul class="footer-links">
+              <li><a href="biz-kimiz.html">Biz Kimiz</a></li>
+              <li><a href="yonetim-kurulu.html">Yönetim Kurulu</a></li>
+              <li><a href="degerlendirme-kurulu.html">Değerlendirme Kurulu</a></li>
+              <li><a href="degerlendirme-kurulu.html#secici-kurul">Seçici Kurul</a></li>
+              <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-3">
+            <h2 class="tekmer-footer__heading">Hizmetlerimiz</h2>
+            <ul class="footer-links">
+              <li><a href="hizmetlerimiz.html#danismanlik">Danışmanlıklar</a></li>
+              <li><a href="hizmetlerimiz.html#ofisler">Kiralık Ofisler</a></li>
+              <li><a href="hizmetlerimiz.html#fablab">FabLab</a></li>
+              <li><a href="hizmetlerimiz.html#etkinlik">Etkinlik Alanları</a></li>
+              <li><a href="hizmetlerimiz.html#toplantisalonu">Toplantı Salonları</a></li>
+              <li><a href="hizmetlerimiz.html#podcast">Podcast Stüdyosu</a></li>
+              <li><a href="hizmetlerimiz.html#teras">Teras &amp; Kafeterya</a></li>
+              <li><a href="hizmetlerimiz.html#oyunalani">Oyun Alanı</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 col-lg-3">
+            <h2 class="tekmer-footer__heading">Ekosistem &amp; Yasal</h2>
+            <ul class="footer-links">
+              <li><a href="firmalar.html">Firmalar</a></li>
+              <li><a href="programlarimiz.html">Programlarımız</a></li>
+              <li><a href="leap.html">LEAP &amp; Yatırım Ağı</a></li>
+              <li><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></li>
+              <li><a href="basvuru.html">Girişim Başvuru Formu</a></li>
+              <li>
+                <a href="kvkk.html" data-bs-toggle="modal" data-bs-target="#kvkkModal">KVKK &amp; Aydınlatma Metni</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İşbirliği Şeridi (Mock Paydaşlar — site-config.js'den kolayca değiştirilir) -->
+    <div class="tekmer-cooperation">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="cooperation-badge">
+            <i class="bi bi-award-fill text-primary fs-5" aria-hidden="true"></i>
+            <div>
+              <div class="fw-bold small text-primary lh-1">KOSGEB</div>
+              <div class="text-secondary" style="font-size: 0.75rem;">İŞGEM / TEKMER Programı</div>
+            </div>
+          </div>
+          <div class="cooperation-badge">
+            <i class="bi bi-mortarboard-fill text-info fs-5" aria-hidden="true"></i>
+            <div>
+              <div class="fw-bold small text-primary lh-1">Akademik Paydaş (Mock)</div>
+              <div class="text-secondary" style="font-size: 0.75rem;">Üniversite – Sanayi İş Birliği</div>
+            </div>
+          </div>
+        </div>
+        <div class="small fw-medium" data-cooperation-caption>
+          <strong>KOSGEB</strong> ve <strong>Akademik / Ekosistem Paydaşları</strong> İş Birliği ile
+        </div>
+      </div>
+    </div>
+
+    <div class="tekmer-footer__bottom">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>© <span data-site-year>2026</span> Samsun TEKMER. Tüm hakları saklıdır.</span>
+        <span class="opacity-75">Modern Web Mimarisi • Bootstrap 5.3.9 • WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ortak KVKK & Aydınlatma Metni Bootstrap 5.3.9 Modalı -->
+  <div class="modal fade" id="kvkkModal" tabindex="-1" aria-labelledby="kvkkModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="kvkkModalLabel">
+            Samsun TEKMER — 6698 Sayılı KVKK Aydınlatma Metni (Özet)
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi kapat"></button>
+        </div>
+        <div class="modal-body small text-secondary">
+          <p>
+            <strong>Samsun TEKMER</strong> (Veri Sorumlusu) tarafından web sitesi başvuru, iletişim ve e-bülten formları
+            aracılığıyla paylaşılan kişisel verileriniz; 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 5. ve 6. maddeleri
+            ile 5746 sayılı Araştırma, Geliştirme ve Tasarım Faaliyetlerinin Desteklenmesi Hakkında Kanun kapsamındaki
+            hukuki yükümlülükler doğrultusunda işlenmektedir.
+          </p>
+          <p>
+            Kanun’un 11. maddesi kapsamındaki haklarınızı kullanmak için <strong>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong>
+            adresine yazılı olarak veya <strong data-site-email>info@samsuntekmer.com.tr</strong> adresine elektronik posta ile
+            başvurabilirsiniz.
+          </p>
+          <p class="mb-0">
+            <em>Not: Bu metin mock/taslak özet olup tam metin ve güvenlik kamerası aydınlatma metni için KVKK sayfasını inceleyebilirsiniz.</em>
+          </p>
+        </div>
+        <div class="modal-footer">
+          <a href="kvkk.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Tam Metne Git</a>
+          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Anladım</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Başa Dön Düğmesi -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Sayfanın başına dön">
+    <i class="bi bi-arrow-up fs-5" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.9 Bundle JS (SRI Doğrulamalı — Saf Vanilla JS) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Ana Sayfa Eklentileri -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
+
+  <!-- Modüler ES6+ Uygulama Betikleri -->
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>
