@@ -79,40 +79,40 @@ function buildDemoEquirectangular(scene) {
     { x: width * 0.25, label: '270° • BATI' }
   ];
 
-  ctx.font = '600 22px Poppins, Segoe UI, sans-serif';
+  ctx.font = '600 18px Poppins, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   compass.forEach((c) => {
     ctx.fillStyle = 'rgba(108, 214, 255, 0.85)';
-    ctx.fillText(c.label, c.x, height / 2 - 18);
+    ctx.fillText(c.label, c.x, height / 2 + 26);
   });
 
-  // 4) 4 yönde zarif mimari bilgi panoları (360° dönerken mekanı tanıtır)
+  // 4) 3 yönde zarif mimari bilgi panoları (360° dönerken mekanı tanıtır, üst HUD ile çakışmaz)
   const panels = [width * 0.5, width * 0.25, width * 0.75];
   panels.forEach((cx, i) => {
-    const pw = 480;
-    const ph = 180;
+    const pw = 420;
+    const ph = 136;
     const px = cx - pw / 2;
-    const py = height / 2 - 230;
+    const py = height / 2 - 150;
 
-    ctx.fillStyle = 'rgba(6, 16, 41, 0.78)';
+    ctx.fillStyle = 'rgba(6, 16, 41, 0.82)';
     ctx.strokeStyle = 'rgba(41, 189, 245, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(px, py, pw, ph, 18);
+    ctx.roundRect(px, py, pw, ph, 16);
     ctx.fill();
     ctx.stroke();
 
     ctx.fillStyle = '#29bdf5';
-    ctx.font = '700 18px Poppins, Segoe UI, sans-serif';
-    ctx.fillText(`SAMSUN TEKMER • 360° ÇEKİM ALANI (${i + 1}/3)`, cx, py + 48);
+    ctx.font = '700 14px Poppins, Segoe UI, sans-serif';
+    ctx.fillText(`SAMSUN TEKMER • 360° ÇEKİM ALANI (${i + 1}/3)`, cx, py + 36);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 32px Poppins, Segoe UI, sans-serif';
-    ctx.fillText(scene.name, cx, py + 98);
+    ctx.font = '700 24px Poppins, Segoe UI, sans-serif';
+    ctx.fillText(scene.name, cx, py + 76);
 
-    ctx.fillStyle = 'rgba(255,255,255,0.78)';
-    ctx.font = '400 18px Poppins, Segoe UI, sans-serif';
-    ctx.fillText(`${scene.capacity} • Sürükleyerek 360° inceleyin`, cx, py + 140);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = '400 14px Poppins, Segoe UI, sans-serif';
+    ctx.fillText(`${scene.capacity} • Sürükleyerek 360° inceleyin`, cx, py + 110);
   });
 
   const url = canvas.toDataURL('image/jpeg', 0.86);
@@ -157,6 +157,7 @@ async function initPhotoSphereTour() {
       defaultYaw: '0deg',
       defaultPitch: '0deg',
       defaultZoomLvl: 45,
+      loadingTxt: '360° Mekân Yükleniyor...',
       navbar: ['zoom', 'move', 'caption', 'fullscreen'],
       lang: {
         zoom: 'Yakınlaştır / Uzaklaştır',
@@ -177,11 +178,10 @@ async function initPhotoSphereTour() {
           {
             positionMode: 'manual',
             renderMode: '3d',
-            startNodeId: activeSceneId,
-            transitionOptions: prefersReducedMotion()
-              ? { effect: 'none', speed: '0ms' }
-              : { effect: 'fade', speed: '650ms' },
-            nodes
+            transitionOptions: () =>
+              prefersReducedMotion()
+                ? { showLoader: false, speed: 0, effect: 'fade' }
+                : { showLoader: false, speed: '15rpm', effect: 'fade' }
           }
         ]
       ]
@@ -189,6 +189,8 @@ async function initPhotoSphereTour() {
 
     virtualTourPlugin = viewerInstance.getPlugin(VirtualTourPlugin);
     markersPlugin = viewerInstance.getPlugin(MarkersPlugin);
+
+    virtualTourPlugin.setNodes(nodes, activeSceneId);
 
     virtualTourPlugin.addEventListener('node-changed', ({ node }) => {
       activeSceneId = node.id;
