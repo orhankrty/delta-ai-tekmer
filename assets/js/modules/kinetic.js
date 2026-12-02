@@ -659,7 +659,7 @@ function initSplitTitleReveal() {
     if (plainText) h1.setAttribute('aria-label', plainText);
 
     let wordIdx = 0;
-    const walk = (node) => {
+    const walk = (node, insideGradient = false) => {
       if (node.nodeType === Node.TEXT_NODE) {
         const parts = node.textContent.split(/(\s+)/);
         const frag = document.createDocumentFragment();
@@ -672,7 +672,7 @@ function initSplitTitleReveal() {
             mask.className = 'split-word-mask';
             mask.setAttribute('aria-hidden', 'true');
             const span = document.createElement('span');
-            span.className = 'split-word';
+            span.className = insideGradient ? 'split-word text-gradient' : 'split-word';
             span.style.setProperty('--word-delay', `${wordIdx * 55}ms`);
             span.textContent = part;
             mask.appendChild(span);
@@ -682,11 +682,17 @@ function initSplitTitleReveal() {
         });
         node.parentNode.replaceChild(frag, node);
       } else if (node.nodeType === Node.ELEMENT_NODE) {
-        Array.from(node.childNodes).forEach(walk);
+        const hasGrad = node.classList.contains('text-gradient');
+        if (hasGrad) {
+          // background-clip:text iç içe inline-block alt öğelerde saydam kalır;
+          // sınıfı yaprak .split-word öğelerine aktarıp dış sarmalayıcıdan kaldırıyoruz
+          node.classList.remove('text-gradient');
+        }
+        Array.from(node.childNodes).forEach((child) => walk(child, insideGradient || hasGrad));
       }
     };
 
-    Array.from(h1.childNodes).forEach(walk);
+    Array.from(h1.childNodes).forEach((child) => walk(child, false));
   });
 }
 
@@ -731,19 +737,26 @@ function initDesktopDropdownHover() {
 const slidingPillGroups = [];
 
 function initSlidingFilterPills() {
-  const selectors = ['.tekmer-tabs', '#companySectorFilters', '#mediaFilters'];
+  const selectors = ['.tekmer-tabs', '#sectorFilters', '#mediaFilters'];
   selectors.forEach((sel) => {
     const group = document.querySelector(sel);
     if (!group || group.dataset.slidingBound) return;
     group.dataset.slidingBound = '1';
     group.classList.add('has-sliding-pill');
 
-    const pill = document.createElement('span');
-    pill.className = 'filter-kinetic-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    group.prepend(pill);
+    const ensurePill = () => {
+      let pill = group.querySelector(':scope > .filter-kinetic-pill');
+      if (!pill) {
+        pill = document.createElement('span');
+        pill.className = 'filter-kinetic-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        group.prepend(pill);
+      }
+      return pill;
+    };
 
     const sync = () => {
+      const pill = ensurePill();
       const active = group.querySelector('[aria-pressed="true"], .nav-link.active');
       if (!active) {
         pill.classList.remove('is-visible');
