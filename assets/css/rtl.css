@@ -105,8 +105,9 @@ html[dir="rtl"] .back-to-top {
   left: 1.25rem;
 }
 
-/* Marquee Şeritlerini RTL'de de Bozulmadan Koru */
-html[dir="rtl"] .marquee-viewport {
+/* Marquee Şeritlerini & Hero Swiper Slaytlarını RTL'de Bozulmadan Koru */
+html[dir="rtl"] .marquee-viewport,
+html[dir="rtl"] .hero-swiper {
   direction: ltr;
 }
 
