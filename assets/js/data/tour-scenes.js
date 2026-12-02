@@ -1,14 +1,3 @@
-/**
- * Samsun TEKMER — 360° Sanal Ofis Turu Sahne Manifesti (Drop-In Hazır)
- * --------------------------------------------------------------------------
- * Gerçek 360° equirectangular (2:1 oranlı, örn. 4096x2048 veya 6144x3072)
- * çekimlerinizi 'assets/media/360/' klasörüne kopyalayıp ilgili sahnede
- * `ready: true` yapmanız yeterlidir.
- *
- * `ready: false` olan sahneler için virtual-tour.js otomatik olarak
- * etkileşimli 360° mimari stüdyo demo panoraması üretir.
- */
-
 export const TOUR_SCENES = [
   {
     id: 'lobi',

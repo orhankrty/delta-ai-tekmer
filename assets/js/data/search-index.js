@@ -1,10 +1,3 @@
-/**
- * Samsun TEKMER — Merkezi Site İçi Arama İndeksi (12 Sayfa + Tüm Dinamik Veriler)
- * --------------------------------------------------------------------------
- * Mevcut veri modüllerini doğrudan tüketir; firma, hizmet, program veya 360°
- * oda eklendiğinde site içi arama da otomatik güncellenir.
- */
-
 import { SERVICES_DATA } from './services.js';
 import { PROGRAMS_TRACKS } from './programs.js';
 import { COMPANIES_DATA } from './companies.js';

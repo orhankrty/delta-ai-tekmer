@@ -1,10 +1,3 @@
-/**
- * Samsun TEKMER — Video & Fotoğraf Medya Merkezi Veri Manifesti (Drop-In Hazır)
- * --------------------------------------------------------------------------
- * Yeni tanıtım videosu (MP4/YouTube/Vimeo) veya fotoğraf eklendiğinde yalnızca
- * bu listeye nesne eklemek yeterlidir.
- */
-
 export const MEDIA_CATEGORIES = [
   { id: 'all', label: 'Tümü' },
   { id: 'video', label: 'Tanıtım Videoları' },
@@ -24,7 +17,7 @@ export const MEDIA_ITEMS = [
     description:
       'Gerçek MP4 dosyanızı assets/media/videos/tanitim.mp4 yoluna koyup src alanını güncelleyerek doğrudan GLightbox video oynatıcısında altyazılı oynatabilirsiniz.',
     poster: 'assets/images/hero/hero-hub.jpg',
-    // Gerçek video hazır olunca örn: 'assets/media/videos/tanitim.mp4' veya YouTube linki yazın
+
     src: 'assets/images/hero/hero-hub.jpg',
     isVideoReady: false,
     alt: 'Samsun TEKMER tanıtım filmi kapak görseli'

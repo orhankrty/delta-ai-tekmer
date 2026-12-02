@@ -1,12 +1,3 @@
-/**
- * Samsun TEKMER — Kurumsal Kurullar Veri Manifesti (Sentetik / Mock)
- * --------------------------------------------------------------------------
- * Gerçek yönetim, değerlendirme ve seçici kurul üyeleri netleştiğinde
- * bu dosyadaki nesneleri güncelleyip "photo" alanına gerçek portre yolunu
- * (örn. 'assets/images/team/ad-soyad.jpg') eklemeniz yeterlidir.
- * "photo" boş bırakıldığında otomatik kurumsal monogram SVG portresi üretilir.
- */
-
 export const MANAGEMENT_BOARD = [
   {
     id: 'yk-1',

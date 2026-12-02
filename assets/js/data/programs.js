@@ -1,7 +1,3 @@
-/**
- * Samsun TEKMER — Programlar, Duyurular & SSS Veri Manifesti (Mock)
- */
-
 export const PROGRAMS_TRACKS = [
   {
     id: 'girisimcilik-kampi',

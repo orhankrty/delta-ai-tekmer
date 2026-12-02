@@ -1,8 +1,3 @@
-/**
- * Samsun TEKMER — 9 Hizmet & Fiziksel İmkan Veri Manifesti
- * Hem Ana Sayfa 3D Flip Kartları hem de hizmetlerimiz.html tek kaynaktan beslenir.
- */
-
 export const SERVICES_DATA = [
   {
     id: 'danismanlik',

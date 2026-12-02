@@ -1,7 +1,3 @@
-/**
- * Samsun TEKMER — LEAP Yatırım Ağı & Invest-Up Samsun Zirve Verileri (Mock)
- */
-
 export const LEAP_INVESTORS = [
   {
     name: 'Zafer K.',

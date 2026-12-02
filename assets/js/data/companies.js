@@ -1,8 +1,3 @@
-/**
- * Samsun TEKMER — Ekosistem Firmaları Veri Manifesti (Sentetik / Mock)
- * Gerçek yerleşik firmalar eklendiğinde logo yolu ('assets/images/logos/...') eklenebilir.
- */
-
 export const COMPANY_SECTORS = [
   { id: 'all', label: 'Tümü' },
   { id: 'ai-software', label: 'Yazılım & Yapay Zeka' },
