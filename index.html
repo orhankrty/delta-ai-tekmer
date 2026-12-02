@@ -52,6 +52,7 @@
 
   <!-- Samsun TEKMER Modüler CSS Mimarisi -->
   <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/preloader.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -83,6 +84,24 @@
   </script>
 </head>
 <body>
+  <!-- Markalı Orbital Preloader -->
+  <div id="tekmerPreloader" class="tekmer-preloader" aria-hidden="true">
+    <div class="tekmer-preloader__inner">
+      <div class="tekmer-preloader__orbit">
+        <div class="tekmer-preloader__ring tekmer-preloader__ring--outer">
+          <span class="tekmer-preloader__comet"></span>
+        </div>
+        <div class="tekmer-preloader__ring tekmer-preloader__ring--inner"></div>
+        <div class="tekmer-preloader__core">ST</div>
+      </div>
+      <div class="tekmer-preloader__brand">
+        <span class="tekmer-preloader__title">SAMSUN TEKMER</span>
+        <span class="tekmer-preloader__sub">Yeni Dünyada Yerinizi Alın</span>
+      </div>
+      <progress class="tekmer-preloader__bar" max="100" value="35" aria-label="Sayfa yükleniyor"></progress>
+    </div>
+  </div>
+
   <!-- WCAG 2.4.1 İçeriğe Doğrudan Geçiş -->
   <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
 
@@ -97,6 +116,7 @@
   <!-- ======================================================================
        ÜST BİLGİ & ERİŞİLEBİLİRLİK ÇUBUĞU (TopBar)
        ====================================================================== -->
+    <!-- İnce & Sakin Üst Bilgi Çubuğu -->
   <div class="tekmer-topbar py-2">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-3">
@@ -113,7 +133,6 @@
           <span data-site-phone>(0 362) 000 00 00</span>
         </a>
 
-        <!-- Erişilebilirlik Hızlı Kontrol Menüsü -->
         <div class="dropdown">
           <button
             type="button"
@@ -128,21 +147,14 @@
           </button>
           <div class="dropdown-menu dropdown-menu-end a11y-menu" role="region" aria-label="Erişilebilirlik Kontrol Paneli">
             <div class="a11y-menu__title">Görünüm &amp; Hareket Tercihleri</div>
-
             <div class="form-check form-switch mb-2">
               <input class="form-check-input" type="checkbox" role="switch" id="a11yReducedMotion">
-              <label class="form-check-label small fw-medium" for="a11yReducedMotion">
-                Hareketi Azalt (Animasyonları Durdur)
-              </label>
+              <label class="form-check-label small fw-medium" for="a11yReducedMotion">Hareketi Azalt (Animasyonları Durdur)</label>
             </div>
-
             <div class="form-check form-switch mb-3">
               <input class="form-check-input" type="checkbox" role="switch" id="a11yHighContrast">
-              <label class="form-check-label small fw-medium" for="a11yHighContrast">
-                Yüksek Kontrast (WCAG AAA)
-              </label>
+              <label class="form-check-label small fw-medium" for="a11yHighContrast">Yüksek Kontrast (WCAG AAA)</label>
             </div>
-
             <div class="mb-3">
               <div class="small fw-semibold mb-1">Yazı Boyutu</div>
               <div class="btn-group w-100 a11y-scale-group" role="group" aria-label="Yazı boyutu seçimi">
@@ -151,24 +163,16 @@
                 <button type="button" class="btn btn-outline-secondary" data-a11y-scale="xl" aria-pressed="false">A++</button>
               </div>
             </div>
-
             <button type="button" id="a11yReset" class="btn btn-sm btn-link text-decoration-none p-0 small">
               <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Varsayılana Sıfırla
             </button>
           </div>
         </div>
-
-        <a href="sanal-tur.html" class="badge rounded-pill text-bg-info text-white text-decoration-none px-3 py-2 fw-semibold d-none d-lg-inline-flex align-items-center gap-1">
-          <i class="bi bi-badge-vr" aria-hidden="true"></i>
-          <span>360° Tur</span>
-        </a>
       </div>
     </div>
   </div>
 
-  <!-- ======================================================================
-       ANA STİCKY GLASSMORPHISM HEADER & NAVİGASYON
-       ====================================================================== -->
+  <!-- 5 Öğeli Soft Glassmorphism Mega-Navigasyon -->
   <header class="tekmer-header">
     <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
       <div class="container">
@@ -176,8 +180,8 @@
           <img
             src="assets/images/brand/samsun-tekmer-logo-dark.svg"
             alt="Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi"
-            width="210"
-            height="65"
+            width="224"
+            height="58"
           >
         </a>
 
@@ -193,59 +197,156 @@
         </button>
 
         <div class="collapse navbar-collapse" id="desktopNavbar">
-          <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-1">
+          <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-2">
             <li class="nav-item">
               <a class="nav-link" href="index.html" aria-current="page">Ana Sayfa</a>
             </li>
 
+            <!-- Kurumsal Açılır Menüsü -->
             <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >Kurumsal</a>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="biz-kimiz.html"><i class="bi bi-building-check" aria-hidden="true"></i>Biz Kimiz &amp; 5746</a></li>
-                <li><a class="dropdown-item" href="yonetim-kurulu.html"><i class="bi bi-person-badge" aria-hidden="true"></i>Yönetim Kurulu</a></li>
-                <li><a class="dropdown-item" href="degerlendirme-kurulu.html"><i class="bi bi-people" aria-hidden="true"></i>Değerlendirme &amp; Seçici Kurul</a></li>
+                <li>
+                  <a class="dropdown-item" href="biz-kimiz.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-building-check"></i></span>
+                    <span>
+                      <span class="dd-item__title">Biz Kimiz &amp; 5746</span>
+                      <span class="dd-item__desc">Misyon, mevzuat &amp; teşvik simülatörü</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="yonetim-kurulu.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
+                    <span>
+                      <span class="dd-item__title">Yönetim Kurulu</span>
+                      <span class="dd-item__desc">Kurumsal yönetişim ve liderlik</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="degerlendirme-kurulu.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                    <span>
+                      <span class="dd-item__title">Değerlendirme &amp; Seçici Kurul</span>
+                      <span class="dd-item__desc">Akademik ve sektörel hakem yapısı</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="kvkk.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                    <span>
+                      <span class="dd-item__title">KVKK &amp; Aydınlatma</span>
+                      <span class="dd-item__desc">6698 sayılı Kanun yasal metinleri</span>
+                    </span>
+                  </a>
+                </li>
               </ul>
             </li>
 
+            <!-- İmkânlar 2 Sütunlu Soft Mega-Menüsü -->
             <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >Hizmetlerimiz</a>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">İmkânlar</a>
+              <div class="dropdown-menu tekmer-mega-menu">
+                <div class="mega-menu-grid">
+                  <div>
+                    <div class="mega-menu__eyebrow">Fiziksel Hizmetler (9 Alan)</div>
+                    <div class="mega-services-list">
+                      <a class="dropdown-item" href="hizmetlerimiz.html#danismanlik">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-briefcase"></i></span>
+                        <span>Danışmanlıklar</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#ofisler">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-building"></i></span>
+                        <span>Kiralık Ofisler</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#fablab">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+                        <span>FabLab</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#etkinlik">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-easel"></i></span>
+                        <span>Etkinlik Alanları</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#toplantisalonu">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                        <span>Toplantı Salonları</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#podcast">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-mic"></i></span>
+                        <span>Podcast Stüdyosu</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#teras">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-sun"></i></span>
+                        <span>Teras &amp; Kafeterya</span>
+                      </a>
+                      <a class="dropdown-item" href="hizmetlerimiz.html#oyunalani">
+                        <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-controller"></i></span>
+                        <span>Oyun Alanı</span>
+                      </a>
+                    </div>
+                    <div class="pt-2 mt-2 border-top px-2">
+                      <a href="hizmetlerimiz.html" class="small fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                        <span>Tüm Hizmet Detaylarını Gör</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+
+                  <a href="sanal-tur.html" class="mega-featured-card">
+                    <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy">
+                    <div class="mega-featured-card__body">
+                      <span class="mega-featured-card__pill">
+                        <i class="bi bi-badge-vr-fill" aria-hidden="true"></i>
+                        <span>360° İnteraktif Tur</span>
+                      </span>
+                      <div class="fw-bold text-white mb-1">Sanal Ofis Turu &amp; Medya</div>
+                      <div class="small text-white-50 mb-2">8 mekanı 360° gezin, videoları inceleyin.</div>
+                      <span class="small fw-semibold text-info d-inline-flex align-items-center gap-1">
+                        <span>Turu Başlat</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                      </span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <!-- Ekosistem Açılır Menüsü -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ekosistem</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#danismanlik"><i class="bi bi-briefcase" aria-hidden="true"></i>Danışmanlıklar</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#ofisler"><i class="bi bi-building" aria-hidden="true"></i>Kiralık Ofisler</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#fablab"><i class="bi bi-cpu" aria-hidden="true"></i>FabLab</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#etkinlik"><i class="bi bi-easel" aria-hidden="true"></i>Etkinlik Alanları</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#toplantisalonu"><i class="bi bi-people" aria-hidden="true"></i>Toplantı Salonları</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#podcast"><i class="bi bi-mic" aria-hidden="true"></i>Podcast Stüdyosu</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#teras"><i class="bi bi-sun" aria-hidden="true"></i>Teras &amp; Networking</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#kafeterya"><i class="bi bi-cup-hot" aria-hidden="true"></i>Kafeterya</a></li>
-                <li><a class="dropdown-item" href="hizmetlerimiz.html#oyunalani"><i class="bi bi-controller" aria-hidden="true"></i>Oyun Alanı</a></li>
+                <li>
+                  <a class="dropdown-item" href="programlarimiz.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></span>
+                    <span>
+                      <span class="dd-item__title">Programlarımız</span>
+                      <span class="dd-item__desc">Ön kuluçka, hızlandırma &amp; eğitimler</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="leap.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+                    <span>
+                      <span class="dd-item__title">LEAP &amp; Yatırım Ağı</span>
+                      <span class="dd-item__desc">Akıllı sermaye &amp; Invest-Up Samsun</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="firmalar.html">
+                    <span class="dd-item__icon" aria-hidden="true"><i class="bi bi-grid-1x2"></i></span>
+                    <span>
+                      <span class="dd-item__title">Yerleşik Firmalar</span>
+                      <span class="dd-item__desc">Ekosistem girişimleri rehberi</span>
+                    </span>
+                  </a>
+                </li>
               </ul>
             </li>
 
-            <li class="nav-item">
-              <a class="nav-link" href="programlarimiz.html">Programlarımız</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="leap.html">LEAP &amp; Yatırım</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="firmalar.html">Firmalar</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="sanal-tur.html">360° &amp; Medya</a>
-            </li>
             <li class="nav-item">
               <a class="nav-link" href="iletisim.html">İletişim</a>
             </li>
@@ -262,15 +363,15 @@
     </nav>
   </header>
 
-  <!-- Mobil Offcanvas Menü (Bootstrap 5.3.9 Odak Tuzaklı) -->
+  <!-- 5 Gruplu Temiz Mobil Offcanvas Menü -->
   <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
     <div class="offcanvas-header">
       <img
         id="mobileNavDrawerLabel"
         src="assets/images/brand/samsun-tekmer-logo-dark.svg"
         alt="Samsun TEKMER"
-        width="165"
-        height="51"
+        width="176"
+        height="46"
       >
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
     </div>
@@ -278,26 +379,53 @@
       <nav aria-label="Mobil Navigasyon">
         <ul class="navbar-nav gap-1">
           <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+
           <li class="nav-item">
-            <button class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false">
+            <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false">
               <span>Kurumsal</span>
               <i class="bi bi-chevron-down small" aria-hidden="true"></i>
             </button>
-            <div class="collapse ps-3" id="mobKurumsal">
-              <a class="nav-link fw-normal py-2" href="biz-kimiz.html">Biz Kimiz &amp; 5746</a>
-              <a class="nav-link fw-normal py-2" href="yonetim-kurulu.html">Yönetim Kurulu</a>
-              <a class="nav-link fw-normal py-2" href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a>
+            <div class="collapse" id="mobKurumsal">
+              <div class="offcanvas-sublinks">
+                <a href="biz-kimiz.html">Biz Kimiz &amp; 5746</a>
+                <a href="yonetim-kurulu.html">Yönetim Kurulu</a>
+                <a href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a>
+                <a href="kvkk.html">KVKK &amp; Aydınlatma</a>
+              </div>
             </div>
           </li>
-          <li class="nav-item"><a class="nav-link" href="hizmetlerimiz.html">Hizmetlerimiz (9 Alan)</a></li>
-          <li class="nav-item"><a class="nav-link" href="programlarimiz.html">Programlarımız</a></li>
-          <li class="nav-item"><a class="nav-link" href="leap.html">LEAP &amp; Yatırım Ağı</a></li>
-          <li class="nav-item"><a class="nav-link" href="firmalar.html">Firmalar</a></li>
-          <li class="nav-item"><a class="nav-link" href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></li>
+
+          <li class="nav-item">
+            <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false">
+              <span>İmkânlar &amp; 360°</span>
+              <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </button>
+            <div class="collapse" id="mobImkanlar">
+              <div class="offcanvas-sublinks">
+                <a href="hizmetlerimiz.html">Tüm Hizmetlerimiz (9 Alan)</a>
+                <a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false">
+              <span>Ekosistem</span>
+              <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </button>
+            <div class="collapse" id="mobEkosistem">
+              <div class="offcanvas-sublinks">
+                <a href="programlarimiz.html">Programlarımız</a>
+                <a href="leap.html">LEAP &amp; Yatırım Ağı</a>
+                <a href="firmalar.html">Yerleşik Firmalar</a>
+              </div>
+            </div>
+          </li>
+
           <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
         </ul>
       </nav>
-      <div class="pt-4 border-top mt-4 d-grid gap-2">
+      <div class="pt-3 border-top mt-3 d-grid gap-2">
         <a href="basvuru.html" class="btn-tekmer-accent w-100">
           <span>Girişim Başvurusu Yap</span>
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
@@ -310,9 +438,6 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       ANA İÇERİK (Mantık Hiyerarşisine Göre 9 Sıralı Bölüm)
-       ====================================================================== -->
   <main id="main-content">
 
     <!-- ====================================================================
