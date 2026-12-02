@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Samsun TEKMER — 3 Katmanlı Tasarım Tokenları & Bootstrap 5.3.9 Köprüsü
+   Marka rengi, font veya tema değişikliği yalnızca bu dosyadan yönetilir.
+   ========================================================================== */
+
+:root,
+[data-brand-theme="tekmer-default"] {
+  /* ------------------------------------------------------------------------
+     1. PRIMITIVE PALETTE (Ankara & Samsun TEKMER Kurumsal DNA)
+     ------------------------------------------------------------------------ */
+  --palette-navy-950: #061029;
+  --palette-navy-900: #0e1d61;
+  --palette-navy-800: #192b75;
+  --palette-navy-700: #292b58;
+  --palette-navy-600: #364785;
+  --palette-navy-100: #e8eefc;
+  --palette-navy-50:  #f4f7fc;
+
+  --palette-cyan-600: #0077b3;
+  --palette-cyan-500: #00a0e0;
+  --palette-cyan-400: #29bdf5;
+  --palette-cyan-300: #6cd6ff;
+  --palette-cyan-100: #e0f5ff;
+
+  --palette-slate-900: #0f172a;
+  --palette-slate-700: #334155;
+  --palette-slate-600: #475569;
+  --palette-slate-400: #94a3b8;
+  --palette-slate-200: #dbe4f0;
+  --palette-slate-100: #f1f5f9;
+  --palette-white:     #ffffff;
+
+  --palette-emerald-600: #059669;
+  --palette-amber-600:   #d97706;
+  --palette-rose-600:    #dc2626;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC BRAND TOKENS (Tüm özel bileşenler bu katmanı tüketir)
+     ------------------------------------------------------------------------ */
+  --tekmer-primary:        var(--palette-navy-900);
+  --tekmer-primary-hover:  var(--palette-navy-800);
+  --tekmer-primary-deep:   var(--palette-navy-950);
+  --tekmer-primary-rgb:    14, 29, 97;
+
+  --tekmer-accent:         var(--palette-cyan-500);
+  --tekmer-accent-hover:   var(--palette-cyan-600);
+  --tekmer-accent-light:   var(--palette-cyan-400);
+  --tekmer-accent-soft:    var(--palette-cyan-100);
+  --tekmer-accent-rgb:     0, 160, 224;
+
+  --tekmer-bg:             var(--palette-white);
+  --tekmer-surface:        var(--palette-navy-50);
+  --tekmer-surface-alt:    var(--palette-navy-100);
+  --tekmer-card-bg:        var(--palette-white);
+  --tekmer-border:         var(--palette-slate-200);
+
+  --tekmer-ink-900:        var(--palette-slate-900);
+  --tekmer-ink-700:        var(--palette-slate-700);
+  --tekmer-ink-600:        var(--palette-slate-600);
+  --tekmer-ink-on-dark:    var(--palette-white);
+  --tekmer-ink-on-dark-muted: rgba(255, 255, 255, 0.82);
+
+  --tekmer-focus-ring:     var(--palette-cyan-500);
+
+  /* Kurumsal Gradyanlar */
+  --tekmer-grad-hero: linear-gradient(
+    135deg,
+    rgba(6, 16, 41, 0.90) 0%,
+    rgba(14, 29, 97, 0.78) 52%,
+    rgba(0, 119, 179, 0.56) 100%
+  );
+  --tekmer-grad-dark: linear-gradient(155deg, #061029 0%, #0e1d61 55%, #0d3258 100%);
+  --tekmer-grad-accent: linear-gradient(135deg, #0077b3 0%, #00a0e0 55%, #29bdf5 100%);
+  --tekmer-grad-glass: rgba(255, 255, 255, 0.88);
+
+  /* Tipografi & Fluid Ölçek (rem tabanlı — A11y yazı büyütme ile tam uyumlu) */
+  --tekmer-font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tekmer-text-hero: clamp(2.15rem, 4.1vw, 3.65rem);
+  --tekmer-text-h1:   clamp(1.85rem, 3.2vw, 2.85rem);
+  --tekmer-text-h2:   clamp(1.55rem, 2.6vw, 2.35rem);
+  --tekmer-text-h3:   clamp(1.18rem, 1.6vw, 1.42rem);
+  --tekmer-text-lead: clamp(1rem, 1.2vw, 1.15rem);
+
+  /* Boşluk, Köşe & Gölgeler */
+  --tekmer-section-py: clamp(4rem, 7vw, 6.5rem);
+  --tekmer-radius-sm:  0.5rem;
+  --tekmer-radius-md:  0.875rem;
+  --tekmer-radius-lg:  1.25rem;
+  --tekmer-radius-xl:  1.75rem;
+  --tekmer-radius-pill: 9999px;
+
+  --tekmer-shadow-sm:  0 4px 14px rgba(14, 29, 97, 0.06);
+  --tekmer-shadow-md:  0 12px 32px rgba(14, 29, 97, 0.10);
+  --tekmer-shadow-lg:  0 24px 56px rgba(6, 16, 41, 0.16);
+  --tekmer-shadow-glow: 0 12px 32px rgba(0, 160, 224, 0.28);
+
+  /* Z-index Katman Hiyerarşisi */
+  --z-base:       1;
+  --z-sticky:     100;
+  --z-navbar:     1030;
+  --z-topbar:     1035;
+  --z-progress:   1040;
+  --z-skip-link:  1100;
+
+  /* Hareket Zamanlama Tokenları */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med:  380ms;
+  --dur-slow: 680ms;
+
+  /* ------------------------------------------------------------------------
+     3. BOOTSTRAP 5.3.9 THEME BRIDGE
+     ------------------------------------------------------------------------ */
+  --bs-font-sans-serif: var(--tekmer-font-sans);
+  --bs-body-font-family: var(--tekmer-font-sans);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.65;
+  --bs-body-color: var(--tekmer-ink-900);
+  --bs-body-bg: var(--tekmer-bg);
+
+  --bs-primary: var(--tekmer-primary);
+  --bs-primary-rgb: var(--tekmer-primary-rgb);
+  --bs-info: var(--tekmer-accent);
+  --bs-info-rgb: var(--tekmer-accent-rgb);
+  --bs-link-color: var(--tekmer-primary);
+  --bs-link-color-rgb: var(--tekmer-primary-rgb);
+  --bs-link-hover-color: var(--tekmer-accent-hover);
+  --bs-border-color: var(--tekmer-border);
+  --bs-border-radius: var(--tekmer-radius-sm);
+  --bs-border-radius-lg: var(--tekmer-radius-lg);
+}
+
+/* ==========================================================================
+   ERİŞİLEBİLİRLİK: YÜKSEK KONTRAST MODU (WCAG AAA 7:1+)
+   ========================================================================== */
+html[data-contrast="high"] {
+  --tekmer-primary:        #000f4d;
+  --tekmer-primary-hover:  #000829;
+  --tekmer-primary-deep:   #000000;
+  --tekmer-accent:         #005785;
+  --tekmer-accent-hover:   #003f61;
+  --tekmer-accent-light:   #7fe0ff;
+  --tekmer-bg:             #ffffff;
+  --tekmer-surface:        #eef3ff;
+  --tekmer-surface-alt:    #dce6ff;
+  --tekmer-card-bg:        #ffffff;
+  --tekmer-border:         #000f4d;
+  --tekmer-ink-900:        #000000;
+  --tekmer-ink-700:        #0f172a;
+  --tekmer-ink-600:        #1e293b;
+  --tekmer-focus-ring:     #d97706;
+  --tekmer-grad-hero: linear-gradient(135deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 15, 77, 0.88) 100%);
+  --tekmer-grad-dark: linear-gradient(155deg, #000000 0%, #000f4d 100%);
+
+  --bs-body-color: #000000;
+  --bs-border-color: #000f4d;
+  --bs-link-color: #000f4d;
+}
+
+/* ==========================================================================
+   ERİŞİLEBİLİRLİK: YAZI BOYUTU ÖLÇEĞİ (rem tabanlı güvenli ölçekleme)
+   ========================================================================== */
+html[data-text-scale="lg"] {
+  font-size: 112.5%;
+}
+
+html[data-text-scale="xl"] {
+  font-size: 122%;
+}
+
+/* ==========================================================================
+   GELECEK HAZIRLIĞI: BOOTSTRAP 5.3.9 KARANLIK TEMA (data-bs-theme="dark")
+   ========================================================================== */
+[data-bs-theme="dark"] {
+  --tekmer-bg:             #071126;
+  --tekmer-surface:        #0d1b38;
+  --tekmer-surface-alt:    #13254b;
+  --tekmer-card-bg:        #0f1f3f;
+  --tekmer-border:         rgba(148, 163, 184, 0.22);
+  --tekmer-ink-900:        #f8fafc;
+  --tekmer-ink-700:        #e2e8f0;
+  --tekmer-ink-600:        #cbd5e1;
+  --tekmer-grad-glass:     rgba(7, 17, 38, 0.90);
+
+  --bs-body-bg: var(--tekmer-bg);
+  --bs-body-color: var(--tekmer-ink-900);
+  --bs-border-color: var(--tekmer-border);
+}
