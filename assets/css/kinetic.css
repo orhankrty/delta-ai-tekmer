@@ -330,6 +330,7 @@
    -------------------------------------------------------------------------- */
 .hero-sat-wrap {
   position: relative;
+  margin-block: 2.25rem;
 }
 
 .hero-satellite {
@@ -384,13 +385,13 @@
 }
 
 .hero-satellite--tl {
-  top: -1.35rem;
-  left: -1.35rem;
+  top: -2.6rem;
+  left: 0.75rem;
 }
 
 .hero-satellite--br {
-  bottom: -1.35rem;
-  right: -0.9rem;
+  bottom: -2.45rem;
+  right: 0.75rem;
 }
 
 @keyframes satFloatA {
@@ -469,6 +470,19 @@
 .hero-ticker__label {
   color: rgba(255, 255, 255, 0.68);
   font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .hero-ticker {
+    font-size: 0.78rem;
+    padding: 0.34rem 0.75rem;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+  .hero-ticker__window {
+    min-width: min(13.2rem, 56vw);
+  }
 }
 
 .hero-ticker__window {
@@ -477,7 +491,7 @@
   height: 1.4em;
   overflow: hidden;
   vertical-align: bottom;
-  min-width: 11.5rem;
+  min-width: min(16.25rem, 62vw);
 }
 
 .hero-ticker__word {
@@ -828,41 +842,53 @@
 }
 
 /* --------------------------------------------------------------------------
-   13. Erişilebilirlik: Hareketi Azalt & Yüksek Kontrast Kalkanı
+   13. Erişilebilirlik: Hareketi Azalt, Kullanıcı Override & Yüksek Kontrast Kalkanı
    -------------------------------------------------------------------------- */
+html[data-reduced-motion="false"] .aurora-orb--drift-a { animation: auroraDriftA 22s ease-in-out infinite; }
+html[data-reduced-motion="false"] .aurora-orb--drift-b { animation: auroraDriftB 26s ease-in-out infinite; }
+html[data-reduced-motion="false"] .float-geo--drift-a { animation: geoFloatA 13s ease-in-out infinite; }
+html[data-reduced-motion="false"] .float-geo--drift-b { animation: geoFloatB 16s ease-in-out infinite; }
+html[data-reduced-motion="false"] .float-geo--spin { animation: geoSpinSlow 38s linear infinite; }
+html[data-reduced-motion="false"] .living-wave__layer--back { animation: waveGlide 26s linear infinite; }
+html[data-reduced-motion="false"] .living-wave__layer--mid { animation: waveGlideReverse 19s linear infinite; }
+html[data-reduced-motion="false"] .living-wave__layer--front { animation: waveGlide 34s linear infinite; }
+html[data-reduced-motion="false"] .hero-satellite--tl .hero-satellite__bob { animation: satFloatA 5.8s ease-in-out infinite; }
+html[data-reduced-motion="false"] .hero-satellite--br .hero-satellite__bob { animation: satFloatB 6.6s ease-in-out infinite; }
+html[data-reduced-motion="false"] .services-aurora { animation: servicesAuroraSpin 32s linear infinite; }
+html[data-reduced-motion="false"] .text-gradient {
+  background-image: linear-gradient(115deg, #29bdf5 0%, #6cd6ff 32%, #ffffff 50%, #00a0e0 72%, #29bdf5 100%);
+  background-size: 240% 100%;
+  animation: tekmerGradientFlow 7.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ambient-canvas,
-  .aurora-orb,
-  .float-geo,
-  .services-aurora {
-    animation: none !important;
-  }
-  .ambient-canvas {
+  html:not([data-reduced-motion="false"]) .ambient-canvas {
     display: none !important;
   }
-  .living-wave__layer,
-  .hero-satellite__bob,
-  .text-gradient {
+  html:not([data-reduced-motion="false"]) .aurora-orb,
+  html:not([data-reduced-motion="false"]) .float-geo,
+  html:not([data-reduced-motion="false"]) .services-aurora,
+  html:not([data-reduced-motion="false"]) .living-wave__layer,
+  html:not([data-reduced-motion="false"]) .hero-satellite__bob,
+  html:not([data-reduced-motion="false"]) .text-gradient {
     animation: none !important;
   }
-  .kinetic-spot,
-  .kinetic-tilt,
-  .btn-tekmer-accent,
-  .btn-tekmer,
-  .nav-kinetic-pill {
+  html:not([data-reduced-motion="false"]) .kinetic-spot,
+  html:not([data-reduced-motion="false"]) .kinetic-tilt,
+  html:not([data-reduced-motion="false"]) .btn-tekmer-accent,
+  html:not([data-reduced-motion="false"]) .btn-tekmer,
+  html:not([data-reduced-motion="false"]) .nav-kinetic-pill,
+  html:not([data-reduced-motion="false"]) [data-parallax] {
+    animation: none !important;
     transform: none !important;
     transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease !important;
   }
-  .kinetic-spot::after,
-  .btn-tekmer-accent::before,
-  .btn-tekmer::before {
+  html:not([data-reduced-motion="false"]) .kinetic-spot::after,
+  html:not([data-reduced-motion="false"]) .btn-tekmer-accent::before,
+  html:not([data-reduced-motion="false"]) .btn-tekmer::before {
     display: none !important;
   }
-  [data-parallax] {
-    animation: none !important;
-    transform: none !important;
-  }
-  .process-beam__fill {
+  html:not([data-reduced-motion="false"]) .process-beam__fill {
     transform: scaleX(1) !important;
   }
 }
