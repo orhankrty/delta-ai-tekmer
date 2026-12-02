@@ -23,15 +23,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * 2:1 Equirectangular (2048x1024) mimari 360° stüdyo demo panoraması üretir.
- * Böylece gerçek çekimler gelmeden önce bile 360° döndürme, zoom, odalar arası
- * geçiş okları ve hotspot noktaları eksiksiz çalışır.
+ * 2:1 Equirectangular (1536x768) mimari 360° stüdyo önizleme panoraması üretir.
+ * Açılışta yalnızca aktif sahne anında çizilir; diğer sahneler boşta (requestIdleCallback)
+ * veya oda seçildiğinde tembel (lazy) üretilerek ana iş parçacığı kilitlenmez.
  */
 function buildDemoEquirectangular(scene) {
   if (demoCache.has(scene.id)) return demoCache.get(scene.id);
 
-  const width = 2048;
-  const height = 1024;
+  const width = 1536;
+  const height = 768;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -142,7 +142,7 @@ async function initPhotoSphereTour() {
       import('@photo-sphere-viewer/virtual-tour-plugin')
     ]);
 
-    const nodes = TOUR_SCENES.map((scene) => ({
+    const buildNode = (scene) => ({
       id: scene.id,
       name: scene.name,
       panorama: scene.ready ? scene.panorama : buildDemoEquirectangular(scene),
@@ -150,7 +150,7 @@ async function initPhotoSphereTour() {
       links: scene.links || [],
       markers: buildSceneMarkers(scene),
       sphereCorrection: { pan: scene.defaultYaw || '0deg' }
-    }));
+    });
 
     viewerInstance = new Viewer({
       container,
@@ -176,8 +176,13 @@ async function initPhotoSphereTour() {
         [
           VirtualTourPlugin,
           {
+            dataMode: 'server',
             positionMode: 'manual',
             renderMode: '3d',
+            getNode: (nodeId) => {
+              const scene = TOUR_SCENES.find((s) => s.id === nodeId) || TOUR_SCENES[0];
+              return buildNode(scene);
+            },
             transitionOptions: () =>
               prefersReducedMotion()
                 ? { showLoader: false, speed: 0, effect: 'fade' }
@@ -190,7 +195,18 @@ async function initPhotoSphereTour() {
     virtualTourPlugin = viewerInstance.getPlugin(VirtualTourPlugin);
     markersPlugin = viewerInstance.getPlugin(MarkersPlugin);
 
-    virtualTourPlugin.setNodes(nodes, activeSceneId);
+    virtualTourPlugin.setCurrentNode(activeSceneId);
+
+    // Boşta kalan sürede diğer önizleme sahnelerini parça parça önbelleğe al
+    const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 220));
+    const pendingScenes = TOUR_SCENES.filter((s) => !s.ready && s.id !== activeSceneId);
+    const warmNext = () => {
+      const next = pendingScenes.shift();
+      if (!next) return;
+      buildDemoEquirectangular(next);
+      if (pendingScenes.length) scheduleIdle(warmNext);
+    };
+    if (pendingScenes.length) scheduleIdle(warmNext);
 
     virtualTourPlugin.addEventListener('node-changed', ({ node }) => {
       activeSceneId = node.id;
