@@ -9,6 +9,8 @@
 import { SITE_CONFIG } from './config/site-config.js';
 import { initA11yToolbar } from './modules/a11y-toolbar.js';
 import { initMotion } from './modules/motion.js';
+import { initAmbientCanvases } from './modules/ambient-canvas.js';
+import { initKineticEngine } from './modules/kinetic.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   hydrateSiteConfig();
@@ -17,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initA11yToolbar();
   initMotion();
+  initAmbientCanvases();
+  initKineticEngine();
   initNewsletterForm();
   initMarqueeControls();
 });
@@ -158,13 +162,13 @@ function initNewsletterForm() {
 
 function initMarqueeControls() {
   const toggleBtn = document.getElementById('marqueePauseBtn');
-  const viewport = document.getElementById('ecosystemMarquee');
-  if (!toggleBtn || !viewport) return;
+  const viewports = document.querySelectorAll('#ecosystemMarquee, [data-marquee-viewport]');
+  if (!toggleBtn || !viewports.length) return;
 
   toggleBtn.addEventListener('click', () => {
-    const paused = viewport.classList.toggle('is-paused');
-    toggleBtn.setAttribute('aria-pressed', String(paused));
-    toggleBtn.innerHTML = paused
+    const nextPaused = !viewports[0].classList.contains('is-paused');
+    viewports.forEach((vp) => vp.classList.toggle('is-paused', nextPaused));
+    toggleBtn.innerHTML = nextPaused
       ? '<i class="bi bi-play-fill" aria-hidden="true"></i><span>Akışı Devam Ettir</span>'
       : '<i class="bi bi-pause-fill" aria-hidden="true"></i><span>Akışı Duraklat</span>';
   });
