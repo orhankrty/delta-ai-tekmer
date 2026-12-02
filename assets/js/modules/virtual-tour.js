@@ -1,14 +1,5 @@
-/**
- * Samsun TEKMER — 360° Sanal Ofis Turu Motoru (Photo Sphere Viewer v5)
- * --------------------------------------------------------------------------
- * - Gerçek 360° çekim (`ready: true`) varsa doğrudan equirectangular görseli yükler
- * - Çekim bekleniyorsa (`ready: false`) 2048x1024 mimari 360° demo panoraması üretir
- * - VirtualTourPlugin ile odalar arası geçiş okları + MarkersPlugin ile bilgi noktaları
- * - WCAG 2.2 AA Erişilebilir Oda Rehberi + aria-live sahne anonsu + WebGL fallback
- */
-
 import { TOUR_SCENES } from '../data/tour-scenes.js';
-import { prefersReducedMotion } from './a11y-toolbar.js';
+import { announceA11y, prefersReducedMotion } from '../core/utils.js';
 
 let viewerInstance = null;
 let virtualTourPlugin = null;
@@ -22,11 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPhotoSphereTour();
 });
 
-/**
- * 2:1 Equirectangular (1536x768) mimari 360° stüdyo önizleme panoraması üretir.
- * Açılışta yalnızca aktif sahne anında çizilir; diğer sahneler boşta (requestIdleCallback)
- * veya oda seçildiğinde tembel (lazy) üretilerek ana iş parçacığı kilitlenmez.
- */
 function buildDemoEquirectangular(scene) {
   if (demoCache.has(scene.id)) return demoCache.get(scene.id);
 
@@ -37,7 +23,6 @@ function buildDemoEquirectangular(scene) {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  // 1) Tavan → Ufuk → Zemin mimari gradyan
   const grad = ctx.createLinearGradient(0, 0, 0, height);
   grad.addColorStop(0.0, '#040b1d');
   grad.addColorStop(0.32, '#0c1c52');
@@ -48,7 +33,6 @@ function buildDemoEquirectangular(scene) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
-  // 2) Mimari perspektif / küre ızgarası
   ctx.strokeStyle = 'rgba(41, 189, 245, 0.16)';
   ctx.lineWidth = 1.5;
   for (let x = 0; x <= width; x += 128) {
@@ -64,7 +48,6 @@ function buildDemoEquirectangular(scene) {
     ctx.stroke();
   }
 
-  // 3) Ufuk çizgisi & pusula işaretleri (K / D / G / B)
   ctx.strokeStyle = 'rgba(41, 189, 245, 0.55)';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
@@ -86,7 +69,6 @@ function buildDemoEquirectangular(scene) {
     ctx.fillText(c.label, c.x, height / 2 + 26);
   });
 
-  // 4) 3 yönde zarif mimari bilgi panoları (360° dönerken mekanı tanıtır, üst HUD ile çakışmaz)
   const panels = [width * 0.5, width * 0.25, width * 0.75];
   panels.forEach((cx, i) => {
     const pw = 420;
@@ -197,7 +179,6 @@ async function initPhotoSphereTour() {
 
     virtualTourPlugin.setCurrentNode(activeSceneId);
 
-    // Boşta kalan sürede diğer önizleme sahnelerini parça parça önbelleğe al
     const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 220));
     const pendingScenes = TOUR_SCENES.filter((s) => !s.ready && s.id !== activeSceneId);
     const warmNext = () => {
@@ -318,7 +299,7 @@ function updateSceneDetailPanel(sceneId) {
           try {
             markersPlugin.gotoMarker(btn.dataset.focusMarker, prefersReducedMotion() ? 0 : 600);
           } catch {
-            // marker fokusu opsiyonel
+
           }
         }
       });
@@ -344,10 +325,5 @@ function renderFallbackScene(sceneId) {
 }
 
 function announceSceneChange(sceneName) {
-  const live = document.getElementById('tourLiveAnnouncer');
-  if (!live) return;
-  live.textContent = '';
-  requestAnimationFrame(() => {
-    live.textContent = `360 derece sanal turda ${sceneName} alanına geçildi.`;
-  });
+  announceA11y(`360 derece sanal turda ${sceneName} alanına geçildi.`, 'tourLiveAnnouncer');
 }

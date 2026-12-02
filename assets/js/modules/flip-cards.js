@@ -1,9 +1,3 @@
-/**
- * Samsun TEKMER — Erişilebilir 3D Flip Hizmet Kartları
- * Hover yanında dokunmatik cihazlar ve klavye (Enter/Space/Tab) ile
- * sorunsuz açılıp kapanır.
- */
-
 import { SERVICES_DATA } from '../data/services.js';
 
 export function initFlipCards() {

@@ -1,12 +1,4 @@
-/**
- * Samsun TEKMER — Mantık Hiyerarşili Hareket Motoru
- * 1) Opt-in Scroll Reveal (IntersectionObserver + deterministik stagger)
- * 2) Animasyonlu Etki Sayaçları (1 kez çalışır, tabular-nums)
- * 3) Scroll ilerleme çubuğu JS fallback (CSS scroll() desteklemeyen tarayıcılar için)
- * 4) Dinamik render edilen DOM düğümleri için observeMotionElements() desteği
- */
-
-import { prefersReducedMotion } from './a11y-toolbar.js';
+import { prefersReducedMotion } from '../core/utils.js';
 import { refreshKineticBindings } from './kinetic.js';
 
 let revealObserver = null;

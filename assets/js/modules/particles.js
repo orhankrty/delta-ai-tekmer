@@ -1,10 +1,4 @@
-/**
- * Samsun TEKMER — tsParticles Slim v4 Güvenli Başlatıcı
- * Yalnızca hareket azaltma kapalıyken ağ parçacıklarını başlatır;
- * kullanıcı Hareketi Azalt açtığında anında temizler.
- */
-
-import { prefersReducedMotion } from './a11y-toolbar.js';
+import { prefersReducedMotion } from '../core/utils.js';
 
 let activeContainer = null;
 let visibilityObserver = null;
@@ -66,7 +60,6 @@ export async function initParticles() {
         }
       });
 
-      // Görünüm alanı dışındayken tsParticles CPU kullanımını sıfırla
       if ('IntersectionObserver' in window && !visibilityObserver) {
         visibilityObserver = new IntersectionObserver(
           (entries) => {
@@ -82,7 +75,7 @@ export async function initParticles() {
         visibilityObserver.observe(section);
       }
     } catch {
-      // Sessiz zarif düşüş — arka plan koyu kurumsal gradyan olarak görünmeye devam eder
+
     }
   };
 

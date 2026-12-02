@@ -1,9 +1,3 @@
-/**
- * Samsun TEKMER — Etkileşimli 5746 Sayılı Kanun Teşvik Simülatörü
- * Girişimcinin ekip büyüklüğü ve eğitim düzeyine göre stopaj (%80/%90/%95),
- * SGK işveren primi (%50) ve Ar-Ge indirimi (%100) avantajlarını somutlaştırır.
- */
-
 const EDUCATION_TIERS = {
   lisans: {
     label: 'Lisans / Diğer Ar-Ge Personeli',
@@ -29,7 +23,6 @@ export function initIncentiveSimulator() {
   const teamRange = document.getElementById('simTeamSize');
   const teamBadge = document.getElementById('simTeamValue');
   const tierButtons = root.querySelectorAll('[data-edu-tier]');
-
   const stopajValEl = document.getElementById('simStopajRate');
   const stopajBarEl = document.getElementById('simStopajBar');
   const noteEl = document.getElementById('simTierNote');
@@ -44,25 +37,18 @@ export function initIncentiveSimulator() {
     if (teamBadge) teamBadge.textContent = `${teamCount} Ar-Ge Personeli`;
     if (stopajValEl) stopajValEl.textContent = `%${tier.stopajRate}`;
     if (stopajBarEl) {
-      stopajBarEl.style.width = `${tier.stopajRate}%`;
+      stopajBarEl.classList.remove('w-80', 'w-90', 'w-95');
+      stopajBarEl.classList.add(`w-${tier.stopajRate}`);
       stopajBarEl.setAttribute('aria-valuenow', String(tier.stopajRate));
     }
     if (noteEl) noteEl.textContent = tier.note;
-
-    tierButtons.forEach((btn) => {
-      const isSelected = btn.dataset.eduTier === currentTier;
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
-
+    tierButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.eduTier === currentTier)));
     if (summaryEl) {
       summaryEl.textContent = `${teamCount} kişilik ${tier.label} ekibinde 5746 sayılı Kanun kapsamında %${tier.stopajRate} gelir vergisi stopajı teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnalarından yararlanabilirsiniz.`;
     }
   };
 
-  if (teamRange) {
-    teamRange.addEventListener('input', render);
-  }
-
+  teamRange?.addEventListener('input', render);
   tierButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       currentTier = btn.dataset.eduTier || 'lisans';

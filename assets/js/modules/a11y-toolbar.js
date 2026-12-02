@@ -1,8 +1,4 @@
-/**
- * Samsun TEKMER — Erişilebilirlik Hızlı Kontrol Çubuğu (WCAG 2.2 AA+)
- * Hareketi Azalt, Yazı Boyutu (%100 / %112 / %125) ve Yüksek Kontrast
- * tercihlerini yönetir ve localStorage ile tüm sayfalarda senkron tutar.
- */
+import { announceA11y, prefersReducedMotion, syncMotionAttr } from '../core/utils.js';
 
 const STORAGE_KEYS = {
   reducedMotion: 'tekmer_a11y_reduced_motion',
@@ -10,24 +6,17 @@ const STORAGE_KEYS = {
   textScale: 'tekmer_a11y_text_scale'
 };
 
+export { prefersReducedMotion };
+
 export function initA11yToolbar() {
   const root = document.documentElement;
   const motionSwitch = document.getElementById('a11yReducedMotion');
   const contrastSwitch = document.getElementById('a11yHighContrast');
   const scaleButtons = document.querySelectorAll('[data-a11y-scale]');
   const resetBtn = document.getElementById('a11yReset');
-  const liveRegion = document.getElementById('a11yLiveRegion');
-
-  const announce = (msg) => {
-    if (!liveRegion) return;
-    liveRegion.textContent = '';
-    requestAnimationFrame(() => {
-      liveRegion.textContent = msg;
-    });
-  };
 
   const syncUI = () => {
-    const isReduced = prefersReducedMotion();
+    const isReduced = syncMotionAttr();
     const isHighContrast = root.getAttribute('data-contrast') === 'high';
     const currentScale = root.getAttribute('data-text-scale') || 'md';
 
@@ -42,30 +31,27 @@ export function initA11yToolbar() {
     });
   };
 
-  if (motionSwitch) {
-    motionSwitch.addEventListener('change', () => {
-      const enabled = motionSwitch.checked;
-      root.setAttribute('data-reduced-motion', String(enabled));
-      localStorage.setItem(STORAGE_KEYS.reducedMotion, String(enabled));
-      window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: enabled } }));
-      announce(enabled ? 'Hareket azaltma modu etkinleştirildi.' : 'Standart animasyonlar etkinleştirildi.');
-    });
-  }
+  motionSwitch?.addEventListener('change', () => {
+    const enabled = motionSwitch.checked;
+    root.setAttribute('data-reduced-motion', String(enabled));
+    localStorage.setItem(STORAGE_KEYS.reducedMotion, String(enabled));
+    syncMotionAttr();
+    window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: enabled } }));
+    announceA11y(enabled ? 'Hareket azaltma modu etkinleştirildi.' : 'Standart animasyonlar etkinleştirildi.');
+  });
 
-  if (contrastSwitch) {
-    contrastSwitch.addEventListener('change', () => {
-      const enabled = contrastSwitch.checked;
-      if (enabled) {
-        root.setAttribute('data-contrast', 'high');
-        localStorage.setItem(STORAGE_KEYS.contrast, 'high');
-        announce('Yüksek kontrast modu açıldı.');
-      } else {
-        root.removeAttribute('data-contrast');
-        localStorage.removeItem(STORAGE_KEYS.contrast);
-        announce('Standart renk kontrastına dönüldü.');
-      }
-    });
-  }
+  contrastSwitch?.addEventListener('change', () => {
+    const enabled = contrastSwitch.checked;
+    if (enabled) {
+      root.setAttribute('data-contrast', 'high');
+      localStorage.setItem(STORAGE_KEYS.contrast, 'high');
+      announceA11y('Yüksek kontrast modu açıldı.');
+    } else {
+      root.removeAttribute('data-contrast');
+      localStorage.removeItem(STORAGE_KEYS.contrast);
+      announceA11y('Standart renk kontrastına dönüldü.');
+    }
+  });
 
   scaleButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -79,34 +65,21 @@ export function initA11yToolbar() {
       }
       syncUI();
       const labels = { md: '%100 standart', lg: '%112 büyük', xl: '%125 ekstra büyük' };
-      announce(`Yazı boyutu ${labels[scale] || scale} olarak ayarlandı.`);
+      announceA11y(`Yazı boyutu ${labels[scale] || scale} olarak ayarlandı.`);
     });
   });
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      root.removeAttribute('data-reduced-motion');
-      root.removeAttribute('data-contrast');
-      root.removeAttribute('data-text-scale');
-      Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
-      syncUI();
-      window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: false } }));
-      announce('Erişilebilirlik ayarları varsayılana sıfırlandı.');
-    });
-  }
+  resetBtn?.addEventListener('click', () => {
+    root.removeAttribute('data-reduced-motion');
+    root.removeAttribute('data-contrast');
+    root.removeAttribute('data-text-scale');
+    Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+    syncUI();
+    window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: prefersReducedMotion() } }));
+    announceA11y('Erişilebilirlik ayarları varsayılana sıfırlandı.');
+  });
 
-  // Dropdown içindeki etkileşimlerde menünün kapanmasını engelle
-  const menu = document.querySelector('.a11y-menu');
-  if (menu) {
-    menu.addEventListener('click', (e) => e.stopPropagation());
-  }
-
+  document.querySelector('.a11y-menu')?.addEventListener('click', (e) => e.stopPropagation());
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', syncUI);
   syncUI();
-}
-
-export function prefersReducedMotion() {
-  const userChoice = document.documentElement.getAttribute('data-reduced-motion');
-  if (userChoice === 'true') return true;
-  if (userChoice === 'false') return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

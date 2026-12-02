@@ -1,9 +1,4 @@
-/**
- * Samsun TEKMER — Ana Sayfa Modül Orkestratörü
- * Sıralı mantık hiyerarşisi içinde ana sayfa dinamiklerini başlatır.
- */
-
-import { SITE_CONFIG } from '../config/site-config.js';
+import { SITE_CONFIG } from '../core/site-config.js';
 import { ANNOUNCEMENTS_DATA } from '../data/programs.js';
 import { initHomeMedia } from '../modules/hero.js';
 import { initFlipCards } from '../modules/flip-cards.js';

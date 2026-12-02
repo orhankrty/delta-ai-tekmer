@@ -1,9 +1,3 @@
-/**
- * Samsun TEKMER — Kurul Profil Kartları & Sekme Yönetimi
- * - Gerçek portre fotoğrafı eklenene kadar kurumsal SVG monogram üretir
- * - degerlendirme-kurulu.html#secici-kurul hash yönlendirmesini otomatik açar
- */
-
 import { MANAGEMENT_BOARD, EVALUATION_BOARD, SELECTION_COMMITTEE } from '../data/boards.js';
 import { observeMotionElements } from './motion.js';
 
@@ -112,7 +106,6 @@ function initBoardHashTabs() {
   activateIfHash();
   window.addEventListener('hashchange', activateIfHash);
 
-  // Sekme değiştiğinde görünmeyen paneldeki kartları da reveal için gözlemle
   document.querySelectorAll('#boardTabs [data-bs-toggle="tab"]').forEach((tabEl) => {
     tabEl.addEventListener('shown.bs.tab', () => {
       observeMotionElements();

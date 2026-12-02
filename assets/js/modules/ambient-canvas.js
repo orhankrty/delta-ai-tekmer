@@ -1,14 +1,4 @@
-/**
- * Samsun TEKMER — Canlı İnteraktif Takımyıldızı & Kayan Veri Işıkları Canvas Motoru
- * --------------------------------------------------------------------------
- * - Hero, tüm iç sayfa .page-hero bantları ve koyu CTA vitrinlerinde otomatik çalışır
- * - 3 derinlik katmanlı yumuşak yüzen düğümler + fareye duyarlı ince cyan ağ çizgileri
- * - Sakin, göz yormayan diyagonal kayan veri huzmeleri (WCAG 2.3.1 uyumlu, sıfır flaş)
- * - Görünüm alanı dışındayken IntersectionObserver + visibilitychange ile otomatik duraklar
- * - prefers-reduced-motion ve 'Hareketi Azalt' anahtarıyla anında temizlenir
- */
-
-import { prefersReducedMotion } from './a11y-toolbar.js';
+import { prefersReducedMotion } from '../core/utils.js';
 
 const instances = new Map();
 let globalListenersBound = false;
@@ -137,7 +127,6 @@ function createConstellationInstance(host, opts) {
       });
     }
 
-    // 5 adet çok yumuşak derinlik altıgeni / üçgeni / halkası
     geos.length = 0;
     const kinds = ['hex', 'ring', 'tri'];
     const geoCount = Math.min(6, Math.max(3, Math.round(opts.nodeCount / 8)));
@@ -198,7 +187,6 @@ function createConstellationInstance(host, opts) {
       return;
     }
 
-    // Akıcı ~40fps yumuşak kadans + delta-time normalizasyonu (%35+ düşük CPU/GPU yükü)
     const elapsed = lastFrameAt ? now - lastFrameAt : 25;
     if (lastFrameAt && elapsed < 24) {
       rafId = requestAnimationFrame(step);
@@ -209,7 +197,6 @@ function createConstellationInstance(host, opts) {
 
     ctx.clearRect(0, 0, width, height);
 
-    // 1. Uzak plan yüzen ince cam geometriler
     for (let g = 0; g < geos.length; g++) {
       const item = geos[g];
       item.x += item.vx * dt;
@@ -233,7 +220,6 @@ function createConstellationInstance(host, opts) {
       }
     }
 
-    // 2. Takımyıldızı düğümleri & ince bağlantılar
     const linkDist = 132;
     const pointerDist = 165;
 
@@ -242,13 +228,11 @@ function createConstellationInstance(host, opts) {
       n.x += n.vx * dt;
       n.y += n.vy * dt;
 
-      // Yumuşak sınır sarmalama
       if (n.x < -12) n.x = width + 12;
       else if (n.x > width + 12) n.x = -12;
       if (n.y < -12) n.y = height + 12;
       else if (n.y > height + 12) n.y = -12;
 
-      // İmlece nazik yaklaşma / ağ kurma
       if (pointer.active) {
         const dx = pointer.x - n.x;
         const dy = pointer.y - n.y;
@@ -264,7 +248,6 @@ function createConstellationInstance(host, opts) {
         }
       }
 
-      // Düğümler arası ince bağlantılar
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j];
         const dx = n.x - m.x;
@@ -282,7 +265,6 @@ function createConstellationInstance(host, opts) {
         }
       }
 
-      // Yumuşak nefes alan düğüm parıltısı
       const pulse = 0.78 + Math.sin(now * 0.0014 + n.phase) * 0.22;
       const a = n.alpha * pulse;
       ctx.beginPath();
@@ -293,7 +275,6 @@ function createConstellationInstance(host, opts) {
       ctx.fill();
     }
 
-    // 3. Kayan veri ışıkları / yumuşak meteorlar
     if (opts.meteors && now >= nextMeteorAt) {
       spawnMeteor();
       nextMeteorAt = now + 2600 + Math.random() * 3400;
@@ -324,7 +305,6 @@ function createConstellationInstance(host, opts) {
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // Başlangıç ışık noktası
       ctx.beginPath();
       ctx.arc(mt.x, mt.y, 1.9, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.78).toFixed(3)})`;
@@ -335,7 +315,6 @@ function createConstellationInstance(host, opts) {
       }
     }
 
-    // 4. Tıklama sonar ışık halkaları (Click Ripple Pulses)
     for (let r = ripples.length - 1; r >= 0; r--) {
       const rp = ripples[r];
       rp.radius += 2.6;

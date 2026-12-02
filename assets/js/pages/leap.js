@@ -1,10 +1,6 @@
-/**
- * Samsun TEKMER — LEAP & Invest-Up Sayfa Modülü
- */
-
 import { LEAP_INVESTORS, INVESTUP_METRICS } from '../data/leap.js';
+import { prefersReducedMotion } from '../core/utils.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { prefersReducedMotion } from '../modules/a11y-toolbar.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   renderInvestors();
@@ -22,38 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function createInvestorPortrait(initials, idx) {
-  const bgs = [
-    ['#061029', '#0e1d61'],
-    ['#071836', '#0d3258'],
-    ['#0c1a4b', '#192b75']
-  ];
+  const bgs = [['#061029', '#0e1d61'], ['#071836', '#0d3258'], ['#0c1a4b', '#192b75']];
   const [c1, c2] = bgs[idx % bgs.length];
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
-      <defs>
-        <linearGradient id="ig" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="260" fill="url(#ig)"/>
-      <ellipse cx="200" cy="130" rx="145" ry="56" transform="rotate(-18 200 130)" fill="none" stroke="#29bdf5" stroke-opacity="0.28" stroke-width="2"/>
-      <circle cx="200" cy="122" r="46" fill="rgba(255,255,255,0.09)" stroke="#29bdf5" stroke-opacity="0.55" stroke-width="2"/>
-      <text x="200" y="135" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="32" fill="#ffffff">${initials}</text>
-      <text x="200" y="205" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="500" font-size="11" letter-spacing="1.6" fill="rgba(255,255,255,0.65)">LEAP INVESTMENT NETWORK</text>
-    </svg>
-  `.trim();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260"><defs><linearGradient id="ig" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#ig)"/><ellipse cx="200" cy="130" rx="145" ry="56" transform="rotate(-18 200 130)" fill="none" stroke="#29bdf5" stroke-opacity="0.28" stroke-width="2"/><circle cx="200" cy="122" r="46" fill="rgba(255,255,255,0.09)" stroke="#29bdf5" stroke-opacity="0.55" stroke-width="2"/><text x="200" y="135" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="32" fill="#ffffff">${initials}</text><text x="200" y="205" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="500" font-size="11" letter-spacing="1.6" fill="rgba(255,255,255,0.65)">LEAP INVESTMENT NETWORK</text></svg>`;
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 function renderInvestors() {
   const grid = document.getElementById('leapInvestorsGrid');
   if (!grid) return;
-
   grid.innerHTML = LEAP_INVESTORS.map(
     (inv, idx) => `
       <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="${(idx % 3) * 70}">
         <article class="board-card">
-          <div class="board-card__media" style="aspect-ratio: 16 / 10;">
+          <div class="board-card__media ratio-16x10">
             <img src="${createInvestorPortrait(inv.initials, idx)}" alt="${inv.name} — ${inv.role}" width="400" height="260" loading="lazy" decoding="async">
             <span class="board-card__role-pill">${inv.role}</span>
           </div>
@@ -66,15 +44,13 @@ function renderInvestors() {
             </div>
           </div>
         </article>
-      </div>
-    `
+      </div>`
   ).join('');
 }
 
 function renderInvestUpMetrics() {
   const row = document.getElementById('investupMetricsRow');
   if (!row) return;
-
   row.innerHTML = INVESTUP_METRICS.map(
     (m) => `
       <div class="col-6 col-lg-3">
@@ -82,7 +58,6 @@ function renderInvestUpMetrics() {
           <div class="investup-stat__val" data-counter="${m.value}" data-suffix="${m.suffix}">${m.value}${m.suffix}</div>
           <div class="investup-stat__lbl">${m.label}</div>
         </div>
-      </div>
-    `
+      </div>`
   ).join('');
 }

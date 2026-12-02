@@ -1,9 +1,4 @@
-/**
- * Samsun TEKMER — Ana Sayfa Hero Slider (Swiper 14 + WCAG 2.2.2 Oynat/Duraklat)
- * + Duyurular & Etkinlikler Karuseli + GLightbox Video/Foto Başlatıcı
- */
-
-import { prefersReducedMotion } from './a11y-toolbar.js';
+import { prefersReducedMotion } from '../core/utils.js';
 
 export function initHomeMedia() {
   initHeroSwiper();

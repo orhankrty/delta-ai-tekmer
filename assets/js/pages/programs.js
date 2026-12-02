@@ -1,7 +1,3 @@
-/**
- * Samsun TEKMER — Programlarımız Sayfa Modülü (Program Kartları & SSS Akordeonu)
- */
-
 import { PROGRAMS_TRACKS, PROGRAMS_FAQ } from '../data/programs.js';
 import { observeMotionElements } from '../modules/motion.js';
 

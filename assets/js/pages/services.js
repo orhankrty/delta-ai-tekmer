@@ -1,10 +1,6 @@
-/**
- * Samsun TEKMER — Hizmetlerimiz Sayfa Render, Sticky ScrollSpy & GLightbox
- */
-
 import { SERVICES_DATA } from '../data/services.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { prefersReducedMotion } from '../modules/a11y-toolbar.js';
+import { prefersReducedMotion } from '../core/utils.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   renderSubnav();
@@ -138,7 +134,6 @@ function initServiceScrollSpy() {
 
   sections.forEach((sec) => observer.observe(sec));
 
-  // Doğrudan hash ile gelindiyse aktif et
   const initialHash = window.location.hash.replace('#', '');
   if (initialHash) setActive(initialHash);
 }
