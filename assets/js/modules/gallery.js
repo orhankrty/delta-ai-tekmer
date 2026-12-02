@@ -14,9 +14,10 @@ function initMediaGallery() {
 
   let activeCat = 'all';
 
-  filtersEl.innerHTML = MEDIA_CATEGORIES.map(
-    (cat) => `<button type="button" class="sector-filter-btn" data-media-cat="${cat.id}" aria-pressed="${cat.id === 'all'}">${cat.label}</button>`
-  ).join('');
+  filtersEl.innerHTML = MEDIA_CATEGORIES.map((cat) => {
+    const n = cat.id === 'all' ? MEDIA_ITEMS.length : MEDIA_ITEMS.filter((it) => it.category === cat.id).length;
+    return `<button type="button" class="sector-filter-btn" data-media-cat="${cat.id}" aria-pressed="${cat.id === 'all'}"><span>${cat.label}</span><span class="media-filter-count">${n}</span></button>`;
+  }).join('');
 
   const render = () => {
     const items = MEDIA_ITEMS.filter((it) => activeCat === 'all' || it.category === activeCat);
@@ -26,10 +27,10 @@ function initMediaGallery() {
       .map((item, idx) => {
         const isVideo = item.type === 'video';
         return `
-          <div class="col-md-6 col-lg-4 filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 60}">
-            <article class="media-card">
+          <div class="col-md-6 col-lg-4 d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 60}">
+            <article class="media-card w-100">
               <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="samsun-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} ${isVideo ? 'videosunu aç' : 'fotoğrafını büyüt'}">
-                <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="lazy" decoding="async">
+                <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
                 <span class="media-card__type-badge">
                   <i class="bi ${isVideo ? 'bi-camera-video-fill' : 'bi-image-fill'} text-info" aria-hidden="true"></i>
                   <span>${isVideo ? item.duration || 'Video' : item.categoryLabel}</span>
