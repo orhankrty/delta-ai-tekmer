@@ -12,6 +12,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   initPhoneMasks();
   initCharCounters();
+  initTopicChips();
+  initCampusStatus();
   initTekmerForm('startupApplicationForm', {
     prefix: 'STKM',
     formTitle: 'Girişim Başvurunuz',
@@ -23,6 +25,78 @@ document.addEventListener('DOMContentLoaded', () => {
     hasStepper: false
   });
 });
+
+/**
+ * İletişim Formu Hızlı Konu Çipleri ↔ <select> Çift Yönlü Senkronizasyonu
+ */
+function initTopicChips() {
+  const wrap = document.querySelector('[data-topic-chips]');
+  const select = document.getElementById('contactSubject');
+  if (!wrap || !select) return;
+
+  const chips = Array.from(wrap.querySelectorAll('[data-topic-value]'));
+  const syncFromSelect = () => {
+    chips.forEach((chip) => {
+      chip.setAttribute('aria-pressed', String(chip.dataset.topicValue === select.value));
+    });
+  };
+
+  wrap.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-topic-value]');
+    if (!chip) return;
+    select.value = chip.dataset.topicValue;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    syncFromSelect();
+    document.getElementById('contactMessage')?.focus();
+  });
+
+  select.addEventListener('change', syncFromSelect);
+  syncFromSelect();
+}
+
+/**
+ * Türkiye Saat Dilimine (Europe/Istanbul) Göre Canlı Kampüs Mesai Durumu
+ */
+function initCampusStatus() {
+  const pill = document.querySelector('[data-campus-status]');
+  const textEl = document.querySelector('[data-campus-status-text]');
+  if (!pill || !textEl) return;
+
+  const STATUS_COPY = {
+    tr: { open: 'Şu An Açık • 18:00’e kadar', closed: 'Mesai Dışı • Hafta İçi 08:30' },
+    en: { open: 'Open Now • Until 18:00', closed: 'Closed Now • Weekdays 08:30' },
+    de: { open: 'Jetzt geöffnet • Bis 18:00', closed: 'Geschlossen • Mo–Fr 08:30' },
+    ar: { open: 'مفتوح الآن • حتى 18:00', closed: 'خارج الدوام • الإثنين–الجمعة 08:30' }
+  };
+
+  const render = () => {
+    let isOpen = false;
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Istanbul',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const wk = parts.find((p) => p.type === 'weekday')?.value || '';
+      const hr = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+      const mn = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+      const mins = hr * 60 + mn;
+      const isWeekday = !['Sat', 'Sun'].includes(wk);
+      isOpen = isWeekday && mins >= 8 * 60 + 30 && mins < 18 * 60;
+    } catch {
+      isOpen = true;
+    }
+    const lang = document.documentElement.lang || 'tr';
+    const copy = STATUS_COPY[lang] || STATUS_COPY.tr;
+    pill.classList.toggle('is-closed', !isOpen);
+    textEl.textContent = isOpen ? copy.open : copy.closed;
+  };
+
+  render();
+  window.addEventListener('tekmer:langchange', render);
+}
 
 /**
  * Türkiye telefon numarası maskesi — IMask.js v7 (CDN kapalıysa yerel biçimleyici)
@@ -97,12 +171,22 @@ function initTekmerForm(formId, config) {
   const syncStepper = config.hasStepper ? createStepperSync(form) : () => {};
 
   fields.forEach((field) => {
+    if (!field.hasAttribute('aria-invalid')) {
+      field.setAttribute('aria-invalid', 'false');
+    }
     const ev = field.type === 'checkbox' || field.tagName === 'SELECT' ? 'change' : 'input';
     field.addEventListener(ev, () => {
-      if (field.classList.contains('is-invalid')) {
+      if (field.classList.contains('is-invalid') || field.dataset.touched === '1') {
         validateField(field);
       }
       syncStepper(field);
+    });
+    // Modern Web Guidance: kullanıcı alanı terk ettiğinde (blur) nazik doğrulama
+    field.addEventListener('blur', () => {
+      if (field.value.trim() || field.hasAttribute('required')) {
+        field.dataset.touched = '1';
+        validateField(field);
+      }
     });
     field.addEventListener('focus', () => syncStepper(field));
   });
@@ -214,14 +298,26 @@ function validateField(field) {
     }
   }
 
+  const linkError = (shown) => {
+    const errId = field.dataset.error || `${field.id}Feedback`;
+    const ids = (field.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errId);
+    if (shown) ids.push(errId);
+    if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+    else field.removeAttribute('aria-describedby');
+  };
+
   if (errorMsg) {
     field.classList.add('is-invalid');
     field.classList.remove('is-valid');
     field.setAttribute('aria-invalid', 'true');
+    linkError(true);
     if (feedbackEl) feedbackEl.textContent = errorMsg;
   } else {
     field.classList.remove('is-invalid');
-    field.removeAttribute('aria-invalid');
+    field.setAttribute('aria-invalid', 'false');
+    linkError(false);
     if (val) {
       field.classList.add('is-valid');
     } else {

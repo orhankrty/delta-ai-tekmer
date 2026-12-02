@@ -50,6 +50,35 @@
   <link rel="stylesheet" href="assets/css/rtl.css">
   <link rel="stylesheet" href="assets/css/pages/corporate.css">
   <link rel="stylesheet" href="assets/css/pages/forms.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "İletişim & Ballıca Kampüsü | Samsun TEKMER",
+      "url": "https://samsuntekmer.com.tr/iletisim.html",
+      "mainEntity": {
+        "@type": "LocalBusiness",
+        "name": "Samsun TEKMER",
+        "telephone": "+90-362-000-00-00",
+        "email": "info@samsuntekmer.com.tr",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Ballıca Kampüsü, İstiklal Mah.",
+          "addressLocality": "19 Mayıs",
+          "addressRegion": "Samsun",
+          "postalCode": "55420",
+          "addressCountry": "TR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.5137,
+          "longitude": 36.1094
+        },
+        "openingHours": "Mo-Fr 08:30-18:00"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- Markalı Orbital Preloader -->
@@ -473,72 +502,117 @@
       </div>
     </section>
 
-    <!-- BÖLÜM 1: 4 KURUMSAL İLETİŞİM KARTI -->
+    <!-- BÖLÜM 1: 4 EŞİT YÜKSEKLİKLİ SOFT KURUMSAL İLETİŞİM KARTI -->
     <section class="section-pad-sm" aria-labelledby="contactCardsHeading">
       <div class="container">
         <h2 id="contactCardsHeading" class="visually-hidden">Samsun TEKMER İletişim Kanalları</h2>
-        <div class="row g-4" data-stagger>
-          <div class="col-sm-6 col-xl-3" data-reveal>
-            <div class="contact-info-card">
+        <div class="row g-3 g-lg-4 align-items-stretch" data-stagger>
+          <div class="col-sm-6 col-xl-3 d-flex" data-reveal>
+            <div class="contact-info-card w-100 d-flex flex-column">
               <div class="contact-info-card__icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
               <h3 class="h6 fw-bold text-primary mb-2">Yerleşke Adresi</h3>
-              <p class="small text-secondary mb-0" data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</p>
+              <p class="small text-secondary mb-3" data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</p>
+              <div class="contact-info-card__action mt-auto">
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy-text="Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun"
+                >
+                  <i class="bi bi-copy" aria-hidden="true"></i>
+                  <span>Adresi Kopyala</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-xl-3" data-reveal>
-            <div class="contact-info-card">
+          <div class="col-sm-6 col-xl-3 d-flex" data-reveal>
+            <div class="contact-info-card w-100 d-flex flex-column">
               <div class="contact-info-card__icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></div>
-              <h3 class="h6 fw-bold text-primary mb-2">Telefon (Mock)</h3>
+              <h3 class="h6 fw-bold text-primary mb-2">Danışma Telefonu</h3>
               <p class="small text-secondary mb-1">
                 <a href="tel:+903620000000" class="fw-semibold text-primary text-decoration-none" data-site-phone>(0 362) 000 00 00</a>
               </p>
-              <span class="text-secondary" style="font-size: 0.78rem;">Girişimci &amp; Ziyaretçi Danışma Hattı</span>
+              <span class="contact-info-card__note mb-3">Girişimci &amp; Ziyaretçi Danışma Hattı</span>
+              <div class="contact-info-card__action mt-auto">
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy-text="(0 362) 000 00 00"
+                >
+                  <i class="bi bi-copy" aria-hidden="true"></i>
+                  <span>Numarayı Kopyala</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-xl-3" data-reveal>
-            <div class="contact-info-card">
+          <div class="col-sm-6 col-xl-3 d-flex" data-reveal>
+            <div class="contact-info-card w-100 d-flex flex-column">
               <div class="contact-info-card__icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></div>
               <h3 class="h6 fw-bold text-primary mb-2">Kurumsal E-Posta</h3>
               <p class="small text-secondary mb-1">
                 <a href="mailto:info@samsuntekmer.com.tr" class="fw-semibold text-primary text-decoration-none" data-site-email>info@samsuntekmer.com.tr</a>
               </p>
-              <span class="text-secondary" style="font-size: 0.78rem;">Ortalama 1 iş günü içinde geri dönüş</span>
+              <span class="contact-info-card__note mb-3">Ortalama 1 iş günü içinde geri dönüş</span>
+              <div class="contact-info-card__action mt-auto">
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy-text="info@samsuntekmer.com.tr"
+                >
+                  <i class="bi bi-copy" aria-hidden="true"></i>
+                  <span>E-Postayı Kopyala</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-xl-3" data-reveal>
-            <div class="contact-info-card">
+          <div class="col-sm-6 col-xl-3 d-flex" data-reveal>
+            <div class="contact-info-card w-100 d-flex flex-column">
               <div class="contact-info-card__icon"><i class="bi bi-clock-fill" aria-hidden="true"></i></div>
               <h3 class="h6 fw-bold text-primary mb-2">Çalışma Saatleri</h3>
               <p class="small text-secondary fw-medium mb-1" data-site-hours>Pazartesi – Cuma: 08:30 – 18:00</p>
-              <span class="text-secondary" style="font-size: 0.78rem;">Yerleşik firmalar için 7/24 kartlı erişim</span>
+              <span class="contact-info-card__note mb-3">Yerleşik firmalar için 7/24 kartlı erişim</span>
+              <div class="contact-info-card__action mt-auto">
+                <span class="campus-status-pill" data-campus-status>
+                  <span class="campus-status-pill__dot" aria-hidden="true"></span>
+                  <span data-campus-status-text>Hafta İçi 08:30 – 18:00</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BÖLÜM 2: İLETİŞİM FORMU + BALLICA KAMPÜSÜ HARİTASI -->
+    <!-- BÖLÜM 2: PİKSEL-SİMETRİK İLETİŞİM FORMU + BALLICA KAMPÜSÜ HARİTASI -->
     <section class="section-pad pt-2" aria-labelledby="contactMainHeading">
       <div class="container">
-        <div class="row g-4 g-xl-5 align-items-start">
-          <!-- SOL SÜTUN: DOĞRULANMIŞ İLETİŞİM FORMU -->
-          <div class="col-lg-6">
-            <div class="form-card">
+        <div class="row g-4 align-items-stretch">
+          <!-- SOL SÜTUN: SOFT DOĞRULANMIŞ İLETİŞİM FORMU -->
+          <div class="col-lg-6 d-flex">
+            <div class="form-card contact-surface-card w-100 d-flex flex-column">
               <span class="section-eyebrow">
                 <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
                 <span>Doğrudan Mesaj Gönderin</span>
               </span>
               <h2 id="contactMainHeading" class="h3 fw-bold text-primary mt-2 mb-1">İletişim Formu</h2>
-              <p class="small text-secondary mb-4">
+              <p class="small text-secondary mb-3">
                 Sorularınız, yerinde kampüs turu talepleriniz veya kurumsal iş birliği önerileriniz için formu doldurabilirsiniz.
               </p>
 
+              <!-- Tek Tıkla Hızlı Konu Seçici Çipler -->
+              <div class="topic-chips mb-3" role="group" aria-label="Hızlı konu seçimi" data-topic-chips>
+                <button type="button" class="topic-chip" data-topic-value="ofis" aria-pressed="false">Ofis Kiralama</button>
+                <button type="button" class="topic-chip" data-topic-value="tesvik" aria-pressed="false">5746 Teşvik</button>
+                <button type="button" class="topic-chip" data-topic-value="ziyaret" aria-pressed="false">Kampüs Ziyareti</button>
+                <button type="button" class="topic-chip" data-topic-value="etkinlik" aria-pressed="false">Etkinlik &amp; Podcast</button>
+                <button type="button" class="topic-chip" data-topic-value="leap" aria-pressed="false">LEAP Yatırım</button>
+              </div>
+
               <form
                 id="contactMessageForm"
-                class="tekmer-form"
+                class="tekmer-form flex-grow-1 d-flex flex-column"
                 novalidate
                 data-endpoint="/api/contact"
                 aria-label="Samsun TEKMER İletişim Formu"
@@ -565,7 +639,7 @@
                       placeholder="Örn. Mehmet Kaya"
                       required
                       data-field-name="Adınız Soyadınız"
-                      aria-describedby="contactFullNameFeedback"
+                      data-error="contactFullNameFeedback"
                     >
                     <div id="contactFullNameFeedback" class="invalid-feedback">Lütfen adınızı ve soyadınızı girin.</div>
                   </div>
@@ -583,7 +657,7 @@
                       placeholder="ad@ornek.com.tr"
                       required
                       data-field-name="E-Posta Adresiniz"
-                      aria-describedby="contactEmailFeedback"
+                      data-error="contactEmailFeedback"
                     >
                     <div id="contactEmailFeedback" class="invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
                   </div>
@@ -602,7 +676,7 @@
                       placeholder="0 (5XX) XXX XX XX"
                       data-phone-mask
                       data-field-name="Telefon"
-                      aria-describedby="contactPhoneFeedback"
+                      data-error="contactPhoneFeedback"
                     >
                     <div id="contactPhoneFeedback" class="invalid-feedback">Lütfen 11 haneli geçerli bir telefon numarası girin.</div>
                   </div>
@@ -617,7 +691,7 @@
                       name="subject"
                       required
                       data-field-name="Konu Başlığı"
-                      aria-describedby="contactSubjectFeedback"
+                      data-error="contactSubjectFeedback"
                     >
                       <option value="">Konu seçiniz...</option>
                       <option value="ofis">Kiralık Ofis &amp; Ortak Çalışma Alanı</option>
@@ -644,18 +718,20 @@
                       rows="5"
                       placeholder="Talebinizi veya ziyaret etmek istediğiniz tarih/saat aralığını yazabilirsiniz..."
                       required
+                      minlength="15"
+                      maxlength="800"
                       data-min-chars="15"
                       data-max-chars="800"
                       data-counter-target="contactMessageCounter"
                       data-field-name="Mesajınız"
-                      aria-describedby="contactMessageFeedback"
+                      data-error="contactMessageFeedback"
                     ></textarea>
                     <div id="contactMessageFeedback" class="invalid-feedback">Lütfen en az 15 karakter uzunluğunda bir mesaj yazın.</div>
                   </div>
 
                   <div class="col-12">
                     <div class="consent-box">
-                      <div class="form-check">
+                      <div class="form-check mb-0">
                         <input
                           class="form-check-input"
                           type="checkbox"
@@ -663,15 +739,11 @@
                           name="kvkkConsent"
                           required
                           data-field-name="KVKK Aydınlatma Onayı"
+                          data-error="contactKvkkFeedback"
                           data-error-msg="Mesaj göndermek için KVKK Aydınlatma Metnini onaylamalısınız."
-                          aria-describedby="contactKvkkFeedback"
                         >
                         <label class="form-check-label" for="contactKvkk">
-                          <button type="button" class="btn btn-link p-0 align-baseline fw-semibold text-primary" data-bs-toggle="modal" data-bs-target="#kvkkModal">
-                            6698 Sayılı KVKK Aydınlatma Metni
-                          </button>
-                          kapsamında iletişim bilgilerimin talebime yanıt verilmesi amacıyla işlenmesini onaylıyorum.
-                          <span class="form-required-star" aria-hidden="true">*</span>
+                          <button type="button" class="btn btn-link p-0 align-baseline fw-semibold text-primary" data-bs-toggle="modal" data-bs-target="#kvkkModal">6698 Sayılı KVKK Aydınlatma Metni</button> kapsamında iletişim bilgilerimin talebime yanıt verilmesi amacıyla işlenmesini onaylıyorum.<span class="form-required-star" aria-hidden="true">*</span>
                         </label>
                         <div id="contactKvkkFeedback" class="invalid-feedback">Mesaj göndermek için KVKK Aydınlatma Metnini onaylamalısınız.</div>
                       </div>
@@ -679,16 +751,27 @@
                   </div>
 
                   <div class="col-12 pt-1">
-                    <button type="submit" class="btn-tekmer w-100 justify-content-center py-3">
+                    <button type="submit" class="btn-tekmer-accent w-100 justify-content-center py-3">
                       <span>Mesajı Gönder</span>
                       <i class="bi bi-send-fill" aria-hidden="true"></i>
                     </button>
                   </div>
                 </div>
+
+                <div class="contact-card-foot mt-auto pt-3 mt-4 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <span class="small text-secondary d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-shield-lock-fill text-info" aria-hidden="true"></i>
+                    <span>6698 Sayılı KVKK güvencesi ile korunur</span>
+                  </span>
+                  <span class="small fw-semibold text-primary d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-lightning-charge-fill text-info" aria-hidden="true"></i>
+                    <span>1 iş günü yanıt</span>
+                  </span>
+                </div>
               </form>
 
               <!-- BAŞARILI GÖNDERİM (DEMO MODU) -->
-              <div id="contactMessageFormSuccess" class="form-success-panel" role="status" tabindex="-1" hidden>
+              <div id="contactMessageFormSuccess" class="form-success-panel my-auto" role="status" tabindex="-1" hidden>
                 <div class="form-success-panel__icon" aria-hidden="true">
                   <i class="bi bi-check-lg"></i>
                 </div>
@@ -713,64 +796,77 @@
             </div>
           </div>
 
-          <!-- SAĞ SÜTUN: BALLICA KAMPÜSÜ HARİTASI & ULAŞIM -->
-          <div class="col-lg-6 d-grid gap-4">
-            <div class="contact-map-card">
-              <div class="p-3 px-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <!-- SAĞ SÜTUN: BALLICA KAMPÜSÜ HARİTASI & ULAŞIM (SOL SÜTUNLA EŞİT YÜKSEKLİK) -->
+          <div class="col-lg-6 d-flex flex-column gap-4">
+            <div class="contact-map-card flex-grow-1 d-flex flex-column">
+              <div class="contact-map-card__head">
                 <div>
                   <h2 class="h6 fw-bold text-primary mb-0">Ballıca Kampüsü Konum Haritası</h2>
-                  <span class="small text-secondary">İstiklal Mah., 55420 19 Mayıs / Samsun (41.5137° K, 36.1094° D)</span>
+                  <span class="small text-secondary">19 Mayıs / Samsun • 41.5137° K, 36.1094° D</span>
                 </div>
-                <a
-                  href="https://www.google.com/maps/dir/?api=1&amp;destination=41.5137,36.1094"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3"
-                >
-                  <i class="bi bi-sign-turn-right-fill me-1" aria-hidden="true"></i>Yol Tarifi Al
-                </a>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button
+                    type="button"
+                    class="contact-pill-btn"
+                    data-copy-text="41.5137, 36.1094"
+                  >
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Koordinatı Kopyala</span>
+                  </button>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&amp;destination=41.5137,36.1094"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-pill-btn contact-pill-btn--primary"
+                  >
+                    <i class="bi bi-sign-turn-right-fill" aria-hidden="true"></i>
+                    <span>Yol Tarifi Al</span>
+                  </a>
+                </div>
               </div>
               <iframe
-                class="contact-map-frame"
+                class="contact-map-frame flex-grow-1"
                 data-site-map
                 src="https://www.openstreetmap.org/export/embed.html?bbox=36.0940%2C41.5050%2C36.1250%2C41.5220&amp;layer=mapnik&amp;marker=41.5137%2C36.1094"
                 title="Samsun TEKMER Ballıca Kampüsü Konum Haritası"
+                loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
             </div>
 
-            <div class="form-card p-4">
-              <h2 class="h5 fw-bold text-primary mb-3">
-                <i class="bi bi-compass-fill text-info me-2" aria-hidden="true"></i>
-                Kampüse Ulaşım &amp; Ziyaret Bilgileri
+            <div class="form-card contact-surface-card p-4">
+              <h2 class="h5 fw-bold text-primary mb-3 d-flex align-items-center gap-2">
+                <span class="contact-section-icon" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>
+                <span>Kampüse Ulaşım &amp; Ziyaret Bilgileri</span>
               </h2>
               <div class="directions-grid">
                 <div class="directions-item">
-                  <i class="bi bi-car-front-fill" aria-hidden="true"></i>
+                  <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-car-front-fill"></i></span>
                   <div class="small">
                     <strong class="text-primary d-block">Özel Araç ile Ulaşım</strong>
                     <span class="text-secondary">Samsun–Sinop Devlet Karayolu (D010) üzerinden 19 Mayıs / Ballıca Kampüsü girişinden ~25 dakikada ulaşabilirsiniz.</span>
                   </div>
                 </div>
                 <div class="directions-item">
-                  <i class="bi bi-bus-front-fill" aria-hidden="true"></i>
+                  <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-bus-front-fill"></i></span>
                   <div class="small">
                     <strong class="text-primary d-block">Toplu Taşıma</strong>
                     <span class="text-secondary">Samsun Büyükşehir Belediyesi ekspres kampüs otobüsleri ve 19 Mayıs ilçe dolmuş hatları kampüs kapısına doğrudan servis sağlar.</span>
                   </div>
                 </div>
                 <div class="directions-item">
-                  <i class="bi bi-universal-access" aria-hidden="true"></i>
+                  <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-universal-access"></i></span>
                   <div class="small">
                     <strong class="text-primary d-block">Engelsiz Erişim &amp; Otopark</strong>
                     <span class="text-secondary">Ziyaretçi otoparkı, rampalı giriş ve tüm katlara asansörlü engelsiz erişim standartları mevcuttur.</span>
                   </div>
                 </div>
               </div>
-              <div class="mt-3 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="contact-card-foot mt-3 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <span class="small text-secondary">Gelmeden önce mekanlarımızı çevrimiçi inceleyin:</span>
-                <a href="sanal-tur.html" class="btn btn-sm btn-primary rounded-pill px-3">
-                  <i class="bi bi-badge-vr me-1" aria-hidden="true"></i>360° Sanal Ofis Turu
+                <a href="sanal-tur.html" class="contact-pill-btn contact-pill-btn--primary">
+                  <i class="bi bi-badge-vr" aria-hidden="true"></i>
+                  <span>360° Sanal Ofis Turu</span>
                 </a>
               </div>
             </div>

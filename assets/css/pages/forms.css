@@ -96,10 +96,14 @@
    -------------------------------------------------------------------------- */
 .form-card {
   background: var(--tekmer-card-bg);
-  border: 1px solid var(--tekmer-border);
-  border-radius: var(--tekmer-radius-xl);
-  padding: clamp(1.2rem, 2.5vw, 1.85rem);
-  box-shadow: var(--tekmer-shadow-md);
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  border-radius: 20px;
+  padding: clamp(1.3rem, 2.5vw, 1.9rem);
+  box-shadow: 0 12px 34px rgba(14, 29, 97, 0.055), 0 1px 2px rgba(14, 29, 97, 0.03);
+}
+
+.contact-surface-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
 }
 
 .form-section {
@@ -164,35 +168,43 @@
 
 .tekmer-form .form-control,
 .tekmer-form .form-select {
-  border-radius: var(--tekmer-radius-md);
-  border: 1.5px solid #c3d0e4;
+  border-radius: 12px;
+  border: 1px solid rgba(14, 29, 97, 0.13);
   padding: 0.68rem 0.92rem;
-  font-size: 0.94rem;
-  background-color: var(--tekmer-card-bg);
+  font-size: 0.93rem;
+  background-color: #f8fbff;
   color: var(--tekmer-ink-900);
   transition: border-color var(--dur-fast) var(--ease-standard),
+              background-color var(--dur-fast) var(--ease-standard),
               box-shadow var(--dur-fast) var(--ease-standard);
 }
 
 .tekmer-form .form-control::placeholder {
-  color: #64748b;
-  opacity: 0.9;
+  color: #7b8ba1;
+  opacity: 0.92;
 }
 
 .tekmer-form .form-check-input {
-  border: 1.5px solid #94a3b8;
+  border: 1.5px solid #9fb0c7;
 }
 
 .tekmer-form .form-control:focus,
 .tekmer-form .form-select:focus {
-  border-color: var(--tekmer-accent);
-  box-shadow: 0 0 0 0.22rem rgba(0, 160, 224, 0.2);
+  background-color: var(--palette-white);
+  border-color: rgba(0, 160, 224, 0.65);
+  box-shadow: 0 0 0 4px rgba(0, 160, 224, 0.13);
 }
 
-.tekmer-form .form-control.is-invalid,
-.tekmer-form .form-select.is-invalid,
+/* Modern Web Guidance: yalnızca etkileşim sonrası yumuşak doğrulama vurgusu */
+.tekmer-form :is(.form-control, .form-select):is(:user-invalid, .is-invalid),
 .tekmer-form .form-check-input.is-invalid {
-  border-color: #c81e1e;
+  border-color: rgba(200, 30, 30, 0.72);
+  background-color: #fffafa;
+}
+
+.tekmer-form :is(.form-control, .form-select):is(:user-valid, .is-valid) {
+  border-color: rgba(22, 163, 74, 0.48);
+  background-color: var(--palette-white);
 }
 
 .tekmer-form .invalid-feedback {
@@ -250,10 +262,47 @@
 
 /* KVKK Onay Kutuları */
 .consent-box {
-  background: var(--tekmer-surface);
-  border: 1px solid var(--tekmer-border);
-  border-radius: var(--tekmer-radius-lg);
-  padding: 1rem 1.15rem;
+  background: #f5f9fe;
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+}
+
+.consent-box .form-check-label {
+  display: inline;
+}
+
+/* Hızlı Konu Seçici Çipler (İletişim Formu) */
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.topic-chip {
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.10);
+  background: #f6faff;
+  color: var(--tekmer-ink-700);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.topic-chip:hover {
+  border-color: rgba(0, 160, 224, 0.42);
+  color: var(--tekmer-primary);
+  background: rgba(0, 160, 224, 0.07);
+  transform: translateY(-1px);
+}
+
+.topic-chip[aria-pressed="true"] {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  box-shadow: 0 5px 14px rgba(14, 29, 97, 0.16);
 }
 
 .consent-box .form-check-input {
@@ -353,75 +402,213 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. İletişim Kartları, Ballıca Kampüsü Haritası & Ulaşım
+   3. İletişim Kartları, Ballıca Kampüsü Haritası, Canlı Mesai & Ulaşım (v6 Soft Symmetry)
    -------------------------------------------------------------------------- */
 .contact-info-card {
   height: 100%;
-  background: var(--tekmer-card-bg);
-  border: 1px solid var(--tekmer-border);
-  border-radius: var(--tekmer-radius-lg);
-  padding: 1.15rem 1.2rem;
-  box-shadow: var(--tekmer-shadow-sm);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  border-radius: 18px;
+  padding: 1.25rem 1.25rem 1.05rem;
+  box-shadow: 0 8px 24px rgba(14, 29, 97, 0.045);
   transition: transform var(--dur-fast) var(--ease-standard),
               border-color var(--dur-fast) var(--ease-standard),
               box-shadow var(--dur-fast) var(--ease-standard);
 }
 
 .contact-info-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 160, 224, 0.45);
-  box-shadow: var(--tekmer-shadow-md);
+  transform: translateY(-3px);
+  border-color: rgba(0, 160, 224, 0.34);
+  box-shadow: 0 14px 32px rgba(14, 29, 97, 0.08);
 }
 
 .contact-info-card__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(0, 160, 224, 0.12);
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(0, 160, 224, 0.14) 0%, rgba(14, 29, 97, 0.06) 100%);
   color: var(--tekmer-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
-  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+  margin-bottom: 0.85rem;
+}
+
+.contact-info-card__note {
+  font-size: 0.78rem;
+  color: var(--tekmer-ink-600);
+  line-height: 1.4;
+}
+
+.contact-info-card__action {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(14, 29, 97, 0.06);
+  display: flex;
+  align-items: center;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.09);
+  background: #f5f9fe;
+  color: var(--tekmer-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.contact-copy-btn:hover {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.campus-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(22, 163, 74, 0.10);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.22);
+}
+
+.campus-status-pill.is-closed {
+  background: rgba(217, 119, 6, 0.10);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.22);
+}
+
+.campus-status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
 }
 
 .contact-map-card {
-  background: var(--tekmer-card-bg);
-  border: 1px solid var(--tekmer-border);
-  border-radius: var(--tekmer-radius-xl);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--tekmer-shadow-md);
+  box-shadow: 0 12px 34px rgba(14, 29, 97, 0.055), 0 1px 2px rgba(14, 29, 97, 0.03);
+}
+
+.contact-map-card__head {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(14, 29, 97, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.contact-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.11);
+  background: #f5f9fe;
+  color: var(--tekmer-primary);
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.contact-pill-btn:hover {
+  background: rgba(0, 160, 224, 0.12);
+  border-color: rgba(0, 160, 224, 0.38);
+  color: var(--tekmer-primary);
+  transform: translateY(-1px);
+}
+
+.contact-pill-btn--primary {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.contact-pill-btn--primary:hover {
+  background: var(--tekmer-accent-hover);
+  border-color: var(--tekmer-accent-hover);
+  color: var(--palette-white);
 }
 
 .contact-map-frame {
   display: block;
   width: 100%;
-  height: clamp(320px, 42vh, 430px);
+  min-height: 310px;
+  height: 100%;
   border: 0;
   background: var(--tekmer-surface);
 }
 
+.contact-section-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(0, 160, 224, 0.12);
+  color: var(--tekmer-accent-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
 .directions-grid {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.7rem;
 }
 
 .directions-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.8rem;
-  padding: 0.85rem 1rem;
-  border-radius: var(--tekmer-radius-md);
-  background: var(--tekmer-surface);
-  border: 1px solid var(--tekmer-border);
+  gap: 0.85rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: 14px;
+  background: #f6faff;
+  border: 1px solid rgba(14, 29, 97, 0.06);
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.directions-item i {
-  font-size: 1.2rem;
+.directions-item:hover {
+  border-color: rgba(0, 160, 224, 0.25);
+  background: #f2f8ff;
+}
+
+.directions-item__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--palette-white);
+  border: 1px solid rgba(14, 29, 97, 0.07);
   color: var(--tekmer-accent-hover);
-  margin-top: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
   flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.contact-card-foot {
+  border-top-color: rgba(14, 29, 97, 0.07) !important;
 }
 
 /* --------------------------------------------------------------------------
