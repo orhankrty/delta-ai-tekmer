@@ -12,6 +12,8 @@ import { initA11yToolbar } from './modules/a11y-toolbar.js';
 import { initMotion } from './modules/motion.js';
 import { initAmbientCanvases } from './modules/ambient-canvas.js';
 import { initKineticEngine } from './modules/kinetic.js';
+import { initI18n } from './modules/i18n.js';
+import { initSiteSearch } from './modules/site-search.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initPreloader();
@@ -23,6 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initMotion();
   initAmbientCanvases();
   initKineticEngine();
+  initSiteSearch();
+  initI18n();
   initNewsletterForm();
   initMarqueeControls();
 });
