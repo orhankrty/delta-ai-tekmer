@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Samsun TEKMER — Ana Sayfa Özel Stilleri (Hero, Hakkımızda, Particles, Vitrin)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Çift Modlu Dinamik Hero Sahnesi (Swiper 14 + Orbital SVG + Dalga Geçiş)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: clamp(580px, 84vh, 840px);
+  display: flex;
+  align-items: center;
+  background-color: var(--tekmer-primary-deep);
+  color: var(--palette-white);
+  overflow: hidden;
+  padding-block: 4.5rem 7.5rem;
+}
+
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slider .swiper,
+.hero-slider .swiper-wrapper,
+.hero-slider .swiper-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--tekmer-grad-hero);
+}
+
+.hero-orbital {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(320px, 44vw, 620px);
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.5rem;
+  padding: 0.42rem 1rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(41, 189, 245, 0.16);
+  border: 1px solid rgba(41, 189, 245, 0.42);
+  color: #dff7ff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(8px);
+}
+
+.hero-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--tekmer-accent-light);
+  box-shadow: 0 0 10px var(--tekmer-accent-light);
+}
+
+.hero-title {
+  font-size: var(--tekmer-text-hero);
+  font-weight: 800;
+  color: var(--palette-white);
+  line-height: 1.12;
+  margin-bottom: 1.15rem;
+  max-width: 18ch;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+/* Sağda / Alt Köşede Hero Kontrol & 360° Kısayol Kartı */
+.hero-showcase-card {
+  background: rgba(6, 16, 41, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.65rem;
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-lg);
+}
+
+.hero-showcase-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.35rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.hero-showcase-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.hero-showcase-card__list i {
+  color: var(--tekmer-accent-light);
+  font-size: 1.05rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.hero-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+.hero-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  background: rgba(6, 16, 41, 0.52);
+  color: var(--palette-white);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.hero-ctrl-btn:hover {
+  background: var(--tekmer-accent);
+  border-color: var(--tekmer-accent);
+}
+
+.hero-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto !important;
+  position: static !important;
+}
+
+.hero-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+  margin: 0 !important;
+  transition: width var(--dur-med) var(--ease-out-expo), background-color var(--dur-fast) ease;
+}
+
+.hero-pagination .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: var(--tekmer-radius-pill);
+  background: var(--tekmer-accent-light);
+}
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(54px, 7vw, 104px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hakkımızda Medya Kompozisyonu
+   -------------------------------------------------------------------------- */
+.about-media-frame {
+  position: relative;
+  border-radius: var(--tekmer-radius-xl);
+  overflow: visible;
+}
+
+.about-media-frame__img {
+  border-radius: var(--tekmer-radius-xl);
+  box-shadow: var(--tekmer-shadow-lg);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.about-floating-badge {
+  position: absolute;
+  left: 1.25rem;
+  bottom: -1.5rem;
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--tekmer-shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 19rem;
+}
+
+.about-floating-badge__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--tekmer-radius-md);
+  background: var(--tekmer-grad-dark);
+  color: var(--tekmer-accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 575.98px) {
+  .about-floating-badge {
+    position: static;
+    margin-top: 1rem;
+    max-width: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. tsParticles Slim Hizmetler Koyu Vitrin Bandı
+   -------------------------------------------------------------------------- */
+.services-showcase {
+  position: relative;
+  background: var(--tekmer-grad-dark);
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+#tekmerParticles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.services-showcase__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   4. Dönüşüm CTA Bandı
+   -------------------------------------------------------------------------- */
+.cta-showcase {
+  background: var(--tekmer-grad-dark);
+  border-radius: var(--tekmer-radius-xl);
+  padding: clamp(2.25rem, 5vw, 3.75rem);
+  color: var(--palette-white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-lg);
+}
+
+.cta-showcase__orb {
+  position: absolute;
+  right: -4rem;
+  bottom: -6rem;
+  width: 24rem;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Duyurular Swiper Okları */
+.tekmer-swiper-nav {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.tekmer-swiper-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.tekmer-swiper-btn:hover {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
