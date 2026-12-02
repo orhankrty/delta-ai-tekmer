@@ -678,6 +678,10 @@
   position: relative;
 }
 
+.process-timeline-wrap .process-timeline::before {
+  display: none;
+}
+
 .process-beam {
   position: absolute;
   top: 28px;
