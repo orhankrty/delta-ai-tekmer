@@ -7,12 +7,14 @@
  */
 
 import { SITE_CONFIG } from './config/site-config.js';
+import { initPreloader } from './modules/preloader.js';
 import { initA11yToolbar } from './modules/a11y-toolbar.js';
 import { initMotion } from './modules/motion.js';
 import { initAmbientCanvases } from './modules/ambient-canvas.js';
 import { initKineticEngine } from './modules/kinetic.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPreloader();
   hydrateSiteConfig();
   markActiveNavigation();
   initStickyHeader();
@@ -85,13 +87,13 @@ function markActiveNavigation() {
     }
   });
 
-  document.querySelectorAll('.tekmer-navbar .dropdown-item').forEach((item) => {
+  document.querySelectorAll('.tekmer-navbar .dropdown-menu a[href]').forEach((item) => {
     const href = item.getAttribute('href');
     if (!href) return;
     const normalized = href.split('#')[0];
     if (normalized === currentFile) {
       item.setAttribute('aria-current', 'page');
-      item.classList.add('active');
+      if (item.classList.contains('dropdown-item')) item.classList.add('active');
       const parentToggle = item.closest('.dropdown')?.querySelector('.dropdown-toggle');
       if (parentToggle) parentToggle.classList.add('is-parent-active');
     }
