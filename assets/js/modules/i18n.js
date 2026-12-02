@@ -134,6 +134,12 @@ const DYNAMIC_RULES = [
     en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} photo`,
     de: (m) => `Foto „${translatePhrase(m[1], 'de')}“ vergrößern`,
     ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}`
+  },
+  {
+    re: /^360 derece sanal turda (.+) alanına geçildi\.$/,
+    en: (m) => `Navigated to ${translatePhrase(m[1], 'en')} in the 360° virtual tour.`,
+    de: (m) => `In der 360°-Tour zu ${translatePhrase(m[1], 'de')} gewechselt.`,
+    ar: (m) => `تم الانتقال إلى ${translatePhrase(m[1], 'ar')} في جولة 360° الافتراضية.`
   }
 ];
 

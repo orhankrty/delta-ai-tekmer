@@ -1299,5 +1299,7 @@ export const DICT = {
   "8 mekanı çevrimiçi 360° deneyimleyin.": "Explore 8 spaces online in interactive 360°.",
   "3 adımda hızlı ofis ve 5746 ön başvurusu.": "Quick 3-step office and Law 5746 pre-application.",
   "Ballıca Kampüsü haritası ve iletişim kanalları.": "Ballıca Campus map and direct contact channels.",
-  "404 • Samsun TEKMER": "404 • Samsun TEKMER"
+  "404 • Samsun TEKMER": "404 • Samsun TEKMER",
+  "Büyüyen Teknoloji Topluluğu": "Growing Tech Community",
+  "Yatırımcı Ağı": "Investor Network"
 };
