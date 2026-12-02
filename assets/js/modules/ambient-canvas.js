@@ -100,6 +100,7 @@ function createConstellationInstance(host, opts) {
   const nodes = [];
   const geos = [];
   const meteors = [];
+  const ripples = [];
   let nextMeteorAt = performance.now() + 1800 + Math.random() * 2400;
 
   function resize() {
@@ -134,20 +135,21 @@ function createConstellationInstance(host, opts) {
       });
     }
 
-    // 4 adet çok yumuşak derinlik altıgeni / halkası
+    // 5 adet çok yumuşak derinlik altıgeni / üçgeni / halkası
     geos.length = 0;
-    const geoCount = Math.min(5, Math.max(2, Math.round(opts.nodeCount / 9)));
+    const kinds = ['hex', 'ring', 'tri'];
+    const geoCount = Math.min(6, Math.max(3, Math.round(opts.nodeCount / 8)));
     for (let g = 0; g < geoCount; g++) {
       geos.push({
         x: (width / (geoCount + 1)) * (g + 1) + (Math.random() - 0.5) * 90,
-        y: height * (0.2 + Math.random() * 0.6),
-        size: 14 + Math.random() * 20,
-        vx: (Math.random() - 0.5) * 0.14,
-        vy: -0.08 - Math.random() * 0.12,
+        y: height * (0.18 + Math.random() * 0.64),
+        size: 13 + Math.random() * 19,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: -0.09 - Math.random() * 0.14,
         rot: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 0.004,
-        kind: g % 2 === 0 ? 'hex' : 'ring',
-        alpha: 0.10 + Math.random() * 0.12
+        vRot: (Math.random() - 0.5) * 0.005,
+        kind: kinds[g % kinds.length],
+        alpha: 0.11 + Math.random() * 0.13
       });
     }
   }
@@ -169,13 +171,13 @@ function createConstellationInstance(host, opts) {
     });
   }
 
-  function drawHexagon(cx, cy, r, rot, alpha) {
+  function drawPolygon(cx, cy, r, sides, rot, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(rot);
     ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = (Math.PI / 3) * i;
+    for (let i = 0; i < sides; i++) {
+      const a = ((Math.PI * 2) / sides) * i;
       const px = Math.cos(a) * r;
       const py = Math.sin(a) * r;
       if (i === 0) ctx.moveTo(px, py);
@@ -208,7 +210,9 @@ function createConstellationInstance(host, opts) {
       if (item.x > width + 40) item.x = -40;
 
       if (item.kind === 'hex') {
-        drawHexagon(item.x, item.y, item.size, item.rot, item.alpha);
+        drawPolygon(item.x, item.y, item.size, 6, item.rot, item.alpha);
+      } else if (item.kind === 'tri') {
+        drawPolygon(item.x, item.y, item.size * 0.9, 3, item.rot, item.alpha);
       } else {
         ctx.beginPath();
         ctx.arc(item.x, item.y, item.size * 0.72, 0, Math.PI * 2);
@@ -320,7 +324,44 @@ function createConstellationInstance(host, opts) {
       }
     }
 
+    // 4. Tıklama sonar ışık halkaları (Click Ripple Pulses)
+    for (let r = ripples.length - 1; r >= 0; r--) {
+      const rp = ripples[r];
+      rp.radius += 2.6;
+      rp.alpha *= 0.955;
+
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(108, 214, 255, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      if (rp.radius > 16) {
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius * 0.64, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(rp.alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      }
+
+      if (rp.alpha < 0.015 || rp.radius > 190) {
+        ripples.splice(r, 1);
+      }
+    }
+
     rafId = requestAnimationFrame(step);
+  }
+
+  function onPointerDown(e) {
+    if (prefersReducedMotion()) return;
+    const rect = host.getBoundingClientRect();
+    ripples.push({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      radius: 8,
+      alpha: 0.52
+    });
+    if (ripples.length > 4) ripples.shift();
   }
 
   function onPointerMove(e) {
@@ -350,6 +391,7 @@ function createConstellationInstance(host, opts) {
   io.observe(host);
 
   host.addEventListener('pointermove', onPointerMove, { passive: true });
+  host.addEventListener('pointerdown', onPointerDown, { passive: true });
   host.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
   resize();
@@ -376,6 +418,7 @@ function createConstellationInstance(host, opts) {
       ro.disconnect();
       io.disconnect();
       host.removeEventListener('pointermove', onPointerMove);
+      host.removeEventListener('pointerdown', onPointerDown);
       host.removeEventListener('pointerleave', onPointerLeave);
       canvas.remove();
     }
