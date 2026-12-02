@@ -1,6 +1,96 @@
 /**
- * Samsun TEKMER — Programlar & Duyurular (Mock) Veri Manifesti
+ * Samsun TEKMER — Programlar, Duyurular & SSS Veri Manifesti (Mock)
  */
+
+export const PROGRAMS_TRACKS = [
+  {
+    id: 'girisimcilik-kampi',
+    title: 'Girişimcilik Kampı',
+    badge: 'Ön Kuluçka',
+    duration: '3 – 5 Günlük Yoğun Kamp',
+    icon: 'bi-compass-fill',
+    description:
+      'Henüz fikir aşamasındaki girişimci adaylarının problem doğrulama, iş modeli kanvası, müşteri görüşmeleri ve ilk sunum (pitch) becerilerini kazandığı odaklı kamp organizasyonudur.',
+    outcomes: ['İş Modeli Doğrulama', 'Müşteri Keşfi Atölyesi', 'Jüri Önünde Demo Sunumu'],
+    ctaText: 'Kampa Başvur',
+    ctaHref: 'basvuru.html'
+  },
+  {
+    id: 'hackathon',
+    title: 'Hackathon Maratonları',
+    badge: '24 – 48 Saat',
+    duration: 'Hafta Sonu Maratonu',
+    icon: 'bi-code-slash',
+    description:
+      'Yazılımcı, tasarımcı ve iş geliştirme uzmanlarının 24 saat içerisinde belirli bir tema (Yapay Zeka, Akıllı Şehir, Sağlık, Tarım, Havacılık) etrafında çalışan prototip ürettiği yüksek enerjili yarışmalardır.',
+    outcomes: ['24 Saatlik Hızlı Prototip', 'Teknik Mentor Desteği', 'Ödül & Ön Kuluçka Hakkı'],
+    ctaText: 'Etkinliklere Katıl',
+    ctaHref: 'basvuru.html'
+  },
+  {
+    id: 'mentorluk',
+    title: 'Mentorluk Programı',
+    badge: 'Birebir Rehberlik',
+    duration: 'Sürekli Eşleşme',
+    icon: 'bi-person-hearts',
+    description:
+      'Sektör liderleri, deneyimli kurucular ve yatırımcıların girişimcilere ürün stratejisi, B2B satış, büyüme ve yatırım hazırlığı alanlarında birebir yönlendirme sunduğu yapılandırılmış mentorluk ağıdır.',
+    outcomes: ['1-1 Uzman Eşleşmesi', 'Yatırım Sunumu (Pitch Deck) İnceleme', 'Mentor Olarak Katılım İmkanı'],
+    ctaText: 'Mentor / Girişimci Başvurusu',
+    ctaHref: 'iletisim.html'
+  },
+  {
+    id: 'hizlandirma',
+    title: 'Hızlandırma Programı',
+    badge: 'Büyüme & Ölçeklenme',
+    duration: '12 Hafta',
+    icon: 'bi-rocket-takeoff-fill',
+    description:
+      'Çalışan ürüne (MVP) veya ilk gelire ulaşmış girişimlerin ihtiyaç analizlerinin çıkarıldığı, ulusal/global büyüme stratejilerinin kurgulandığı ve yatırımcılarla buluşturulduğu hızlandırma programıdır.',
+    outcomes: ['İhtiyaç Analizi & Büyüme Planı', '5746 & KOSGEB Entegrasyonu', 'Demo Day & Yatırımcı Günü'],
+    ctaText: 'Hızlandırmaya Başvur',
+    ctaHref: 'basvuru.html'
+  },
+  {
+    id: 'workup-rise-leap',
+    title: 'Workup Rise & LEAP',
+    badge: 'Özel İş Birliği (Mock)',
+    duration: 'Dönemlik Program',
+    icon: 'bi-stars',
+    description:
+      'Ankara TEKMER & LEAP Investment ekosisteminin güçlü hızlandırma yaklaşımını Samsun’a taşıyan; erken aşama teknoloji girişimlerini kurumsal iş ortakları ve yatırım fonlarıyla buluşturan tematik programdır.',
+    outcomes: ['Kurumsal Müşteri & PoC Fırsatı', 'Akıllı Sermaye Erişimi', 'Ankara – Samsun Ekosistem Köprüsü'],
+    ctaText: 'LEAP Ağına Göz At',
+    ctaHref: 'leap.html'
+  }
+];
+
+export const PROGRAMS_FAQ = [
+  {
+    id: 'faq-1',
+    question: 'Samsun TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?',
+    answer:
+      'Girişimcilik Kampı ve Hackathon gibi ön kuluçka etkinliklerine bireysel veya ekip olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun muafiyetlerinden ve kapalı ofis kiralama imkanından yararlanmak için ise Değerlendirme Kurulu onayı sonrası Samsun TEKMER adresinde şirket veya şube tescili yapılır.'
+  },
+  {
+    id: 'faq-2',
+    question: 'Hangi sektörlerdeki projeler Samsun TEKMER’e kabul ediliyor?',
+    answer:
+      'Yazılım, yapay zeka, veri analitiği, FinTech, sağlık/medikal teknolojiler, tarım teknolojileri, havacılık-savunma, IoT/donanım, oyun ve yüksek katma değerli Ar-Ge/tasarım içeren tüm teknoloji projeleri başvurabilir.'
+  },
+  {
+    id: 'faq-3',
+    question: 'Danışmanlık ve mentorluk hizmetleri ücretli mi?',
+    answer:
+      'Samsun TEKMER bünyesine kabul edilen girişimlere sunulan hukuk, 5746 mali müşavirlik, Ar-Ge teşvik proje yazımı ve temel mentorluk hizmetleri ücretsiz olarak sağlanmaktadır.'
+  },
+  {
+    id: 'faq-4',
+    question: 'Mentor veya eğitmen olarak Samsun TEKMER programlarına nasıl katılabilirim?',
+    answer:
+      'Uzmanlık alanınızı ve kısa özgeçmişinizi İletişim sayfası üzerinden bizimle paylaşabilirsiniz. Program koordinasyon ekibimiz sizinle iletişime geçerek mentor havuzuna kaydınızı tamamlayacaktır.'
+  }
+];
 
 export const ANNOUNCEMENTS_DATA = [
   {
