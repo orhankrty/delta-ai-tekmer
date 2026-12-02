@@ -22,7 +22,8 @@
 
 #tekmerTourViewer {
   width: 100%;
-  height: clamp(380px, 56vh, 560px);
+  height: 100%;
+  min-height: clamp(380px, 56vh, 560px);
   background: var(--tekmer-grad-dark);
 }
 
@@ -62,7 +63,8 @@
 
 .tour-fallback {
   position: relative;
-  height: clamp(380px, 56vh, 560px);
+  height: 100%;
+  min-height: clamp(380px, 56vh, 560px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
