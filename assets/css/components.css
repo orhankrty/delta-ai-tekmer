@@ -1,0 +1,713 @@
+/* ==========================================================================
+   Samsun TEKMER — Yeniden Kullanılabilir Kurumsal & Dinamik Bileşenler
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Butonlar (Bootstrap 5.3.9 Token Köprüsü + 44px Dokunmatik Hedef)
+   -------------------------------------------------------------------------- */
+.btn-tekmer,
+.btn-tekmer-accent,
+.btn-tekmer-outline,
+.btn-tekmer-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.65rem 1.45rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: var(--tekmer-radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out-expo),
+              box-shadow var(--dur-fast) ease,
+              background-color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+
+.btn-tekmer {
+  background-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+.btn-tekmer:hover {
+  background-color: var(--tekmer-primary-hover);
+  color: var(--palette-white);
+  transform: translateY(-2px);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.btn-tekmer-accent {
+  background: var(--tekmer-grad-accent);
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-glow);
+}
+
+.btn-tekmer-accent:hover {
+  filter: brightness(1.06);
+  color: var(--palette-white);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(var(--tekmer-accent-rgb), 0.38);
+}
+
+.btn-tekmer-outline {
+  background-color: transparent;
+  color: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+}
+
+.btn-tekmer-outline:hover {
+  background-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  transform: translateY(-2px);
+}
+
+.btn-tekmer-glass {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: var(--palette-white);
+  backdrop-filter: blur(10px);
+}
+
+.btn-tekmer-glass:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--palette-white);
+  color: var(--palette-white);
+  transform: translateY(-2px);
+}
+
+/* Bootstrap .btn-primary doğrudan marka tokenlarına bağlanır */
+.btn-primary {
+  --bs-btn-bg: var(--tekmer-primary);
+  --bs-btn-border-color: var(--tekmer-primary);
+  --bs-btn-hover-bg: var(--tekmer-primary-hover);
+  --bs-btn-hover-border-color: var(--tekmer-primary-hover);
+  --bs-btn-active-bg: var(--tekmer-primary-deep);
+  --bs-btn-active-border-color: var(--tekmer-primary-deep);
+}
+
+/* --------------------------------------------------------------------------
+   2. Etki Sayaç Kartları (Impact Stats)
+   -------------------------------------------------------------------------- */
+.stat-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.5rem 1.35rem;
+  height: 100%;
+  box-shadow: var(--tekmer-shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-out-expo), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--tekmer-grad-accent);
+  opacity: 0.85;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tekmer-shadow-md);
+  border-color: rgba(var(--tekmer-accent-rgb), 0.45);
+}
+
+.stat-card__value {
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  font-weight: 800;
+  color: var(--tekmer-primary);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tekmer-ink-900);
+  margin-bottom: 0.25rem;
+}
+
+.stat-card__sub {
+  font-size: 0.82rem;
+  color: var(--tekmer-ink-600);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. 4 Değer Önerisi (Pillar Cards)
+   -------------------------------------------------------------------------- */
+.pillar-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 2rem 1.6rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out-expo),
+              box-shadow var(--dur-med) ease,
+              border-color var(--dur-med) ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--tekmer-shadow-md);
+  border-color: var(--tekmer-accent);
+}
+
+.pillar-card__num {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.15rem;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(var(--tekmer-primary-rgb), 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.pillar-card__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--tekmer-radius-md);
+  background: rgba(var(--tekmer-accent-rgb), 0.12);
+  color: var(--tekmer-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.pillar-card:hover .pillar-card__icon {
+  background: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.pillar-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  color: var(--tekmer-ink-600);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Etkileşimli 5746 Teşvik Simülatörü
+   -------------------------------------------------------------------------- */
+.incentive-sim {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.incentive-meter {
+  background: var(--tekmer-surface);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  padding: 1.1rem 1.25rem;
+}
+
+.incentive-meter__bar {
+  height: 10px;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(var(--tekmer-primary-rgb), 0.10);
+  overflow: hidden;
+  margin-top: 0.6rem;
+}
+
+.incentive-meter__fill {
+  height: 100%;
+  border-radius: var(--tekmer-radius-pill);
+  background: var(--tekmer-grad-accent);
+  transition: width var(--dur-med) var(--ease-out-expo);
+}
+
+.edu-pill-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1.5px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-700);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.edu-pill-btn:hover {
+  border-color: var(--tekmer-accent);
+  color: var(--tekmer-primary);
+}
+
+.edu-pill-btn[aria-pressed="true"] {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   5. Erişilebilir 3D Flip Hizmet Kartları (Hover + Klavye/Tıklama)
+   -------------------------------------------------------------------------- */
+.flip-card {
+  perspective: 1100px;
+  height: 256px;
+  position: relative;
+}
+
+.flip-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-out-expo);
+  border-radius: var(--tekmer-radius-lg);
+}
+
+.flip-card:hover .flip-card__inner,
+.flip-card.is-flipped .flip-card__inner,
+.flip-card:focus-within .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.65rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flip-card__front {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--palette-white);
+}
+
+.flip-card__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: var(--tekmer-radius-md);
+  background: rgba(41, 189, 245, 0.16);
+  border: 1px solid rgba(41, 189, 245, 0.35);
+  color: var(--tekmer-accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.flip-card__front h3 {
+  font-size: 1.12rem;
+  color: var(--palette-white);
+  margin-bottom: 0.4rem;
+}
+
+.flip-card__hint {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+.flip-card__back {
+  transform: rotateY(180deg);
+  background: var(--palette-white);
+  color: var(--tekmer-ink-900);
+  border: 2px solid var(--tekmer-accent);
+  box-shadow: var(--tekmer-shadow-lg);
+  justify-content: space-between;
+}
+
+.flip-card__back h3 {
+  font-size: 1.05rem;
+  color: var(--tekmer-primary);
+  margin-bottom: 0.45rem;
+}
+
+.flip-card__back p {
+  font-size: 0.86rem;
+  color: var(--tekmer-ink-600);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.flip-card__toggle {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(6, 16, 41, 0.45);
+  color: var(--palette-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Reduced Motion durumunda 3D dönüş yerine düz/yumuşak crossfade */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__inner {
+    transform: none !important;
+    transition: none !important;
+  }
+  .flip-card__back {
+    transform: none !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .flip-card:hover .flip-card__back,
+  .flip-card.is-flipped .flip-card__back,
+  .flip-card:focus-within .flip-card__back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+html[data-reduced-motion="true"] .flip-card__inner {
+  transform: none !important;
+  transition: none !important;
+}
+html[data-reduced-motion="true"] .flip-card__back {
+  transform: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-reduced-motion="true"] .flip-card:hover .flip-card__back,
+html[data-reduced-motion="true"] .flip-card.is-flipped .flip-card__back,
+html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. 5 Adımda Kabul Süreci Zaman Çizelgesi (Stepper)
+   -------------------------------------------------------------------------- */
+.process-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+
+.process-timeline::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tekmer-primary) 0%, var(--tekmer-accent) 100%);
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.process-step {
+  position: relative;
+  z-index: 1;
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 1.5rem 1.2rem;
+  text-align: center;
+  box-shadow: var(--tekmer-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out-expo), border-color var(--dur-fast) ease, box-shadow var(--dur-med) ease;
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  border-color: var(--tekmer-accent);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.process-step__badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--tekmer-grad-dark);
+  color: var(--palette-white);
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(var(--tekmer-primary-rgb), 0.25);
+  border: 3px solid var(--palette-white);
+}
+
+.process-step h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.process-step p {
+  font-size: 0.86rem;
+  color: var(--tekmer-ink-600);
+  margin: 0;
+}
+
+@media (max-width: 991.98px) {
+  .process-timeline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .process-timeline::before {
+    display: none;
+  }
+  .process-step {
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .process-step__badge {
+    margin: 0;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Bento Medya & 360° Tur Vitrin Kartları
+   -------------------------------------------------------------------------- */
+.bento-card {
+  position: relative;
+  border-radius: var(--tekmer-radius-lg);
+  overflow: hidden;
+  background: var(--tekmer-primary-deep);
+  min-height: 240px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+  color: var(--palette-white);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.bento-card--featured {
+  min-height: 440px;
+}
+
+.bento-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.bento-card:hover .bento-card__img {
+  transform: scale(1.06);
+}
+
+.bento-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 16, 41, 0.15) 0%, rgba(6, 16, 41, 0.86) 100%);
+}
+
+.bento-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem;
+}
+
+.bento-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(0, 160, 224, 0.90);
+  color: var(--palette-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.bento-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -65%);
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(0, 160, 224, 0.92);
+  color: var(--palette-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 0 0 12px rgba(41, 189, 245, 0.24);
+  transition: transform var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.bento-card:hover .bento-play-btn {
+  transform: translate(-50%, -65%) scale(1.08);
+  background: var(--tekmer-primary);
+}
+
+/* --------------------------------------------------------------------------
+   8. Duraklatılabilir Ekosistem Logo Marquee (WCAG 2.2.2)
+   -------------------------------------------------------------------------- */
+.marquee-viewport {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  animation: tekmerMarquee 36s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+.marquee-viewport.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.45rem;
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-md);
+  color: var(--tekmer-primary);
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: var(--tekmer-shadow-sm);
+  white-space: nowrap;
+}
+
+.marquee-logo-chip i {
+  color: var(--tekmer-accent);
+  font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. E-Bülten Bandı & Haber Kartları
+   -------------------------------------------------------------------------- */
+.news-card {
+  background: var(--tekmer-card-bg);
+  border: 1px solid var(--tekmer-border);
+  border-radius: var(--tekmer-radius-lg);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--tekmer-shadow-sm);
+  transition: transform var(--dur-med) var(--ease-out-expo), box-shadow var(--dur-med) ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--tekmer-shadow-md);
+}
+
+.news-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--tekmer-surface-alt);
+}
+
+.news-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.news-card:hover .news-card__media img {
+  transform: scale(1.05);
+}
+
+.news-card__body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-card__meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tekmer-accent-hover);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.news-card__title {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin-bottom: 0.65rem;
+}
+
+.newsletter-band {
+  background: var(--tekmer-grad-dark);
+  border-radius: var(--tekmer-radius-xl);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  color: var(--palette-white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--tekmer-shadow-lg);
+}
+
+.newsletter-band .form-control {
+  min-height: 50px;
+  border-radius: var(--tekmer-radius-pill);
+  padding-inline: 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
