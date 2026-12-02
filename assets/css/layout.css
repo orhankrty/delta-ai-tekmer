@@ -655,3 +655,316 @@ html[data-reduced-motion="false"] .tekmer-navbar .dropdown-menu.show {
   background: var(--tekmer-accent);
   color: var(--palette-white);
 }
+
+/* --------------------------------------------------------------------------
+   Navbar Kompakt Arama & 4 Dil Seçici Aksiyonları + Native <dialog> Paleti
+   -------------------------------------------------------------------------- */
+.nav-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.35rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.12);
+  background: var(--tekmer-surface);
+  color: var(--tekmer-ink-700);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.nav-search-btn:hover,
+.nav-search-btn:focus-visible {
+  border-color: var(--tekmer-accent);
+  color: var(--tekmer-primary);
+  background: rgba(var(--tekmer-accent-rgb), 0.08);
+}
+
+.nav-search-btn kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+  background: var(--palette-white);
+  color: var(--tekmer-ink-600);
+  border: 1px solid rgba(14, 29, 97, 0.12);
+}
+
+.nav-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 40px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.12);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.nav-lang-btn:hover,
+.nav-lang-btn:focus-visible {
+  border-color: var(--tekmer-accent);
+  background: var(--tekmer-surface);
+}
+
+.tekmer-lang-menu {
+  min-width: 10.5rem !important;
+  padding: 0.4rem !important;
+}
+
+.tekmer-lang-menu .dropdown-item {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+  justify-content: space-between;
+}
+
+.lang-code-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  background: var(--tekmer-surface);
+  color: var(--tekmer-primary);
+}
+
+/* Native <dialog> Site İçi Arama Komut Paleti (Modern Web Guidance) */
+dialog.tekmer-search-dialog {
+  width: min(680px, calc(100vw - 1.5rem));
+  max-height: min(78dvh, 620px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid rgba(14, 29, 97, 0.12);
+  border-radius: var(--tekmer-radius-xl);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-900);
+  box-shadow: 0 28px 80px rgba(6, 16, 41, 0.32);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.tekmer-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.tekmer-search-dialog::backdrop {
+  background: rgba(6, 16, 41, 0.56);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.tekmer-search__head {
+  padding: 0.9rem 1.05rem 0.75rem;
+  border-bottom: 1px solid var(--tekmer-border);
+  background: var(--tekmer-surface);
+}
+
+.tekmer-search__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--tekmer-card-bg);
+  border: 1.5px solid rgba(14, 29, 97, 0.14);
+  border-radius: var(--tekmer-radius-lg);
+  padding: 0.45rem 0.65rem 0.45rem 0.95rem;
+}
+
+.tekmer-search__input-wrap:focus-within {
+  border-color: var(--tekmer-accent);
+  box-shadow: 0 0 0 3px rgba(0, 160, 224, 0.16);
+}
+
+.tekmer-search__icon {
+  color: var(--tekmer-accent-hover);
+  font-size: 1.05rem;
+}
+
+.tekmer-search__input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--tekmer-ink-900);
+  font-size: 0.95rem;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.tekmer-search__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--tekmer-surface);
+  color: var(--tekmer-ink-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tekmer-search__close:hover {
+  background: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.tekmer-search__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.tekmer-search__cat-btn {
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid var(--tekmer-border);
+  background: var(--tekmer-card-bg);
+  color: var(--tekmer-ink-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.tekmer-search__cat-btn[aria-pressed="true"] {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.tekmer-search__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem 1.05rem 1rem;
+}
+
+.tekmer-search__meta {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--tekmer-ink-600);
+  margin-bottom: 0.5rem;
+}
+
+.tekmer-search__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tekmer-search__item a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: var(--tekmer-radius-md);
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: var(--tekmer-ink-900);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.tekmer-search__item.is-active a,
+.tekmer-search__item a:hover {
+  background: var(--tekmer-surface);
+  border-color: rgba(0, 160, 224, 0.28);
+}
+
+.tekmer-search__item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(var(--tekmer-accent-rgb), 0.12);
+  color: var(--tekmer-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tekmer-search__item.is-active .tekmer-search__item-icon,
+.tekmer-search__item a:hover .tekmer-search__item-icon {
+  background: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.tekmer-search__item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tekmer-search__item-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tekmer-primary);
+  line-height: 1.25;
+}
+
+.tekmer-search__item-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--tekmer-ink-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tekmer-search__item-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(14, 29, 97, 0.06);
+  color: var(--tekmer-primary);
+  white-space: nowrap;
+}
+
+.tekmer-search__empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.88rem;
+  color: var(--tekmer-ink-600);
+}
+
+.tekmer-search__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 0.55rem 1.05rem;
+  border-top: 1px solid var(--tekmer-border);
+  background: var(--tekmer-surface);
+  font-size: 0.74rem;
+  color: var(--tekmer-ink-600);
+}
+
+.tekmer-search__foot em {
+  font-style: normal;
+}
+
+.tekmer-search__foot kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--palette-white);
+  border: 1px solid rgba(14, 29, 97, 0.15);
+  color: var(--tekmer-ink-900);
+}
