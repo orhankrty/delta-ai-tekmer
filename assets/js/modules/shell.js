@@ -1,0 +1,301 @@
+const MEGA_SERVICES = [
+  ['hizmetlerimiz.html#danismanlik', 'bi-briefcase', 'Danışmanlıklar'],
+  ['hizmetlerimiz.html#ofisler', 'bi-building', 'Kiralık Ofisler'],
+  ['hizmetlerimiz.html#fablab', 'bi-cpu', 'FabLab'],
+  ['hizmetlerimiz.html#etkinlik', 'bi-easel', 'Etkinlik Alanları'],
+  ['hizmetlerimiz.html#toplantisalonu', 'bi-people', 'Toplantı Salonları'],
+  ['hizmetlerimiz.html#podcast', 'bi-mic', 'Podcast Stüdyosu'],
+  ['hizmetlerimiz.html#teras', 'bi-sun', 'Teras & Kafeterya'],
+  ['hizmetlerimiz.html#oyunalani', 'bi-controller', 'Oyun Alanı']
+];
+
+const CORP_ITEMS = [
+  ['biz-kimiz.html', 'bi-building-check', 'Biz Kimiz & 5746', 'Misyon, mevzuat & teşvik simülatörü'],
+  ['yonetim-kurulu.html', 'bi-person-badge', 'Yönetim Kurulu', 'Kurumsal yönetişim ve liderlik'],
+  ['degerlendirme-kurulu.html', 'bi-people', 'Değerlendirme & Seçici Kurul', 'Akademik ve sektörel hakem yapısı'],
+  ['kvkk.html', 'bi-shield-check', 'KVKK & Aydınlatma', '6698 sayılı Kanun yasal metinleri']
+];
+
+const ECO_ITEMS = [
+  ['programlarimiz.html', 'bi-rocket-takeoff', 'Programlarımız', 'Ön kuluçka, hızlandırma & eğitimler'],
+  ['leap.html', 'bi-graph-up-arrow', 'LEAP & Yatırım Ağı', 'Akıllı sermaye & Invest-Up Samsun'],
+  ['firmalar.html', 'bi-grid-1x2', 'Yerleşik Firmalar', 'Ekosistem girişimleri rehberi']
+];
+
+const LANGS = [
+  ['tr', 'Türkçe', 'TR'],
+  ['en', 'English', 'EN'],
+  ['de', 'Deutsch', 'DE'],
+  ['ar', 'العربية', 'AR']
+];
+
+const ddRows = (rows) =>
+  rows
+    .map(
+      ([href, icon, title, desc]) =>
+        `<li><a class="dropdown-item" href="${href}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${icon}"></i></span><span><span class="dd-item__title">${title}</span><span class="dd-item__desc">${desc}</span></span></a></li>`
+    )
+    .join('');
+
+export function mountSiteShell() {
+  const headerMount = document.getElementById('siteHeaderMount');
+  const footerMount = document.getElementById('siteFooterMount');
+  const file = window.location.pathname.split('/').pop() || 'index.html';
+  const isKvkkPage = file === 'kvkk.html';
+
+  if (headerMount && !headerMount.dataset.mounted) {
+    headerMount.dataset.mounted = '1';
+    headerMount.innerHTML = `
+      <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
+      <div id="a11yLiveRegion" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+      <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
+      <div class="tekmer-topbar py-2">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <ul class="topbar-social" data-site-socials aria-label="Sosyal medya hesapları"></ul>
+            <span class="d-none d-md-inline-flex align-items-center gap-1 opacity-75">
+              <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
+              <span>Ballıca Kampüsü, 19 Mayıs / Samsun</span>
+            </span>
+          </div>
+          <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
+            <a href="tel:+903620000000" class="d-none d-sm-inline-flex align-items-center gap-1 fw-medium" data-site-phone-href>
+              <i class="bi bi-telephone-fill text-info" aria-hidden="true"></i>
+              <span data-site-phone>(0 362) 000 00 00</span>
+            </a>
+            <div class="dropdown">
+              <button type="button" class="a11y-trigger dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Erişilebilirlik ayarlarını aç">
+                <i class="bi bi-universal-access-circle" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline">Erişilebilirlik</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end a11y-menu" role="region" aria-label="Erişilebilirlik Kontrol Paneli">
+                <div class="a11y-menu__title">Görünüm &amp; Hareket Tercihleri</div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" role="switch" id="a11yReducedMotion">
+                  <label class="form-check-label small fw-medium" for="a11yReducedMotion">Hareketi Azalt (Animasyonları Durdur)</label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="a11yHighContrast">
+                  <label class="form-check-label small fw-medium" for="a11yHighContrast">Yüksek Kontrast (WCAG AAA)</label>
+                </div>
+                <div class="mb-3">
+                  <div class="small fw-semibold mb-1">Yazı Boyutu</div>
+                  <div class="btn-group w-100 a11y-scale-group" role="group" aria-label="Yazı boyutu seçimi">
+                    <button type="button" class="btn btn-primary" data-a11y-scale="md" aria-pressed="true">A</button>
+                    <button type="button" class="btn btn-outline-secondary" data-a11y-scale="lg" aria-pressed="false">A+</button>
+                    <button type="button" class="btn btn-outline-secondary" data-a11y-scale="xl" aria-pressed="false">A++</button>
+                  </div>
+                </div>
+                <button type="button" id="a11yReset" class="btn btn-sm btn-link text-decoration-none p-0 small">
+                  <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Varsayılana Sıfırla
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <header class="tekmer-header">
+        <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
+          <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="Samsun TEKMER Ana Sayfa">
+              <img src="assets/images/brand/samsun-tekmer-logo-dark.svg" alt="Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi" width="224" height="58">
+            </a>
+            <div class="d-flex align-items-center gap-2 d-xl-none">
+              <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
+              <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-controls="mobileNavDrawer" aria-label="Mobil menüyü aç">
+                <i class="bi bi-list fs-4" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="collapse navbar-collapse" id="desktopNavbar">
+              <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal</a>
+                  <ul class="dropdown-menu">${ddRows(CORP_ITEMS)}</ul>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">İmkânlar</a>
+                  <div class="dropdown-menu tekmer-mega-menu">
+                    <div class="mega-menu-grid">
+                      <div>
+                        <div class="mega-menu__eyebrow">Fiziksel Hizmetler (9 Alan)</div>
+                        <div class="mega-services-list">
+                          ${MEGA_SERVICES.map(([h, i, t]) => `<a class="dropdown-item" href="${h}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${i}"></i></span><span>${t}</span></a>`).join('')}
+                        </div>
+                        <div class="pt-2 mt-2 border-top px-2">
+                          <a href="hizmetlerimiz.html" class="small fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1">
+                            <span>Tüm Hizmet Detaylarını Gör</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+                          </a>
+                        </div>
+                      </div>
+                      <a href="sanal-tur.html" class="mega-featured-card">
+                        <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
+                        <div class="mega-featured-card__body">
+                          <span class="mega-featured-card__pill"><i class="bi bi-badge-vr-fill" aria-hidden="true"></i><span>360° İnteraktif Tur</span></span>
+                          <div class="fw-bold text-white mb-1">Sanal Ofis Turu &amp; Medya</div>
+                          <div class="small text-white-50 mb-2">8 mekanı 360° gezin, videoları inceleyin.</div>
+                          <span class="small fw-semibold text-info d-inline-flex align-items-center gap-1"><span>Turu Başlat</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ekosistem</a>
+                  <ul class="dropdown-menu">${ddRows(ECO_ITEMS)}</ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+              </ul>
+              <div class="nav-actions-group">
+                <button type="button" class="nav-search-btn" data-open-search aria-label="Site içi arama" title="Site içi arama (Ctrl+K)">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <span class="d-none d-xxl-inline">Ara</span>
+                  <kbd class="d-none d-xl-inline">Ctrl K</kbd>
+                </button>
+                <div class="dropdown" data-no-i18n>
+                  <button type="button" class="nav-lang-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Dil Seçimi">
+                    <i class="bi bi-globe2 text-info" aria-hidden="true"></i>
+                    <span data-current-lang-code>TR</span>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end tekmer-lang-menu">
+                    ${LANGS.map(([c, l, u], i) => `<li><button type="button" class="dropdown-item${i === 0 ? ' active' : ''}" data-set-lang="${c}"><span>${l}</span><span class="lang-code-pill">${u}</span></button></li>`).join('')}
+                  </ul>
+                </div>
+                <a href="basvuru.html" class="btn-tekmer-accent"><span>Başvuru Yap</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
+        <div class="offcanvas-header">
+          <img id="mobileNavDrawerLabel" src="assets/images/brand/samsun-tekmer-logo-dark.svg" alt="Samsun TEKMER" width="176" height="46">
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+          <nav aria-label="Mobil Navigasyon">
+            <ul class="navbar-nav gap-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+              <li class="nav-item">
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false"><span>Kurumsal</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; 5746</a><a href="yonetim-kurulu.html">Yönetim Kurulu</a><a href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a><a href="kvkk.html">KVKK &amp; Aydınlatma</a></div></div>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>İmkânlar &amp; 360°</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <div class="collapse" id="mobImkanlar"><div class="offcanvas-sublinks"><a href="hizmetlerimiz.html">Tüm Hizmetlerimiz (9 Alan)</a><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></div></div>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false"><span>Ekosistem</span><i class="bi bi-chevron-down small" aria-hidden="true"></i></button>
+                <div class="collapse" id="mobEkosistem"><div class="offcanvas-sublinks"><a href="programlarimiz.html">Programlarımız</a><a href="leap.html">LEAP &amp; Yatırım Ağı</a><a href="firmalar.html">Yerleşik Firmalar</a></div></div>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+            </ul>
+          </nav>
+          <div class="pt-3 border-top mt-3 d-grid gap-2">
+            <button type="button" class="nav-search-btn w-100 justify-content-center" data-open-search><i class="bi bi-search" aria-hidden="true"></i><span>Site İçi Arama</span></button>
+            <div class="btn-group w-100" role="group" aria-label="Dil Seçimi" data-no-i18n>
+              ${LANGS.map(([c, , u], i) => `<button type="button" class="btn btn-sm btn-outline-primary fw-semibold${i === 0 ? ' active' : ''}" data-set-lang="${c}" aria-pressed="${i === 0}">${u}</button>`).join('')}
+            </div>
+            <a href="basvuru.html" class="btn-tekmer-accent w-100"><span>Girişim Başvurusu Yap</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="sanal-tur.html" class="btn-tekmer-outline w-100"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Ofisi Gez</span></a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  if (footerMount && !footerMount.dataset.mounted) {
+    footerMount.dataset.mounted = '1';
+    const kvkkLink = isKvkkPage
+      ? '<a href="#main-content">KVKK &amp; Aydınlatma Metni</a>'
+      : '<a href="kvkk.html" data-bs-toggle="modal" data-bs-target="#kvkkModal">KVKK &amp; Aydınlatma Metni</a>';
+
+    footerMount.innerHTML = `
+      <footer class="tekmer-footer">
+        <div class="tekmer-footer__top">
+          <div class="container">
+            <div class="row g-4 g-lg-5">
+              <div class="col-lg-4">
+                <a href="index.html" class="d-inline-block mb-3" aria-label="Samsun TEKMER Ana Sayfa">
+                  <img src="assets/images/brand/samsun-tekmer-logo-light.svg" alt="Samsun TEKMER" width="220" height="68" loading="lazy">
+                </a>
+                <p class="small mb-3">KOSGEB İŞGEM/TEKMER programı kapsamında girişimci ve yatırımcıları bir araya getiren, 5746 sayılı Kanun teşvikleriyle büyümeyi hızlandıran teknoloji geliştirme merkezi.</p>
+                <div class="d-grid gap-2 small">
+                  <div class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt-fill text-info mt-1" aria-hidden="true"></i><span data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</span></div>
+                  <div class="d-flex align-items-center gap-2"><i class="bi bi-telephone-fill text-info" aria-hidden="true"></i><a href="tel:+903620000000" class="text-white text-decoration-none" data-site-phone>(0 362) 000 00 00</a></div>
+                  <div class="d-flex align-items-center gap-2"><i class="bi bi-envelope-fill text-info" aria-hidden="true"></i><a href="mailto:info@samsuntekmer.com.tr" class="text-white text-decoration-none" data-site-email>info@samsuntekmer.com.tr</a></div>
+                </div>
+                <ul class="footer-social" data-site-socials aria-label="Samsun TEKMER sosyal medya"></ul>
+              </div>
+              <div class="col-6 col-md-4 col-lg-2">
+                <h2 class="tekmer-footer__heading">Kurumsal</h2>
+                <ul class="footer-links">
+                  <li><a href="biz-kimiz.html">Biz Kimiz</a></li>
+                  <li><a href="yonetim-kurulu.html">Yönetim Kurulu</a></li>
+                  <li><a href="degerlendirme-kurulu.html">Değerlendirme Kurulu</a></li>
+                  <li><a href="degerlendirme-kurulu.html#secici-kurul">Seçici Kurul</a></li>
+                  <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+              </div>
+              <div class="col-6 col-md-4 col-lg-3">
+                <h2 class="tekmer-footer__heading">Hizmetlerimiz</h2>
+                <ul class="footer-links">
+                  ${MEGA_SERVICES.map(([h, , t]) => `<li><a href="${h}">${t}</a></li>`).join('')}
+                </ul>
+              </div>
+              <div class="col-md-4 col-lg-3">
+                <h2 class="tekmer-footer__heading">Ekosistem &amp; Yasal</h2>
+                <ul class="footer-links">
+                  <li><a href="firmalar.html">Firmalar</a></li>
+                  <li><a href="programlarimiz.html">Programlarımız</a></li>
+                  <li><a href="leap.html">LEAP &amp; Yatırım Ağı</a></li>
+                  <li><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></li>
+                  <li><a href="basvuru.html">Girişim Başvuru Formu</a></li>
+                  <li>${kvkkLink}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tekmer-cooperation">
+          <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="cooperation-badge">
+                <i class="bi bi-award-fill text-primary fs-5" aria-hidden="true"></i>
+                <div><div class="fw-bold small text-primary lh-1">KOSGEB</div><div class="text-secondary fs-xs">İŞGEM / TEKMER Programı</div></div>
+              </div>
+              <div class="cooperation-badge">
+                <i class="bi bi-mortarboard-fill text-info fs-5" aria-hidden="true"></i>
+                <div><div class="fw-bold small text-primary lh-1">Akademik Paydaşlar</div><div class="text-secondary fs-xs">Üniversite – Sanayi İş Birliği</div></div>
+              </div>
+            </div>
+            <div class="small fw-medium" data-cooperation-caption><strong>KOSGEB</strong> ve <strong>Akademik / Ekosistem Paydaşları</strong> İş Birliği ile</div>
+          </div>
+        </div>
+        <div class="tekmer-footer__bottom">
+          <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>© <span data-site-year>2026</span> Samsun TEKMER. Tüm hakları saklıdır.</span>
+            <span class="opacity-75">Modern Web Mimarisi • Bootstrap 5.3.9 • WCAG 2.2 AA</span>
+          </div>
+        </div>
+      </footer>
+      <div class="modal fade" id="kvkkModal" tabindex="-1" aria-labelledby="kvkkModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h5 fw-bold" id="kvkkModalLabel">Samsun TEKMER — 6698 Sayılı KVKK Aydınlatma Metni (Özet)</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi kapat"></button>
+            </div>
+            <div class="modal-body small text-secondary">
+              <p><strong>Samsun TEKMER</strong> (Veri Sorumlusu) tarafından paylaşılan kişisel verileriniz 6698 sayılı KVKK ve 5746 sayılı Kanun kapsamında işlenmektedir.</p>
+              <p class="mb-0">Başvurularınız için <strong>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong> adresini veya <strong data-site-email>info@samsuntekmer.com.tr</strong> e-posta adresini kullanabilirsiniz.</p>
+            </div>
+            <div class="modal-footer">
+              <a href="kvkk.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Tam Metne Git</a>
+              <button type="button" class="btn btn-primary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Anladım</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="backToTop" class="back-to-top" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up fs-5" aria-hidden="true"></i></button>`;
+  }
+}

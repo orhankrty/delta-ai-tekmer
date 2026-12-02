@@ -1,12 +1,6 @@
-/**
- * Samsun TEKMER — Global Başlatıcı (Tüm Sayfalarda Ortak Çalışır)
- * - site-config.js'den ortak telefon, adres, e-posta ve sosyal medya hidrasyonu
- * - Sticky Navbar scroll durumu + aktif menü aria-current="page"
- * - Erişilebilirlik araç çubuğu + Hareket motoru
- * - Başa Dön butonu + E-Bülten doğrulama + Ortak KVKK Modalı
- */
-
-import { SITE_CONFIG } from './config/site-config.js';
+import { SITE_CONFIG } from './core/site-config.js';
+import { showToast, syncMotionAttr } from './core/utils.js';
+import { mountSiteShell } from './modules/shell.js';
 import { initPreloader } from './modules/preloader.js';
 import { initA11yToolbar } from './modules/a11y-toolbar.js';
 import { initMotion } from './modules/motion.js';
@@ -16,6 +10,8 @@ import { initI18n } from './modules/i18n.js';
 import { initSiteSearch } from './modules/site-search.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  syncMotionAttr();
+  mountSiteShell();
   initPreloader();
   hydrateSiteConfig();
   markActiveNavigation();
@@ -32,26 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initMarqueeControls();
 });
 
-let toastTimer = null;
-
-export function showToast(message, icon = 'bi-check-circle-fill') {
-  let el = document.getElementById('tekmerToast');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'tekmerToast';
-    el.className = 'tekmer-toast';
-    el.setAttribute('role', 'status');
-    el.setAttribute('aria-live', 'polite');
-    document.body.appendChild(el);
-  }
-  el.innerHTML = `<i class="bi ${icon}" aria-hidden="true"></i><span>${message}</span>`;
-  requestAnimationFrame(() => el.classList.add('is-visible'));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
-}
+export { showToast };
 
 function initCopyToClipboard() {
-  const COPIED_BY_LANG = {
+  const COPIED = {
     tr: 'Panoya kopyalandı',
     en: 'Copied to clipboard',
     de: 'In die Zwischenablage kopiert',
@@ -60,8 +40,7 @@ function initCopyToClipboard() {
 
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-copy-text]');
-    if (!btn) return;
-    const text = btn.dataset.copyText || '';
+    const text = btn?.dataset.copyText || '';
     if (!text) return;
 
     try {
@@ -70,15 +49,14 @@ function initCopyToClipboard() {
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
+        ta.className = 'visually-hidden';
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         ta.remove();
       }
       const lang = document.documentElement.lang || 'tr';
-      showToast(`${COPIED_BY_LANG[lang] || COPIED_BY_LANG.tr}: ${text}`, 'bi-check2-circle');
+      showToast(`${COPIED[lang] || COPIED.tr}: ${text}`, 'bi-check2-circle');
     } catch {
       showToast(text, 'bi-info-circle');
     }
@@ -92,38 +70,28 @@ function hydrateSiteConfig() {
     el.textContent = contact.phoneDisplay;
     if (el.tagName === 'A') el.setAttribute('href', contact.phoneHref);
   });
-
-  document.querySelectorAll('[data-site-phone-href]').forEach((el) => {
-    el.setAttribute('href', contact.phoneHref);
-  });
-
+  document.querySelectorAll('[data-site-phone-href]').forEach((el) => el.setAttribute('href', contact.phoneHref));
   document.querySelectorAll('[data-site-email]').forEach((el) => {
     el.textContent = contact.email;
     if (el.tagName === 'A') el.setAttribute('href', `mailto:${contact.email}`);
   });
-
   document.querySelectorAll('[data-site-address]').forEach((el) => {
     el.textContent = contact.fullAddress;
   });
-
   document.querySelectorAll('[data-site-hours]').forEach((el) => {
     el.textContent = contact.workingHours;
   });
-
   document.querySelectorAll('[data-site-map]').forEach((iframe) => {
     if (iframe.tagName === 'IFRAME' && contact.mapEmbedUrl && iframe.getAttribute('src') !== contact.mapEmbedUrl) {
       iframe.setAttribute('src', contact.mapEmbedUrl);
     }
   });
-
   document.querySelectorAll('[data-site-year]').forEach((el) => {
     el.textContent = String(brand.year);
   });
-
   document.querySelectorAll('[data-cooperation-caption]').forEach((el) => {
     el.innerHTML = cooperation.captionHtml;
   });
-
   document.querySelectorAll('[data-site-socials]').forEach((list) => {
     list.innerHTML = socials
       .map(
@@ -147,24 +115,17 @@ function markActiveNavigation() {
 
   document.querySelectorAll('.tekmer-navbar .dropdown-menu a[href]').forEach((item) => {
     const href = item.getAttribute('href');
-    if (!href) return;
-    const normalized = href.split('#')[0];
-    if (normalized === currentFile) {
-      item.setAttribute('aria-current', 'page');
-      if (item.classList.contains('dropdown-item')) item.classList.add('active');
-      const parentToggle = item.closest('.dropdown')?.querySelector('.dropdown-toggle');
-      if (parentToggle) parentToggle.classList.add('is-parent-active');
-    }
+    if (!href || href.split('#')[0] !== currentFile) return;
+    item.setAttribute('aria-current', 'page');
+    if (item.classList.contains('dropdown-item')) item.classList.add('active');
+    item.closest('.dropdown')?.querySelector('.dropdown-toggle')?.classList.add('is-parent-active');
   });
 }
 
 function initStickyHeader() {
   const header = document.querySelector('.tekmer-header');
   if (!header) return;
-
-  const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 36);
-  };
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 36);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 }
@@ -172,34 +133,25 @@ function initStickyHeader() {
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
-
-  const toggle = () => {
-    btn.classList.toggle('is-visible', window.scrollY > 420);
-  };
+  const toggle = () => btn.classList.toggle('is-visible', window.scrollY > 420);
   toggle();
   window.addEventListener('scroll', toggle, { passive: true });
-
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0 });
-    const skip = document.querySelector('.skip-link');
-    if (skip) skip.focus({ preventScroll: true });
+    document.querySelector('.skip-link')?.focus({ preventScroll: true });
   });
 }
 
 function initNewsletterForm() {
   const form = document.getElementById('newsletterForm');
   if (!form) return;
-
   const input = form.querySelector('input[type="email"]');
   const feedback = document.getElementById('newsletterFeedback');
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!input || !feedback) return;
-
-    const value = input.value.trim();
-    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
+    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
     if (!isValid) {
       input.setAttribute('aria-invalid', 'true');
       input.classList.add('is-invalid');
@@ -208,13 +160,11 @@ function initNewsletterForm() {
       input.focus();
       return;
     }
-
     input.removeAttribute('aria-invalid');
     input.classList.remove('is-invalid');
     input.classList.add('is-valid');
     feedback.className = 'small mt-2 text-info fw-medium';
-    feedback.textContent =
-      'Kaydınız alındı (Demo Modu). Samsun TEKMER duyuruları ve çağrıları e-posta adresinize iletilecektir.';
+    feedback.textContent = 'Kaydınız alındı (Demo Modu). Samsun TEKMER duyuruları ve çağrıları e-posta adresinize iletilecektir.';
     form.reset();
     setTimeout(() => input.classList.remove('is-valid'), 4000);
   });
@@ -224,7 +174,6 @@ function initMarqueeControls() {
   const toggleBtn = document.getElementById('marqueePauseBtn');
   const viewports = document.querySelectorAll('#ecosystemMarquee, [data-marquee-viewport]');
   if (!toggleBtn || !viewports.length) return;
-
   toggleBtn.addEventListener('click', () => {
     const nextPaused = !viewports[0].classList.contains('is-paused');
     viewports.forEach((vp) => vp.classList.toggle('is-paused', nextPaused));
