@@ -6,7 +6,7 @@ Bu proje **sentetik (mock) verilerden gerçek şube verilerine minimum çabayla 
 
 ## 1. Şube İletişim, Adres, Telefon ve Paydaş Güncelleme
 Tüm sayfalardaki üst bar, alt bilgi, e-posta, sosyal medya ve iş birliği bilgileri tek dosyadan yönetilir:
-- **Dosya:** `assets/js/config/site-config.js`
+- **Dosya:** `assets/js/core/site-config.js`
 - Değiştirilebilir alanlar: `contact` (adres, telefon, e-posta, koordinat, harita), `socials`, `cooperation`, `metrics`, `ecosystemStrip`.
 
 ## 2. Sayfa Veri Manifestleri (`assets/js/data/`)
@@ -26,8 +26,8 @@ Tüm sayfalardaki üst bar, alt bilgi, e-posta, sosyal medya ve iş birliği bil
 - **Fotoğraflar:** Mevcut yer tutucu `.jpg` dosyalarını (`assets/images/hero/` ve `assets/images/services/`) aynı dosya isimleriyle değiştirerek veya `media.js` / `services.js` içinden yeni yollar vererek güncelleyebilirsiniz.
 
 ## 4. Marka Renklerini & Temayı Değiştirme (Tek Dosya)
-- **Dosya:** `assets/css/tokens.css`
-- `--tekmer-primary`, `--tekmer-primary-rgb`, `--tekmer-accent`, `--tekmer-accent-rgb` ve `--tekmer-grad-*` değişkenlerini değiştirdiğinizde Bootstrap 5.3.9 bileşenleri dahil tüm 12 sayfa otomatik uyum sağlar.
+- **Dosya:** `assets/css/core.css`
+- `--tekmer-primary`, `--tekmer-primary-rgb`, `--tekmer-accent`, `--tekmer-accent-rgb` ve `--tekmer-grad-*` değişkenlerini değiştirdiğinizde yerel Bootstrap 5.3.9 bileşenleri dahil tüm 13 sayfa otomatik uyum sağlar.
 - Yüksek kontrast modu `[data-contrast="high"]` ve gelecekteki karanlık tema `[data-bs-theme="dark"]` blokları aynı dosyada hazırdır.
 
 ## 5. Yerel Geliştirme Sunucusu
