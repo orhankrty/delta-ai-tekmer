@@ -1,4 +1,4 @@
-import { prefersReducedMotion, syncMotionAttr } from '../core/utils.js';
+import { prefersReducedMotion } from '../core/utils.js';
 
 const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-shell';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
@@ -36,11 +36,9 @@ export function initKineticEngine() {
     initViewportAnimationGate();
     initHashSpotlight();
     initNavbarKineticPill();
-    initDesktopDropdownHover();
     initSplitTitleReveal();
     initSlidingFilterPills();
     initLegalTocSpy();
-    injectMotionResumeChip();
     initScrollParallaxFallback();
     initProcessBeam();
     initHeroWordTicker();
@@ -399,24 +397,6 @@ function initNavbarKineticPill() {
   nav.addEventListener('pointerleave', () => pill.classList.remove('is-visible'), { passive: true });
 }
 
-function initDesktopDropdownHover() {
-  if (!window.matchMedia?.('(hover: hover)').matches) return;
-  document.querySelectorAll('.tekmer-navbar .nav-item.dropdown').forEach((item) => {
-    const toggle = item.querySelector('[data-bs-toggle="dropdown"]');
-    if (!toggle) return;
-    let timer = null;
-    item.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
-      clearTimeout(timer);
-      window.bootstrap?.Dropdown?.getOrCreateInstance(toggle).show();
-    });
-    item.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
-      timer = setTimeout(() => window.bootstrap?.Dropdown?.getOrCreateInstance(toggle).hide(), 140);
-    });
-  });
-}
-
 function initSplitTitleReveal() {
   const titles = document.querySelectorAll('.hero-title, .page-hero__title');
   if (!titles.length) return;
@@ -508,29 +488,6 @@ function initLegalTocSpy() {
     { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
   );
   sections.forEach((sec) => obs.observe(sec));
-}
-
-function injectMotionResumeChip() {
-  const userChoice = document.documentElement.getAttribute('data-reduced-motion');
-  const osReduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-  const topbarActions = document.querySelector('.tekmer-topbar .ms-auto');
-  if (!osReduced || userChoice === 'false' || userChoice === 'true' || !topbarActions || document.getElementById('a11yOsMotionChip')) return;
-
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'a11yOsMotionChip';
-  btn.className = 'a11y-motion-chip';
-  btn.innerHTML = '<i class="bi bi-stars" aria-hidden="true"></i><span>Animasyonları Aç</span>';
-  btn.addEventListener('click', () => {
-    document.documentElement.setAttribute('data-reduced-motion', 'false');
-    localStorage.setItem('tekmer_a11y_reduced_motion', 'false');
-    syncMotionAttr();
-    const sw = document.getElementById('a11yReducedMotion');
-    if (sw) sw.checked = false;
-    window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: false } }));
-    btn.remove();
-  });
-  topbarActions.prepend(btn);
 }
 
 function initScrollParallaxFallback() {

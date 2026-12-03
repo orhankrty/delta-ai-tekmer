@@ -990,10 +990,8 @@ dialog.tekmer-search-dialog {
   transition-behavior: allow-discrete;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  dialog.tekmer-search-dialog {
-    transform: translateY(-10px) scale(0.97);
-  }
+html[data-motion="on"] dialog.tekmer-search-dialog {
+  transform: translateY(-10px) scale(0.97);
 }
 
 dialog.tekmer-search-dialog[open] {
@@ -1011,15 +1009,13 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing])) {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  dialog.tekmer-search-dialog[open]:where(:not([data-closing])) {
-    transform: translateY(0) scale(1);
-  }
+html[data-motion="on"] dialog.tekmer-search-dialog[open]:where(:not([data-closing])) {
+  transform: translateY(0) scale(1);
+}
 
-  @starting-style {
-    dialog.tekmer-search-dialog[open]:where(:not([data-closing])) {
-      transform: translateY(-10px) scale(0.97);
-    }
+@starting-style {
+  html[data-motion="on"] dialog.tekmer-search-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(-10px) scale(0.97);
   }
 }
 
@@ -1046,11 +1042,9 @@ dialog.tekmer-search-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  dialog.tekmer-search-dialog,
-  dialog.tekmer-search-dialog::backdrop {
-    transition-duration: 100ms;
-  }
+html[data-motion="off"] dialog.tekmer-search-dialog,
+html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
+  transition-duration: 100ms;
 }
 
 .tekmer-search__head {

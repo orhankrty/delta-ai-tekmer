@@ -33,8 +33,13 @@ export function initA11yToolbar() {
 
   motionSwitch?.addEventListener('change', () => {
     const enabled = motionSwitch.checked;
-    root.setAttribute('data-reduced-motion', String(enabled));
-    localStorage.setItem(STORAGE_KEYS.reducedMotion, String(enabled));
+    if (enabled) {
+      root.setAttribute('data-reduced-motion', 'true');
+      localStorage.setItem(STORAGE_KEYS.reducedMotion, 'true');
+    } else {
+      root.removeAttribute('data-reduced-motion');
+      localStorage.removeItem(STORAGE_KEYS.reducedMotion);
+    }
     syncMotionAttr();
     window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: enabled } }));
     announceA11y(enabled ? 'Hareket azaltma modu etkinleştirildi.' : 'Standart animasyonlar etkinleştirildi.');
@@ -80,6 +85,5 @@ export function initA11yToolbar() {
   });
 
   document.querySelector('.a11y-menu')?.addEventListener('click', (e) => e.stopPropagation());
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', syncUI);
   syncUI();
 }

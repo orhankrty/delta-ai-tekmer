@@ -4,10 +4,9 @@
   var ct = localStorage.getItem('tekmer_a11y_contrast');
   var sc = localStorage.getItem('tekmer_a11y_text_scale');
   var lg = localStorage.getItem('tekmer_lang');
-  var osReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var reduced = rm === 'true' || (rm !== 'false' && osReduce);
+  var reduced = rm === 'true';
 
-  if (rm === 'true' || rm === 'false') d.setAttribute('data-reduced-motion', rm);
+  if (reduced) d.setAttribute('data-reduced-motion', 'true');
   d.setAttribute('data-motion', reduced ? 'off' : 'on');
   if (ct === 'high') d.setAttribute('data-contrast', 'high');
   if (sc === 'lg' || sc === 'xl') d.setAttribute('data-text-scale', sc);

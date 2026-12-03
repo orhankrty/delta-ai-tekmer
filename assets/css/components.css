@@ -366,36 +366,18 @@
   font-size: 0.85rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-reduced-motion="false"]) .flip-card__inner {
-    transform: none !important;
-    transition: none !important;
-  }
-  html:not([data-reduced-motion="false"]) .flip-card__back {
-    transform: none !important;
-    opacity: 0;
-    pointer-events: none;
-  }
-  html:not([data-reduced-motion="false"]) .flip-card:hover .flip-card__back,
-  html:not([data-reduced-motion="false"]) .flip-card.is-flipped .flip-card__back,
-  html:not([data-reduced-motion="false"]) .flip-card:focus-within .flip-card__back {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-html[data-reduced-motion="true"] .flip-card__inner {
+html[data-motion="off"] .flip-card__inner {
   transform: none !important;
   transition: none !important;
 }
-html[data-reduced-motion="true"] .flip-card__back {
+html[data-motion="off"] .flip-card__back {
   transform: none !important;
   opacity: 0;
   pointer-events: none;
 }
-html[data-reduced-motion="true"] .flip-card:hover .flip-card__back,
-html[data-reduced-motion="true"] .flip-card.is-flipped .flip-card__back,
-html[data-reduced-motion="true"] .flip-card:focus-within .flip-card__back {
+html[data-motion="off"] .flip-card:hover .flip-card__back,
+html[data-motion="off"] .flip-card.is-flipped .flip-card__back,
+html[data-motion="off"] .flip-card:focus-within .flip-card__back {
   opacity: 1;
   pointer-events: auto;
 }

@@ -2,9 +2,7 @@ let toastTimer = null;
 
 export function syncMotionAttr() {
   const root = document.documentElement;
-  const userChoice = root.getAttribute('data-reduced-motion');
-  const osReduce = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-  const reduced = userChoice === 'true' || (userChoice !== 'false' && osReduce);
+  const reduced = root.getAttribute('data-reduced-motion') === 'true';
   root.setAttribute('data-motion', reduced ? 'off' : 'on');
   return reduced;
 }
