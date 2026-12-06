@@ -538,36 +538,36 @@
           <div class="process-beam" aria-hidden="true">
             <div id="processBeamFill" class="process-beam__fill"></div>
           </div>
-          <ol class="process-timeline">
-          <li class="process-step" data-reveal data-reveal-delay="0">
+          <ol class="process-timeline" id="processTimeline">
+          <li class="process-step is-selected" data-step-index="0" tabindex="0" role="button" aria-pressed="true" data-reveal data-reveal-delay="0">
             <div class="process-step__badge" aria-hidden="true">1</div>
             <div>
               <h3>Online Ön Başvuru</h3>
               <p>Proje özetiniz, ekip yapınız ve beklentilerinizle dakikalar içinde çevrim içi başvurunuzu iletin.</p>
             </div>
           </li>
-          <li class="process-step" data-reveal data-reveal-delay="75">
+          <li class="process-step" data-step-index="1" tabindex="0" role="button" aria-pressed="false" data-reveal data-reveal-delay="75">
             <div class="process-step__badge" aria-hidden="true">2</div>
             <div>
               <h3>Değerlendirme Kurulu</h3>
               <p>Ar-Ge ve yenilikçi projenizi KOSGEB ve sektör temsilcilerinden oluşan kurula sunun.</p>
             </div>
           </li>
-          <li class="process-step" data-reveal data-reveal-delay="150">
+          <li class="process-step" data-step-index="2" tabindex="0" role="button" aria-pressed="false" data-reveal data-reveal-delay="150">
             <div class="process-step__badge" aria-hidden="true">3</div>
             <div>
               <h3>Sözleşme &amp; Yerleşim</h3>
               <p>Onay sonrası ekibinize uygun kapalı ofis, kübik veya ortak çalışma alanı sözleşmesini tamamlayın.</p>
             </div>
           </li>
-          <li class="process-step" data-reveal data-reveal-delay="225">
+          <li class="process-step" data-step-index="3" tabindex="0" role="button" aria-pressed="false" data-reveal data-reveal-delay="225">
             <div class="process-step__badge" aria-hidden="true">4</div>
             <div>
               <h3>Şirket / Şube Tescili</h3>
               <p>Delta AI TEKMER Ballıca Kampüsü adresinde şirket kuruluşunuzu veya şube tescilinizi yapın.</p>
             </div>
           </li>
-          <li class="process-step" data-reveal data-reveal-delay="300">
+          <li class="process-step" data-step-index="4" tabindex="0" role="button" aria-pressed="false" data-reveal data-reveal-delay="300">
             <div class="process-step__badge" aria-hidden="true">5</div>
             <div>
               <h3>5746 &amp; Ekosistem</h3>
@@ -575,6 +575,14 @@
             </div>
           </li>
           </ol>
+          <div id="processStepDetail" class="process-step-detail mt-4" aria-live="polite" data-reveal>
+            <div class="process-step-detail__meta">
+              <span id="processStepTag" class="badge rounded-pill text-bg-primary px-3 py-2">Adım 01 • ~5 Dakika</span>
+              <span id="processStepTitle" class="fw-bold text-primary">Online Ön Başvuru</span>
+            </div>
+            <p id="processStepTip" class="small text-secondary mb-0">Şirket kuruluşu şartı olmadan yalnızca projenizin yenilikçi yönü, ekip yapısı ve alan ihtiyacınızla başvurunuzu oluşturabilirsiniz.</p>
+            <a id="processStepCta" href="basvuru.html" class="btn-tekmer btn-sm flex-shrink-0"><span>Başvuru Formuna Git</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </section>

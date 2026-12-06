@@ -294,12 +294,20 @@
         </div>
 
         <div data-reveal>
-          <h3 class="h4 mb-3">TEKMER (5746) ve Teknopark (4691) Mevzuat Farkı Özeti</h3>
-          <p class="small text-secondary mb-3">
-            Şeffaf bilgilendirme amacıyla TEKMER teşvik modelinin temel odak alanları aşağıda özetlenmiştir:
-          </p>
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <div>
+              <h3 class="h4 mb-1">TEKMER (5746) ve Teknopark (4691) Mevzuat Farkı Özeti</h3>
+              <p class="small text-secondary mb-0">
+                Şeffaf bilgilendirme amacıyla TEKMER teşvik modelinin temel odak alanları aşağıda özetlenmiştir:
+              </p>
+            </div>
+            <div class="directory-sort-group" id="lawCompareFilter" role="group" aria-label="Karşılaştırma tablosu görünümü">
+              <button type="button" class="directory-sort-btn" data-compare-mode="all" aria-pressed="true">Tüm Kalemler</button>
+              <button type="button" class="directory-sort-btn" data-compare-mode="diff" aria-pressed="false">5746 Farklarını Vurgula</button>
+            </div>
+          </div>
           <div class="tekmer-table-wrap" tabindex="0" role="region" aria-label="TEKMER ve Teknopark teşvik karşılaştırma tablosu">
-            <table class="table tekmer-table">
+            <table class="table tekmer-table" id="lawCompareTable">
               <caption class="visually-hidden">Delta AI TEKMER (5746 Sayılı Kanun) ile Teknopark (4691 Sayılı Kanun) temel teşviklerinin karşılaştırması</caption>
               <thead>
                 <tr>
@@ -309,27 +317,27 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr data-diff="1">
                   <th scope="row">Ar-Ge &amp; Tasarım İndirimi</th>
                   <td class="col-highlight"><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i>%100 Harcama Bazlı Vergi Matrah İndirimi</td>
                   <td>Proje Kazancı Bazlı Kurumlar Vergisi İstisnası</td>
                 </tr>
-                <tr>
+                <tr data-diff="1">
                   <th scope="row">Gelir Vergisi Stopajı</th>
                   <td class="col-highlight"><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i>%80 – %95 Terkin (Lisans / YL / Doktora)</td>
                   <td>Ar-Ge Personeli Gelir Vergisi Teşviki</td>
                 </tr>
-                <tr>
+                <tr data-diff="0">
                   <th scope="row">SGK İşveren Primi</th>
                   <td class="col-highlight"><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i>%50 Devlet Desteği</td>
                   <td>%50 Devlet Desteği</td>
                 </tr>
-                <tr>
+                <tr data-diff="0">
                   <th scope="row">Damga &amp; Gümrük İstisnası</th>
                   <td class="col-highlight"><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i>Ar-Ge Kağıtları &amp; İthalatında Tam İstisna</td>
                   <td>Proje Kapsamında Damga &amp; Gümrük İstisnası</td>
                 </tr>
-                <tr>
+                <tr data-diff="1">
                   <th scope="row">KOSGEB &amp; Kuluçka Desteği</th>
                   <td class="col-highlight"><i class="bi bi-check-circle-fill text-success me-1" aria-hidden="true"></i>KOSGEB TEKMER Programı + Ücretsiz Hukuk/Mali/Teşvik Danışmanlığı</td>
                   <td>Bölge Yönetici Şirketi Programları</td>

@@ -15,7 +15,58 @@ document.addEventListener('DOMContentLoaded', () => {
   initIncentiveSimulator();
   initHomeMedia();
   initParticles();
+  initInteractiveProcessSteps();
 });
+
+const PROCESS_DETAILS = [
+  { tag: 'Adım 01 • ~5 Dakika', title: 'Online Ön Başvuru', tip: 'Şirket kuruluşu şartı olmadan yalnızca projenizin yenilikçi yönü, ekip yapısı ve alan ihtiyacınızla başvurunuzu oluşturabilirsiniz.', cta: 'Başvuru Formuna Git', href: 'basvuru.html' },
+  { tag: 'Adım 02 • ~10 İş Günü', title: 'Değerlendirme Kurulu', tip: 'KOSGEB, akademi ve sektör uzmanlarından oluşan bağımsız kurul önünde 10 dakikalık proje sunumu gerçekleştirilir.', cta: 'Kurul Kriterlerini Gör', href: 'degerlendirme-kurulu.html' },
+  { tag: 'Adım 03 • Esnek Alan', title: 'Sözleşme & Yerleşim', tip: 'Ekibinizin büyüklüğüne uygun kapalı ofis, esnek kübik veya ortak çalışma alanı seçilerek 7/24 kartlı erişim tanımlanır.', cta: 'Ofisleri 360° İncele', href: 'sanal-tur.html?oda=kiralik-ofisler' },
+  { tag: 'Adım 04 • Ücretsiz Rehberlik', title: 'Şirket / Şube Tescili', tip: 'Mali müşavirlik ve hukuk danışmanlarımız eşliğinde Ballıca Kampüsü adresinde şirket veya şube tescili tamamlanır.', cta: 'Danışmanlık Detayı', href: 'hizmetlerimiz.html#danismanlik' },
+  { tag: 'Adım 05 • %100 Aktif', title: '5746 & Ekosistem', tip: '%80–95 stopaj teşviki, %50 SGK desteği, %100 Ar-Ge indirimi, FabLab prototipleme ve LEAP yatırımcı ağı hemen devreye girer.', cta: '5746 Rehberini İncele', href: 'biz-kimiz.html#tesvikler' }
+];
+
+function initInteractiveProcessSteps() {
+  const list = document.getElementById('processTimeline');
+  const tagEl = document.getElementById('processStepTag');
+  const titleEl = document.getElementById('processStepTitle');
+  const tipEl = document.getElementById('processStepTip');
+  const ctaEl = document.getElementById('processStepCta');
+  const beamFill = document.getElementById('processBeamFill');
+  if (!list || !tagEl) return;
+
+  const steps = Array.from(list.querySelectorAll('.process-step[data-step-index]'));
+  const select = (idx) => {
+    const data = PROCESS_DETAILS[idx] || PROCESS_DETAILS[0];
+    steps.forEach((s, i) => {
+      s.classList.toggle('is-selected', i === idx);
+      s.setAttribute('aria-pressed', String(i === idx));
+      s.classList.toggle('is-lit', i <= idx);
+    });
+    if (beamFill) {
+      beamFill.style.setProperty('--beam-ratio', ((idx + 1) / steps.length).toFixed(2));
+    }
+    tagEl.textContent = data.tag;
+    if (titleEl) titleEl.textContent = data.title;
+    if (tipEl) tipEl.textContent = data.tip;
+    if (ctaEl) {
+      ctaEl.setAttribute('href', data.href);
+      const span = ctaEl.querySelector('span');
+      if (span) span.textContent = data.cta;
+    }
+  };
+
+  steps.forEach((step) => {
+    const idx = Number(step.dataset.stepIndex) || 0;
+    step.addEventListener('click', () => select(idx));
+    step.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        select(idx);
+      }
+    });
+  });
+}
 
 function renderMetrics() {
   const container = document.getElementById('homeMetricsGrid');

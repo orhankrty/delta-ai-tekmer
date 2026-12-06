@@ -11,6 +11,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Değerlendirme &amp; Seçici Kurul | Delta AI TEKMER">
   <meta property="og:description" content="Delta AI TEKMER proje değerlendirme kriterleri, Değerlendirme Kurulu ve Seçici Kurul yapısı.">
+  <meta property="og:image" content="assets/images/hero/hero-hub.jpg">
 
   <link rel="canonical" href="https://deltaaitekmer.com.tr/degerlendirme-kurulu.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -148,33 +149,42 @@
           </div>
         </div>
 
-        <div class="row g-4">
-          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="0">
-            <article class="pillar-card">
+        <div class="criteria-weight-bar mb-4" data-reveal>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="small fw-bold text-primary"><i class="bi bi-pie-chart-fill text-info me-1" aria-hidden="true"></i>İnteraktif Puanlama Ağırlıkları</span>
+            <span id="criteriaWeightScore" class="badge rounded-pill text-bg-primary px-3 py-1" data-no-i18n>%35</span>
+          </div>
+          <div id="criteriaWeightExplorer" class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Değerlendirme kriteri ağırlık seçimi"></div>
+          <p id="criteriaWeightTip" class="small text-secondary mb-0" aria-live="polite"></p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-md-6 col-xl-3 d-flex" data-reveal data-reveal-delay="0">
+            <article class="pillar-card w-100" data-criteria-card="c1">
               <span class="pillar-card__num" aria-hidden="true">01</span>
               <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></div>
               <h3>Yenilikçilik &amp; Ar-Ge</h3>
               <p>Teknolojik özgünlük, Ar-Ge veya tasarım içeriği ve mevcut çözümlere kıyasla yarattığı net teknik fark.</p>
             </article>
           </div>
-          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="75">
-            <article class="pillar-card">
+          <div class="col-md-6 col-xl-3 d-flex" data-reveal data-reveal-delay="75">
+            <article class="pillar-card w-100" data-criteria-card="c2">
               <span class="pillar-card__num" aria-hidden="true">02</span>
               <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-graph-up"></i></div>
               <h3>Pazar &amp; Ticarileşme</h3>
               <p>Hedef müşteri segmentinin netliği, gelir modeli, ulusal veya uluslararası ölçeklenme potansiyeli.</p>
             </article>
           </div>
-          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="150">
-            <article class="pillar-card">
+          <div class="col-md-6 col-xl-3 d-flex" data-reveal data-reveal-delay="150">
+            <article class="pillar-card w-100" data-criteria-card="c3">
               <span class="pillar-card__num" aria-hidden="true">03</span>
               <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-people"></i></div>
               <h3>Ekip Yetkinliği</h3>
               <p>Kurucu ve teknik ekibin projeyi hayata geçirme kapasitesi, görev dağılımı ve adanmışlık düzeyi.</p>
             </article>
           </div>
-          <div class="col-md-6 col-xl-3" data-reveal data-reveal-delay="225">
-            <article class="pillar-card">
+          <div class="col-md-6 col-xl-3 d-flex" data-reveal data-reveal-delay="225">
+            <article class="pillar-card w-100" data-criteria-card="c4">
               <span class="pillar-card__num" aria-hidden="true">04</span>
               <div class="pillar-card__icon" aria-hidden="true"><i class="bi bi-recycle"></i></div>
               <h3>Katma Değer &amp; Etki</h3>

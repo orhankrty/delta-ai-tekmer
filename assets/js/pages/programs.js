@@ -1,19 +1,68 @@
 import { PROGRAMS_TRACKS, PROGRAMS_FAQ } from '../data/programs.js';
+import { normalizeText } from '../core/utils.js';
 import { observeMotionElements } from '../modules/motion.js';
 import { refreshKineticBindings } from '../modules/kinetic.js';
 
 const PROGRAM_STAGES = [
   { id: 'all', label: 'Tüm Programlar' },
   { id: 'early', label: 'Fikir & Ön Kuluçka', ids: ['girisimcilik-kampi', 'hackathon'] },
-  { id: 'growth', label: 'Hızlandırma & Ölçek', ids: ['hizlandirma', 'workup-rise-leap'] },
+  { id: 'growth', label: 'Hızlandırma & AI', ids: ['hizlandirma', 'workup-rise-leap', 'delta-ai-lab'] },
   { id: 'mentor', label: 'Mentorluk & Ağ', ids: ['mentorluk', 'workup-rise-leap'] }
 ];
 
+const MATCHER_PROFILES = {
+  idea: {
+    ids: ['girisimcilik-kampi', 'hackathon'],
+    note: 'Fikir doğrulama ve 24–48 saatte ilk prototip için Girişimcilik Kampı ve Hackathon Maratonları ideal başlangıçtır.'
+  },
+  mvp: {
+    ids: ['hizlandirma', 'mentorluk'],
+    note: 'Çalışan ürüne ulaşan ekipler için 12 haftalık Hızlandırma Programı ve 1-1 Mentorluk eşleşmesini öneriyoruz.'
+  },
+  ai: {
+    ids: ['delta-ai-lab', 'workup-rise-leap'],
+    note: 'Yapay zeka ve ölçeklenme odaklı girişimler için Delta AI Lab ve Workup Rise & LEAP yatırım köprüsü öne çıkıyor.'
+  }
+};
+
+let recommendedIds = [];
+
 document.addEventListener('DOMContentLoaded', () => {
+  initProgramMatcher();
   initProgramFilters();
   renderFaq();
+  initFaqFilter();
   observeMotionElements();
 });
+
+function initProgramMatcher() {
+  const wrap = document.getElementById('programMatcher');
+  const noteEl = document.getElementById('programMatcherNote');
+  if (!wrap || !noteEl) return;
+
+  wrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-match-profile]');
+    if (!btn) return;
+    const key = btn.dataset.matchProfile;
+    const isSame = btn.getAttribute('aria-pressed') === 'true';
+    wrap.querySelectorAll('[data-match-profile]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+
+    if (isSame) {
+      recommendedIds = [];
+      noteEl.hidden = true;
+    } else {
+      btn.setAttribute('aria-pressed', 'true');
+      const profile = MATCHER_PROFILES[key];
+      recommendedIds = profile ? profile.ids : [];
+      noteEl.textContent = profile ? profile.note : '';
+      noteEl.hidden = !profile;
+    }
+
+    document.querySelectorAll('#programsGrid .program-card').forEach((card) => {
+      card.classList.toggle('is-recommended', recommendedIds.includes(card.id));
+    });
+  });
+}
 
 function initProgramFilters() {
   const filtersWrap = document.getElementById('programStageFilters');
@@ -28,7 +77,7 @@ function initProgramFilters() {
       return `
         <button type="button" class="sector-filter-btn" data-program-stage="${st.id}" aria-pressed="${st.id === 'all'}">
           <span>${st.label}</span>
-          <span class="media-filter-count">${count}</span>
+          <span class="media-filter-count" data-no-i18n>${count}</span>
         </button>`;
     }).join('');
 
@@ -50,13 +99,14 @@ function renderProgramTracks(stageId = 'all') {
 
   const stageObj = PROGRAM_STAGES.find((s) => s.id === stageId);
   const items = stageObj && stageObj.ids ? PROGRAMS_TRACKS.filter((p) => stageObj.ids.includes(p.id)) : PROGRAMS_TRACKS;
+  const colClass = items.length === 3 ? 'col-md-6 col-lg-4' : 'col-md-6';
 
   grid.innerHTML = items
     .map((p, idx) => {
-      const fullSpan = items.length % 2 === 1 && idx === items.length - 1;
+      const isRec = recommendedIds.includes(p.id);
       return `
-      <div class="col-md-6 ${fullSpan ? 'col-lg-12' : 'col-lg-6'} filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 2) * 80}">
-        <article id="${p.id}" class="program-card">
+      <div class="${colClass} d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 70}">
+        <article id="${p.id}" class="program-card w-100${isRec ? ' is-recommended' : ''}">
           <div class="program-card__header">
             <div class="program-card__icon" aria-hidden="true">
               <i class="bi ${p.icon}"></i>
@@ -100,7 +150,7 @@ function renderFaq() {
 
   acc.innerHTML = PROGRAMS_FAQ.map(
     (item, i) => `
-      <div class="accordion-item">
+      <div class="accordion-item" data-faq-text="${normalizeText(`${item.question} ${item.answer}`)}">
         <h3 class="accordion-header" id="heading-${item.id}">
           <button
             class="accordion-button ${i === 0 ? '' : 'collapsed'}"
@@ -126,4 +176,31 @@ function renderFaq() {
       </div>
     `
   ).join('');
+}
+
+function initFaqFilter() {
+  const input = document.getElementById('faqQuickSearch');
+  const clearBtn = document.getElementById('faqQuickClear');
+  const acc = document.getElementById('programsFaqAccordion');
+  const emptyEl = document.getElementById('faqSearchEmpty');
+  if (!input || !acc) return;
+
+  const filter = () => {
+    const q = normalizeText(input.value.trim());
+    if (clearBtn) clearBtn.hidden = !q.length;
+    let visible = 0;
+    acc.querySelectorAll('.accordion-item').forEach((item) => {
+      const match = !q || (item.dataset.faqText || '').includes(q);
+      item.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  };
+
+  input.addEventListener('input', filter);
+  clearBtn?.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    input.focus();
+  });
 }

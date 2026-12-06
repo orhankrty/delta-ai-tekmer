@@ -418,25 +418,25 @@
             </div>
 
             <div class="form-card contact-surface-card p-4">
-              <h2 class="h5 fw-bold text-primary mb-3 d-flex align-items-center gap-2">
-                <span class="contact-section-icon" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>
-                <span>Kampüse Ulaşım &amp; Ziyaret Bilgileri</span>
-              </h2>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="h5 fw-bold text-primary mb-0 d-flex align-items-center gap-2">
+                  <span class="contact-section-icon" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>
+                  <span>Kampüse Ulaşım &amp; Ziyaret</span>
+                </h2>
+                <div id="transportModeTabs" class="directory-sort-group" role="group" aria-label="Ulaşım seçeneği">
+                  <button type="button" class="directory-sort-btn" data-transport-mode="car" aria-pressed="true">Özel Araç</button>
+                  <button type="button" class="directory-sort-btn" data-transport-mode="transit" aria-pressed="false">Toplu Taşıma</button>
+                  <button type="button" class="directory-sort-btn" data-transport-mode="airport" aria-pressed="false">Havalimanı</button>
+                </div>
+              </div>
+              <div id="transportModeSummary" class="transport-summary-card mb-3" aria-live="polite">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                  <strong id="transportTitle" class="small text-primary">Özel Araç ile Ballıca Kampüsü</strong>
+                  <span id="transportDuration" class="badge rounded-pill text-bg-info text-white">~25 Dakika</span>
+                </div>
+                <p id="transportDesc" class="small text-secondary mb-0">Samsun–Sinop Devlet Karayolu (D010) üzerinden 19 Mayıs / Ballıca Kampüsü girişine doğrudan ulaşabilir, ücretsiz ziyaretçi otoparkından yararlanabilirsiniz.</p>
+              </div>
               <div class="directions-grid">
-                <div class="directions-item">
-                  <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-car-front-fill"></i></span>
-                  <div class="small">
-                    <strong class="text-primary d-block">Özel Araç ile Ulaşım</strong>
-                    <span class="text-secondary">Samsun–Sinop Devlet Karayolu (D010) üzerinden 19 Mayıs / Ballıca Kampüsü girişinden ~25 dakikada ulaşabilirsiniz.</span>
-                  </div>
-                </div>
-                <div class="directions-item">
-                  <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-bus-front-fill"></i></span>
-                  <div class="small">
-                    <strong class="text-primary d-block">Toplu Taşıma</strong>
-                    <span class="text-secondary">Samsun Büyükşehir Belediyesi ekspres kampüs otobüsleri ve 19 Mayıs ilçe dolmuş hatları kampüs kapısına doğrudan servis sağlar.</span>
-                  </div>
-                </div>
                 <div class="directions-item">
                   <span class="directions-item__icon" aria-hidden="true"><i class="bi bi-universal-access"></i></span>
                   <div class="small">

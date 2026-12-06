@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from './core/site-config.js';
-import { showToast, syncMotionAttr } from './core/utils.js';
+import { normalizeText, showToast, syncMotionAttr } from './core/utils.js';
 import { subscribeScroll } from './core/frame-bus.js';
 import { mountSiteShell } from './modules/shell.js';
 import { initPreloader } from './modules/preloader.js';
@@ -353,4 +353,36 @@ function initLegalUtilities() {
   }
 
   printBtn?.addEventListener('click', () => window.print());
+
+  article.querySelectorAll('.legal-section[id] > h2').forEach((h2) => {
+    const sec = h2.closest('.legal-section[id]');
+    if (!sec || h2.querySelector('.legal-anchor-copy')) return;
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'legal-anchor-copy';
+    copyBtn.dataset.copyText = `${window.location.origin}${window.location.pathname}#${sec.id}`;
+    copyBtn.setAttribute('aria-label', 'Bölüm bağlantısını kopyala');
+    copyBtn.setAttribute('title', 'Bölüm bağlantısını kopyala');
+    copyBtn.innerHTML = '<i class="bi bi-link-45deg" aria-hidden="true"></i>';
+    h2.appendChild(copyBtn);
+  });
+
+  const searchInput = document.getElementById('legalClauseSearch');
+  const clearBtn = document.getElementById('legalClauseClear');
+  if (searchInput) {
+    const sections = Array.from(article.querySelectorAll('.legal-section'));
+    const filterClauses = () => {
+      const q = normalizeText(searchInput.value.trim());
+      if (clearBtn) clearBtn.hidden = !q.length;
+      sections.forEach((sec) => {
+        sec.hidden = Boolean(q) && !normalizeText(sec.textContent || '').includes(q);
+      });
+    };
+    searchInput.addEventListener('input', filterClauses);
+    clearBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      filterClauses();
+      searchInput.focus();
+    });
+  }
 }

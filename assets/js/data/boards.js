@@ -100,6 +100,17 @@ export const EVALUATION_BOARD = [
     focus: 'Sanayi & B2B Pazar',
     photo: '',
     linkedin: 'https://www.linkedin.com/'
+  },
+  {
+    id: 'dk-6',
+    name: 'Dr. Mert Karakuş',
+    initials: 'MK',
+    role: 'Yapay Zeka & Veri Üyesi',
+    organization: 'Delta AI Ar-Ge Danışma Kurulu',
+    bio: 'Yapay zeka modelleri, veri güvenliği, bulut mimarisi ve derin teknoloji projelerinin teknik uygulanabilirliğini değerlendirir.',
+    focus: 'Yapay Zeka & Siber Güvenlik',
+    photo: '',
+    linkedin: 'https://www.linkedin.com/'
   }
 ];
 

@@ -58,6 +58,18 @@ export const PROGRAMS_TRACKS = [
     outcomes: ['Kurumsal Müşteri & PoC Fırsatı', 'Akıllı Sermaye Erişimi', 'Ankara – Samsun Ekosistem Köprüsü'],
     ctaText: 'LEAP Ağına Göz At',
     ctaHref: 'leap.html'
+  },
+  {
+    id: 'delta-ai-lab',
+    title: 'Delta AI & Derin Teknoloji Lab',
+    badge: 'Yapay Zeka Odaklı',
+    duration: '16 Hafta',
+    icon: 'bi-cpu-fill',
+    description:
+      'Üretken yapay zeka, makine öğrenmesi, görüntü işleme ve otonom sistem geliştiren ekipler için teknik mimari inceleme, veri seti rehberliği ve 5746 Ar-Ge projelendirme odaklı dikey programdır.',
+    outcomes: ['AI Mimari & Model İncelemesi', '5746 Ar-Ge Proje Dosyası Desteği', 'Kurumsal Pilot & Yatırımcı Vitrin'],
+    ctaText: 'AI Lab’a Başvur',
+    ctaHref: 'basvuru.html'
   }
 ];
 

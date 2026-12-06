@@ -258,6 +258,29 @@
   box-shadow: var(--tekmer-shadow-sm);
 }
 
+.sim-preset-btn {
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(0, 160, 224, 0.24);
+  background: #f3f9ff;
+  color: var(--tekmer-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 180ms var(--ease-out-expo);
+}
+
+.sim-preset-btn:hover {
+  border-color: var(--tekmer-accent);
+  transform: translateY(-1px);
+}
+
+.sim-preset-btn[aria-pressed="true"] {
+  background: var(--tekmer-accent);
+  border-color: var(--tekmer-accent);
+  color: var(--palette-white);
+}
+
 .flip-card {
   perspective: 1100px;
   min-height: 206px;
@@ -416,10 +439,36 @@ html[data-motion="off"] .flip-card:focus-within .flip-card__back {
   transition: transform var(--dur-med) var(--ease-out-expo), border-color var(--dur-fast) ease, box-shadow var(--dur-med) ease;
 }
 
-.process-step:hover {
+.process-step:hover,
+.process-step.is-selected {
   transform: translateY(-4px);
-  border-color: rgba(var(--tekmer-accent-rgb), 0.45);
+  border-color: rgba(var(--tekmer-accent-rgb), 0.55);
   box-shadow: var(--tekmer-shadow-md);
+  cursor: pointer;
+}
+
+.process-step-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5faff 0%, #ecf5ff 100%);
+  border: 1px solid rgba(0, 160, 224, 0.24);
+  box-shadow: 0 10px 26px -10px rgba(14, 29, 97, 0.08);
+}
+
+.process-step-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.process-step-detail p {
+  flex: 1 1 280px;
 }
 
 .process-step__badge {

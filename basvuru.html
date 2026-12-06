@@ -103,9 +103,16 @@
             </ol>
 
             <div class="apply-progress-card mb-3" data-reveal>
-              <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
                 <span class="small fw-semibold text-primary"><i class="bi bi-check2-circle text-info me-1" aria-hidden="true"></i>Başvuru Tamamlanma Durumu</span>
-                <span id="applyProgressPct" class="badge rounded-pill text-bg-light border text-primary fw-bold">%0</span>
+                <div class="d-inline-flex align-items-center gap-2">
+                  <span id="applyDraftPill" class="apply-draft-pill" hidden>
+                    <i class="bi bi-cloud-check text-info" aria-hidden="true"></i>
+                    <span>Taslak Kaydedildi</span>
+                    <button type="button" id="applyDraftClear" class="apply-draft-clear" aria-label="Kaydedilmiş taslağı temizle">Temizle</button>
+                  </span>
+                  <span id="applyProgressPct" class="badge rounded-pill text-bg-light border text-primary fw-bold" data-no-i18n>%0</span>
+                </div>
               </div>
               <progress id="applyProgressBar" class="apply-progress-bar" max="100" value="0" aria-label="Başvuru tamamlanma yüzdesi"></progress>
             </div>

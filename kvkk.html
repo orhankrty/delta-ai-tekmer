@@ -77,9 +77,16 @@
               <div class="legal-read-wrap mt-2 mb-2">
                 <div class="d-flex align-items-center justify-content-between small mb-1">
                   <span class="text-secondary fw-medium">Okuma İlerlemesi</span>
-                  <span id="legalReadPct" class="fw-bold text-primary">%0</span>
+                  <span id="legalReadPct" class="fw-bold text-primary" data-no-i18n>%0</span>
                 </div>
                 <progress id="legalReadProgress" class="apply-progress-bar" max="100" value="0" aria-label="KVKK metni okuma ilerlemesi"></progress>
+              </div>
+              <div class="tekmer-soft-search mb-2">
+                <i class="bi bi-search tekmer-soft-search__icon" aria-hidden="true"></i>
+                <input type="search" id="legalClauseSearch" class="tekmer-soft-search__input" placeholder="KVKK maddesi ara..." aria-label="KVKK metninde madde ara">
+                <button type="button" id="legalClauseClear" class="tekmer-soft-search__clear" aria-label="Aramayı temizle" hidden>
+                  <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+                </button>
               </div>
               <nav aria-label="Sayfa içi KVKK bölümleri">
                 <ul class="legal-toc__list">

@@ -11,6 +11,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Programlarımız | Delta AI TEKMER">
   <meta property="og:description" content="Ön kuluçkadan global ölçeklenmeye Delta AI TEKMER girişimcilik programları.">
+  <meta property="og:image" content="assets/images/hero/hero-event.jpg">
 
   <link rel="canonical" href="https://deltaaitekmer.com.tr/programlarimiz.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -104,9 +105,21 @@
           </div>
         </div>
 
+        <div class="program-matcher-card mb-4" data-reveal>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="small fw-bold text-primary"><i class="bi bi-magic text-info me-1" aria-hidden="true"></i>Hangi Program Bana Uygun?</span>
+            <div id="programMatcher" class="d-flex flex-wrap gap-2" role="group" aria-label="Program öneri eşleştiricisi">
+              <button type="button" class="service-goal-chip" data-match-profile="idea" aria-pressed="false">Fikrim Var</button>
+              <button type="button" class="service-goal-chip" data-match-profile="mvp" aria-pressed="false">MVP Hazırlıyorum</button>
+              <button type="button" class="service-goal-chip" data-match-profile="ai" aria-pressed="false">Yapay Zeka / Ölçekleniyorum</button>
+            </div>
+          </div>
+          <p id="programMatcherNote" class="small text-secondary mt-2 mb-0" aria-live="polite" hidden></p>
+        </div>
+
         <div id="programStageFilters" class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Program aşama filtreleri" data-reveal></div>
 
-        <div id="programsGrid" class="row g-4"></div>
+        <div id="programsGrid" class="row g-4 align-items-stretch"></div>
       </div>
     </section>
 
@@ -125,7 +138,17 @@
             </a>
           </div>
           <div class="col-lg-8" data-reveal data-reveal-delay="80">
+            <div class="tekmer-soft-search mb-3">
+              <i class="bi bi-search tekmer-soft-search__icon" aria-hidden="true"></i>
+              <input type="search" id="faqQuickSearch" class="tekmer-soft-search__input" placeholder="SSS içinde ara (ör. 5746, şirketleşme, ücretsiz)..." aria-label="Sık sorulan sorularda ara">
+              <button type="button" id="faqQuickClear" class="tekmer-soft-search__clear" aria-label="Aramayı temizle" hidden>
+                <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+              </button>
+            </div>
             <div class="accordion tekmer-accordion" id="programsFaqAccordion"></div>
+            <div id="faqSearchEmpty" class="small text-secondary text-center py-4 bg-white rounded-4 border" hidden>
+              Aramanızla eşleşen soru bulunamadı.
+            </div>
           </div>
         </div>
       </div>

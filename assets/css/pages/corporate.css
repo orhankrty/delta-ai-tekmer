@@ -376,3 +376,96 @@
   background: var(--tekmer-primary);
   color: var(--palette-white);
 }
+
+.board-modal-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--tekmer-grad-dark);
+  color: var(--tekmer-accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(14, 29, 97, 0.2);
+}
+
+.criteria-weight-bar {
+  padding: 1.05rem 1.25rem;
+  border-radius: 20px;
+  background: var(--palette-white);
+  border: 1px solid rgba(14, 29, 97, 0.085);
+  box-shadow: 0 10px 26px -10px rgba(14, 29, 97, 0.07);
+}
+
+.criteria-weight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.82rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(14, 29, 97, 0.11);
+  background: #f5f9ff;
+  color: var(--tekmer-ink-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.criteria-weight-pill strong {
+  color: var(--tekmer-accent-hover);
+}
+
+.criteria-weight-pill[aria-pressed="true"] {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.criteria-weight-pill[aria-pressed="true"] strong {
+  color: var(--tekmer-accent-light);
+}
+
+[data-criteria-card] {
+  cursor: pointer;
+}
+
+[data-criteria-card].is-criteria-active {
+  border-color: var(--tekmer-accent);
+  box-shadow: 0 16px 34px -10px rgba(0, 160, 224, 0.22);
+  transform: translateY(-4px);
+}
+
+.tekmer-table.is-diff-mode tbody tr[data-diff="0"] {
+  opacity: 0.42;
+}
+
+.tekmer-table.is-diff-mode tbody tr[data-diff="1"] .col-highlight {
+  background-color: rgba(0, 160, 224, 0.14);
+  font-weight: 600;
+}
+
+.program-matcher-card,
+.funding-explorer {
+  padding: 1.05rem 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbff 100%);
+  border: 1px solid rgba(14, 29, 97, 0.085);
+  box-shadow: 0 10px 28px -10px rgba(14, 29, 97, 0.07);
+}
+
+.program-card.is-recommended {
+  border-color: var(--tekmer-accent);
+  box-shadow: 0 0 0 2px rgba(41, 189, 245, 0.24), 0 18px 36px -12px rgba(0, 160, 224, 0.24);
+}
+
+.funding-metric-tile {
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--palette-white);
+  border: 1px solid rgba(14, 29, 97, 0.075);
+}

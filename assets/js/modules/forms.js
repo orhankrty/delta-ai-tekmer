@@ -1,13 +1,57 @@
-import { announceA11y } from '../core/utils.js';
+import { announceA11y, prefersReducedMotion } from '../core/utils.js';
+
+const DRAFT_KEY = 'delta_ai_tekmer_app_draft_v1';
+
+const TRANSPORT_MODES = {
+  car: {
+    title: 'Özel Araç ile Ballıca Kampüsü',
+    duration: '~25 Dakika',
+    desc: 'Samsun–Sinop Devlet Karayolu (D010) üzerinden 19 Mayıs / Ballıca Kampüsü girişine doğrudan ulaşabilir, ücretsiz ziyaretçi otoparkından yararlanabilirsiniz.'
+  },
+  transit: {
+    title: 'Toplu Taşıma & Ekspres Hatlar',
+    duration: '~35 Dakika',
+    desc: 'Samsun Büyükşehir Belediyesi ekspres kampüs otobüsleri ve 19 Mayıs ilçe dolmuş hatları gün boyu Ballıca Kampüsü ana kapısına doğrudan servis sağlar.'
+  },
+  airport: {
+    title: 'Samsun Çarşamba Havalimanı (SZF)',
+    duration: '~45 Dakika',
+    desc: 'Samsun Çarşamba Havalimanı’ndan sahil çevre yolu (D010) batı istikametiyle kesintisiz karayolu üzerinden Ballıca Kampüsü’ne ulaşabilirsiniz.'
+  }
+};
 
 document.addEventListener('DOMContentLoaded', () => {
   initPhoneMasks();
   initCharCounters();
   initTopicChips();
   initCampusStatus();
-  initTekmerForm('startupApplicationForm', { prefix: 'DAIT', formTitle: 'Girişim Başvurunuz', hasStepper: true });
-  initTekmerForm('contactMessageForm', { prefix: 'ILTS', formTitle: 'İletişim Mesajınız', hasStepper: false });
+  initTransportTabs();
+  initTekmerForm('startupApplicationForm', { prefix: 'DAIT', formTitle: 'Girişim Başvurunuz', hasStepper: true, persistDraft: true });
+  initTekmerForm('contactMessageForm', { prefix: 'ILTS', formTitle: 'İletişim Mesajınız', hasStepper: false, persistDraft: false });
 });
+
+function initTransportTabs() {
+  const wrap = document.getElementById('transportModeTabs');
+  const titleEl = document.getElementById('transportTitle');
+  const durEl = document.getElementById('transportDuration');
+  const descEl = document.getElementById('transportDesc');
+  if (!wrap || !titleEl) return;
+
+  const select = (mode) => {
+    const info = TRANSPORT_MODES[mode] || TRANSPORT_MODES.car;
+    wrap.querySelectorAll('[data-transport-mode]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.transportMode === mode));
+    });
+    titleEl.textContent = info.title;
+    if (durEl) durEl.textContent = info.duration;
+    if (descEl) descEl.textContent = info.desc;
+  };
+
+  wrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-transport-mode]');
+    if (btn) select(btn.dataset.transportMode);
+  });
+}
 
 function initTopicChips() {
   const wrap = document.querySelector('[data-topic-chips]');
@@ -115,6 +159,75 @@ function initTekmerForm(formId, config) {
     (el) => !['hidden', 'submit', 'button'].includes(el.type)
   );
   const syncStepper = config.hasStepper ? createStepperSync(form) : () => {};
+  const draftPill = config.persistDraft ? document.getElementById('applyDraftPill') : null;
+  const draftClearBtn = config.persistDraft ? document.getElementById('applyDraftClear') : null;
+
+  const saveDraft = () => {
+    if (!config.persistDraft) return;
+    const payload = {};
+    let hasValue = false;
+    fields.forEach((f) => {
+      if (!f.name || f.type === 'checkbox') return;
+      if (f.value.trim()) {
+        payload[f.name] = f.value;
+        hasValue = true;
+      }
+    });
+    try {
+      if (hasValue) {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        if (draftPill) draftPill.hidden = false;
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+        if (draftPill) draftPill.hidden = true;
+      }
+    } catch {
+
+    }
+  };
+
+  const clearDraft = () => {
+    if (!config.persistDraft) return;
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+
+    }
+    if (draftPill) draftPill.hidden = true;
+  };
+
+  if (config.persistDraft) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        let restored = false;
+        fields.forEach((f) => {
+          if (f.name && f.type !== 'checkbox' && typeof saved[f.name] === 'string' && saved[f.name]) {
+            f.value = saved[f.name];
+            restored = true;
+          }
+        });
+        if (restored) {
+          if (draftPill) draftPill.hidden = false;
+          initCharCounters();
+        }
+      }
+    } catch {
+
+    }
+
+    draftClearBtn?.addEventListener('click', () => {
+      form.reset();
+      fields.forEach((f) => {
+        f.classList.remove('is-valid', 'is-invalid');
+        f.setAttribute('aria-invalid', 'false');
+        delete f.dataset.touched;
+      });
+      clearDraft();
+      initCharCounters();
+      syncStepper();
+    });
+  }
 
   fields.forEach((field) => {
     if (!field.hasAttribute('aria-invalid')) field.setAttribute('aria-invalid', 'false');
@@ -122,6 +235,7 @@ function initTekmerForm(formId, config) {
     field.addEventListener(ev, () => {
       if (field.classList.contains('is-invalid') || field.dataset.touched === '1') validateField(field);
       syncStepper(field);
+      saveDraft();
     });
     field.addEventListener('blur', () => {
       if (field.value.trim() || field.hasAttribute('required')) {
@@ -148,6 +262,7 @@ function initTekmerForm(formId, config) {
     }
 
     if (summaryBox) summaryBox.hidden = true;
+    clearDraft();
     const refNumber = `${config.prefix}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     if (successPanel) {
       const refEl = successPanel.querySelector('[data-ref-code]');
@@ -157,6 +272,7 @@ function initTekmerForm(formId, config) {
       if (nameEl && nameField) nameEl.textContent = nameField.value.trim();
       form.hidden = true;
       successPanel.hidden = false;
+      triggerSuccessSpark(successPanel);
       successPanel.focus({ preventScroll: false });
       successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -177,6 +293,15 @@ function initTekmerForm(formId, config) {
     syncStepper();
     fields[0]?.focus();
   });
+}
+
+function triggerSuccessSpark(panel) {
+  if (prefersReducedMotion()) return;
+  const icon = panel.querySelector('.form-success-panel__icon');
+  if (!icon) return;
+  icon.classList.remove('is-sparking');
+  void icon.offsetWidth;
+  icon.classList.add('is-sparking');
 }
 
 function validateField(field) {
