@@ -361,22 +361,31 @@ html[data-contrast="high"] .bento-card {
   z-index: 9999;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 40%, #102575 0%, #06102d 56%, #030817 100%);
+  background: radial-gradient(circle at 50% 42%, #11287d 0%, #061130 56%, #030818 100%);
   color: #ffffff;
   clip-path: inset(0 0 0 0);
   opacity: 1;
   overflow: hidden;
-  transition: clip-path 600ms cubic-bezier(0.76, 0, 0.24, 1), opacity 420ms ease, visibility 600ms ease;
+  transition: clip-path 720ms cubic-bezier(0.76, 0, 0.24, 1), opacity 480ms ease, visibility 720ms ease;
+}
+
+.tekmer-preloader.is-repeat {
+  transition: clip-path 560ms cubic-bezier(0.76, 0, 0.24, 1), opacity 380ms ease, visibility 560ms ease;
 }
 
 .tekmer-preloader::before {
   content: "";
   position: absolute;
-  width: min(520px, 86vw);
-  height: min(520px, 86vw);
+  width: min(580px, 90vw);
+  height: min(580px, 90vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(41, 189, 245, 0.22) 0%, rgba(14, 29, 97, 0.14) 42%, rgba(41, 189, 245, 0) 70%);
+  background: radial-gradient(circle, rgba(41, 189, 245, 0.22) 0%, rgba(14, 29, 97, 0.16) 44%, rgba(41, 189, 245, 0) 70%);
   pointer-events: none;
+  transition: transform 340ms var(--ease-out-expo), opacity 340ms ease;
+}
+
+.tekmer-preloader.is-complete::before {
+  transform: scale(1.14);
 }
 
 .tekmer-preloader__grid {
@@ -385,9 +394,9 @@ html[data-contrast="high"] .bento-card {
   background-image:
     linear-gradient(rgba(108, 214, 255, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(108, 214, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 66%);
-  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 66%);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 68%);
   pointer-events: none;
 }
 
@@ -410,110 +419,155 @@ html[data-contrast="high"] .bento-card {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.1rem;
-  transition: transform 420ms var(--ease-standard), opacity 300ms ease;
+  gap: 1.3rem;
+  padding-inline: 1.25rem;
+  transition: transform 480ms var(--ease-standard), opacity 360ms ease;
 }
 
 .tekmer-preloader.is-exiting .tekmer-preloader__inner {
-  transform: translate3d(0, -24px, 0) scale(0.95);
+  transform: translate3d(0, -26px, 0) scale(0.96);
   opacity: 0;
 }
 
 .tekmer-preloader__stage {
   position: relative;
-  width: 124px;
-  height: 124px;
+  width: 148px;
+  height: 148px;
   display: grid;
   place-items: center;
 }
 
 .tekmer-preloader__ring-svg {
   position: absolute;
-  inset: 2px;
-  width: 120px;
-  height: 120px;
+  inset: 0;
+  width: 148px;
+  height: 148px;
   transform: rotate(-90deg);
 }
 
 .tekmer-preloader__ticks {
-  transform-origin: 60px 60px;
-  animation: preloaderSpinCW 24s linear infinite;
+  transform-origin: 74px 74px;
+  animation: preloaderSpinCW 28s linear infinite;
 }
 
 .tekmer-preloader__arc {
-  filter: drop-shadow(0 0 6px rgba(41, 189, 245, 0.72));
+  filter: drop-shadow(0 0 7px rgba(41, 189, 245, 0.78));
 }
 
-.tekmer-preloader__prism {
+.tekmer-preloader__crest {
   position: relative;
-  width: 68px;
-  height: 64px;
+  width: 78px;
+  height: 78px;
   display: grid;
   place-items: center;
+  border-radius: 18px;
   overflow: hidden;
-  animation: preloaderPrismFloat 2.4s ease-in-out infinite;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  animation: preloaderPrismFloat 3.1s ease-in-out infinite;
+}
+
+.tekmer-preloader__shield {
+  stroke-dasharray: 310;
+  stroke-dashoffset: 310;
+  fill-opacity: 0;
+  animation: preloaderShieldBuild 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .tekmer-preloader__facet {
   stroke-dasharray: 220;
   stroke-dashoffset: 220;
   fill-opacity: 0;
-  animation: preloaderFacetBuild 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: preloaderFacetBuild 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.tekmer-preloader__facet--a { animation-delay: 40ms; }
-.tekmer-preloader__facet--b { animation-delay: 150ms; }
-.tekmer-preloader__facet--c { animation-delay: 260ms; }
+.tekmer-preloader__facet--a { animation-delay: 240ms; }
+.tekmer-preloader__facet--b { animation-delay: 420ms; }
+.tekmer-preloader__facet--c { animation-delay: 600ms; }
+
+.tekmer-preloader.is-repeat .tekmer-preloader__shield { animation-duration: 640ms; }
+.tekmer-preloader.is-repeat .tekmer-preloader__facet { animation-duration: 720ms; }
+.tekmer-preloader.is-repeat .tekmer-preloader__facet--a { animation-delay: 90ms; }
+.tekmer-preloader.is-repeat .tekmer-preloader__facet--b { animation-delay: 180ms; }
+.tekmer-preloader.is-repeat .tekmer-preloader__facet--c { animation-delay: 270ms; }
 
 .tekmer-preloader__core-spark {
   opacity: 0;
-  transform-origin: 42px 48.5px;
+  transform-origin: 41px 47.6px;
   transform: scale(0.2);
-  animation: preloaderSparkIn 520ms var(--ease-spring-snappy) 420ms forwards;
+  animation: preloaderSparkIn 620ms var(--ease-spring-snappy) 880ms forwards;
+}
+
+.tekmer-preloader.is-repeat .tekmer-preloader__core-spark {
+  animation-delay: 420ms;
 }
 
 .tekmer-preloader__sheen {
   position: absolute;
   inset: -15% -40%;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
-  transform: translate3d(-110%, 0, 0);
-  animation: preloaderSheenSweep 1.15s var(--ease-out-expo) 520ms forwards;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.48) 50%, transparent 64%);
+  transform: translate3d(-115%, 0, 0);
+  animation: preloaderSheenSweep 1.35s var(--ease-out-expo) 980ms forwards;
   pointer-events: none;
+}
+
+.tekmer-preloader.is-repeat .tekmer-preloader__sheen {
+  animation-delay: 500ms;
+  animation-duration: 850ms;
 }
 
 .tekmer-preloader__brand {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.32rem;
 }
 
 .tekmer-preloader__title {
-  font-size: 1.12rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 1.24rem;
   font-weight: 800;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   color: #ffffff;
-  animation: preloaderTrackIn 760ms var(--ease-out-expo) both;
+  animation: preloaderTrackIn 960ms var(--ease-out-expo) 180ms both;
 }
 
 .tekmer-preloader__ai {
-  color: #4ad7ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.08rem 0.44rem 0.08rem 0.56rem;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #6cd6ff 0%, #009be0 100%);
+  color: #051133;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
 .tekmer-preloader__sub {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  color: rgba(186, 230, 253, 0.84);
+  letter-spacing: 0.09em;
+  color: rgba(196, 232, 255, 0.88);
+}
+
+.tekmer-preloader__progress-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.58rem;
 }
 
 .tekmer-preloader__telemetry {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.24rem 0.78rem;
+  gap: 0.52rem;
+  padding: 0.34rem 1rem;
   border-radius: var(--tekmer-radius-pill);
   border: 1px solid rgba(108, 214, 255, 0.24);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .tekmer-preloader__dot {
@@ -521,15 +575,56 @@ html[data-contrast="high"] .bento-card {
   height: 6px;
   border-radius: 50%;
   background: #4ad7ff;
-  box-shadow: 0 0 8px #4ad7ff;
+  box-shadow: 0 0 9px #4ad7ff;
+}
+
+.tekmer-preloader__phase {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(224, 244, 255, 0.88);
+}
+
+.tekmer-preloader__sep {
+  color: rgba(108, 214, 255, 0.45);
 }
 
 .tekmer-preloader__pct {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #8ce5ff;
   font-variant-numeric: tabular-nums;
+}
+
+.tekmer-preloader__bar {
+  width: 210px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tekmer-preloader__bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0082c8 0%, #29bdf5 65%, #ffffff 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.tekmer-preloader__skip {
+  position: absolute;
+  bottom: clamp(1.25rem, 3.5vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(196, 228, 255, 0.52);
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 @keyframes preloaderSpinCW {
@@ -542,10 +637,16 @@ html[data-contrast="high"] .bento-card {
   50% { transform: translate3d(0, -4px, 0); }
 }
 
+@keyframes preloaderShieldBuild {
+  0% { stroke-dashoffset: 310; fill-opacity: 0; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0.35; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
 @keyframes preloaderFacetBuild {
   0% { stroke-dashoffset: 220; fill-opacity: 0; }
-  55% { stroke-dashoffset: 0; fill-opacity: 0.2; }
-  100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.25; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0.25; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.22; }
 }
 
 @keyframes preloaderSparkIn {
@@ -553,13 +654,13 @@ html[data-contrast="high"] .bento-card {
 }
 
 @keyframes preloaderSheenSweep {
-  from { transform: translate3d(-110%, 0, 0); }
+  from { transform: translate3d(-115%, 0, 0); }
   to { transform: translate3d(135%, 0, 0); }
 }
 
 @keyframes preloaderTrackIn {
-  from { opacity: 0; letter-spacing: 0.36em; transform: translate3d(0, 6px, 0); }
-  to { opacity: 1; letter-spacing: 0.24em; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; letter-spacing: 0.34em; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; letter-spacing: 0.22em; transform: translate3d(0, 0, 0); }
 }
 
 html[data-motion="off"] .tekmer-preloader,
@@ -642,7 +743,8 @@ html[dir="rtl"] .footer-links a:hover {
 }
 
 html[dir="rtl"] .process-beam__fill,
-html[dir="rtl"] .scroll-progress__bar {
+html[dir="rtl"] .scroll-progress__bar,
+html[dir="rtl"] .tekmer-preloader__bar-fill {
   transform-origin: right center;
 }
 
