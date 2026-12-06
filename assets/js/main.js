@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNewsletterForm();
   initMarqueeControls();
   initHScrollHints();
+  initLegalUtilities();
 });
 
 export { showToast };
@@ -133,9 +134,12 @@ function initStickyHeader() {
 }
 
 function initSmartNavDropdowns() {
+  initDropdownHoverPills();
   if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
   const items = Array.from(document.querySelectorAll('.tekmer-navbar .navbar-nav > .nav-item.dropdown'));
   if (!items.length) return;
+
+  const isAnyOpen = () => items.some((it) => it.querySelector(':scope > .dropdown-toggle')?.getAttribute('aria-expanded') === 'true');
 
   items.forEach((item) => {
     const toggle = item.querySelector(':scope > .dropdown-toggle');
@@ -150,6 +154,7 @@ function initSmartNavDropdowns() {
     item.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch' || window.innerWidth < 1200) return;
       clearTimeout(leaveTimer);
+      const delay = isAnyOpen() ? 0 : 75;
       enterTimer = setTimeout(() => {
         items.forEach((other) => {
           if (other === item) return;
@@ -160,7 +165,7 @@ function initSmartNavDropdowns() {
           previewed = true;
           getApi()?.show();
         }
-      }, 90);
+      }, delay);
     });
 
     item.addEventListener('pointerleave', (e) => {
@@ -169,7 +174,7 @@ function initSmartNavDropdowns() {
       if (pinned) return;
       leaveTimer = setTimeout(() => {
         if (previewed && !pinned) getApi()?.hide();
-      }, 160);
+      }, 220);
     });
 
     toggle.addEventListener(
@@ -195,6 +200,39 @@ function initSmartNavDropdowns() {
         getApi()?.hide();
       }
     });
+  });
+}
+
+function initDropdownHoverPills() {
+  if (!window.matchMedia?.('(pointer: fine)').matches) return;
+  document.querySelectorAll('.tekmer-dd-panel, .mega-services-list, .tekmer-lang-menu').forEach((host) => {
+    if (host.dataset.ddPillBound) return;
+    host.dataset.ddPillBound = '1';
+    const pill = document.createElement('span');
+    pill.className = 'dd-hover-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    host.prepend(pill);
+
+    const moveTo = (el) => {
+      if (document.documentElement.getAttribute('data-motion') === 'off') {
+        pill.classList.remove('is-visible');
+        return;
+      }
+      const hRect = host.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      if (!eRect.width || !hRect.width) return;
+      pill.style.width = `${eRect.width.toFixed(1)}px`;
+      pill.style.height = `${eRect.height.toFixed(1)}px`;
+      pill.style.transform = `translate3d(${(eRect.left - hRect.left).toFixed(1)}px, ${(eRect.top - hRect.top).toFixed(1)}px, 0)`;
+      pill.classList.add('is-visible');
+    };
+
+    host.querySelectorAll('.dropdown-item').forEach((item) => {
+      item.addEventListener('pointerenter', () => moveTo(item), { passive: true });
+      item.addEventListener('focus', () => moveTo(item));
+    });
+    host.addEventListener('pointerleave', () => pill.classList.remove('is-visible'), { passive: true });
+    host.closest('.dropdown')?.addEventListener('hidden.bs.dropdown', () => pill.classList.remove('is-visible'));
   });
 }
 
@@ -232,7 +270,7 @@ function initNewsletterForm() {
     input.classList.remove('is-invalid');
     input.classList.add('is-valid');
     feedback.className = 'small mt-2 text-info fw-medium';
-    feedback.textContent = 'Kaydınız alındı (Demo Modu). Samsun TEKMER duyuruları ve çağrıları e-posta adresinize iletilecektir.';
+    feedback.textContent = 'Kaydınız alındı (Demo Modu). Delta AI TEKMER duyuruları ve çağrıları e-posta adresinize iletilecektir.';
     form.reset();
     setTimeout(() => input.classList.remove('is-valid'), 4000);
   });
@@ -269,4 +307,32 @@ function initHScrollHints() {
     io.observe(first);
     io.observe(last);
   });
+}
+
+function initLegalUtilities() {
+  const article = document.querySelector('.legal-article');
+  const bar = document.getElementById('legalReadProgress');
+  const pctEl = document.getElementById('legalReadPct');
+  const printBtn = document.getElementById('legalPrintBtn');
+  if (!article) return;
+
+  if (bar && pctEl) {
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const rect = article.getBoundingClientRect();
+      const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.55);
+      const scrolled = Math.min(total, Math.max(0, -rect.top + 120));
+      const pct = Math.round((scrolled / total) * 100);
+      bar.value = pct;
+      pctEl.textContent = `%${pct}`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  printBtn?.addEventListener('click', () => window.print());
 }

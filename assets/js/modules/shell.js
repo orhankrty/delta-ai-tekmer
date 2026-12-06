@@ -97,8 +97,8 @@ export function mountSiteShell() {
       <header class="tekmer-header">
         <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
           <div class="container">
-            <a class="navbar-brand" href="index.html" aria-label="Samsun TEKMER Ana Sayfa">
-              <img src="assets/images/brand/samsun-tekmer-logo-dark.svg" alt="Samsun TEKMER — Samsun Teknoloji Geliştirme Merkezi" width="224" height="58">
+            <a class="navbar-brand" href="index.html" aria-label="Delta AI TEKMER Ana Sayfa">
+              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi" width="242" height="58">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
               <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
@@ -128,23 +128,23 @@ export function mountSiteShell() {
                     <div class="mega-menu-grid">
                       <div class="mega-menu-col--services">
                         <div>
-                          <div class="mega-menu__eyebrow">Fiziksel Hizmetler (9 Alan)</div>
+                          <div class="mega-menu__eyebrow">Hizmet &amp; Mekânlarımız</div>
                           <div class="mega-services-list">
                             ${MEGA_SERVICES.map(([h, i, t]) => `<a class="dropdown-item" href="${h}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${i}"></i></span><span class="mega-service-label">${t}</span><i class="bi bi-arrow-right-short dd-item__arrow" aria-hidden="true"></i></a>`).join('')}
                           </div>
                         </div>
                         <a href="hizmetlerimiz.html" class="dd-menu__footer mt-3">
-                          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap text-info" aria-hidden="true"></i><span>Tüm Hizmet Detaylarını Gör</span></span>
+                          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap text-info" aria-hidden="true"></i><span>Tüm 9 Hizmeti İncele</span></span>
                           <i class="bi bi-arrow-right-short dd-menu__footer-arrow" aria-hidden="true"></i>
                         </a>
                       </div>
                       <a href="sanal-tur.html" class="mega-featured-card">
                         <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
                         <div class="mega-featured-card__body">
-                          <span class="mega-featured-card__pill"><i class="bi bi-badge-vr-fill" aria-hidden="true"></i><span>360° İnteraktif Tur</span></span>
+                          <span class="mega-featured-card__pill"><i class="bi bi-compass-fill" aria-hidden="true"></i><span>İnteraktif Mekân Turu</span></span>
                           <div class="fw-bold text-white mb-1">Sanal Ofis Turu &amp; Medya</div>
-                          <div class="small text-white-50 mb-2">8 mekanı 360° gezin, videoları inceleyin.</div>
-                          <span class="mega-featured-card__cta"><span>Turu Başlat</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                          <div class="small text-white-50 mb-2">8 mekânı mimari stüdyo ve 360° modda keşfedin.</div>
+                          <span class="mega-featured-card__cta"><span>Stüdyoyu Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </div>
                       </a>
                     </div>
@@ -188,7 +188,7 @@ export function mountSiteShell() {
       </header>
       <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
         <div class="offcanvas-header">
-          <img id="mobileNavDrawerLabel" src="assets/images/brand/samsun-tekmer-logo-dark.svg" alt="Samsun TEKMER" width="176" height="46">
+          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="184" height="44">
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column justify-content-between">
@@ -234,16 +234,16 @@ export function mountSiteShell() {
           <div class="container">
             <div class="row g-4 g-lg-5">
               <div class="col-lg-4">
-                <a href="index.html" class="d-inline-block mb-3" aria-label="Samsun TEKMER Ana Sayfa">
-                  <img src="assets/images/brand/samsun-tekmer-logo-light.svg" alt="Samsun TEKMER" width="220" height="68" loading="lazy">
+                <a href="index.html" class="d-inline-block mb-3" aria-label="Delta AI TEKMER Ana Sayfa">
+                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="Delta AI TEKMER" width="242" height="58" loading="lazy">
                 </a>
                 <p class="small mb-3">KOSGEB İŞGEM/TEKMER programı kapsamında girişimci ve yatırımcıları bir araya getiren, 5746 sayılı Kanun teşvikleriyle büyümeyi hızlandıran teknoloji geliştirme merkezi.</p>
                 <div class="d-grid gap-2 small">
                   <div class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt-fill text-info mt-1" aria-hidden="true"></i><span data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</span></div>
                   <div class="d-flex align-items-center gap-2"><i class="bi bi-telephone-fill text-info" aria-hidden="true"></i><a href="tel:+903620000000" class="text-white text-decoration-none" data-site-phone>(0 362) 000 00 00</a></div>
-                  <div class="d-flex align-items-center gap-2"><i class="bi bi-envelope-fill text-info" aria-hidden="true"></i><a href="mailto:info@samsuntekmer.com.tr" class="text-white text-decoration-none" data-site-email>info@samsuntekmer.com.tr</a></div>
+                  <div class="d-flex align-items-center gap-2"><i class="bi bi-envelope-fill text-info" aria-hidden="true"></i><a href="mailto:info@deltaaitekmer.com.tr" class="text-white text-decoration-none" data-site-email>info@deltaaitekmer.com.tr</a></div>
                 </div>
-                <ul class="footer-social" data-site-socials aria-label="Samsun TEKMER sosyal medya"></ul>
+                <ul class="footer-social" data-site-socials aria-label="Delta AI TEKMER sosyal medya"></ul>
               </div>
               <div class="col-6 col-md-4 col-lg-2">
                 <h2 class="tekmer-footer__heading">Kurumsal</h2>
@@ -292,8 +292,13 @@ export function mountSiteShell() {
         </div>
         <div class="tekmer-footer__bottom">
           <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <span>© <span data-site-year>2026</span> Samsun TEKMER. Tüm hakları saklıdır.</span>
-            <span class="opacity-75">Modern Web Mimarisi • Bootstrap 5.3.9 • WCAG 2.2 AA</span>
+            <span>© <span data-site-year>2026</span> Delta AI TEKMER. Tüm hakları saklıdır.</span>
+            <span class="footer-credit">
+              <span class="footer-credit__mark" aria-hidden="true">Δ</span>
+              <span class="footer-credit__role">Tasarım &amp; Geliştirme</span>
+              <span class="footer-credit__sep" aria-hidden="true">·</span>
+              <span class="footer-credit__author" data-no-i18n>Hüseyin Orhan Kırtay</span>
+            </span>
           </div>
         </div>
       </footer>
@@ -301,12 +306,12 @@ export function mountSiteShell() {
         <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
-              <h2 class="modal-title h5 fw-bold" id="kvkkModalLabel">Samsun TEKMER — 6698 Sayılı KVKK Aydınlatma Metni (Özet)</h2>
+              <h2 class="modal-title h5 fw-bold" id="kvkkModalLabel">Delta AI TEKMER — 6698 Sayılı KVKK Aydınlatma Metni (Özet)</h2>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi kapat"></button>
             </div>
             <div class="modal-body small text-secondary">
-              <p><strong>Samsun TEKMER</strong> (Veri Sorumlusu) tarafından paylaşılan kişisel verileriniz 6698 sayılı KVKK ve 5746 sayılı Kanun kapsamında işlenmektedir.</p>
-              <p class="mb-0">Başvurularınız için <strong>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong> adresini veya <strong data-site-email>info@samsuntekmer.com.tr</strong> e-posta adresini kullanabilirsiniz.</p>
+              <p><strong>Delta AI TEKMER</strong> (Veri Sorumlusu) tarafından paylaşılan kişisel verileriniz 6698 sayılı KVKK ve 5746 sayılı Kanun kapsamında işlenmektedir.</p>
+              <p class="mb-0">Başvurularınız için <strong>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong> adresini veya <strong data-site-email>info@deltaaitekmer.com.tr</strong> e-posta adresini kullanabilirsiniz.</p>
             </div>
             <div class="modal-footer">
               <a href="kvkk.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Tam Metne Git</a>
