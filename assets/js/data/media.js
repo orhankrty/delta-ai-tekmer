@@ -13,13 +13,13 @@ export const MEDIA_ITEMS = [
     category: 'video',
     categoryLabel: 'Tanıtım Filmi',
     duration: '02:15',
-    title: 'Samsun TEKMER Tanıtım Filmi — Ballıca Kampüsü',
+    title: 'Delta AI TEKMER Tanıtım Filmi — Ballıca Kampüsü',
     description:
       'Ballıca Kampüsü girişimcilik ekosistemi, 5746 sayılı Kanun teşvikleri ve modern çalışma alanlarını tanıtan kurumsal kampüs filmi.',
     poster: 'assets/images/hero/hero-hub.jpg',
     src: 'assets/images/hero/hero-hub.jpg',
     isVideoReady: false,
-    alt: 'Samsun TEKMER tanıtım filmi kapak görseli'
+    alt: 'Delta AI TEKMER tanıtım filmi kapak görseli'
   },
   {
     id: 'vid-fablab',
@@ -33,7 +33,7 @@ export const MEDIA_ITEMS = [
     poster: 'assets/images/hero/hero-fablab.jpg',
     src: 'assets/images/hero/hero-fablab.jpg',
     isVideoReady: false,
-    alt: 'Samsun TEKMER FabLab tanıtım videosu kapağı'
+    alt: 'Delta AI TEKMER FabLab tanıtım videosu kapağı'
   },
   {
     id: 'vid-investup',
@@ -47,7 +47,7 @@ export const MEDIA_ITEMS = [
     poster: 'assets/images/hero/hero-event.jpg',
     src: 'assets/images/hero/hero-event.jpg',
     isVideoReady: false,
-    alt: 'Samsun TEKMER etkinlik salonu aftermovie kapağı'
+    alt: 'Delta AI TEKMER etkinlik salonu aftermovie kapağı'
   },
   {
     id: 'img-atrium',
@@ -58,7 +58,7 @@ export const MEDIA_ITEMS = [
     description: 'Doğal ışık alan çok katlı çalışma avlusu ve cam bölmeli modern teknoloji ofisleri.',
     poster: 'assets/images/hero/hero-hub.jpg',
     src: 'assets/images/hero/hero-hub.jpg',
-    alt: 'Samsun TEKMER ana avlu ve çok katlı girişim ofisleri'
+    alt: 'Delta AI TEKMER ana avlu ve çok katlı girişim ofisleri'
   },
   {
     id: 'img-coworking',
@@ -69,7 +69,7 @@ export const MEDIA_ITEMS = [
     description: 'Ballıca Kampüsü yeşilliğine bakan ferah ortak çalışma masaları ve toplantı odaları.',
     poster: 'assets/images/services/about-campus.jpg',
     src: 'assets/images/services/about-campus.jpg',
-    alt: 'Samsun TEKMER ortak çalışma alanı ve cam toplantı odaları'
+    alt: 'Delta AI TEKMER ortak çalışma alanı ve cam toplantı odaları'
   },
   {
     id: 'img-fablab',
@@ -80,7 +80,7 @@ export const MEDIA_ITEMS = [
     description: '3D yazıcılar, masaüstü CNC router ve hassas elektronik ölçüm tezgahlarıyla donanım üretim üssü.',
     poster: 'assets/images/hero/hero-fablab.jpg',
     src: 'assets/images/hero/hero-fablab.jpg',
-    alt: 'Samsun TEKMER FabLab donanım laboratuvarı'
+    alt: 'Delta AI TEKMER FabLab donanım laboratuvarı'
   },
   {
     id: 'img-podcast',
@@ -91,7 +91,7 @@ export const MEDIA_ITEMS = [
     description: 'Akustik ahşap ve lacivert panelli, profesyonel kondenser mikrofonlu yayın stüdyosu.',
     poster: 'assets/images/services/podcast-studio.jpg',
     src: 'assets/images/services/podcast-studio.jpg',
-    alt: 'Samsun TEKMER profesyonel podcast kayıt stüdyosu'
+    alt: 'Delta AI TEKMER profesyonel podcast kayıt stüdyosu'
   },
   {
     id: 'img-auditorium',
@@ -102,7 +102,7 @@ export const MEDIA_ITEMS = [
     description: '70–150 kişilik amfi oturma düzeni ve geniş sahne ekranıyla lansman ve paneller.',
     poster: 'assets/images/hero/hero-event.jpg',
     src: 'assets/images/hero/hero-event.jpg',
-    alt: 'Samsun TEKMER konferans ve Demo Day salonu'
+    alt: 'Delta AI TEKMER konferans ve Demo Day salonu'
   },
   {
     id: 'img-terrace',
@@ -113,6 +113,6 @@ export const MEDIA_ITEMS = [
     description: 'Açık hava networking buluşmaları, kahve molaları ve girişimci sohbetleri için kampüs terası.',
     poster: 'assets/images/services/terrace-lounge.jpg',
     src: 'assets/images/services/terrace-lounge.jpg',
-    alt: 'Samsun TEKMER deniz manzaralı açık hava networking terası'
+    alt: 'Delta AI TEKMER deniz manzaralı açık hava networking terası'
   }
 ];

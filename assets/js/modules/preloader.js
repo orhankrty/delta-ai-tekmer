@@ -38,10 +38,16 @@ export function initPreloader() {
         <div class="tekmer-preloader__orbit">
           <div class="tekmer-preloader__ring tekmer-preloader__ring--outer"><span class="tekmer-preloader__comet"></span></div>
           <div class="tekmer-preloader__ring tekmer-preloader__ring--inner"></div>
-          <div class="tekmer-preloader__core">ST</div>
+          <div class="tekmer-preloader__core" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <path d="M18 4 L32 30 H4 Z" stroke="#6cd6ff" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M18 12 L25.5 26.5 H10.5 Z" fill="#ffffff"/>
+              <circle cx="18" cy="4" r="2.4" fill="#ffffff"/>
+            </svg>
+          </div>
         </div>
         <div class="tekmer-preloader__brand">
-          <span class="tekmer-preloader__title">SAMSUN TEKMER</span>
+          <span class="tekmer-preloader__title">DELTA AI TEKMER</span>
           <span class="tekmer-preloader__sub">${subText}</span>
         </div>
         <div class="tekmer-preloader__progress-wrap">

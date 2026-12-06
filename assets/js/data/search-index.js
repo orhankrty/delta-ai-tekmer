@@ -6,11 +6,11 @@ import { TOUR_SCENES } from './tour-scenes.js';
 const CORE_PAGES = [
   {
     category: 'pages',
-    title: 'Ana Sayfa — Samsun TEKMER',
+    title: 'Ana Sayfa — Delta AI TEKMER',
     desc: '5746 Ar-Ge teşvikleri, kiralık ofisler, FabLab, 360° tur ve ekosistem vitrini.',
     url: 'index.html',
     icon: 'bi-house-door',
-    keywords: 'home startseite الرئيسية anasayfa tekmer ballica samsun'
+    keywords: 'delta ai home startseite الرئيسية anasayfa tekmer ballica samsun'
   },
   {
     category: 'pages',
@@ -31,7 +31,7 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'Yönetim Kurulu',
-    desc: 'Samsun TEKMER kurumsal yönetişim yapısı ve yönetim kurulu üyeleri.',
+    desc: 'Delta AI TEKMER kurumsal yönetişim yapısı ve yönetim kurulu üyeleri.',
     url: 'yonetim-kurulu.html',
     icon: 'bi-person-badge',
     keywords: 'board vorstand مجلس الإدارة yönetim kurulu liderlik'

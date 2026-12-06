@@ -1,4 +1,4 @@
-# Samsun TEKMER — İçerik, Veri & Tema Güncelleme Kılavuzu (`CONTENT-GUIDE`)
+# Delta AI TEKMER — İçerik, Veri & Tema Güncelleme Kılavuzu (`CONTENT-GUIDE`)
 
 Bu proje **sentetik (mock) verilerden gerçek şube verilerine minimum çabayla geçmek** ve **marka renklerini tek dosyadan değiştirebilmek** için merkezi veri & tasarım token mimarisiyle kodlanmıştır.
 

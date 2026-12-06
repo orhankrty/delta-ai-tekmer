@@ -26,11 +26,12 @@ function createMonogramPortrait(initials, seedIndex) {
         </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#g)"/>
+      <path d="M200 32 L292 204 H108 Z" fill="none" stroke="${accent}" stroke-opacity="0.16" stroke-width="1.6"/>
       <circle cx="330" cy="45" r="110" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="2"/>
       <ellipse cx="200" cy="150" rx="150" ry="62" transform="rotate(-22 200 150)" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="2"/>
       <circle cx="200" cy="134" r="54" fill="rgba(255,255,255,0.09)" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
       <text x="200" y="148" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="36" letter-spacing="2" fill="#ffffff">${initials}</text>
-      <text x="200" y="218" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="500" font-size="12" letter-spacing="1.6" fill="rgba(255,255,255,0.62)">SAMSUN TEKMER</text>
+      <text x="200" y="218" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="600" font-size="11.5" letter-spacing="2" fill="rgba(255,255,255,0.68)">Δ DELTA AI TEKMER</text>
     </svg>
   `.trim();
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Gerçek alan adı yayına alındığında aşağıdaki URL'yi güncelleyin
-Sitemap: https://samsuntekmer.com.tr/sitemap.xml
+Sitemap: https://deltaaitekmer.com.tr/sitemap.xml

@@ -1,4 +1,4 @@
-# Samsun TEKMER — Kurumsal Web Platformu
+# Delta AI TEKMER — Kurumsal Web Platformu
 
 [![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=flat-square&logo=html5&logoColor=white)](#teknoloji-yığını)
 [![CSS3](https://img.shields.io/badge/CSS3-Container_Queries_%26_Motion-1572B6?style=flat-square&logo=css3&logoColor=white)](#teknoloji-yığını)
@@ -7,7 +7,7 @@
 [![i18n](https://img.shields.io/badge/Diller-TR_%7C_EN_%7C_DE_%7C_AR_(RTL)-00A0E0?style=flat-square)](#çoklu-dil--arapça-rtl)
 [![WCAG](https://img.shields.io/badge/Erişilebilirlik-WCAG_2.2_AA-15803D?style=flat-square)](#erişilebilirlik--responsive-mimari)
 
-**Samsun Teknoloji Geliştirme Merkezi (Samsun TEKMER)** için kurumsal ciddiyet ile modern, akıcı ve etkileşimli arayüz mimarisini bir araya getiren **13 sayfalık, build aracı gerektirmeyen (zero-build)** statik web platformu.
+**Delta AI Teknoloji Geliştirme Merkezi (Delta AI TEKMER)** için kurumsal ciddiyet ile modern, akıcı ve etkileşimli arayüz mimarisini bir araya getiren **13 sayfalık, build aracı gerektirmeyen (zero-build)** statik web platformu.
 
 > **"Yeni Dünyada Yerinizi Alın"** — KOSGEB İŞGEM/TEKMER programı ve 5746 sayılı Kanun Ar-Ge teşvikleriyle girişimcileri, akademisyenleri ve yatırımcıları Ballıca Kampüsü'nde buluşturan dijital vitrin.
 
@@ -77,7 +77,7 @@
 ## Klasör Mimarisi
 
 ```text
-samsun-tekmer/
+delta-ai-tekmer/
 ├── index.html, biz-kimiz.html, yonetim-kurulu.html,
 │   degerlendirme-kurulu.html, hizmetlerimiz.html,
 │   programlarimiz.html, leap.html, firmalar.html,
@@ -118,8 +118,8 @@ samsun-tekmer/
 
 ### Seçenek 1 — Python 3 (Ek kurulum gerektirmez)
 ```bash
-git clone https://github.com/orhankrty/samsun-tekmer.git
-cd samsun-tekmer
+git clone https://github.com/orhankrty/delta-ai-tekmer.git
+cd delta-ai-tekmer
 python -m http.server 8080
 ```
 Tarayıcıda **`http://localhost:8080`** adresini açın.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 102" width="424" height="102" role="img" aria-labelledby="deltaLogoLightTitle">
+  <title id="deltaLogoLightTitle">Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi</title>
+  <defs>
+    <linearGradient id="deltaCyanLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00a0e0"/>
+      <stop offset="100%" stop-color="#60d9ff"/>
+    </linearGradient>
+    <linearGradient id="deltaWhiteLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cde8ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6, 7)">
+    <ellipse cx="42" cy="48" rx="39" ry="18" transform="rotate(-24 42 48)" fill="none" stroke="url(#deltaCyanLight)" stroke-width="2.4" stroke-opacity="0.82"/>
+    <path d="M42 6 L78 76 C79.5 79 77.4 82.5 74 82.5 L10 82.5 C6.6 82.5 4.5 79 6 76 L42 6 Z M42 29 L22.5 69 L61.5 69 L42 29 Z" fill="url(#deltaWhiteLight)" fill-rule="evenodd"/>
+    <path d="M42 22 L66 71 L54 71 L42 45 L30 71 L18 71 Z" fill="url(#deltaCyanLight)"/>
+    <circle cx="42" cy="6" r="5" fill="#6cd6ff"/>
+    <circle cx="42" cy="6" r="2.2" fill="#ffffff"/>
+    <circle cx="76" cy="31" r="3.4" fill="#60d9ff"/>
+  </g>
+  <text x="102" y="47" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="33" letter-spacing="1.4" fill="#ffffff">DELTA</text>
+  <rect x="223" y="19" width="46" height="33" rx="9" fill="url(#deltaCyanLight)"/>
+  <text x="246" y="42" text-anchor="middle" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="1" fill="#061029">AI</text>
+  <text x="278" y="47" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29.5" letter-spacing="1.5" fill="#e6f3ff">TEKMER</text>
+  <text x="103" y="73" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.35" fill="#d9ecff">TEKNOLOJİ GELİŞTİRME MERKEZİ</text>
+  <text x="103" y="93" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="500" font-style="italic" font-size="11.6" letter-spacing="0.3" fill="#6cd6ff">“Yeni Dünyada Yerinizi Alın”</text>
+</svg>

@@ -5,7 +5,7 @@ export const SERVICES_DATA = [
     category: 'Uzman Desteği',
     shortDesc: 'Hukuk, 5746 mali müşavirlik, Ar-Ge teşvikleri ve marka danışmanlığı ücretsiz sunulur.',
     paragraphs: [
-      'Samsun TEKMER, girişimcilik yolculuğunda karşılaşılan yatırım, finans, hukuk ve Ar-Ge teşvik süreçlerindeki engelleri aşmak amacıyla bünyesindeki girişimcilere bu alanlarda ücretsiz danışmanlık hizmetleri sağlar.',
+      'Delta AI TEKMER, girişimcilik yolculuğunda karşılaşılan yatırım, finans, hukuk ve Ar-Ge teşvik süreçlerindeki engelleri aşmak amacıyla bünyesindeki girişimcilere bu alanlarda ücretsiz danışmanlık hizmetleri sağlar.',
       '5746 sayılı Kanun mevzuatına hakim mali müşavirlik uzmanlarımız bordro, stopaj ve Ar-Ge indirimi süreçlerinde yanınızda yer alırken; şirketler, sözleşmeler, fikri-sınai mülkiyet ve yatırım turları hukukunda teknoloji hukukçularımız birebir destek verir.',
       'Ulusal ve uluslararası hibe ve Ar-Ge teşvik programlarına (KOSGEB, TÜBİTAK, Horizon Europe vb.) proje yazım ve başvuru süreçlerinde uzman proje danışmanlarımız yol gösterir.'
     ],
@@ -20,7 +20,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/services/about-campus.jpg',
     imageWidth: 1200,
     imageHeight: 896,
-    imageAlt: 'Samsun TEKMER girişimcilere yönelik ücretsiz hukuk, finans ve teşvik danışmanlık alanı'
+    imageAlt: 'Delta AI TEKMER girişimcilere yönelik ücretsiz hukuk, finans ve teşvik danışmanlık alanı'
   },
   {
     id: 'ofisler',
@@ -28,7 +28,7 @@ export const SERVICES_DATA = [
     category: 'Çalışma Alanları',
     shortDesc: 'Kapalı ofisler, tek kişilik kübikler ve esnek ortak çalışma alanları ile modern iş ortamı.',
     paragraphs: [
-      'Ballıca Kampüsü’nde yer alan Samsun TEKMER’de teknoloji ekiplerinin tüm ölçeklerine uygun olarak tasarlanmış kapalı ofisler, tek kişilik odak kübikleri ve dinamik ortak çalışma alanları bulunur.',
+      'Ballıca Kampüsü’nde yer alan Delta AI TEKMER’de teknoloji ekiplerinin tüm ölçeklerine uygun olarak tasarlanmış kapalı ofisler, tek kişilik odak kübikleri ve dinamik ortak çalışma alanları bulunur.',
       'Değerlendirme Kurulu onayı alan Ar-Ge girişimleri avantajlı kiralama koşullarıyla kapalı ofis veya kübiklerde yer alabilir; ortak çalışma alanları sayesinde diğer girişimcilerle sürekli etkileşim ve sinerji yakalayabilir.'
     ],
     features: [
@@ -42,7 +42,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/hero/hero-hub.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER modern cam bölmeli kiralık ofisler ve ortak çalışma avlusu'
+    imageAlt: 'Delta AI TEKMER modern cam bölmeli kiralık ofisler ve ortak çalışma avlusu'
   },
   {
     id: 'fablab',
@@ -64,7 +64,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/hero/hero-fablab.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER 3D yazıcı, CNC router ve elektronik test cihazlarıyla donatılmış FabLab laboratuvarı'
+    imageAlt: 'Delta AI TEKMER 3D yazıcı, CNC router ve elektronik test cihazlarıyla donatılmış FabLab laboratuvarı'
   },
   {
     id: 'etkinlik',
@@ -72,7 +72,7 @@ export const SERVICES_DATA = [
     category: 'Lansman & Konferans',
     shortDesc: 'Lansman, demo day, şirket sunumu ve seminerler için yüksek kapasiteli modern salonlar.',
     paragraphs: [
-      'Samsun TEKMER’in akustik ve görsel altyapısı yüksek etkinlik alanları; ürün lansmanları, Demo Day sahneleri, yatırımcı zirveleri, teknik seminerler ve hackathonlar için tasarlanmıştır.',
+      'Delta AI TEKMER’in akustik ve görsel altyapısı yüksek etkinlik alanları; ürün lansmanları, Demo Day sahneleri, yatırımcı zirveleri, teknik seminerler ve hackathonlar için tasarlanmıştır.',
       '70 ile 150 kişi kapasiteli esnek oturma düzenine sahip modern salonlarımız, hem bünyemizdeki girişimlerin hem de bölgesel teknoloji topluluklarının kullanımına sunulmaktadır.'
     ],
     features: [
@@ -86,7 +86,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/hero/hero-event.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER amfi oturma düzenli modern etkinlik ve lansman salonu'
+    imageAlt: 'Delta AI TEKMER amfi oturma düzenli modern etkinlik ve lansman salonu'
   },
   {
     id: 'toplantisalonu',
@@ -108,7 +108,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/services/about-campus.jpg',
     imageWidth: 1200,
     imageHeight: 896,
-    imageAlt: 'Samsun TEKMER cam bölmeli modern toplantı ve görüşme salonları'
+    imageAlt: 'Delta AI TEKMER cam bölmeli modern toplantı ve görüşme salonları'
   },
   {
     id: 'podcast',
@@ -130,7 +130,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/services/podcast-studio.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER akustik panelli ve profesyonel mikrofonlu podcast stüdyosu'
+    imageAlt: 'Delta AI TEKMER akustik panelli ve profesyonel mikrofonlu podcast stüdyosu'
   },
   {
     id: 'teras',
@@ -152,7 +152,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/services/terrace-lounge.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER deniz ve yeşil tepe manzaralı açık hava networking terası'
+    imageAlt: 'Delta AI TEKMER deniz ve yeşil tepe manzaralı açık hava networking terası'
   },
   {
     id: 'kafeterya',
@@ -160,7 +160,7 @@ export const SERVICES_DATA = [
     category: 'Sosyal Yaşam',
     shortDesc: 'Yatırımcı ve girişimcilerin kahve eşliğinde beyin fırtınası yaptığı sosyal etkileşim alanı.',
     paragraphs: [
-      'Samsun TEKMER bünyesindeki kafeterya ve sosyal lounge alanları, geleneksel ofis sınırlarının ötesinde özgür, keyifli ve üretken bir iş yaşamı deneyimi oluşturur.',
+      'Delta AI TEKMER bünyesindeki kafeterya ve sosyal lounge alanları, geleneksel ofis sınırlarının ötesinde özgür, keyifli ve üretken bir iş yaşamı deneyimi oluşturur.',
       'Hızlı kahve molaları, samimi yatırımcı görüşmeleri ve ekipler arası fikir alışverişleri için gün boyu erişilebilir nitelikli sosyal alan sunar.'
     ],
     features: [
@@ -174,7 +174,7 @@ export const SERVICES_DATA = [
     image: 'assets/images/services/terrace-lounge.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER kafeterya ve sosyal lounge alanı'
+    imageAlt: 'Delta AI TEKMER kafeterya ve sosyal lounge alanı'
   },
   {
     id: 'oyunalani',
@@ -196,6 +196,6 @@ export const SERVICES_DATA = [
     image: 'assets/images/hero/hero-hub.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Samsun TEKMER girişim ekipleri için sosyal dinlenme ve oyun alanı'
+    imageAlt: 'Delta AI TEKMER girişim ekipleri için sosyal dinlenme ve oyun alanı'
   }
 ];

@@ -29,7 +29,7 @@ function initMediaGallery() {
         return `
           <div class="col-md-6 col-lg-4 d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 60}">
             <article class="media-card w-100">
-              <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="samsun-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} ${isVideo ? 'videosunu aç' : 'fotoğrafını büyüt'}">
+              <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="delta-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} ${isVideo ? 'videosunu aç' : 'fotoğrafını büyüt'}">
                 <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
                 <span class="media-card__type-badge">
                   <i class="bi ${isVideo ? 'bi-camera-video-fill' : 'bi-image-fill'} text-info" aria-hidden="true"></i>

@@ -64,13 +64,13 @@ export const PROGRAMS_TRACKS = [
 export const PROGRAMS_FAQ = [
   {
     id: 'faq-1',
-    question: 'Samsun TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?',
+    question: 'Delta AI TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?',
     answer:
-      'Girişimcilik Kampı ve Hackathon gibi ön kuluçka etkinliklerine bireysel veya ekip olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun muafiyetlerinden ve kapalı ofis kiralama imkanından yararlanmak için ise Değerlendirme Kurulu onayı sonrası Samsun TEKMER adresinde şirket veya şube tescili yapılır.'
+      'Girişimcilik Kampı ve Hackathon gibi ön kuluçka etkinliklerine bireysel veya ekip olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun muafiyetlerinden ve kapalı ofis kiralama imkanından yararlanmak için ise Değerlendirme Kurulu onayı sonrası Delta AI TEKMER adresinde şirket veya şube tescili yapılır.'
   },
   {
     id: 'faq-2',
-    question: 'Hangi sektörlerdeki projeler Samsun TEKMER’e kabul ediliyor?',
+    question: 'Hangi sektörlerdeki projeler Delta AI TEKMER’e kabul ediliyor?',
     answer:
       'Yazılım, yapay zeka, veri analitiği, FinTech, sağlık/medikal teknolojiler, tarım teknolojileri, havacılık-savunma, IoT/donanım, oyun ve yüksek katma değerli Ar-Ge/tasarım içeren tüm teknoloji projeleri başvurabilir.'
   },
@@ -78,11 +78,11 @@ export const PROGRAMS_FAQ = [
     id: 'faq-3',
     question: 'Danışmanlık ve mentorluk hizmetleri ücretli mi?',
     answer:
-      'Samsun TEKMER bünyesine kabul edilen girişimlere sunulan hukuk, 5746 mali müşavirlik, Ar-Ge teşvik proje yazımı ve temel mentorluk hizmetleri ücretsiz olarak sağlanmaktadır.'
+      'Delta AI TEKMER bünyesine kabul edilen girişimlere sunulan hukuk, 5746 mali müşavirlik, Ar-Ge teşvik proje yazımı ve temel mentorluk hizmetleri ücretsiz olarak sağlanmaktadır.'
   },
   {
     id: 'faq-4',
-    question: 'Mentor veya eğitmen olarak Samsun TEKMER programlarına nasıl katılabilirim?',
+    question: 'Mentor veya eğitmen olarak Delta AI TEKMER programlarına nasıl katılabilirim?',
     answer:
       'Uzmanlık alanınızı ve kısa özgeçmişinizi İletişim sayfası üzerinden bizimle paylaşabilirsiniz. Program koordinasyon ekibimiz sizinle iletişime geçerek mentor havuzuna kaydınızı tamamlayacaktır.'
   }
@@ -93,7 +93,7 @@ export const ANNOUNCEMENTS_DATA = [
     id: 'secici-kurul-1',
     category: 'Seçici Kurul',
     date: 'Yakında • Ballıca Kampüsü',
-    title: 'Samsun TEKMER 1. Dönem Seçici Kurul Başvuruları Açıldı',
+    title: 'Delta AI TEKMER 1. Dönem Seçici Kurul Başvuruları Açıldı',
     summary:
       '5746 sayılı Kanun avantajları ve modern ofis altyapısından yararlanmak isteyen teknoloji girişimleri için proje başvuruları alınıyor.',
     image: 'assets/images/hero/hero-hub.jpg',

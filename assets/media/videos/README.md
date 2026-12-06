@@ -1,4 +1,4 @@
-# Samsun TEKMER — Video & Altyazı Ekleme Rehberi
+# Delta AI TEKMER — Video & Altyazı Ekleme Rehberi
 
 Bu klasör tanıtım filmleri, mekan turları ve etkinlik aftermovie videoları için ayrılmıştır.
 

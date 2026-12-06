@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   brand: {
-    name: 'Samsun TEKMER',
-    legalName: 'Samsun Tekmer Teknoloji Geliştirme Merkezi A.Ş.',
+    name: 'Delta AI TEKMER',
+    legalName: 'Delta AI Teknoloji Geliştirme Merkezi A.Ş.',
     slogan: 'Yeni Dünyada Yerinizi Alın!',
-    tagline: 'Girişimci ve Yatırımcıların Buluşma Noktası',
+    tagline: 'Yapay Zeka, Girişimci ve Yatırımcıların Buluşma Noktası',
     isMockMode: true,
     year: 2026
   },
@@ -15,15 +15,15 @@ export const SITE_CONFIG = {
     coordinates: { lat: 41.5137, lng: 36.1094 },
     phoneDisplay: '(0 362) 000 00 00',
     phoneHref: 'tel:+903620000000',
-    email: 'info@samsuntekmer.com.tr',
+    email: 'info@deltaaitekmer.com.tr',
     workingHours: 'Pazartesi – Cuma: 08:30 – 18:00',
     mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=36.0940%2C41.5050%2C36.1250%2C41.5220&layer=mapnik&marker=41.5137%2C36.1094'
   },
   socials: [
-    { id: 'linkedin', label: 'LinkedIn', icon: 'bi-linkedin', url: 'https://www.linkedin.com/company/samsuntekmer' },
-    { id: 'instagram', label: 'Instagram', icon: 'bi-instagram', url: 'https://instagram.com/samsuntekmer' },
-    { id: 'x', label: 'X (Twitter)', icon: 'bi-twitter-x', url: 'https://x.com/samsuntekmer' },
-    { id: 'youtube', label: 'YouTube', icon: 'bi-youtube', url: 'https://www.youtube.com/@samsuntekmer' },
+    { id: 'linkedin', label: 'LinkedIn', icon: 'bi-linkedin', url: 'https://www.linkedin.com/company/deltaaitekmer' },
+    { id: 'instagram', label: 'Instagram', icon: 'bi-instagram', url: 'https://instagram.com/deltaaitekmer' },
+    { id: 'x', label: 'X (Twitter)', icon: 'bi-twitter-x', url: 'https://x.com/deltaaitekmer' },
+    { id: 'youtube', label: 'YouTube', icon: 'bi-youtube', url: 'https://www.youtube.com/@deltaaitekmer' },
     { id: 'spotify', label: 'Spotify Podcast', icon: 'bi-spotify', url: 'https://open.spotify.com/' }
   ],
   cooperation: {

@@ -1,4 +1,4 @@
-# Samsun TEKMER — 360° Panoramik Ofis Çekimi Ekleme Rehberi
+# Delta AI TEKMER — 360° Panoramik Ofis Çekimi Ekleme Rehberi
 
 Bu klasör, `sanal-tur.html` sayfasındaki **Photo Sphere Viewer v5** sanal ofis turu için ayrılmıştır.
 
