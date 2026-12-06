@@ -1,29 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050e28"/>
-      <stop offset="100%" stop-color="#112878"/>
+    <linearGradient id="favCrestBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07133d"/>
+      <stop offset="58%" stop-color="#0e226e"/>
+      <stop offset="100%" stop-color="#153594"/>
     </linearGradient>
-    <linearGradient id="favLeft" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#cde9ff"/>
+    <linearGradient id="favCrestRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ce4ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="favMonLeft" x1="15%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#d2ecff"/>
       <stop offset="100%" stop-color="#ffffff"/>
     </linearGradient>
-    <linearGradient id="favRight" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="favMonRight" x1="18%" y1="0%" x2="88%" y2="100%">
       <stop offset="0%" stop-color="#7ce4ff"/>
-      <stop offset="55%" stop-color="#29bdf5"/>
-      <stop offset="100%" stop-color="#0082c8"/>
+      <stop offset="52%" stop-color="#29bdf5"/>
+      <stop offset="100%" stop-color="#007dc4"/>
     </linearGradient>
-    <linearGradient id="favBase" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#9ad4ff"/>
-      <stop offset="100%" stop-color="#00a4e8"/>
+    <linearGradient id="favMonBase" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#a8dcff"/>
+      <stop offset="100%" stop-color="#0093d8"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#favBg)"/>
-  <g transform="translate(5.5, 6.2) scale(0.63)">
-    <path d="M42 7.6 L49.2 20.1 L27.65 57.5 L20.4 70 L10.2 70 C6.9 70 4.9 66.4 6.5 63.6 L38.3 8.5 C39.3 6.8 41.2 6.8 42 7.6 Z" fill="url(#favLeft)"/>
-    <path d="M49.2 20.1 L77.5 63.6 C79.1 66.4 77.1 70 73.8 70 L63.6 70 L42 32.65 L49.2 20.1 Z" fill="url(#favRight)"/>
-    <path d="M27.65 57.5 L56.35 57.5 L63.6 70 L20.4 70 Z" fill="url(#favBase)"/>
-    <path d="M42 40.5 L47.2 49.5 L42 54.5 L36.8 49.5 Z" fill="#7ce4ff"/>
-    <circle cx="42" cy="48.5" r="2.2" fill="#061029"/>
+  <rect width="64" height="64" rx="15" fill="url(#favCrestBg)"/>
+  <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="12" fill="none" stroke="url(#favCrestRim)" stroke-width="1.2"/>
+  <g transform="translate(-3.45, -6.05) scale(0.865)">
+    <path d="M41 20 L46.6 29.8 L30.2 58.2 L24.6 67 H16.8 C14.6 67 13.3 64.6 14.4 62.7 L38.4 21.1 C39.1 19.8 40.4 19.6 41 20 Z" fill="url(#favMonLeft)"/>
+    <path d="M46.6 29.8 L67.6 62.7 C68.7 64.6 67.4 67 65.2 67 H57.4 L41 38.6 L46.6 29.8 Z" fill="url(#favMonRight)"/>
+    <path d="M30.2 58.2 H51.8 L57.4 67 H24.6 Z" fill="url(#favMonBase)"/>
+    <path d="M41 44.2 L45.4 50.6 L41 55 L36.6 50.6 Z" fill="#6cd6ff"/>
+    <circle cx="41" cy="50.2" r="1.8" fill="#ffffff"/>
   </g>
 </svg>
