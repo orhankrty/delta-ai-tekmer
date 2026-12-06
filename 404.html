@@ -50,16 +50,33 @@
           404 — <span class="text-gradient">Sayfa Bulunamadı</span>
         </h1>
         <p class="page-hero__lead mx-auto">
-          Üst menüden veya site içi hızlı aramadan (Ctrl+K) aradığınız Delta AI TEKMER hizmetine, 5746 teşvik rehberine ya da 360° sanal tura saniyeler içinde ulaşabilirsiniz.
+          Üst menüden veya aşağıdaki akıllı arama çubuğundan aradığınız Delta AI TEKMER hizmetine, 5746 teşvik rehberine ya da 360° stüdyo kokpitine saniyeler içinde ulaşabilirsiniz.
         </p>
+        <div class="tekmer-inline-search" data-inline-smart-search>
+          <div class="tekmer-soft-search">
+            <i class="bi bi-search tekmer-soft-search__icon" aria-hidden="true"></i>
+            <input type="search" id="inline404Search" class="tekmer-soft-search__input" placeholder="Sayfa, hizmet, firma, 5746 teşvik veya 360° mekân ara..." autocomplete="off" aria-label="Sayfa ve içerik ara" data-slash-focus>
+            <button type="button" class="tekmer-soft-search__clear" data-inline-clear aria-label="Aramayı temizle" hidden>
+              <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+            </button>
+            <kbd class="tekmer-soft-search__kbd d-none d-sm-inline" aria-hidden="true">/</kbd>
+          </div>
+          <div class="tekmer-inline-search__results" data-inline-results hidden></div>
+          <div class="tekmer-inline-search__chips" aria-label="Popüler arama kısayolları">
+            <button type="button" class="tekmer-inline-search__chip" data-inline-chip="5746 Teşvik">5746 Teşvik</button>
+            <button type="button" class="tekmer-inline-search__chip" data-inline-chip="FabLab">FabLab</button>
+            <button type="button" class="tekmer-inline-search__chip" data-inline-chip="360° Tur">360° Tur</button>
+            <button type="button" class="tekmer-inline-search__chip" data-inline-chip="Başvuru">Başvuru</button>
+          </div>
+        </div>
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
           <a href="index.html" class="btn-tekmer-accent">
             <i class="bi bi-house-door-fill" aria-hidden="true"></i>
             <span>Ana Sayfaya Dön</span>
           </a>
           <button type="button" class="btn-tekmer-glass" data-open-search>
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <span>Site İçi Arama Yap</span>
+            <i class="bi bi-command" aria-hidden="true"></i>
+            <span>Komut Merkezini Aç (Ctrl+K)</span>
           </button>
         </div>
       </div>

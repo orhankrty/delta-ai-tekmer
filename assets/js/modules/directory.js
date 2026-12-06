@@ -9,12 +9,16 @@ function initCompanyDirectory() {
   const filtersContainer = document.getElementById('sectorFilters');
   const grid = document.getElementById('companiesGrid');
   const searchInput = document.getElementById('companySearch');
+  const clearBtn = document.getElementById('companySearchClear');
+  const distBar = document.getElementById('sectorDistBar');
   const countEl = document.getElementById('companyCount');
   const emptyState = document.getElementById('companiesEmpty');
   const resetBtn = document.getElementById('resetCompanyFilters');
+  const sortButtons = Array.from(document.querySelectorAll('[data-company-sort]'));
   if (!filtersContainer || !grid) return;
 
   let activeSector = 'all';
+  let activeSort = 'default';
   let query = '';
 
   const sectorCount = (id) =>
@@ -24,9 +28,42 @@ function initCompanyDirectory() {
     (sec) => `
       <button type="button" class="sector-filter-btn" data-sector="${sec.id}" aria-pressed="${sec.id === 'all'}">
         <span>${sec.label}</span>
-        <span class="media-filter-count">${sectorCount(sec.id)}</span>
+        <span class="media-filter-count" data-no-i18n>${sectorCount(sec.id)}</span>
       </button>`
   ).join('');
+
+  if (distBar) {
+    const sectorsOnly = COMPANY_SECTORS.filter((s) => s.id !== 'all');
+    distBar.innerHTML = sectorsOnly
+      .map((sec) => {
+        const cnt = sectorCount(sec.id);
+        const pct = Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100);
+        return `
+          <button type="button" class="sector-dist-pill" data-dist-sector="${sec.id}" aria-pressed="false">
+            <span class="sector-dist-pill__label">${sec.label}</span>
+            <span class="sector-dist-pill__pct" data-no-i18n>%${pct}</span>
+          </button>`;
+      })
+      .join('');
+
+    distBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-dist-sector]');
+      if (!btn) return;
+      const targetSec = btn.dataset.distSector;
+      activeSector = activeSector === targetSec ? 'all' : targetSec;
+      syncFilterButtons();
+      render();
+    });
+  }
+
+  const syncFilterButtons = () => {
+    filtersContainer.querySelectorAll('[data-sector]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.sector === activeSector));
+    });
+    distBar?.querySelectorAll('[data-dist-sector]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.distSector === activeSector));
+    });
+  };
 
   const openCompanyModal = (companyId) => {
     const c = COMPANIES_DATA.find((item) => item.id === companyId);
@@ -55,11 +92,21 @@ function initCompanyDirectory() {
 
   const render = () => {
     const q = normalizeText(query.trim());
-    const filtered = COMPANIES_DATA.filter(
+    if (clearBtn) clearBtn.hidden = !query.length;
+
+    let filtered = COMPANIES_DATA.filter(
       (c) =>
         (activeSector === 'all' || c.sector === activeSector) &&
-        (!q || normalizeText(c.name).includes(q) || normalizeText(c.sectorLabel).includes(q) || normalizeText(c.summary).includes(q))
+        (!q ||
+          normalizeText(c.name).includes(q) ||
+          normalizeText(c.sectorLabel).includes(q) ||
+          normalizeText(c.stage).includes(q) ||
+          normalizeText(c.summary).includes(q))
     );
+
+    if (activeSort === 'az') {
+      filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+    }
 
     if (countEl) countEl.textContent = `${filtered.length} firma gösteriliyor (toplam ${COMPANIES_DATA.length})`;
     if (!filtered.length) {
@@ -111,8 +158,16 @@ function initCompanyDirectory() {
     const btn = e.target.closest('[data-sector]');
     if (!btn) return;
     activeSector = btn.dataset.sector || 'all';
-    filtersContainer.querySelectorAll('[data-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    syncFilterButtons();
     render();
+  });
+
+  sortButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSort = btn.dataset.companySort || 'default';
+      sortButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
   });
 
   searchInput?.addEventListener('input', () => {
@@ -120,14 +175,30 @@ function initCompanyDirectory() {
     render();
   });
 
+  clearBtn?.addEventListener('click', () => {
+    query = '';
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    render();
+  });
+
   resetBtn?.addEventListener('click', () => {
     activeSector = 'all';
+    activeSort = 'default';
     query = '';
     if (searchInput) searchInput.value = '';
-    filtersContainer.querySelectorAll('[data-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sector === 'all')));
+    sortButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.companySort === 'default')));
+    syncFilterButtons();
     render();
     searchInput?.focus();
   });
 
   render();
+
+  const deepCompany = new URLSearchParams(window.location.search).get('firma');
+  if (deepCompany) {
+    setTimeout(() => openCompanyModal(deepCompany), 380);
+  }
 }

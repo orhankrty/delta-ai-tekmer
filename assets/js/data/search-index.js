@@ -110,6 +110,33 @@ const CORE_PAGES = [
   }
 ];
 
+export const QUICK_ACTIONS = [
+  {
+    title: 'Girişim Başvurusu Yap',
+    desc: '3 adımlı online ofis ve 5746 proje ön başvurusu',
+    url: 'basvuru.html',
+    icon: 'bi-send-check-fill'
+  },
+  {
+    title: '360° Stüdyo Kokpiti',
+    desc: '8 kampüs mekânını mimari sahne ve 360° modda gez',
+    url: 'sanal-tur.html',
+    icon: 'bi-compass-fill'
+  },
+  {
+    title: '5746 Teşvik Simülatörü',
+    desc: 'Ar-Ge personeli stopaj ve SGK avantajını hesapla',
+    url: 'biz-kimiz.html#tesvikler',
+    icon: 'bi-calculator-fill'
+  },
+  {
+    title: 'İletişim & Ballıca Haritası',
+    desc: 'Konum, ulaşım seçenekleri ve ziyaret randevusu',
+    url: 'iletisim.html',
+    icon: 'bi-geo-alt-fill'
+  }
+];
+
 export function buildSearchIndex() {
   const services = SERVICES_DATA.map((s) => ({
     category: 'services',
@@ -124,7 +151,7 @@ export function buildSearchIndex() {
     category: 'programs',
     title: p.title,
     desc: p.description,
-    url: 'programlarimiz.html',
+    url: `programlarimiz.html#${p.id}`,
     icon: p.icon,
     keywords: `${p.badge || ''} ${p.duration || ''} ${(p.outcomes || []).join(' ')} program`
   }));
@@ -133,7 +160,7 @@ export function buildSearchIndex() {
     category: 'companies',
     title: c.name,
     desc: `${c.sectorLabel} — ${c.summary}`,
-    url: 'firmalar.html',
+    url: `firmalar.html?firma=${c.id}`,
     icon: c.icon,
     keywords: `${c.sectorLabel} ${c.stage || ''} firma startup`
   }));
@@ -142,8 +169,8 @@ export function buildSearchIndex() {
     category: 'media',
     title: `360° Tur: ${r.name}`,
     desc: `${r.capacity} — ${r.description}`,
-    url: 'sanal-tur.html',
-    icon: 'bi-badge-vr',
+    url: `sanal-tur.html?oda=${r.id}`,
+    icon: r.icon || 'bi-badge-vr',
     keywords: `${r.category} 360 sanal tur panorama oda room`
   }));
 

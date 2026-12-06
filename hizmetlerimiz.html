@@ -67,6 +67,36 @@
       </div>
     </nav>
 
+    <section class="services-finder-band" aria-label="İhtiyaca göre hızlı hizmet bulucu">
+      <div class="container">
+        <div class="services-finder-card" data-reveal>
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-5">
+              <div class="tekmer-soft-search">
+                <i class="bi bi-search tekmer-soft-search__icon" aria-hidden="true"></i>
+                <input type="search" id="serviceQuickSearch" class="tekmer-soft-search__input" placeholder="Hizmet veya imkân ara (ör. FabLab, Podcast, Ofis)..." aria-label="Hizmetlerde hızlı ara" data-slash-focus>
+                <button type="button" id="serviceQuickClear" class="tekmer-soft-search__clear" aria-label="Aramayı temizle" hidden>
+                  <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+                </button>
+                <kbd class="tekmer-soft-search__kbd d-none d-sm-inline" aria-hidden="true">/</kbd>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="İhtiyaca göre alan eşleştirici">
+                <span class="small fw-semibold text-primary me-1">İhtiyacınız:</span>
+                <button type="button" class="service-goal-chip" data-service-goal="all" aria-pressed="true">Tümü (9)</button>
+                <button type="button" class="service-goal-chip" data-service-goal="work">Ofis &amp; Toplantı</button>
+                <button type="button" class="service-goal-chip" data-service-goal="build">Prototip &amp; FabLab</button>
+                <button type="button" class="service-goal-chip" data-service-goal="media">Etkinlik &amp; Medya</button>
+                <button type="button" class="service-goal-chip" data-service-goal="social">Sosyal &amp; Teras</button>
+              </div>
+            </div>
+          </div>
+          <div id="servicesFilterStatus" class="small text-secondary mt-2" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
     <div id="servicesListContainer"></div>
 
     <section class="section-pad section-surface" aria-labelledby="servicesCtaTitle">

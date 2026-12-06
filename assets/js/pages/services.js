@@ -1,10 +1,19 @@
 import { SERVICES_DATA } from '../data/services.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { prefersReducedMotion } from '../core/utils.js';
+import { normalizeText, prefersReducedMotion } from '../core/utils.js';
+
+const SERVICE_GOALS = {
+  all: null,
+  work: ['danismanlik', 'ofisler', 'toplantisalonu'],
+  build: ['fablab', 'danismanlik'],
+  media: ['etkinlik', 'podcast'],
+  social: ['teras', 'kafeterya', 'oyunalani']
+};
 
 document.addEventListener('DOMContentLoaded', () => {
   renderSubnav();
   renderServiceBlocks();
+  initServiceQuickFinder();
   observeMotionElements();
   initServiceScrollSpy();
   initServiceLightbox();
@@ -113,6 +122,61 @@ function renderServiceBlocks() {
       </section>
     `;
   }).join('');
+}
+
+function initServiceQuickFinder() {
+  const input = document.getElementById('serviceQuickSearch');
+  const clearBtn = document.getElementById('serviceQuickClear');
+  const statusEl = document.getElementById('servicesFilterStatus');
+  const goalButtons = Array.from(document.querySelectorAll('[data-service-goal]'));
+  const blocks = Array.from(document.querySelectorAll('.service-block[id]'));
+  if (!blocks.length) return;
+
+  let activeGoal = 'all';
+
+  const applyFilter = () => {
+    const q = normalizeText((input?.value || '').trim());
+    if (clearBtn) clearBtn.hidden = !q.length;
+    const allowedIds = SERVICE_GOALS[activeGoal];
+    let shown = 0;
+
+    blocks.forEach((sec) => {
+      const svc = SERVICES_DATA.find((s) => s.id === sec.id);
+      const goalOk = !allowedIds || allowedIds.includes(sec.id);
+      const textBlob = normalizeText(
+        `${svc?.title || ''} ${svc?.category || ''} ${svc?.shortDesc || ''} ${(svc?.features || []).join(' ')}`
+      );
+      const queryOk = !q || textBlob.includes(q);
+      const match = goalOk && queryOk;
+      sec.hidden = !match;
+      if (match) shown += 1;
+    });
+
+    if (statusEl) {
+      const isFiltered = activeGoal !== 'all' || Boolean(q);
+      statusEl.hidden = !isFiltered;
+      statusEl.textContent = shown
+        ? `${shown} hizmet alanı gösteriliyor (toplam ${SERVICES_DATA.length})`
+        : 'Aramanızla eşleşen hizmet alanı bulunamadı. Farklı bir anahtar kelime deneyin.';
+    }
+  };
+
+  input?.addEventListener('input', applyFilter);
+  clearBtn?.addEventListener('click', () => {
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+    applyFilter();
+  });
+
+  goalButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeGoal = btn.dataset.serviceGoal || 'all';
+      goalButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter();
+    });
+  });
 }
 
 function initServiceScrollSpy() {
