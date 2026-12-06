@@ -1,27 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 102" width="424" height="102" role="img" aria-labelledby="deltaLogoLightTitle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 86" width="388" height="86" role="img" aria-labelledby="deltaLogoLightTitle">
   <title id="deltaLogoLightTitle">Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi</title>
   <defs>
-    <linearGradient id="deltaCyanLight" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00a0e0"/>
-      <stop offset="100%" stop-color="#60d9ff"/>
+    <linearGradient id="dFacetLeftLight" x1="15%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#c4e4ff"/>
+      <stop offset="55%" stop-color="#f0f8ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
     </linearGradient>
-    <linearGradient id="deltaWhiteLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#cde8ff"/>
+    <linearGradient id="dFacetRightLight" x1="20%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#7ce4ff"/>
+      <stop offset="50%" stop-color="#29bdf5"/>
+      <stop offset="100%" stop-color="#0088cc"/>
+    </linearGradient>
+    <linearGradient id="dFacetBaseLight" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#a8d8ff"/>
+      <stop offset="55%" stop-color="#38ccff"/>
+      <stop offset="100%" stop-color="#009ce0"/>
+    </linearGradient>
+    <linearGradient id="dAiTextLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29bdf5"/>
+      <stop offset="100%" stop-color="#8be9ff"/>
     </linearGradient>
   </defs>
-  <g transform="translate(6, 7)">
-    <ellipse cx="42" cy="48" rx="39" ry="18" transform="rotate(-24 42 48)" fill="none" stroke="url(#deltaCyanLight)" stroke-width="2.4" stroke-opacity="0.82"/>
-    <path d="M42 6 L78 76 C79.5 79 77.4 82.5 74 82.5 L10 82.5 C6.6 82.5 4.5 79 6 76 L42 6 Z M42 29 L22.5 69 L61.5 69 L42 29 Z" fill="url(#deltaWhiteLight)" fill-rule="evenodd"/>
-    <path d="M42 22 L66 71 L54 71 L42 45 L30 71 L18 71 Z" fill="url(#deltaCyanLight)"/>
-    <circle cx="42" cy="6" r="5" fill="#6cd6ff"/>
-    <circle cx="42" cy="6" r="2.2" fill="#ffffff"/>
-    <circle cx="76" cy="31" r="3.4" fill="#60d9ff"/>
+  <g transform="translate(4, 5)">
+    <path d="M42 7.6 L49.2 20.1 L27.65 57.5 L20.4 70 L10.2 70 C6.9 70 4.9 66.4 6.5 63.6 L38.3 8.5 C39.3 6.8 41.2 6.8 42 7.6 Z" fill="url(#dFacetLeftLight)"/>
+    <path d="M49.2 20.1 L77.5 63.6 C79.1 66.4 77.1 70 73.8 70 L63.6 70 L42 32.65 L49.2 20.1 Z" fill="url(#dFacetRightLight)"/>
+    <path d="M27.65 57.5 L56.35 57.5 L63.6 70 L20.4 70 Z" fill="url(#dFacetBaseLight)"/>
+    <path d="M42 7.6 L49.2 20.1 L42 32.65 L34.8 20.1 Z" fill="#ffffff" fill-opacity="0.45"/>
+    <path d="M42 40.5 L47.2 49.5 L42 54.5 L36.8 49.5 Z" fill="url(#dAiTextLight)"/>
+    <circle cx="42" cy="48.5" r="2.2" fill="#061029"/>
   </g>
-  <text x="102" y="47" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="33" letter-spacing="1.4" fill="#ffffff">DELTA</text>
-  <rect x="223" y="19" width="46" height="33" rx="9" fill="url(#deltaCyanLight)"/>
-  <text x="246" y="42" text-anchor="middle" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="1" fill="#061029">AI</text>
-  <text x="278" y="47" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="29.5" letter-spacing="1.5" fill="#e6f3ff">TEKMER</text>
-  <text x="103" y="73" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.35" fill="#d9ecff">TEKNOLOJİ GELİŞTİRME MERKEZİ</text>
-  <text x="103" y="93" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="500" font-style="italic" font-size="11.6" letter-spacing="0.3" fill="#6cd6ff">“Yeni Dünyada Yerinizi Alın”</text>
+  <text x="98" y="45" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="31" letter-spacing="1.2" fill="#ffffff">DELTA</text>
+  <text x="209" y="45" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="31" letter-spacing="0.8" fill="url(#dAiTextLight)">AI</text>
+  <circle cx="249.5" cy="34.5" r="2.6" fill="#60d9ff"/>
+  <text x="260" y="45" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="27.5" letter-spacing="1.8" fill="#dbeeff">TEKMER</text>
+  <rect x="99" y="53" width="38" height="2" rx="1" fill="url(#dAiTextLight)"/>
+  <text x="145" y="68" font-family="'Poppins', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="10.4" letter-spacing="1.75" fill="#9bc7f0">TEKNOLOJİ GELİŞTİRME MERKEZİ</text>
 </svg>

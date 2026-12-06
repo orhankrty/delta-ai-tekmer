@@ -224,7 +224,7 @@ html[dir="rtl"] .a11y-menu {
 }
 
 .tekmer-navbar .navbar-brand img {
-  height: 58px;
+  height: 52px;
   width: auto;
   display: block;
   transition: height var(--dur-med) var(--ease-standard), transform var(--dur-fast) ease;
@@ -235,13 +235,13 @@ html[dir="rtl"] .a11y-menu {
 }
 
 .tekmer-header.is-scrolled .navbar-brand img {
-  height: 50px;
+  height: 46px;
 }
 
 @media (max-width: 575.98px) {
   .tekmer-navbar .navbar-brand img,
   .tekmer-header.is-scrolled .navbar-brand img {
-    height: 46px;
+    height: 42px;
   }
 }
 

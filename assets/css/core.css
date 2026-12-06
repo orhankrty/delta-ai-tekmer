@@ -361,20 +361,33 @@ html[data-contrast="high"] .bento-card {
   z-index: 9999;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 42%, #12277a 0%, #071232 58%, #040a1d 100%);
+  background: radial-gradient(circle at 50% 40%, #102575 0%, #06102d 56%, #030817 100%);
   color: #ffffff;
   clip-path: inset(0 0 0 0);
   opacity: 1;
-  transition: clip-path 620ms cubic-bezier(0.76, 0, 0.24, 1), opacity 460ms ease, visibility 620ms ease;
+  overflow: hidden;
+  transition: clip-path 600ms cubic-bezier(0.76, 0, 0.24, 1), opacity 420ms ease, visibility 600ms ease;
 }
 
 .tekmer-preloader::before {
   content: "";
   position: absolute;
-  width: min(460px, 80vw);
-  height: min(460px, 80vw);
+  width: min(520px, 86vw);
+  height: min(520px, 86vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(41, 189, 245, 0.22) 0%, rgba(41, 189, 245, 0) 68%);
+  background: radial-gradient(circle, rgba(41, 189, 245, 0.22) 0%, rgba(14, 29, 97, 0.14) 42%, rgba(41, 189, 245, 0) 70%);
+  pointer-events: none;
+}
+
+.tekmer-preloader__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(108, 214, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 214, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 66%);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 0%, transparent 66%);
   pointer-events: none;
 }
 
@@ -397,133 +410,126 @@ html[data-contrast="high"] .bento-card {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.05rem;
-  transition: transform 440ms var(--ease-standard), opacity 340ms ease;
+  gap: 1.1rem;
+  transition: transform 420ms var(--ease-standard), opacity 300ms ease;
 }
 
 .tekmer-preloader.is-exiting .tekmer-preloader__inner {
-  transform: translateY(-22px) scale(0.94);
+  transform: translate3d(0, -24px, 0) scale(0.95);
   opacity: 0;
 }
 
-.tekmer-preloader__orbit {
+.tekmer-preloader__stage {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 124px;
+  height: 124px;
   display: grid;
   place-items: center;
-  perspective: 500px;
 }
 
-.tekmer-preloader__ring {
+.tekmer-preloader__ring-svg {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(108, 214, 255, 0.24);
+  inset: 2px;
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
 }
 
-.tekmer-preloader__ring--outer {
-  border-top-color: #29bdf5;
-  border-right-color: rgba(108, 214, 255, 0.65);
-  box-shadow: 0 0 22px rgba(41, 189, 245, 0.25);
-  animation: preloaderSpinCW 1.35s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+.tekmer-preloader__ticks {
+  transform-origin: 60px 60px;
+  animation: preloaderSpinCW 24s linear infinite;
 }
 
-.tekmer-preloader__ring--inner {
-  inset: 12px;
-  border-bottom-color: #ffffff;
-  border-left-color: rgba(41, 189, 245, 0.55);
-  animation: preloaderSpinCCW 1.85s linear infinite;
+.tekmer-preloader__arc {
+  filter: drop-shadow(0 0 6px rgba(41, 189, 245, 0.72));
 }
 
-.tekmer-preloader__comet {
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 12px 3px rgba(41, 189, 245, 0.95);
-}
-
-.tekmer-preloader__core {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(41, 189, 245, 0.22) 0%, rgba(14, 29, 97, 0.72) 100%);
-  border: 1px solid rgba(108, 214, 255, 0.48);
+.tekmer-preloader__prism {
+  position: relative;
+  width: 68px;
+  height: 64px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-  box-shadow: 0 0 24px rgba(0, 160, 224, 0.32);
+  overflow: hidden;
+  animation: preloaderPrismFloat 2.4s ease-in-out infinite;
+}
+
+.tekmer-preloader__facet {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  fill-opacity: 0;
+  animation: preloaderFacetBuild 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tekmer-preloader__facet--a { animation-delay: 40ms; }
+.tekmer-preloader__facet--b { animation-delay: 150ms; }
+.tekmer-preloader__facet--c { animation-delay: 260ms; }
+
+.tekmer-preloader__core-spark {
+  opacity: 0;
+  transform-origin: 42px 48.5px;
+  transform: scale(0.2);
+  animation: preloaderSparkIn 520ms var(--ease-spring-snappy) 420ms forwards;
+}
+
+.tekmer-preloader__sheen {
+  position: absolute;
+  inset: -15% -40%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translate3d(-110%, 0, 0);
+  animation: preloaderSheenSweep 1.15s var(--ease-out-expo) 520ms forwards;
+  pointer-events: none;
 }
 
 .tekmer-preloader__brand {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.2rem;
 }
 
 .tekmer-preloader__title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   color: #ffffff;
+  animation: preloaderTrackIn 760ms var(--ease-out-expo) both;
+}
+
+.tekmer-preloader__ai {
+  color: #4ad7ff;
 }
 
 .tekmer-preloader__sub {
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(186, 230, 253, 0.85);
+  color: rgba(186, 230, 253, 0.84);
 }
 
-.tekmer-preloader__progress-wrap {
-  display: flex;
-  flex-direction: column;
+.tekmer-preloader__telemetry {
+  display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  padding: 0.24rem 0.78rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(108, 214, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tekmer-preloader__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ad7ff;
+  box-shadow: 0 0 8px #4ad7ff;
 }
 
 .tekmer-preloader__pct {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #6cd6ff;
+  color: #8ce5ff;
   font-variant-numeric: tabular-nums;
-}
-
-.tekmer-preloader__bar {
-  width: 170px;
-  height: 3.5px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.tekmer-preloader__bar::-webkit-progress-bar {
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-}
-
-.tekmer-preloader__bar::-webkit-progress-value {
-  background: linear-gradient(90deg, #0077b3 0%, #29bdf5 55%, #ffffff 100%);
-  border-radius: 999px;
-  transition: width 260ms ease;
-}
-
-.tekmer-preloader__bar::-moz-progress-bar {
-  background: linear-gradient(90deg, #0077b3 0%, #29bdf5 55%, #ffffff 100%);
-  border-radius: 999px;
-  transition: width 260ms ease;
 }
 
 @keyframes preloaderSpinCW {
@@ -531,9 +537,29 @@ html[data-contrast="high"] .bento-card {
   to { transform: rotate(360deg); }
 }
 
-@keyframes preloaderSpinCCW {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes preloaderPrismFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes preloaderFacetBuild {
+  0% { stroke-dashoffset: 220; fill-opacity: 0; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0.2; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.25; }
+}
+
+@keyframes preloaderSparkIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes preloaderSheenSweep {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(135%, 0, 0); }
+}
+
+@keyframes preloaderTrackIn {
+  from { opacity: 0; letter-spacing: 0.36em; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; letter-spacing: 0.24em; transform: translate3d(0, 0, 0); }
 }
 
 html[data-motion="off"] .tekmer-preloader,

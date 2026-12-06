@@ -98,7 +98,7 @@ export function mountSiteShell() {
         <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
           <div class="container">
             <a class="navbar-brand" href="index.html" aria-label="Delta AI TEKMER Ana Sayfa">
-              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi" width="242" height="58">
+              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi" width="234" height="52">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
               <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
@@ -188,7 +188,7 @@ export function mountSiteShell() {
       </header>
       <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
         <div class="offcanvas-header">
-          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="184" height="44">
+          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="189" height="42">
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column justify-content-between">
@@ -235,7 +235,7 @@ export function mountSiteShell() {
             <div class="row g-4 g-lg-5">
               <div class="col-lg-4">
                 <a href="index.html" class="d-inline-block mb-3" aria-label="Delta AI TEKMER Ana Sayfa">
-                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="Delta AI TEKMER" width="242" height="58" loading="lazy">
+                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="Delta AI TEKMER" width="234" height="52" loading="lazy">
                 </a>
                 <p class="small mb-3">KOSGEB İŞGEM/TEKMER programı kapsamında girişimci ve yatırımcıları bir araya getiren, 5746 sayılı Kanun teşvikleriyle büyümeyi hızlandıran teknoloji geliştirme merkezi.</p>
                 <div class="d-grid gap-2 small">
