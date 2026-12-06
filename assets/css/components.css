@@ -86,7 +86,7 @@
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-lg);
-  padding: 1.2rem 1.15rem;
+  padding: 1.5rem 1.45rem;
   height: 100%;
   box-shadow: var(--tekmer-shadow-sm);
   position: relative;
@@ -137,7 +137,7 @@
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-lg);
-  padding: 1.45rem 1.35rem;
+  padding: 1.75rem 1.65rem;
   height: 100%;
   position: relative;
   overflow: hidden;
@@ -191,6 +191,7 @@
 
 .pillar-card p {
   font-size: 0.92rem;
+  line-height: 1.66;
   color: var(--tekmer-ink-600);
   margin: 0;
 }
@@ -200,7 +201,7 @@
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-xl);
-  padding: clamp(1.2rem, 2.5vw, 2rem);
+  padding: clamp(1.55rem, 3vw, 2.35rem);
   box-shadow: var(--tekmer-shadow-md);
 }
 

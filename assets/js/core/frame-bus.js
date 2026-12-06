@@ -57,6 +57,8 @@ function flushScroll() {
   scrollRaf = 0;
   const now = performance.now();
   const y = window.scrollY;
+  const vh = window.innerHeight || 800;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const dy = y - lastScrollY;
   const elapsed = Math.max(8, now - (lastScrollAt || now - 16));
   const instVel = Math.max(-4.5, Math.min(4.5, dy / elapsed));
@@ -67,8 +69,9 @@ function flushScroll() {
 
   const state = {
     scrollY: y,
-    vh: window.innerHeight || 800,
+    vh,
     vw: window.innerWidth || 1280,
+    progress: Math.max(0, Math.min(1, y / maxScroll)),
     velocity: smoothVelocity,
     dir: scrollDir
   };
@@ -77,10 +80,14 @@ function flushScroll() {
 
 function flushResize() {
   resizeRaf = 0;
+  const y = window.scrollY;
+  const vh = window.innerHeight || 800;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const state = {
-    scrollY: window.scrollY,
-    vh: window.innerHeight || 800,
+    scrollY: y,
+    vh,
     vw: window.innerWidth || 1280,
+    progress: Math.max(0, Math.min(1, y / maxScroll)),
     velocity: 0,
     dir: scrollDir
   };
@@ -129,10 +136,14 @@ export function subscribeScroll(fn, immediate = true) {
   ensureBus();
   scrollListeners.add(fn);
   if (immediate) {
+    const y = window.scrollY;
+    const vh = window.innerHeight || 800;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     fn({
-      scrollY: window.scrollY,
-      vh: window.innerHeight || 800,
+      scrollY: y,
+      vh,
       vw: window.innerWidth || 1280,
+      progress: Math.max(0, Math.min(1, y / maxScroll)),
       velocity: 0,
       dir: 1
     });

@@ -255,12 +255,18 @@ function initDropdownHoverPills() {
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
+  const arc = btn.querySelector('.back-to-top__arc');
+  const ringCirc = 135.09;
   let wasVisible = null;
-  subscribeScroll(({ scrollY }) => {
+  subscribeScroll(({ scrollY, progress }) => {
     const next = scrollY > 420;
     if (next !== wasVisible) {
       wasVisible = next;
       btn.classList.toggle('is-visible', next);
+    }
+    if (arc) {
+      const ratio = Math.max(0, Math.min(1, progress || 0));
+      arc.style.strokeDashoffset = (ringCirc * (1 - ratio)).toFixed(2);
     }
   });
   btn.addEventListener('click', () => {

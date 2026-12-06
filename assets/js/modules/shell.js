@@ -320,6 +320,6 @@ export function mountSiteShell() {
           </div>
         </div>
       </div>
-      <button type="button" id="backToTop" class="back-to-top" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up fs-5" aria-hidden="true"></i></button>`;
+      <button type="button" id="backToTop" class="back-to-top" aria-label="Sayfanın başına dön"><svg class="back-to-top__ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle class="back-to-top__track" cx="24" cy="24" r="21.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><circle class="back-to-top__arc" cx="24" cy="24" r="21.5" fill="none" stroke="#6cd6ff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="135.09" stroke-dashoffset="135.09"/></svg><i class="bi bi-arrow-up fs-5" aria-hidden="true"></i></button>`;
   }
 }
