@@ -1,15 +1,3 @@
-@property --spot-alpha {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --spot-radius {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 140px;
-}
-
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-spring-soft: linear(
@@ -298,12 +286,11 @@
   gap: 0.65rem;
   padding: 0.62rem 1rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(6, 16, 41, 0.78);
-  border: 1px solid rgba(108, 214, 255, 0.42);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, rgba(10, 24, 66, 0.92) 0%, rgba(6, 16, 41, 0.86) 100%);
+  border: 1px solid rgba(108, 214, 255, 0.44);
   color: var(--palette-white);
-  box-shadow: 0 14px 34px rgba(6, 16, 41, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  box-shadow: 0 14px 34px rgba(6, 16, 41, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  contain: layout style paint;
   pointer-events: none;
   white-space: nowrap;
 }
@@ -356,13 +343,13 @@
   position: absolute;
   right: 1.25rem;
   top: -1.25rem;
-  background: rgba(6, 16, 41, 0.88);
+  background: linear-gradient(145deg, rgba(10, 24, 66, 0.94) 0%, rgba(6, 16, 41, 0.90) 100%);
   border: 1px solid rgba(41, 189, 245, 0.45);
   border-radius: var(--tekmer-radius-pill);
   padding: 0.55rem 1.05rem;
   color: var(--palette-white);
-  box-shadow: var(--tekmer-shadow-lg);
-  backdrop-filter: blur(10px);
+  box-shadow: var(--tekmer-shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  contain: layout style paint;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -380,9 +367,10 @@
   margin-bottom: 1.35rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(135deg, rgba(12, 29, 78, 0.72) 0%, rgba(6, 16, 41, 0.62) 100%);
+  border: 1px solid rgba(108, 214, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  contain: layout style paint;
   font-size: 0.84rem;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -426,27 +414,34 @@
 
 .kinetic-spot {
   position: relative;
-  --spot-x: 50%;
-  --spot-y: 50%;
-  --spot-alpha: 0;
-  --spot-radius: 170px;
-  transition: --spot-alpha 280ms ease, --spot-radius 320ms var(--ease-out-expo), transform 460ms var(--ease-spring-soft), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease;
+  overflow: clip;
+  --spot-x: -460px;
+  --spot-y: -460px;
+  transition: transform 460ms var(--ease-spring-soft), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease;
 }
 
 .kinetic-spot::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: -230px;
+  left: -230px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
   pointer-events: none;
   z-index: 3;
-  background: radial-gradient(circle var(--spot-radius) at var(--spot-x) var(--spot-y), rgba(0, 160, 224, calc(var(--spot-alpha) * 0.14)) 0%, rgba(41, 189, 245, calc(var(--spot-alpha) * 0.05)) 42%, transparent 74%);
+  opacity: 0;
+  background: radial-gradient(circle, rgba(0, 160, 224, 0.16) 0%, rgba(41, 189, 245, 0.06) 40%, rgba(41, 189, 245, 0) 70%);
+  transform: translate3d(var(--spot-x), var(--spot-y), 0);
+  transition: opacity 260ms ease;
 }
 
-.kinetic-spot:hover { --spot-alpha: 1; --spot-radius: 260px; }
+.kinetic-spot:hover::after {
+  opacity: 1;
+}
 
 .kinetic-spot--dark::after {
-  background: radial-gradient(circle var(--spot-radius) at var(--spot-x) var(--spot-y), rgba(108, 214, 255, calc(var(--spot-alpha) * 0.24)) 0%, rgba(41, 189, 245, calc(var(--spot-alpha) * 0.08)) 45%, transparent 75%);
+  background: radial-gradient(circle, rgba(108, 214, 255, 0.25) 0%, rgba(41, 189, 245, 0.09) 42%, rgba(41, 189, 245, 0) 72%);
 }
 
 .kinetic-tilt {
@@ -478,11 +473,11 @@
   content: "";
   position: absolute;
   top: -20%;
-  left: -75%;
+  left: 0;
   width: 48%;
   height: 140%;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: skewX(-22deg);
+  transform: translate3d(-165%, 0, 0) skewX(-22deg);
   pointer-events: none;
 }
 
@@ -606,16 +601,16 @@
   transform: translate3d(-120%, 0, 0);
 }
 
-main > section.section-pad,
-main > section.section-pad-sm,
+main > section.section-pad:nth-of-type(n+3),
+main > section.section-pad-sm:nth-of-type(n+3),
 .tekmer-footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  contain-intrinsic-size: auto none auto 520px;
 }
 
 @supports not (content-visibility: auto) {
-  main > section.section-pad,
-  main > section.section-pad-sm,
+  main > section.section-pad:nth-of-type(n+3),
+  main > section.section-pad-sm:nth-of-type(n+3),
   .tekmer-footer {
     contain: layout style paint;
   }
@@ -746,19 +741,21 @@ main > section.section-surface {
 }
 
 .kinetic-cursor-ring {
-  width: 32px;
-  height: 32px;
-  margin: -16px 0 0 -16px;
-  border: 1.5px solid rgba(0, 160, 224, 0.45);
-  background: rgba(41, 189, 245, 0.04);
-  transition: width 220ms var(--ease-out-expo), height 220ms var(--ease-out-expo), margin 220ms var(--ease-out-expo), border-color 180ms ease, background-color 180ms ease, opacity 200ms ease;
-}
-
-.kinetic-cursor-ring.is-hovering {
+  --cursor-x: -100px;
+  --cursor-y: -100px;
+  --cursor-scale: 0.64;
   width: 50px;
   height: 50px;
   margin: -25px 0 0 -25px;
-  border-color: rgba(41, 189, 245, 0.80);
+  border: 1.5px solid rgba(0, 160, 224, 0.52);
+  background: rgba(41, 189, 245, 0.04);
+  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) scale(var(--cursor-scale));
+  transition: border-color 180ms ease, background-color 180ms ease, opacity 200ms ease;
+}
+
+.kinetic-cursor-ring.is-hovering {
+  --cursor-scale: 1;
+  border-color: rgba(41, 189, 245, 0.85);
   background: rgba(41, 189, 245, 0.11);
 }
 
@@ -827,12 +824,47 @@ main > section.section-surface {
   animation: searchTargetHalo 1.7s var(--ease-out-expo) 1;
 }
 
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid rgba(41, 189, 245, 0.55);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.copy-morph-pop {
+  display: inline-block;
+  animation: copyMorphPop 340ms var(--ease-spring-snappy) both;
+}
+
+.is-counted {
+  animation: counterFinishFlash 480ms var(--ease-out-expo) both;
+}
+
+@keyframes copyMorphPop {
+  0% { transform: scale(0.5); opacity: 0.4; }
+  70% { transform: scale(1.24); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes counterFinishFlash {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
 @keyframes tekmerScrollGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes tekmerMarquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @keyframes tekmerMarqueeReverse { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 @keyframes tekmerOrbitFloat { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(0, -14px, 0) rotate(4.5deg); } }
 @keyframes tekmerKenBurns { from { transform: scale(1); } to { transform: scale(1.08); } }
-@keyframes tekmerPulseRing { 0% { box-shadow: 0 0 0 0 rgba(41, 189, 245, 0.48); } 70% { box-shadow: 0 0 0 20px rgba(41, 189, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(41, 189, 245, 0); } }
+@keyframes tekmerPulseRing { 0% { transform: scale(1); opacity: 0.72; } 75% { transform: scale(1.75); opacity: 0; } 100% { transform: scale(1.75); opacity: 0; } }
 @keyframes auroraDriftA { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(26px, -20px, 0) scale(1.06); } 66% { transform: translate3d(-18px, 18px, 0) scale(0.95); } }
 @keyframes auroraDriftB { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(-28px, 22px, 0) scale(1.08); } 66% { transform: translate3d(20px, -16px, 0) scale(0.94); } }
 @keyframes geoFloatA { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(12px, -18px, 0) rotate(12deg); } }
@@ -845,7 +877,7 @@ main > section.section-surface {
 @keyframes satFloatA { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes satFloatB { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 10px, 0); } }
 @keyframes tekmerGradientFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes tekmerBtnSweep { from { left: -75%; } to { left: 135%; } }
+@keyframes tekmerBtnSweep { from { transform: translate3d(-165%, 0, 0) skewX(-22deg); } to { transform: translate3d(340%, 0, 0) skewX(-22deg); } }
 @keyframes servicesAuroraSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes beamEdgeGlide { from { transform: translate3d(-120%, 0, 0); } to { transform: translate3d(320%, 0, 0); } }
 @keyframes filterPopIn { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
@@ -878,7 +910,7 @@ main > section.section-surface {
 
 html[data-motion="on"] .orbital-float { animation: tekmerOrbitFloat 12s ease-in-out infinite; }
 html[data-motion="on"] .swiper-slide-active .hero-slide__img { animation: tekmerKenBurns 9.5s ease-out forwards; }
-html[data-motion="on"] .pulse-ring { animation: tekmerPulseRing 2.6s ease-out infinite; }
+html[data-motion="on"] .pulse-ring::after { animation: tekmerPulseRing 2.6s ease-out infinite; }
 html[data-motion="on"] .aurora-orb--drift-a { animation: auroraDriftA 22s ease-in-out infinite; }
 html[data-motion="on"] .aurora-orb--drift-b { animation: auroraDriftB 26s ease-in-out infinite; }
 html[data-motion="on"] .float-geo--drift-a { animation: geoFloatA 13s ease-in-out infinite; }
@@ -940,7 +972,9 @@ html.js-split-ready.is-preloader-done[data-motion="on"] .split-word {
 .is-offscreen .services-aurora,
 .is-offscreen .kinetic-beam-border::before,
 .is-offscreen .hero-satellite__bob,
-.is-offscreen .page-hero-sat {
+.is-offscreen .page-hero-sat,
+.is-offscreen .text-gradient,
+.is-offscreen .pulse-ring::after {
   animation-play-state: paused !important;
 }
 
@@ -958,7 +992,7 @@ html[data-motion="off"] .marquee-clone {
 }
 
 html[data-motion="off"] .orbital-float,
-html[data-motion="off"] .pulse-ring,
+html[data-motion="off"] .pulse-ring::after,
 html[data-motion="off"] .hero-slide__img,
 html[data-motion="off"] .scroll-progress__bar,
 html[data-motion="off"] .aurora-orb,

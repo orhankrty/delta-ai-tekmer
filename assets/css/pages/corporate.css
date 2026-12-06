@@ -222,12 +222,12 @@
   bottom: 0.9rem;
   padding: 0.3rem 0.75rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(6, 16, 41, 0.86);
+  background: rgba(6, 16, 41, 0.90);
   border: 1px solid rgba(41, 189, 245, 0.45);
   color: var(--palette-white);
   font-size: 0.74rem;
   font-weight: 600;
-  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .board-card__body {
@@ -302,7 +302,7 @@
   align-items: center;
   gap: 0.5rem;
   border: 0;
-  transition: all var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
 .tekmer-tabs .nav-link:hover {

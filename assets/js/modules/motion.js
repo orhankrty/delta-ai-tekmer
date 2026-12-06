@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '../core/utils.js';
+import { subscribeScroll } from '../core/frame-bus.js';
 import { refreshKineticBindings } from './kinetic.js';
 
 let revealObserver = null;
@@ -40,16 +41,12 @@ function initScrollProgressFallback() {
     typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()');
   if (supportsScrollTimeline) return;
 
-  const update = () => {
+  subscribeScroll(({ scrollY, vh }) => {
     const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    const max = doc.scrollHeight - vh;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
     doc.style.setProperty('--scroll-progress', ratio.toFixed(4));
-  };
-
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
+  });
 }
 
 function revealAllNow(scope) {
@@ -154,6 +151,7 @@ function animateCounter(el) {
       requestAnimationFrame(tick);
     } else {
       setFinalCounter(el);
+      el.classList.add('is-counted');
     }
   };
 

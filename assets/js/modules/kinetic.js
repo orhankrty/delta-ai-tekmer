@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '../core/utils.js';
+import { getCachedRect, invalidateRectCache, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
 
 const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-shell, .tour-deck-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
@@ -20,7 +21,6 @@ const PAGE_SATELLITES = {
   'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Uyumluluk', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
 };
 
-const rectCache = new WeakMap();
 const slidingPillGroups = [];
 let engineInitialized = false;
 let tickerTimer = null;
@@ -165,15 +165,6 @@ function upgradeInnerHeroWaves() {
   });
 }
 
-function getCachedRect(el) {
-  let r = rectCache.get(el);
-  if (!r) {
-    r = el.getBoundingClientRect();
-    rectCache.set(el, r);
-  }
-  return r;
-}
-
 function initUnifiedPointerEngine() {
   if (!window.matchMedia?.('(pointer: fine)').matches) return;
 
@@ -202,7 +193,7 @@ function initUnifiedPointerEngine() {
   let curX = -100;
   let curY = -100;
   let pointerRaf = 0;
-  let haloRaf = 0;
+  let haloActive = false;
   let lastTarget = null;
 
   const clearHover = () => {
@@ -221,28 +212,32 @@ function initUnifiedPointerEngine() {
 
   const invalidate = () => {
     clearHover();
-    if (hero) rectCache.delete(hero);
+    if (hero) invalidateRectCache(hero);
   };
-  window.addEventListener('scroll', invalidate, { passive: true });
-  window.addEventListener('resize', invalidate, { passive: true });
+  subscribeScroll(invalidate, false);
+  subscribeResize(invalidate);
 
-  const tickHalo = () => {
+  const tickHalo = (_now, dt) => {
     if (!cursorActive || prefersReducedMotion()) {
-      haloRaf = 0;
+      haloActive = false;
+      unregisterFrameTask('kinetic-cursor-halo');
       return;
     }
+    const factor = Math.min(0.45, 0.18 * dt);
     const dx = targetX - curX;
     const dy = targetY - curY;
-    curX += dx * 0.18;
-    curY += dy * 0.18;
-    ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+    curX += dx * factor;
+    curY += dy * factor;
+    ring.style.setProperty('--cursor-x', `${curX.toFixed(1)}px`);
+    ring.style.setProperty('--cursor-y', `${curY.toFixed(1)}px`);
     dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
-    if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) haloRaf = requestAnimationFrame(tickHalo);
-    else {
+    if (Math.abs(dx) <= 0.3 && Math.abs(dy) <= 0.3) {
       curX = targetX;
       curY = targetY;
-      ring.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
-      haloRaf = 0;
+      ring.style.setProperty('--cursor-x', `${curX.toFixed(1)}px`);
+      ring.style.setProperty('--cursor-y', `${curY.toFixed(1)}px`);
+      haloActive = false;
+      unregisterFrameTask('kinetic-cursor-halo');
     }
   };
 
@@ -253,7 +248,6 @@ function initUnifiedPointerEngine() {
 
     const spot = t?.closest?.('.kinetic-spot') || null;
     if (spot !== activeSpot) {
-      if (spot) rectCache.set(spot, spot.getBoundingClientRect());
       activeSpot = spot;
     }
     if (activeSpot) {
@@ -268,7 +262,6 @@ function initUnifiedPointerEngine() {
         activeTilt.classList.remove('is-tilting');
         activeTilt.style.transform = '';
       }
-      if (tilt) rectCache.set(tilt, tilt.getBoundingClientRect());
       activeTilt = tilt;
     }
     if (activeTilt) {
@@ -286,7 +279,6 @@ function initUnifiedPointerEngine() {
         activeMag.classList.remove('is-magnetic-active');
         activeMag.style.transform = '';
       }
-      if (mag) rectCache.set(mag, mag.getBoundingClientRect());
       activeMag = mag;
     }
     if (activeMag) {
@@ -324,7 +316,10 @@ function initUnifiedPointerEngine() {
       }
       ring.classList.toggle('is-hovering', Boolean(e.target?.closest?.(hoverSelector)));
       if (!pointerRaf) pointerRaf = requestAnimationFrame(processFrame);
-      if (!haloRaf) haloRaf = requestAnimationFrame(tickHalo);
+      if (!haloActive) {
+        haloActive = true;
+        registerFrameTask('kinetic-cursor-halo', tickHalo);
+      }
     },
     { passive: true }
   );
@@ -333,6 +328,8 @@ function initUnifiedPointerEngine() {
     'pointerleave',
     () => {
       cursorActive = false;
+      haloActive = false;
+      unregisterFrameTask('kinetic-cursor-halo');
       ring.classList.remove('is-visible', 'is-hovering');
       dot.classList.remove('is-visible');
       clearHover();
@@ -494,25 +491,18 @@ function initScrollParallaxFallback() {
   if (typeof CSS !== 'undefined' && CSS.supports?.('(animation-timeline: view()) and (animation-range: entry)')) return;
   const nodes = Array.from(document.querySelectorAll('[data-parallax]'));
   if (!nodes.length) return;
-  let raf = 0;
-  const update = () => {
-    raf = 0;
+  subscribeScroll(({ vh }) => {
     if (prefersReducedMotion()) {
       nodes.forEach((el) => el.style.setProperty('--parallax-y', '0px'));
       return;
     }
-    const vh = window.innerHeight || 800;
     nodes.forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.bottom < -120 || rect.top > vh + 120) return;
       const ratio = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
       el.style.setProperty('--parallax-y', `${(ratio * (el.dataset.parallax === 'med' ? 36 : 20)).toFixed(1)}px`);
     });
-  };
-  update();
-  window.addEventListener('scroll', () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  }, { passive: true });
+  });
 }
 
 function initProcessBeam() {
@@ -520,27 +510,18 @@ function initProcessBeam() {
   const fill = document.getElementById('processBeamFill');
   if (!wrap || !fill) return;
   const steps = Array.from(wrap.querySelectorAll('.process-step'));
-  let raf = 0;
-  const update = () => {
-    raf = 0;
+  subscribeScroll(({ vh }) => {
     if (prefersReducedMotion()) {
       fill.style.setProperty('--beam-ratio', '1');
       steps.forEach((s) => s.classList.add('is-lit'));
       return;
     }
     const rect = wrap.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
     const ratio = Math.min(1, Math.max(0.16, (vh * 0.78 - rect.top) / Math.max(1, rect.height + vh * 0.25)));
     fill.style.setProperty('--beam-ratio', ratio.toFixed(3));
     const lit = Math.max(1, Math.ceil(ratio * steps.length));
     steps.forEach((s, i) => s.classList.toggle('is-lit', i < lit));
-  };
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  };
-  update();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  });
 }
 
 function initHeroWordTicker() {

@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from './core/site-config.js';
 import { showToast, syncMotionAttr } from './core/utils.js';
+import { subscribeScroll } from './core/frame-bus.js';
 import { mountSiteShell } from './modules/shell.js';
 import { initPreloader } from './modules/preloader.js';
 import { initA11yToolbar } from './modules/a11y-toolbar.js';
@@ -60,6 +61,16 @@ function initCopyToClipboard() {
       }
       const lang = document.documentElement.lang || 'tr';
       showToast(`${COPIED[lang] || COPIED.tr}: ${text}`, 'bi-check2-circle');
+      const icon = btn?.querySelector('i');
+      if (icon && !btn.dataset.copyMorphing) {
+        btn.dataset.copyMorphing = '1';
+        const prevClass = icon.className;
+        icon.className = 'bi bi-check2-circle text-success copy-morph-pop';
+        setTimeout(() => {
+          icon.className = prevClass;
+          delete btn.dataset.copyMorphing;
+        }, 1450);
+      }
     } catch {
       showToast(text, 'bi-info-circle');
     }
@@ -128,9 +139,14 @@ function markActiveNavigation() {
 function initStickyHeader() {
   const header = document.querySelector('.tekmer-header');
   if (!header) return;
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 36);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let wasScrolled = null;
+  subscribeScroll(({ scrollY }) => {
+    const next = scrollY > 36;
+    if (next !== wasScrolled) {
+      wasScrolled = next;
+      header.classList.toggle('is-scrolled', next);
+    }
+  });
 }
 
 function initSmartNavDropdowns() {
@@ -239,9 +255,14 @@ function initDropdownHoverPills() {
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
-  const toggle = () => btn.classList.toggle('is-visible', window.scrollY > 420);
-  toggle();
-  window.addEventListener('scroll', toggle, { passive: true });
+  let wasVisible = null;
+  subscribeScroll(({ scrollY }) => {
+    const next = scrollY > 420;
+    if (next !== wasVisible) {
+      wasVisible = next;
+      btn.classList.toggle('is-visible', next);
+    }
+  });
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0 });
     document.querySelector('.skip-link')?.focus({ preventScroll: true });
@@ -317,21 +338,18 @@ function initLegalUtilities() {
   if (!article) return;
 
   if (bar && pctEl) {
-    let raf = 0;
-    const sync = () => {
-      raf = 0;
+    let lastPct = -1;
+    subscribeScroll(({ vh }) => {
       const rect = article.getBoundingClientRect();
-      const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.55);
+      const total = Math.max(1, article.offsetHeight - vh * 0.55);
       const scrolled = Math.min(total, Math.max(0, -rect.top + 120));
       const pct = Math.round((scrolled / total) * 100);
-      bar.value = pct;
-      pctEl.textContent = `%${pct}`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(sync);
-    };
-    sync();
-    window.addEventListener('scroll', onScroll, { passive: true });
+      if (pct !== lastPct) {
+        lastPct = pct;
+        bar.value = pct;
+        pctEl.textContent = `%${pct}`;
+      }
+    });
   }
 
   printBtn?.addEventListener('click', () => window.print());

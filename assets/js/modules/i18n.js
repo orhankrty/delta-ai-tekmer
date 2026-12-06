@@ -22,6 +22,7 @@ const originalMetaDesc = metaDescEl?.getAttribute('content') || '';
 
 let currentLang = 'tr';
 let observer = null;
+let observerConnected = false;
 let isApplying = false;
 
 const DYNAMIC_RULES = [
@@ -92,12 +93,23 @@ export function initI18n() {
     }
   });
 
-  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-
   const saved = localStorage.getItem(STORAGE_KEY);
   const initial = SUPPORTED.includes(saved) ? saved : 'tr';
   syncLanguageUI(initial);
   if (initial !== 'tr') setLanguage(initial);
+}
+
+function syncObserverState(lang) {
+  if (!observer) return;
+  if (lang === 'tr') {
+    if (observerConnected) {
+      observer.disconnect();
+      observerConnected = false;
+    }
+  } else if (!observerConnected) {
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observerConnected = true;
+  }
 }
 
 export async function setLanguage(lang) {
@@ -130,6 +142,7 @@ export async function setLanguage(lang) {
   } finally {
     observer?.takeRecords();
     isApplying = false;
+    syncObserverState(lang);
   }
 
   syncLanguageUI(lang);

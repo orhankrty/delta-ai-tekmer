@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/images/hero/hero-hub.jpg" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,7 +111,7 @@
         <div class="aurora-orb aurora-orb--cyan aurora-orb--tl aurora-orb--drift-a"></div>
         <div class="aurora-orb aurora-orb--sky aurora-orb--br aurora-orb--drift-b"></div>
       </div>
-      <img src="assets/images/brand/orbital-bg.svg" alt="" class="hero-orbital orbital-float" data-mouse-parallax="18" aria-hidden="true">
+      <img src="assets/images/brand/orbital-bg.svg" width="600" height="600" loading="lazy" decoding="async" alt="" class="hero-orbital orbital-float" data-mouse-parallax="18" aria-hidden="true">
 
       <div class="container hero-content">
         <div class="row align-items-center g-4 g-lg-5">
@@ -789,7 +790,7 @@
     <section class="section-pad" aria-labelledby="ctaHeading">
       <div class="container">
         <div class="cta-showcase mb-5" data-reveal>
-          <img src="assets/images/brand/orbital-bg.svg" alt="" class="cta-showcase__orb" aria-hidden="true">
+          <img src="assets/images/brand/orbital-bg.svg" width="600" height="600" loading="lazy" decoding="async" alt="" class="cta-showcase__orb" aria-hidden="true">
           <div class="row align-items-center g-4 position-relative">
             <div class="col-lg-8">
               <span class="section-eyebrow">
@@ -855,12 +856,12 @@
 
   <div id="siteFooterMount"></div>
 
-  <script src="assets/css/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/css/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
 
   <script type="module" src="assets/js/main.js"></script>
   <script type="module" src="assets/js/pages/home.js"></script>
