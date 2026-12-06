@@ -4,33 +4,48 @@ import { announceA11y, prefersReducedMotion, showToast } from '../core/utils.js'
 let viewerInstance = null;
 let virtualTourPlugin = null;
 let markersPlugin = null;
+let sphereLoading = false;
 let activeSceneId = resolveInitialScene();
-let autoOrbitActive = false;
+let viewMode = resolveInitialMode();
 let guidedTourActive = false;
-let orbitRaf = 0;
-let lastOrbitTs = 0;
 let guidedTimer = 0;
-let currentYawRad = 0;
-let radarRaf = 0;
+let breathRaf = 0;
+let breathPhase = 0;
+let panX = 0;
+let panY = 0;
+let zoom = 1.12;
+let dragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let panStartX = 0;
+let panStartY = 0;
+let activeMarkerId = null;
 
 const visitedScenes = new Set([activeSceneId]);
 const panoCache = new Map();
 const imageCache = new Map();
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderRoomSidebar();
   renderFloorplan();
-  renderFilmstrip();
+  renderSpaceDeck();
   renderDockDots();
+  bindStageInteractions();
   bindControls();
+  applyViewMode(viewMode, false);
   syncAllUI(activeSceneId);
-  initPhotoSphereTour();
+  renderArchScene(activeSceneId, false);
+  startAmbientPan();
 });
 
 function resolveInitialScene() {
   const param = new URLSearchParams(window.location.search).get('oda') || window.location.hash.replace('#', '');
   const match = TOUR_SCENES.find((s) => s.id === param);
   return match ? match.id : TOUR_SCENES[0]?.id || 'lobi';
+}
+
+function resolveInitialMode() {
+  const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
+  return scene?.ready ? 'sphere' : 'stage';
 }
 
 function loadRoomImage(src) {
@@ -46,9 +61,8 @@ function loadRoomImage(src) {
   return p;
 }
 
-async function buildPhotorealisticPanorama(scene) {
+async function buildCleanSphereTexture(scene) {
   if (panoCache.has(scene.id)) return panoCache.get(scene.id);
-
   const width = 2048;
   const height = 1024;
   const canvas = document.createElement('canvas');
@@ -56,23 +70,22 @@ async function buildPhotorealisticPanorama(scene) {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  const baseGrad = ctx.createLinearGradient(0, 0, 0, height);
-  baseGrad.addColorStop(0.0, '#040b1d');
-  baseGrad.addColorStop(0.24, '#0b1a4a');
-  baseGrad.addColorStop(0.5, '#123062');
-  baseGrad.addColorStop(0.76, '#09183b');
-  baseGrad.addColorStop(1.0, '#030816');
-  ctx.fillStyle = baseGrad;
+  const bg = ctx.createLinearGradient(0, 0, 0, height);
+  bg.addColorStop(0.0, '#050d24');
+  bg.addColorStop(0.24, '#0c1d52');
+  bg.addColorStop(0.5, '#133165');
+  bg.addColorStop(0.76, '#0a193f');
+  bg.addColorStop(1.0, '#040a1a');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
   const img = await loadRoomImage(scene.fallbackImage);
   if (img && img.naturalWidth > 0) {
-    const bandY = Math.round(height * 0.14);
-    const bandH = Math.round(height * 0.72);
+    const bandY = Math.round(height * 0.12);
+    const bandH = Math.round(height * 0.76);
     const halfW = width / 2;
     const qW = width / 4;
 
-    ctx.save();
     ctx.drawImage(img, qW, bandY, halfW, bandH);
     ctx.save();
     ctx.translate(qW, 0);
@@ -84,59 +97,206 @@ async function buildPhotorealisticPanorama(scene) {
     ctx.scale(-1, 1);
     ctx.drawImage(img, 0, bandY, halfW, bandH);
     ctx.restore();
-    ctx.restore();
 
-    const topShade = ctx.createLinearGradient(0, 0, 0, height * 0.30);
-    topShade.addColorStop(0, 'rgba(5, 13, 35, 0.96)');
-    topShade.addColorStop(0.54, 'rgba(8, 22, 58, 0.58)');
-    topShade.addColorStop(1, 'rgba(8, 22, 58, 0)');
-    ctx.fillStyle = topShade;
-    ctx.fillRect(0, 0, width, height * 0.32);
+    const topFade = ctx.createLinearGradient(0, 0, 0, height * 0.28);
+    topFade.addColorStop(0, 'rgba(5, 13, 36, 0.96)');
+    topFade.addColorStop(0.6, 'rgba(10, 24, 62, 0.45)');
+    topFade.addColorStop(1, 'rgba(10, 24, 62, 0)');
+    ctx.fillStyle = topFade;
+    ctx.fillRect(0, 0, width, height * 0.3);
 
-    const botShade = ctx.createLinearGradient(0, height * 0.70, 0, height);
-    botShade.addColorStop(0, 'rgba(5, 13, 35, 0)');
-    botShade.addColorStop(0.5, 'rgba(5, 13, 35, 0.65)');
-    botShade.addColorStop(1, 'rgba(4, 10, 26, 0.98)');
-    ctx.fillStyle = botShade;
-    ctx.fillRect(0, height * 0.68, width, height * 0.32);
+    const botFade = ctx.createLinearGradient(0, height * 0.72, 0, height);
+    botFade.addColorStop(0, 'rgba(5, 13, 36, 0)');
+    botFade.addColorStop(0.55, 'rgba(5, 13, 36, 0.55)');
+    botFade.addColorStop(1, 'rgba(4, 10, 26, 0.98)');
+    ctx.fillStyle = botFade;
+    ctx.fillRect(0, height * 0.7, width, height * 0.3);
   }
 
-  ctx.strokeStyle = 'rgba(108, 214, 255, 0.16)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, height / 2);
-  ctx.lineTo(width, height / 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = 'rgba(108, 214, 255, 0.28)';
-  for (let i = 0; i < 36; i += 1) {
-    const x = (width / 36) * i;
-    const major = i % 9 === 0;
-    ctx.beginPath();
-    ctx.moveTo(x, height / 2 - (major ? 7 : 3));
-    ctx.lineTo(x, height / 2 + (major ? 7 : 3));
-    ctx.stroke();
-  }
-
-  const url = canvas.toDataURL('image/jpeg', 0.88);
+  const url = canvas.toDataURL('image/jpeg', 0.9);
   panoCache.set(scene.id, url);
   return url;
 }
 
-function buildSceneMarkers(scene) {
-  return (scene.markers || []).map((m) => ({
-    id: `${scene.id}-${m.id}`,
-    position: m.position,
-    html: `<div class="tekmer-psv-pin" title="${m.tooltip}"><i class="bi bi-info-lg"></i></div>`,
-    size: { width: 34, height: 34 },
-    tooltip: { content: m.tooltip, position: 'top center' },
-    content: `<h3 class="h6 fw-bold mb-1">${m.tooltip}</h3><p class="small mb-0">${m.content}</p>`
-  }));
+function clampPan() {
+  const stage = document.getElementById('tourArchStage');
+  if (!stage) return;
+  const maxX = ((zoom - 1) * stage.clientWidth) / (2 * zoom);
+  const maxY = ((zoom - 1) * stage.clientHeight) / (2 * zoom);
+  panX = Math.max(-maxX, Math.min(maxX, panX));
+  panY = Math.max(-maxY, Math.min(maxY, panY));
 }
 
-async function initPhotoSphereTour() {
+function applyStageTransform(smooth = false) {
+  const canvas = document.getElementById('tourArchCanvas');
+  if (!canvas) return;
+  clampPan();
+  canvas.classList.toggle('is-smooth', smooth && !prefersReducedMotion());
+  canvas.style.setProperty('--stage-zoom', zoom.toFixed(3));
+  canvas.style.setProperty('--stage-pan-x', `${panX.toFixed(1)}px`);
+  canvas.style.setProperty('--stage-pan-y', `${panY.toFixed(1)}px`);
+
+  const stage = document.getElementById('tourArchStage');
+  const maxX = Math.max(1, ((zoom - 1) * (stage?.clientWidth || 800)) / (2 * zoom));
+  const yawDeg = Math.round((-panX / maxX) * 42);
+  updateFloorplanRadar(yawDeg);
+}
+
+function startAmbientPan() {
+  if (prefersReducedMotion() || breathRaf) return;
+  let lastTs = performance.now();
+  const step = (now) => {
+    breathRaf = 0;
+    if (prefersReducedMotion() || viewMode !== 'stage') return;
+    const dt = Math.min(60, now - lastTs);
+    lastTs = now;
+    if (!dragging && !activeMarkerId && !document.hidden) {
+      breathPhase += dt * (guidedTourActive ? 0.00055 : 0.00024);
+      const stage = document.getElementById('tourArchStage');
+      if (stage) {
+        const amp = Math.min(28, ((zoom - 1) * stage.clientWidth) / (2.8 * zoom));
+        panX = Math.sin(breathPhase) * amp;
+        applyStageTransform(false);
+      }
+    }
+    breathRaf = requestAnimationFrame(step);
+  };
+  breathRaf = requestAnimationFrame(step);
+}
+
+function stopAmbientPan() {
+  if (breathRaf) {
+    cancelAnimationFrame(breathRaf);
+    breathRaf = 0;
+  }
+}
+
+function renderArchScene(sceneId, animate = true) {
+  const scene = TOUR_SCENES.find((s) => s.id === sceneId) || TOUR_SCENES[0];
+  const img = document.getElementById('tourArchImage');
+  const pinsLayer = document.getElementById('tourPinsLayer');
+  const portalsBar = document.getElementById('tourPortalsBar');
+  if (!scene || !img) return;
+
+  hidePinPopover();
+  panX = 0;
+  panY = 0;
+  zoom = 1.12;
+  breathPhase = 0;
+
+  if (animate && !prefersReducedMotion()) {
+    img.classList.add('is-swapping');
+    setTimeout(() => {
+      img.src = scene.fallbackImage;
+      img.alt = scene.name;
+      applyStageTransform(false);
+      requestAnimationFrame(() => img.classList.remove('is-swapping'));
+    }, 150);
+  } else {
+    img.src = scene.fallbackImage;
+    img.alt = scene.name;
+    applyStageTransform(false);
+  }
+
+  if (pinsLayer) {
+    pinsLayer.innerHTML = (scene.markers || [])
+      .map(
+        (m) => `
+        <button type="button" class="tour-stage-pin" data-pin-id="${m.id}" data-x="${m.stagePos?.x ?? 50}" data-y="${m.stagePos?.y ?? 50}" aria-label="${m.tooltip}">
+          <span class="tour-stage-pin__ring" aria-hidden="true"></span>
+          <span class="tour-stage-pin__dot" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
+          <span class="tour-stage-pin__label">${m.tooltip}</span>
+        </button>`
+      )
+      .join('');
+
+    pinsLayer.querySelectorAll('.tour-stage-pin').forEach((pin) => {
+      pin.style.setProperty('--pin-x', `${pin.dataset.x}%`);
+      pin.style.setProperty('--pin-y', `${pin.dataset.y}%`);
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+        focusSceneMarker(scene, pin.dataset.pinId);
+      });
+    });
+  }
+
+  if (portalsBar) {
+    const byId = new Map(TOUR_SCENES.map((s) => [s.id, s]));
+    portalsBar.innerHTML = (scene.links || [])
+      .map((lnk) => {
+        const target = byId.get(lnk.nodeId);
+        if (!target) return '';
+        return `
+          <button type="button" class="tour-portal-pill" data-portal-room="${target.id}">
+            <i class="bi ${target.icon}" aria-hidden="true"></i>
+            <span>${target.shortName}</span>
+            <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+          </button>`;
+      })
+      .join('');
+
+    portalsBar.querySelectorAll('[data-portal-room]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectScene(btn.dataset.portalRoom);
+      });
+    });
+  }
+}
+
+function focusSceneMarker(scene, markerId) {
+  const marker = (scene.markers || []).find((m) => m.id === markerId);
+  if (!marker) return;
+  activeMarkerId = markerId;
+
+  if (viewMode === 'sphere' && viewerInstance) {
+    viewerInstance.animate({
+      yaw: marker.position.yaw,
+      pitch: marker.position.pitch,
+      speed: prefersReducedMotion() ? 0 : '3rpm'
+    });
+    try {
+      markersPlugin?.gotoMarker(`${scene.id}-${marker.id}`, prefersReducedMotion() ? 0 : 600);
+    } catch {
+
+    }
+    return;
+  }
+
+  const stage = document.getElementById('tourArchStage');
+  if (stage && marker.stagePos) {
+    zoom = Math.max(zoom, 1.24);
+    panX = ((50 - marker.stagePos.x) / 100) * stage.clientWidth * 0.45;
+    panY = ((50 - marker.stagePos.y) / 100) * stage.clientHeight * 0.35;
+    applyStageTransform(true);
+  }
+
+  document.querySelectorAll('.tour-stage-pin').forEach((el) => {
+    el.classList.toggle('is-open', el.dataset.pinId === markerId);
+  });
+
+  const pop = document.getElementById('tourPinPopover');
+  const titleEl = document.getElementById('tourPinPopoverTitle');
+  const bodyEl = document.getElementById('tourPinPopoverBody');
+  if (pop && titleEl && bodyEl) {
+    titleEl.textContent = marker.tooltip;
+    bodyEl.textContent = marker.content;
+    pop.hidden = false;
+  }
+}
+
+function hidePinPopover() {
+  activeMarkerId = null;
+  const pop = document.getElementById('tourPinPopover');
+  if (pop) pop.hidden = true;
+  document.querySelectorAll('.tour-stage-pin.is-open').forEach((el) => el.classList.remove('is-open'));
+}
+
+async function ensureSphereViewer() {
+  if (viewerInstance || sphereLoading) return;
   const container = document.getElementById('tekmerTourViewer');
   if (!container) return;
+  sphereLoading = true;
 
   try {
     const [{ Viewer }, { MarkersPlugin }, { VirtualTourPlugin }] = await Promise.all([
@@ -148,10 +308,17 @@ async function initPhotoSphereTour() {
     const buildNode = async (scene) => ({
       id: scene.id,
       name: scene.name,
-      panorama: scene.ready ? scene.panorama : await buildPhotorealisticPanorama(scene),
+      panorama: scene.ready ? scene.panorama : await buildCleanSphereTexture(scene),
       caption: `${scene.name} — ${scene.capacity}`,
       links: scene.links || [],
-      markers: buildSceneMarkers(scene),
+      markers: (scene.markers || []).map((m) => ({
+        id: `${scene.id}-${m.id}`,
+        position: m.position,
+        html: `<div class="tekmer-psv-pin" title="${m.tooltip}"><i class="bi bi-info-lg"></i></div>`,
+        size: { width: 34, height: 34 },
+        tooltip: { content: m.tooltip, position: 'top center' },
+        content: `<h3 class="h6 fw-bold mb-1">${m.tooltip}</h3><p class="small mb-0">${m.content}</p>`
+      })),
       sphereCorrection: { pan: scene.defaultYaw || '0deg' }
     });
 
@@ -159,8 +326,8 @@ async function initPhotoSphereTour() {
       container,
       defaultYaw: '0deg',
       defaultPitch: '0deg',
-      defaultZoomLvl: 45,
-      loadingTxt: '360° Mekân Yükleniyor...',
+      defaultZoomLvl: 48,
+      loadingTxt: '360° Küre Hazırlanıyor...',
       navbar: false,
       keyboard: 'always',
       plugins: [
@@ -171,10 +338,7 @@ async function initPhotoSphereTour() {
             dataMode: 'server',
             positionMode: 'manual',
             renderMode: '3d',
-            getNode: (nodeId) => {
-              const scene = TOUR_SCENES.find((s) => s.id === nodeId) || TOUR_SCENES[0];
-              return buildNode(scene);
-            },
+            getNode: (nodeId) => buildNode(TOUR_SCENES.find((s) => s.id === nodeId) || TOUR_SCENES[0]),
             transitionOptions: () =>
               prefersReducedMotion()
                 ? { showLoader: false, speed: 0, effect: 'fade' }
@@ -186,67 +350,102 @@ async function initPhotoSphereTour() {
 
     virtualTourPlugin = viewerInstance.getPlugin(VirtualTourPlugin);
     markersPlugin = viewerInstance.getPlugin(MarkersPlugin);
-
     await virtualTourPlugin.setCurrentNode(activeSceneId);
 
     viewerInstance.addEventListener('position-updated', ({ position }) => {
-      currentYawRad = position.yaw || 0;
-      if (!radarRaf) {
-        radarRaf = requestAnimationFrame(() => {
-          radarRaf = 0;
-          updateCompassAndRadar();
-        });
-      }
-    });
-
-    container.addEventListener('pointerdown', () => {
-      if (autoOrbitActive || guidedTourActive) stopAutomation();
+      const deg = Math.round((((position.yaw * 180) / Math.PI) % 360 + 360) % 360);
+      updateFloorplanRadar(deg);
     });
 
     virtualTourPlugin.addEventListener('node-changed', ({ node }) => {
+      if (node.id === activeSceneId) return;
       activeSceneId = node.id;
       visitedScenes.add(node.id);
       syncAllUI(node.id);
+      renderArchScene(node.id, false);
       announceSceneChange(node.name);
     });
-
-    const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 240));
-    const pending = TOUR_SCENES.filter((s) => !s.ready && s.id !== activeSceneId);
-    const warmNext = () => {
-      const next = pending.shift();
-      if (!next) return;
-      buildPhotorealisticPanorama(next).finally(() => {
-        if (pending.length) scheduleIdle(warmNext);
-      });
-    };
-    if (pending.length) scheduleIdle(warmNext);
   } catch {
-    renderFallbackScene(activeSceneId);
+    applyViewMode('stage', false);
+  } finally {
+    sphereLoading = false;
   }
 }
 
-function renderRoomSidebar() {
-  const list = document.getElementById('tourRoomList');
-  if (!list) return;
+function applyViewMode(mode, notify = true) {
+  viewMode = mode === 'sphere' ? 'sphere' : 'stage';
+  const archEl = document.getElementById('tourArchStage');
+  const sphereEl = document.getElementById('tekmerTourViewer');
+  const stageBtn = document.getElementById('tourModeStageBtn');
+  const sphereBtn = document.getElementById('tourModeSphereBtn');
 
-  list.innerHTML = TOUR_SCENES.map(
-    (s, idx) => `
-      <li>
-        <button type="button" class="tour-room-btn" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
-          <img src="${s.fallbackImage}" alt="" class="tour-room-btn__thumb" width="48" height="36" loading="lazy">
-          <span class="tour-room-btn__meta">
-            <span class="tour-room-btn__title">${String(idx + 1).padStart(2, '0')}. ${s.name}</span>
-            <span class="tour-room-btn__cat">${s.category}</span>
-          </span>
-          <span class="tour-room-btn__state" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
-        </button>
-      </li>`
-  ).join('');
+  if (archEl) archEl.hidden = viewMode !== 'stage';
+  if (sphereEl) sphereEl.hidden = viewMode !== 'sphere';
+  stageBtn?.setAttribute('aria-pressed', String(viewMode === 'stage'));
+  sphereBtn?.setAttribute('aria-pressed', String(viewMode === 'sphere'));
 
-  list.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-tour-room]');
-    if (btn) selectScene(btn.dataset.tourRoom);
+  if (viewMode === 'sphere') {
+    stopAmbientPan();
+    ensureSphereViewer().then(() => {
+      virtualTourPlugin?.setCurrentNode(activeSceneId).catch(() => {});
+      viewerInstance?.autoSize?.();
+    });
+    if (notify) announceA11y('360 derece küre görünümüne geçildi.', 'tourLiveAnnouncer');
+  } else {
+    renderArchScene(activeSceneId, false);
+    startAmbientPan();
+    if (notify) announceA11y('Doğal mimari sahne görünümüne geçildi.', 'tourLiveAnnouncer');
+  }
+}
+
+function bindStageInteractions() {
+  const stage = document.getElementById('tourArchStage');
+  if (!stage) return;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    panStartX = panX;
+    panStartY = panY;
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture?.(e.pointerId);
+    if (guidedTourActive) stopGuidedTour();
   });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    panX = panStartX + (e.clientX - dragStartX);
+    panY = panStartY + (e.clientY - dragStartY);
+    applyStageTransform(false);
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('dblclick', (e) => {
+    if (e.target.closest('button')) return;
+    zoom = zoom > 1.25 ? 1.12 : 1.38;
+    if (zoom === 1.12) {
+      panX = 0;
+      panY = 0;
+    }
+    applyStageTransform(true);
+  });
+
+  stage.addEventListener('click', (e) => {
+    if (!e.target.closest('.tour-stage-pin') && !e.target.closest('.tour-pin-popover')) {
+      hidePinPopover();
+    }
+  });
+
+  document.getElementById('tourPinPopoverClose')?.addEventListener('click', hidePinPopover);
 }
 
 function renderFloorplan() {
@@ -265,7 +464,7 @@ function renderFloorplan() {
       if (drawn.has(key)) return;
       drawn.add(key);
       linksSvg.push(
-        `<line class="fp-link" x1="${s.floor.x}" y1="${s.floor.y}" x2="${target.floor.x}" y2="${target.floor.y}" />`
+        `<line class="fp-link" data-fp-a="${s.id}" data-fp-b="${target.id}" x1="${s.floor.x}" y1="${s.floor.y}" x2="${target.floor.x}" y2="${target.floor.y}" />`
       );
     });
   });
@@ -283,21 +482,21 @@ function renderFloorplan() {
   const initScene = byId.get(activeSceneId) || TOUR_SCENES[0];
 
   wrap.innerHTML = `
-    <svg class="tour-floorplan-svg" viewBox="0 0 340 250" role="img" aria-label="Samsun TEKMER 8 mekanlı kat planı">
+    <svg class="tour-floorplan-svg" viewBox="0 0 340 248" role="img" aria-label="Delta AI TEKMER 8 mekanlı kat planı">
       <defs>
         <pattern id="fpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(108,214,255,0.08)" stroke-width="0.8"/>
         </pattern>
         <radialGradient id="tourFovGrad" cx="50%" cy="100%" r="100%">
-          <stop offset="0%" stop-color="#29bdf5" stop-opacity="0.58"/>
+          <stop offset="0%" stop-color="#29bdf5" stop-opacity="0.56"/>
           <stop offset="100%" stop-color="#29bdf5" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <rect width="340" height="250" fill="url(#fpGrid)" />
-      <path class="fp-shell" d="M 32 72 L 135 28 L 235 28 L 310 66 L 310 190 L 222 234 L 118 234 L 32 198 Z" />
-      <text class="fp-zone" x="48" y="54">BATI</text>
-      <text class="fp-zone" x="252" y="54">DOĞU</text>
-      <text class="fp-zone" x="148" y="20">AR-GE &amp; MEDYA</text>
+      <rect width="340" height="248" fill="url(#fpGrid)" />
+      <path class="fp-shell" d="M 32 72 L 135 28 L 235 28 L 310 66 L 310 190 L 222 232 L 118 232 L 32 198 Z" />
+      <text class="fp-zone" x="46" y="54">BATI</text>
+      <text class="fp-zone" x="256" y="54">DOĞU</text>
+      <text class="fp-zone" x="142" y="20">AR-GE &amp; MEDYA</text>
       ${linksSvg.join('')}
       <g id="tourFovGroup" transform="translate(${initScene.floor.x}, ${initScene.floor.y}) rotate(0)">
         <path d="M 0 0 L -22 -44 A 48 48 0 0 1 22 -44 Z" fill="url(#tourFovGrad)" />
@@ -318,22 +517,26 @@ function renderFloorplan() {
   });
 }
 
-function renderFilmstrip() {
-  const strip = document.getElementById('tourFilmstrip');
-  if (!strip) return;
+function renderSpaceDeck() {
+  const deck = document.getElementById('tourSpaceDeck');
+  if (!deck) return;
 
-  strip.innerHTML = TOUR_SCENES.map(
+  deck.innerHTML = TOUR_SCENES.map(
     (s, idx) => `
-      <button type="button" class="tour-film-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
-        <span class="tour-film-card__media">
-          <img src="${s.fallbackImage}" alt="" width="160" height="100" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
-          <span class="tour-film-card__num">${String(idx + 1).padStart(2, '0')}</span>
+      <button type="button" class="tour-deck-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
+        <span class="tour-deck-card__media">
+          <img src="${s.fallbackImage}" alt="" width="320" height="190" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+          <span class="tour-deck-card__num">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="tour-deck-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
         </span>
-        <span class="tour-film-card__name">${s.name}</span>
+        <span class="tour-deck-card__body">
+          <span class="tour-deck-card__cat">${s.category}</span>
+          <span class="tour-deck-card__name">${s.name}</span>
+        </span>
       </button>`
   ).join('');
 
-  strip.addEventListener('click', (e) => {
+  deck.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tour-room]');
     if (btn) selectScene(btn.dataset.tourRoom);
   });
@@ -355,17 +558,44 @@ function renderDockDots() {
 function bindControls() {
   document.getElementById('tourPrevBtn')?.addEventListener('click', () => stepScene(-1));
   document.getElementById('tourNextBtn')?.addEventListener('click', () => stepScene(1));
-  document.getElementById('tourAutoOrbitBtn')?.addEventListener('click', () => toggleAutoOrbit());
-  document.getElementById('tourGuidedBtn')?.addEventListener('click', () => toggleGuidedTour());
+  document.getElementById('tourGuidedBtn')?.addEventListener('click', toggleGuidedTour);
+  document.getElementById('tourModeStageBtn')?.addEventListener('click', () => applyViewMode('stage'));
+  document.getElementById('tourModeSphereBtn')?.addEventListener('click', () => applyViewMode('sphere'));
+
+  document.getElementById('tourZoomInBtn')?.addEventListener('click', () => {
+    if (viewMode === 'sphere' && viewerInstance) {
+      viewerInstance.zoom(Math.min(95, (viewerInstance.getZoomLevel?.() || 50) + 14));
+      return;
+    }
+    zoom = Math.min(1.55, zoom + 0.14);
+    applyStageTransform(true);
+  });
+
+  document.getElementById('tourZoomOutBtn')?.addEventListener('click', () => {
+    if (viewMode === 'sphere' && viewerInstance) {
+      viewerInstance.zoom(Math.max(10, (viewerInstance.getZoomLevel?.() || 50) - 14));
+      return;
+    }
+    zoom = Math.max(1.0, zoom - 0.14);
+    applyStageTransform(true);
+  });
 
   document.getElementById('tourResetViewBtn')?.addEventListener('click', () => {
-    const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
-    viewerInstance?.animate({
-      yaw: scene?.defaultYaw || '0deg',
-      pitch: scene?.defaultPitch || '0deg',
-      zoom: 45,
-      speed: prefersReducedMotion() ? 0 : '4rpm'
-    });
+    hidePinPopover();
+    if (viewMode === 'sphere' && viewerInstance) {
+      const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
+      viewerInstance.animate({
+        yaw: scene?.defaultYaw || '0deg',
+        pitch: scene?.defaultPitch || '0deg',
+        zoom: 48,
+        speed: prefersReducedMotion() ? 0 : '4rpm'
+      });
+      return;
+    }
+    panX = 0;
+    panY = 0;
+    zoom = 1.12;
+    applyStageTransform(true);
   });
 
   document.getElementById('tourShareBtn')?.addEventListener('click', async () => {
@@ -387,27 +617,16 @@ function bindControls() {
 
   document.getElementById('tourFullscreenBtn')?.addEventListener('click', toggleFullscreen);
 
-  document.querySelectorAll('[data-tour-tab]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const mode = tab.dataset.tourTab;
-      document.querySelectorAll('[data-tour-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      const listPanel = document.getElementById('tourListPanel');
-      const fpPanel = document.getElementById('tourFloorplanPanel');
-      if (listPanel) listPanel.hidden = mode !== 'list';
-      if (fpPanel) fpPanel.hidden = mode !== 'floorplan';
-      if (mode === 'floorplan') updateCompassAndRadar();
-    });
-  });
-
   document.addEventListener('keydown', (e) => {
     const ae = document.activeElement;
     if (ae && (['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) || ae.isContentEditable)) return;
     if (e.key === '[') stepScene(-1);
     else if (e.key === ']') stepScene(1);
+    else if (e.key === 'Escape') hidePinPopover();
     else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
     else if (e.key === ' ' && ae?.closest('.tour-stage-wrap')) {
       e.preventDefault();
-      toggleAutoOrbit();
+      toggleGuidedTour();
     }
   });
 }
@@ -419,54 +638,36 @@ function toggleFullscreen() {
   else stage.requestFullscreen?.().catch(() => {});
 }
 
-function toggleAutoOrbit(force) {
-  if (prefersReducedMotion()) return;
-  autoOrbitActive = typeof force === 'boolean' ? force : !autoOrbitActive;
-  document.getElementById('tourAutoOrbitBtn')?.setAttribute('aria-pressed', String(autoOrbitActive));
-  if (autoOrbitActive) {
-    lastOrbitTs = performance.now();
-    const tick = (now) => {
-      if (!autoOrbitActive || !viewerInstance) {
-        orbitRaf = 0;
-        return;
-      }
-      const dt = Math.min(64, now - lastOrbitTs);
-      lastOrbitTs = now;
-      const pos = viewerInstance.getPosition();
-      viewerInstance.rotate({ yaw: pos.yaw + dt * 0.00018, pitch: pos.pitch });
-      orbitRaf = requestAnimationFrame(tick);
-    };
-    orbitRaf = requestAnimationFrame(tick);
-  } else if (orbitRaf) {
-    cancelAnimationFrame(orbitRaf);
-    orbitRaf = 0;
-  }
+function restartGuidedBar() {
+  const bar = document.getElementById('tourGuidedProgress');
+  if (!bar) return;
+  bar.classList.remove('is-running');
+  void bar.offsetWidth;
+  if (guidedTourActive) bar.classList.add('is-running');
 }
 
 function toggleGuidedTour() {
-  guidedTourActive = !guidedTourActive;
+  if (guidedTourActive) {
+    stopGuidedTour();
+    return;
+  }
+  guidedTourActive = true;
   const btn = document.getElementById('tourGuidedBtn');
   if (btn) {
-    btn.setAttribute('aria-pressed', String(guidedTourActive));
-    btn.innerHTML = guidedTourActive
-      ? '<i class="bi bi-pause-circle-fill" aria-hidden="true"></i><span>Turu Durdur</span>'
-      : '<i class="bi bi-play-circle-fill" aria-hidden="true"></i><span>Rehberli Tur</span>';
+    btn.setAttribute('aria-pressed', 'true');
+    btn.innerHTML = '<i class="bi bi-pause-circle-fill" aria-hidden="true"></i><span>Turu Durdur</span>';
   }
-  clearTimeout(guidedTimer);
-  if (guidedTourActive) {
-    toggleAutoOrbit(true);
-    const advance = () => {
-      if (!guidedTourActive) return;
-      stepScene(1, true);
-      guidedTimer = setTimeout(advance, 6500);
-    };
+  restartGuidedBar();
+  const advance = () => {
+    if (!guidedTourActive) return;
+    stepScene(1, true);
+    restartGuidedBar();
     guidedTimer = setTimeout(advance, 6500);
-  } else {
-    toggleAutoOrbit(false);
-  }
+  };
+  guidedTimer = setTimeout(advance, 6500);
 }
 
-function stopAutomation() {
+function stopGuidedTour() {
   clearTimeout(guidedTimer);
   guidedTourActive = false;
   const btn = document.getElementById('tourGuidedBtn');
@@ -474,7 +675,7 @@ function stopAutomation() {
     btn.setAttribute('aria-pressed', 'false');
     btn.innerHTML = '<i class="bi bi-play-circle-fill" aria-hidden="true"></i><span>Rehberli Tur</span>';
   }
-  toggleAutoOrbit(false);
+  document.getElementById('tourGuidedProgress')?.classList.remove('is-running');
 }
 
 function stepScene(delta, keepGuided = false) {
@@ -486,17 +687,15 @@ function stepScene(delta, keepGuided = false) {
 function selectScene(sceneId, keepGuided = false) {
   const scene = TOUR_SCENES.find((s) => s.id === sceneId);
   if (!scene) return;
-  if (!keepGuided && guidedTourActive) stopAutomation();
+  if (!keepGuided && guidedTourActive) stopGuidedTour();
   activeSceneId = sceneId;
   visitedScenes.add(sceneId);
   syncAllUI(sceneId);
-
-  if (virtualTourPlugin) {
-    virtualTourPlugin.setCurrentNode(sceneId).catch(() => renderFallbackScene(sceneId));
-  } else {
-    renderFallbackScene(sceneId);
-    announceSceneChange(scene.name);
+  renderArchScene(sceneId, true);
+  if (viewMode === 'sphere' && virtualTourPlugin) {
+    virtualTourPlugin.setCurrentNode(sceneId).catch(() => {});
   }
+  announceSceneChange(scene.name);
 }
 
 function syncAllUI(sceneId) {
@@ -512,12 +711,10 @@ function syncAllUI(sceneId) {
     el.classList.toggle('is-visited', isVisited);
   });
 
-  const strip = document.getElementById('tourFilmstrip');
-  const activeFilm = strip?.querySelector(`[data-tour-room="${sceneId}"]`);
-  if (strip && activeFilm) {
-    const targetLeft = Math.max(0, activeFilm.offsetLeft - (strip.clientWidth - activeFilm.clientWidth) / 2);
-    strip.scrollTo({ left: targetLeft, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }
+  document.querySelectorAll('.fp-link').forEach((line) => {
+    const connected = line.dataset.fpA === sceneId || line.dataset.fpB === sceneId;
+    line.classList.toggle('is-connected', connected);
+  });
 
   const stepEl = document.getElementById('tourRoomStepLabel');
   const hudName = document.getElementById('tourRoomHudName');
@@ -546,40 +743,25 @@ function syncAllUI(sceneId) {
     hotspotsWrap.innerHTML = (scene.markers || [])
       .map(
         (m) => `
-          <button type="button" class="tour-hotspot-chip" data-focus-marker="${scene.id}-${m.id}" data-yaw="${m.position.yaw}" data-pitch="${m.position.pitch}">
+          <button type="button" class="tour-hotspot-chip" data-focus-pin="${m.id}">
             <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
             <span>${m.tooltip}</span>
           </button>`
       )
       .join('');
 
-    hotspotsWrap.querySelectorAll('[data-focus-marker]').forEach((btn) => {
+    hotspotsWrap.querySelectorAll('[data-focus-pin]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (autoOrbitActive || guidedTourActive) stopAutomation();
-        viewerInstance?.animate({
-          yaw: btn.dataset.yaw,
-          pitch: btn.dataset.pitch,
-          speed: prefersReducedMotion() ? 0 : '3rpm'
-        });
-        try {
-          markersPlugin?.gotoMarker(btn.dataset.focusMarker, prefersReducedMotion() ? 0 : 600);
-        } catch {
-
-        }
+        if (guidedTourActive) stopGuidedTour();
+        focusSceneMarker(scene, btn.dataset.focusPin);
       });
     });
   }
 
-  updateCompassAndRadar();
+  updateFloorplanRadar(0);
 }
 
-function updateCompassAndRadar() {
-  const deg = Math.round((((currentYawRad * 180) / Math.PI) % 360 + 360) % 360);
-  const dirs = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
-  const cardinal = dirs[Math.round(deg / 45) % 8];
-  const compassEl = document.getElementById('tourCompassText');
-  if (compassEl) compassEl.textContent = `${cardinal} • ${deg}°`;
-
+function updateFloorplanRadar(deg) {
   const fovGroup = document.getElementById('tourFovGroup');
   const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
   if (fovGroup && scene?.floor) {
@@ -587,22 +769,6 @@ function updateCompassAndRadar() {
   }
 }
 
-function renderFallbackScene(sceneId) {
-  const container = document.getElementById('tekmerTourViewer');
-  const scene = TOUR_SCENES.find((s) => s.id === sceneId) || TOUR_SCENES[0];
-  if (!container || !scene) return;
-
-  container.innerHTML = `
-    <div class="tour-fallback">
-      <img src="${scene.fallbackImage}" alt="${scene.name}" class="tour-fallback__img">
-      <div class="tour-fallback__body">
-        <span class="badge rounded-pill text-bg-info text-white mb-2 px-3 py-2">${scene.category} • ${scene.capacity}</span>
-        <h3 class="h4 text-white mb-2">${scene.name}</h3>
-        <p class="small text-white-50 mb-0">${scene.description}</p>
-      </div>
-    </div>`;
-}
-
 function announceSceneChange(sceneName) {
-  announceA11y(`360 derece sanal turda ${sceneName} alanına geçildi.`, 'tourLiveAnnouncer');
+  announceA11y(`Sanal turda ${sceneName} alanına geçildi.`, 'tourLiveAnnouncer');
 }
