@@ -1559,5 +1559,20 @@ export const DICT = {
   "Şirketler & Yatırım Hukuku": "Corporate & Investment Law",
   "Şirketler hukuku, hissedarlık sözleşmeleri, yatırım turları ve KVKK uyumluluğu alanlarında jüri ve danışman olarak görev alır.": "Serves as jury member and advisor on corporate law, shareholders' agreements, investment rounds, and KVKK compliance.",
   "Şirketleşmiş Erken Aşama (Şahıs / Ltd. / A.Ş.)": "Incorporated Early Stage (Sole Prop. / Ltd. / Inc.)",
-  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— The Black Sea’s new technology hub featuring Law No. 5746 R&D exemptions, modern leased offices, FabLab, complimentary expert advisory, and a strong investor network."
+  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— The Black Sea’s new technology hub featuring Law No. 5746 R&D exemptions, modern leased offices, FabLab, complimentary expert advisory, and a strong investor network.",
+  "Ekosistem Rehberi:": "Ecosystem Directory:",
+  "Delta AI TEKMER yerleşkesine kabul edilen teknoloji girişimleri ve Ar-Ge firmaları dönemsel olarak güncellenerek bu rehberde listelenir.": "Technology startups and R&D companies admitted to the Delta AI TEKMER campus are periodically updated and listed in this directory.",
+  "Firma, sektör veya teknoloji ara (örn. Yapay Zeka, IoT, MedTech)...": "Search company, sector or technology (e.g. AI, IoT, MedTech)...",
+  "Sektör oranları": "Sector shares",
+  "Kurumsal Yönetişim:": "Corporate Governance:",
+  "Delta AI TEKMER Yönetim Kurulu; üniversite, sanayi ve teknoloji ekosistemi temsilcilerinden oluşan şeffaf ve girişimci odaklı bir yapıyla görev yapar.": "The Delta AI TEKMER Executive Board operates with a transparent, founder-oriented structure comprising university, industry, and technology ecosystem representatives.",
+  "Kurul İşleyişi:": "Board Operations:",
+  "Değerlendirme ve Seçici Kurul oturumları her başvuru döneminde bağımsız hakemlik ve şeffaf puanlama ilkeleri doğrultusunda düzenli olarak gerçekleştirilir.": "Evaluation and Selection Board sessions are held regularly each application cycle under independent peer-review and transparent scoring principles.",
+  "Yatırım Ağı:": "Investment Network:",
+  "LEAP & Delta AI TEKMER akıllı sermaye ağı, melek yatırımcılar, kurumsal girişim sermayesi (CVC) ve fon temsilcileriyle dönemsel olarak genişlemektedir.": "The LEAP & Delta AI TEKMER smart capital network periodically expands with angel investors, corporate venture capital (CVC), and fund representatives.",
+  "üzerinden seçtiğiniz hareket azaltma, yüksek kontrast ve yazı boyutu tercihlerini hatırlamak için tarayıcınızın yerel depolama alanı (localStorage) kullanılır.": "uses your browser's local storage (localStorage) solely to remember your reduced-motion, high-contrast, and text-size preferences.",
+  "Canlı Önizleme": "Live Preview",
+  "İçeriğe Git": "Open Page",
+  "Enter ile hemen aç": "Press Enter to open",
+  "Önerilen İçerikler": "Recommended"
 };

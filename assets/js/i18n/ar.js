@@ -1559,5 +1559,20 @@ export const DICT = {
   "Şirketler & Yatırım Hukuku": "قانون الشركات والاستثمار",
   "Şirketler hukuku, hissedarlık sözleşmeleri, yatırım turları ve KVKK uyumluluğu alanlarında jüri ve danışman olarak görev alır.": "تعمل عضوة تحكيم ومستشارة في قانون الشركات واتفاقيات المساهمين وجولات الاستثمار والامتثال لقانون KVKK.",
   "Şirketleşmiş Erken Aşama (Şahıs / Ltd. / A.Ş.)": "شركة ناشئة مؤسَّسة (فردية / محدودة / مساهمة)",
-  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— القاعدة التقنية الجديدة للبحر الأسود، مع إعفاءات قانون البحث والتطوير رقم 5746، والمكاتب الحديثة للإيجار، ومختبر FabLab، والاستشارات المتخصصة المجانية، وشبكة المستثمرين القوية."
+  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— القاعدة التقنية الجديدة للبحر الأسود، مع إعفاءات قانون البحث والتطوير رقم 5746، والمكاتب الحديثة للإيجار، ومختبر FabLab، والاستشارات المتخصصة المجانية، وشبكة المستثمرين القوية.",
+  "Ekosistem Rehberi:": "دليل المنظومة:",
+  "Delta AI TEKMER yerleşkesine kabul edilen teknoloji girişimleri ve Ar-Ge firmaları dönemsel olarak güncellenerek bu rehberde listelenir.": "يتم تحديث وإدراج الشركات التقنية الناشئة وشركات البحث والتطوير المقبولة في حرم دلتا AI تيكمر بشكل دوري في هذا الدليل.",
+  "Firma, sektör veya teknoloji ara (örn. Yapay Zeka, IoT, MedTech)...": "ابحث عن شركة أو قطاع أو تقنية (مثل الذكاء الاصطناعي، IoT، MedTech)...",
+  "Sektör oranları": "توزيع القطاعات",
+  "Kurumsal Yönetişim:": "الحوكمة المؤسسية:",
+  "Delta AI TEKMER Yönetim Kurulu; üniversite, sanayi ve teknoloji ekosistemi temsilcilerinden oluşan şeffaf ve girişimci odaklı bir yapıyla görev yapar.": "يعمل مجلس إدارة دلتا AI تيكمر ضمن هيكل شفاف وموجّه لرواد الأعمال يضم ممثلين عن الجامعة والصناعة ومنظومة التكنولوجيا.",
+  "Kurul İşleyişi:": "آلية عمل اللجان:",
+  "Değerlendirme ve Seçici Kurul oturumları her başvuru döneminde bağımsız hakemlik ve şeffaf puanlama ilkeleri doğrultusunda düzenli olarak gerçekleştirilir.": "تُعقد جلسات لجنتي التقييم والاختيار بانتظام في كل فترة تقديم وفق مبادئ التحكيم المستقل والتقييم الشفاف.",
+  "Yatırım Ağı:": "شبكة الاستثمار:",
+  "LEAP & Delta AI TEKMER akıllı sermaye ağı, melek yatırımcılar, kurumsal girişim sermayesi (CVC) ve fon temsilcileriyle dönemsel olarak genişlemektedir.": "تتوسع شبكة رأس المال الذكي لـ LEAP ودلتا AI تيكمر بشكل دوري بمشاركة المستثمرين الملائكيين وصناديق رأس المال الجريء المؤسسي.",
+  "üzerinden seçtiğiniz hareket azaltma, yüksek kontrast ve yazı boyutu tercihlerini hatırlamak için tarayıcınızın yerel depolama alanı (localStorage) kullanılır.": "يستخدم مساحة التخزين المحلي في المتصفح (localStorage) فقط لحفظ تفضيلات تقليل الحركة والتباين العالي وحجم الخط.",
+  "Canlı Önizleme": "معاينة فورية",
+  "İçeriğe Git": "الانتقال للصفحة",
+  "Enter ile hemen aç": "اضغط Enter للفتح",
+  "Önerilen İçerikler": "مقترحات سريعة"
 };

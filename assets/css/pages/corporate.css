@@ -6,6 +6,12 @@
   overflow: hidden;
 }
 
+.page-hero:has(.tekmer-inline-search) {
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 5;
+}
+
 .page-hero__orb {
   position: absolute;
   right: -6rem;

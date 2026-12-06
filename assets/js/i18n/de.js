@@ -1559,5 +1559,20 @@ export const DICT = {
   "Şirketler & Yatırım Hukuku": "Gesellschafts- & Investmentrecht",
   "Şirketler hukuku, hissedarlık sözleşmeleri, yatırım turları ve KVKK uyumluluğu alanlarında jüri ve danışman olarak görev alır.": "Wirkt als Jurymitglied und Beraterin in den Bereichen Gesellschaftsrecht, Gesellschafterverträge, Finanzierungsrunden und KVKK-Konformität.",
   "Şirketleşmiş Erken Aşama (Şahıs / Ltd. / A.Ş.)": "Gegründetes Frühphasen-Unternehmen (Einzelunternehmen / GmbH / AG)",
-  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— das neue Technologiezentrum am Schwarzen Meer mit Steuerbefreiungen nach dem F&E-Gesetz Nr. 5746, modernen Mietbüros, FabLab, kostenfreier Expertenberatung und einem starken Investorennetzwerk."
+  "— 5746 sayılı Ar-Ge Kanunu muafiyetleri, modern kiralık ofisler, FabLab, ücretsiz uzman danışmanlıkları ve güçlü yatırımcı ağıyla Karadeniz’in yeni teknoloji üssü.": "— das neue Technologiezentrum am Schwarzen Meer mit Steuerbefreiungen nach dem F&E-Gesetz Nr. 5746, modernen Mietbüros, FabLab, kostenfreier Expertenberatung und einem starken Investorennetzwerk.",
+  "Ekosistem Rehberi:": "Ökosystem-Verzeichnis:",
+  "Delta AI TEKMER yerleşkesine kabul edilen teknoloji girişimleri ve Ar-Ge firmaları dönemsel olarak güncellenerek bu rehberde listelenir.": "In den Delta AI TEKMER Campus aufgenommene Technologie-Startups und F&E-Unternehmen werden regelmäßig aktualisiert und in diesem Verzeichnis aufgeführt.",
+  "Firma, sektör veya teknoloji ara (örn. Yapay Zeka, IoT, MedTech)...": "Unternehmen, Branche oder Technologie suchen (z. B. KI, IoT, MedTech)...",
+  "Sektör oranları": "Branchenanteile",
+  "Kurumsal Yönetişim:": "Unternehmensführung:",
+  "Delta AI TEKMER Yönetim Kurulu; üniversite, sanayi ve teknoloji ekosistemi temsilcilerinden oluşan şeffaf ve girişimci odaklı bir yapıyla görev yapar.": "Der Vorstand von Delta AI TEKMER arbeitet in einer transparenten, gründerorientierten Struktur aus Vertretern von Hochschule, Industrie und Technologieökosystem.",
+  "Kurul İşleyişi:": "Gremienablauf:",
+  "Değerlendirme ve Seçici Kurul oturumları her başvuru döneminde bağımsız hakemlik ve şeffaf puanlama ilkeleri doğrultusunda düzenli olarak gerçekleştirilir.": "Die Sitzungen des Bewertungs- und Auswahlgremiums finden in jeder Bewerbungsrunde nach unabhängigen Gutachter- und transparenten Bewertungsprinzipien statt.",
+  "Yatırım Ağı:": "Investorennetzwerk:",
+  "LEAP & Delta AI TEKMER akıllı sermaye ağı, melek yatırımcılar, kurumsal girişim sermayesi (CVC) ve fon temsilcileriyle dönemsel olarak genişlemektedir.": "Das Smart-Capital-Netzwerk von LEAP & Delta AI TEKMER wächst kontinuierlich durch Business Angels, Corporate Venture Capital (CVC) und Fondsvertreter.",
+  "üzerinden seçtiğiniz hareket azaltma, yüksek kontrast ve yazı boyutu tercihlerini hatırlamak için tarayıcınızın yerel depolama alanı (localStorage) kullanılır.": "nutzt den lokalen Browserspeicher (localStorage) ausschließlich zum Speichern Ihrer Einstellungen für reduzierte Bewegung, hohen Kontrast und Schriftgröße.",
+  "Canlı Önizleme": "Live-Vorschau",
+  "İçeriğe Git": "Öffnen",
+  "Enter ile hemen aç": "Mit Enter öffnen",
+  "Önerilen İçerikler": "Empfohlen"
 };
