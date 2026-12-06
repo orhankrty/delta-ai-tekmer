@@ -4,11 +4,13 @@ const instances = new Map();
 let globalListenersBound = false;
 
 const HOST_CONFIGS = [
-  { selector: '.hero-section', nodes: 28, meteors: true, density: 1.0 },
-  { selector: '.page-hero', nodes: 18, meteors: true, density: 0.8 },
-  { selector: '.cta-showcase', nodes: 14, meteors: true, density: 0.72 },
-  { selector: '.investup-banner', nodes: 18, meteors: true, density: 0.78 },
-  { selector: '.newsletter-band', nodes: 12, meteors: false, density: 0.65 }
+  { selector: '.hero-section', nodes: 30, meteors: true, density: 1.0 },
+  { selector: '.page-hero', nodes: 20, meteors: true, density: 0.85 },
+  { selector: '.section-dark', nodes: 18, meteors: true, density: 0.72 },
+  { selector: '.cta-showcase', nodes: 16, meteors: true, density: 0.76 },
+  { selector: '.investup-banner', nodes: 20, meteors: true, density: 0.82 },
+  { selector: '.tour-visit-panel', nodes: 12, meteors: false, density: 0.68 },
+  { selector: '.newsletter-band', nodes: 14, meteors: false, density: 0.68 }
 ];
 
 export function initAmbientCanvases() {
@@ -93,7 +95,9 @@ function createConstellationInstance(host, opts) {
   const geos = [];
   const meteors = [];
   const ripples = [];
+  const pulses = [];
   let nextMeteorAt = performance.now() + 1800 + Math.random() * 2400;
+  let nextPulseAt = performance.now() + 900 + Math.random() * 1200;
 
   function resize() {
     hostRect = host.getBoundingClientRect();
@@ -128,21 +132,48 @@ function createConstellationInstance(host, opts) {
     }
 
     geos.length = 0;
-    const kinds = ['hex', 'ring', 'tri'];
-    const geoCount = Math.min(6, Math.max(3, Math.round(opts.nodeCount / 8)));
+    const kinds = ['delta', 'ring', 'delta', 'hex'];
+    const geoCount = Math.min(7, Math.max(4, Math.round(opts.nodeCount / 6)));
     for (let g = 0; g < geoCount; g++) {
       geos.push({
         x: (width / (geoCount + 1)) * (g + 1) + (Math.random() - 0.5) * 90,
-        y: height * (0.18 + Math.random() * 0.64),
-        size: 13 + Math.random() * 19,
+        y: height * (0.16 + Math.random() * 0.68),
+        size: 14 + Math.random() * 22,
         vx: (Math.random() - 0.5) * 0.16,
-        vy: -0.09 - Math.random() * 0.14,
+        vy: -0.08 - Math.random() * 0.14,
         rot: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 0.005,
+        vRot: (Math.random() - 0.5) * 0.0042,
         kind: kinds[g % kinds.length],
-        alpha: 0.11 + Math.random() * 0.13
+        alpha: 0.12 + Math.random() * 0.15
       });
     }
+  }
+
+  function drawDeltaPrism(cx, cy, r, rot, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    const pts = [];
+    for (let i = 0; i < 3; i++) {
+      const a = -Math.PI / 2 + ((Math.PI * 2) / 3) * i;
+      pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    ctx.lineTo(pts[1][0], pts[1][1]);
+    ctx.lineTo(pts[2][0], pts[2][1]);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(41, 189, 245, ${(alpha * 0.22).toFixed(3)})`;
+    ctx.fill();
+    ctx.strokeStyle = `rgba(108, 214, 255, ${(alpha * 1.15).toFixed(3)})`;
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(pts[0][0], pts[0][1], 2.1, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 2.2).toFixed(3)})`;
+    ctx.fill();
+    ctx.restore();
   }
 
   function spawnMeteor() {
@@ -207,10 +238,10 @@ function createConstellationInstance(host, opts) {
       if (item.x < -40) item.x = width + 40;
       if (item.x > width + 40) item.x = -40;
 
-      if (item.kind === 'hex') {
+      if (item.kind === 'delta') {
+        drawDeltaPrism(item.x, item.y, item.size, item.rot, item.alpha);
+      } else if (item.kind === 'hex') {
         drawPolygon(item.x, item.y, item.size, 6, item.rot, item.alpha);
-      } else if (item.kind === 'tri') {
-        drawPolygon(item.x, item.y, item.size * 0.9, 3, item.rot, item.alpha);
       } else {
         ctx.beginPath();
         ctx.arc(item.x, item.y, item.size * 0.72, 0, Math.PI * 2);
@@ -220,13 +251,24 @@ function createConstellationInstance(host, opts) {
       }
     }
 
-    const linkDist = 132;
-    const pointerDist = 165;
+    const linkDist = 142;
+    const pointerDist = 175;
+    let pulseCandidate = null;
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       n.x += n.vx * dt;
       n.y += n.vy * dt;
+
+      if (pointer.active) {
+        const pdx = pointer.x - n.x;
+        const pdy = pointer.y - n.y;
+        const pd = Math.hypot(pdx, pdy);
+        if (pd < pointerDist && pd > 24) {
+          n.x += (pdx / pd) * 0.14 * dt;
+          n.y += (pdy / pd) * 0.14 * dt;
+        }
+      }
 
       if (n.x < -12) n.x = width + 12;
       else if (n.x > width + 12) n.x = -12;
@@ -242,7 +284,7 @@ function createConstellationInstance(host, opts) {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(108, 214, 255, ${(ratio * 0.32).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(108, 214, 255, ${(ratio * 0.36).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -255,13 +297,16 @@ function createConstellationInstance(host, opts) {
         const distSq = dx * dx + dy * dy;
         if (distSq < linkDist * linkDist) {
           const dist = Math.sqrt(distSq);
-          const alpha = (1 - dist / linkDist) * 0.19 * opts.density;
+          const alpha = (1 - dist / linkDist) * 0.21 * opts.density;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(m.x, m.y);
           ctx.strokeStyle = `rgba(108, 214, 255, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.85;
           ctx.stroke();
+          if (!pulseCandidate && dist > 48 && pulses.length < 5 && now >= nextPulseAt) {
+            pulseCandidate = [n, m];
+          }
         }
       }
 
@@ -272,6 +317,31 @@ function createConstellationInstance(host, opts) {
       ctx.fillStyle = n.cyan
         ? `rgba(41, 189, 245, ${a.toFixed(3)})`
         : `rgba(255, 255, 255, ${(a * 0.85).toFixed(3)})`;
+      ctx.fill();
+    }
+
+    if (pulseCandidate) {
+      pulses.push({ a: pulseCandidate[0], b: pulseCandidate[1], t: 0, speed: 0.018 + Math.random() * 0.014 });
+      nextPulseAt = now + 750 + Math.random() * 1100;
+    }
+
+    for (let p = pulses.length - 1; p >= 0; p--) {
+      const sp = pulses[p];
+      sp.t += sp.speed * dt;
+      if (sp.t >= 1) {
+        pulses.splice(p, 1);
+        continue;
+      }
+      const px = sp.a.x + (sp.b.x - sp.a.x) * sp.t;
+      const py = sp.a.y + (sp.b.y - sp.a.y) * sp.t;
+      const fade = Math.sin(sp.t * Math.PI);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232, 249, 255, ${(fade * 0.92).toFixed(3)})`;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, 6.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(41, 189, 245, ${(fade * 0.26).toFixed(3)})`;
       ctx.fill();
     }
 

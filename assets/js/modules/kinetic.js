@@ -1,20 +1,20 @@
 import { prefersReducedMotion } from '../core/utils.js';
 
-const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-shell';
+const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-shell, .tour-deck-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
-const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .program-card';
+const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .program-card, .tour-deck-card';
 const MAGNETIC_SELECTORS = '.btn-tekmer-accent, .btn-tekmer, .back-to-top';
 const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card--featured, .cta-showcase, .investup-banner, .tour-shell, .form-card, .newsletter-band';
 
 const PAGE_SATELLITES = {
-  'biz-kimiz.html': [['bi-percent', '5746 Kanun', '%100 Ar-Ge İndirimi'], ['bi-award-fill', 'KOSGEB Programı', 'Özel Sektör TEKMER']],
+  'biz-kimiz.html': [['bi-percent', '5746 Kanun', '%100 Ar-Ge İndirimi'], ['bi-award-fill', 'KOSGEB Programı', 'Delta AI TEKMER']],
   'yonetim-kurulu.html': [['bi-shield-check', 'Kurumsal Yönetişim', 'Şeffaf & Denetlenebilir'], ['bi-diagram-3-fill', 'Stratejik Liderlik', 'Üniversite – Sanayi']],
   'degerlendirme-kurulu.html': [['bi-mortarboard-fill', 'Bilimsel Hakemlik', 'Seçici & Değerlendirme'], ['bi-clock-history', 'Hızlı Süreç', 'Ortalama 10 İş Günü']],
   'hizmetlerimiz.html': [['bi-building-check', 'Fiziksel Altyapı', '9 Tam Hizmet Alanı'], ['bi-key-fill', 'Kesintisiz Çalışma', '7/24 Kartlı Erişim']],
   'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Gelişim Rotaları', '5 Aktif Program'], ['bi-people-fill', 'Uzman Desteği', 'Ücretsiz Mentorluk']],
   'leap.html': [['bi-graph-up-arrow', 'Akıllı Sermaye', 'LEAP Yatırım Ağı'], ['bi-lightning-charge-fill', 'Yıllık Zirve', 'Invest-Up Samsun']],
-  'firmalar.html': [['bi-grid-1x2-fill', 'Büyüyen Topluluk', '12+ Teknoloji Girişimi'], ['bi-cpu-fill', 'Geniş Yelpaze', '7 Ar-Ge Sektörü']],
-  'sanal-tur.html': [['bi-badge-vr-fill', 'Etkileşimli Gezi', '8 Farklı 360° Mekân'], ['bi-camera-reels-fill', 'Medya Arşivi', 'HD Video & Fotoğraf']],
+  'firmalar.html': [['bi-grid-1x2-fill', 'Büyüyen Topluluk', '12+ Teknoloji Girişimi'], ['bi-cpu-fill', 'Geniş Yelpaze', '6 Ar-Ge Sektörü']],
+  'sanal-tur.html': [['bi-compass-fill', 'Mimari Stüdyo', '8 İnteraktif Mekân'], ['bi-badge-vr-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
   'basvuru.html': [['bi-send-check-fill', 'Hızlı Ön Başvuru', '3 Basit Bölüm'], ['bi-shield-lock-fill', 'Ücretsiz İnceleme', 'Gizlilik Güvencesi']],
   'iletisim.html': [['bi-geo-alt-fill', 'Yerleşke Konumu', 'Ballıca Kampüsü'], ['bi-clock-fill', 'Çalışma Saatleri', 'Hafta İçi 08:30–18:00']],
   'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Uyumluluk', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
@@ -82,12 +82,12 @@ export function refreshKineticBindings(scope = document) {
 }
 
 function injectSymmetricalAmbientDecor() {
-  document.querySelectorAll('.page-hero').forEach((hero) => {
+  document.querySelectorAll('.hero-section, .page-hero').forEach((hero) => {
     if (hero.querySelector('.kinetic-stage')) return;
     const stage = document.createElement('div');
     stage.className = 'kinetic-stage';
     stage.setAttribute('aria-hidden', 'true');
-    stage.innerHTML = '<div class="aurora-orb aurora-orb--cyan aurora-orb--tl aurora-orb--drift-a"></div><div class="aurora-orb aurora-orb--sky aurora-orb--br aurora-orb--drift-b"></div><div class="float-geo float-geo--hex float-geo--drift-b geo-pos-1"></div><div class="float-geo float-geo--ring float-geo--spin geo-pos-2"></div><div class="float-geo float-geo--cross float-geo--drift-a geo-pos-3"></div>';
+    stage.innerHTML = '<div class="aurora-orb aurora-orb--cyan aurora-orb--tl aurora-orb--drift-a"></div><div class="aurora-orb aurora-orb--sky aurora-orb--br aurora-orb--drift-b"></div><div class="float-geo float-geo--delta float-geo--delta-drift-a geo-pos-1"></div><div class="float-geo float-geo--ring float-geo--spin geo-pos-2"></div><div class="float-geo float-geo--delta-sm float-geo--delta-drift-b geo-pos-3"></div>';
     hero.insertBefore(stage, hero.firstChild);
   });
 
@@ -104,8 +104,8 @@ function injectSymmetricalAmbientDecor() {
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML =
       idx % 2 === 0
-        ? '<div class="aurora-orb aurora-orb--cyan aurora-orb--tr aurora-orb--drift-a" data-parallax="slow"></div><div class="aurora-orb aurora-orb--navy aurora-orb--bl aurora-orb--drift-b"></div><div class="float-geo float-geo--ring float-geo--spin geo-pos-1" data-parallax="med"></div><div class="float-geo float-geo--hex float-geo--drift-b geo-pos-2" data-parallax="slow"></div>'
-        : '<div class="aurora-orb aurora-orb--sky aurora-orb--tl aurora-orb--drift-b" data-parallax="slow"></div><div class="aurora-orb aurora-orb--navy aurora-orb--br aurora-orb--drift-a"></div><div class="float-geo float-geo--dot-grid geo-pos-3" data-parallax="med"></div><div class="float-geo float-geo--cross float-geo--drift-a geo-pos-4" data-parallax="slow"></div>';
+        ? '<div class="aurora-orb aurora-orb--cyan aurora-orb--tr aurora-orb--drift-a" data-parallax="slow"></div><div class="aurora-orb aurora-orb--navy aurora-orb--bl aurora-orb--drift-b"></div><div class="float-geo float-geo--delta float-geo--delta-drift-a geo-pos-1" data-parallax="med"></div><div class="float-geo float-geo--ring float-geo--spin geo-pos-2" data-parallax="slow"></div>'
+        : '<div class="aurora-orb aurora-orb--sky aurora-orb--tl aurora-orb--drift-b" data-parallax="slow"></div><div class="aurora-orb aurora-orb--navy aurora-orb--br aurora-orb--drift-a"></div><div class="float-geo float-geo--dot-grid geo-pos-3" data-parallax="med"></div><div class="float-geo float-geo--delta-sm float-geo--delta-drift-b geo-pos-4" data-parallax="slow"></div>';
     sec.insertBefore(stage, sec.firstChild);
   });
 }
@@ -437,7 +437,7 @@ function initSplitTitleReveal() {
 }
 
 function initSlidingFilterPills() {
-  ['.tekmer-tabs', '#sectorFilters', '#mediaFilters'].forEach((sel) => {
+  ['.tekmer-tabs', '#sectorFilters', '#mediaFilters', '#programStageFilters', '#investorFocusFilters'].forEach((sel) => {
     const group = document.querySelector(sel);
     if (!group || group.dataset.slidingBound) return;
     group.dataset.slidingBound = '1';
