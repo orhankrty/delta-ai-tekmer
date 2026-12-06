@@ -26,10 +26,26 @@ const UI_STRINGS = {
     empty: 'Aramanızla eşleşen içerik bulunamadı. Farklı bir anahtar kelime deneyin.',
     previewOpen: 'İçeriğe Git',
     previewLabel: 'Canlı Önizleme',
+    previewHint: 'Enter ile hemen aç',
+    suggestedLabel: 'Önerilen İçerikler',
     hintTab: 'Kategori',
     hintNav: 'Gezin',
     hintOpen: 'Aç',
     hintEsc: 'Kapat',
+    routeMap: {
+      'index.html': 'Ana Sayfa',
+      'biz-kimiz.html': 'Kurumsal › Biz Kimiz',
+      'yonetim-kurulu.html': 'Kurumsal › Yönetim Kurulu',
+      'degerlendirme-kurulu.html': 'Kurumsal › Değerlendirme Kurulu',
+      'programlarimiz.html': 'Ekosistem › Programlarımız',
+      'hizmetlerimiz.html': 'İmkânlar › Hizmetlerimiz',
+      'firmalar.html': 'Ekosistem › Yerleşik Firmalar',
+      'leap.html': 'Ekosistem › LEAP Yatırım Ağı',
+      'sanal-tur.html': 'İmkânlar › 360° Stüdyo',
+      'basvuru.html': 'Başvuru › Girişim Başvurusu',
+      'iletisim.html': 'İletişim › Ballıca Kampüsü',
+      'kvkk.html': 'Kurumsal › KVKK'
+    },
     resultsCount: (n) => `${n} sonuç listeleniyor`
   },
   en: {
@@ -51,10 +67,26 @@ const UI_STRINGS = {
     empty: 'No matching content found. Try a different keyword.',
     previewOpen: 'Open Page',
     previewLabel: 'Live Preview',
+    previewHint: 'Press Enter to open',
+    suggestedLabel: 'Recommended',
     hintTab: 'Category',
     hintNav: 'Navigate',
     hintOpen: 'Open',
     hintEsc: 'Close',
+    routeMap: {
+      'index.html': 'Home',
+      'biz-kimiz.html': 'Corporate › About & Law 5746',
+      'yonetim-kurulu.html': 'Corporate › Executive Board',
+      'degerlendirme-kurulu.html': 'Corporate › Evaluation Board',
+      'programlarimiz.html': 'Ecosystem › Programs',
+      'hizmetlerimiz.html': 'Facilities › Services',
+      'firmalar.html': 'Ecosystem › Companies',
+      'leap.html': 'Ecosystem › LEAP Network',
+      'sanal-tur.html': 'Facilities › 360° Studio',
+      'basvuru.html': 'Apply › Startup Application',
+      'iletisim.html': 'Contact › Ballıca Campus',
+      'kvkk.html': 'Corporate › Privacy & KVKK'
+    },
     resultsCount: (n) => `${n} results shown`
   },
   de: {
@@ -76,10 +108,26 @@ const UI_STRINGS = {
     empty: 'Keine passenden Inhalte gefunden. Versuchen Sie ein anderes Stichwort.',
     previewOpen: 'Öffnen',
     previewLabel: 'Live-Vorschau',
+    previewHint: 'Mit Enter öffnen',
+    suggestedLabel: 'Empfohlen',
     hintTab: 'Kategorie',
     hintNav: 'Navigieren',
     hintOpen: 'Öffnen',
     hintEsc: 'Schließen',
+    routeMap: {
+      'index.html': 'Startseite',
+      'biz-kimiz.html': 'Unternehmen › Über uns',
+      'yonetim-kurulu.html': 'Unternehmen › Vorstand',
+      'degerlendirme-kurulu.html': 'Unternehmen › Bewertungsgremium',
+      'programlarimiz.html': 'Ökosystem › Programme',
+      'hizmetlerimiz.html': 'Einrichtungen › Leistungen',
+      'firmalar.html': 'Ökosystem › Unternehmen',
+      'leap.html': 'Ökosystem › LEAP Netzwerk',
+      'sanal-tur.html': 'Einrichtungen › 360°-Studio',
+      'basvuru.html': 'Bewerbung › Startup-Antrag',
+      'iletisim.html': 'Kontakt › Ballıca-Campus',
+      'kvkk.html': 'Unternehmen › Datenschutz'
+    },
     resultsCount: (n) => `${n} Ergebnisse angezeigt`
   },
   ar: {
@@ -101,10 +149,26 @@ const UI_STRINGS = {
     empty: 'لم يتم العثور على نتائج مطابقة. جرّب كلمة مفتاحية أخرى.',
     previewOpen: 'الانتقال للصفحة',
     previewLabel: 'معاينة فورية',
+    previewHint: 'اضغط Enter للفتح',
+    suggestedLabel: 'مقترحات سريعة',
     hintTab: 'التصنيف',
     hintNav: 'تنقّل',
     hintOpen: 'فتح',
     hintEsc: 'إغلاق',
+    routeMap: {
+      'index.html': 'الرئيسية',
+      'biz-kimiz.html': 'المؤسسة › من نحن',
+      'yonetim-kurulu.html': 'المؤسسة › مجلس الإدارة',
+      'degerlendirme-kurulu.html': 'المؤسسة › لجنة التقييم',
+      'programlarimiz.html': 'المنظومة › البرامج',
+      'hizmetlerimiz.html': 'المرافق › الخدمات',
+      'firmalar.html': 'المنظومة › الشركات',
+      'leap.html': 'المنظومة › شبكة LEAP',
+      'sanal-tur.html': 'المرافق › استوديو 360°',
+      'basvuru.html': 'التقديم › نموذج الانضمام',
+      'iletisim.html': 'التواصل › حرم باليجا',
+      'kvkk.html': 'المؤسسة › الخصوصية'
+    },
     resultsCount: (n) => `عرض ${n} نتيجة`
   }
 };
@@ -457,6 +521,13 @@ function highlightMatches(text, rawQuery) {
   }
 }
 
+function formatHumanRoute(url, ui, catLabel) {
+  const base = (url || '').split('?')[0].split('#')[0];
+  const mapped = ui.routeMap?.[base];
+  if (mapped) return mapped;
+  return catLabel || ui.pages;
+}
+
 function renderPreviewPane(item) {
   const pane = dialogEl?.querySelector('#siteSearchPreview');
   if (!pane) return;
@@ -466,18 +537,25 @@ function renderPreviewPane(item) {
     return;
   }
   const catLabels = { pages: ui.pages, services: ui.services, companies: ui.companies, programs: ui.programs, media: ui.media };
+  const catLabel = catLabels[item.category] || '';
+  const humanRoute = formatHumanRoute(item.url, ui, catLabel);
   pane.innerHTML = `
-    <div class="tekmer-search__preview-card">
-      <div class="tekmer-search__preview-kicker">${ui.previewLabel}</div>
+    <div class="tekmer-search__preview-flow">
+      <div class="tekmer-search__preview-top">
+        <span class="tekmer-search__preview-kicker">${ui.previewLabel}</span>
+        <span class="tekmer-search__preview-cat">${catLabel}</span>
+      </div>
       <div class="tekmer-search__preview-icon" aria-hidden="true"><i class="bi ${item.icon}"></i></div>
-      <span class="tekmer-search__preview-cat">${catLabels[item.category] || ''}</span>
       <h2 class="tekmer-search__preview-title">${escapeHtml(item.localTitle)}</h2>
       <p class="tekmer-search__preview-desc">${escapeHtml(item.localDesc)}</p>
-      <div class="tekmer-search__preview-route" data-no-i18n><i class="bi bi-link-45deg" aria-hidden="true"></i><span>${escapeHtml(item.url)}</span></div>
-      <a href="${item.url}" class="tekmer-search__preview-cta">
-        <span>${ui.previewOpen}</span>
-        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </a>
+      <div class="tekmer-search__preview-route"><i class="bi bi-signpost-2" aria-hidden="true"></i><span>${escapeHtml(humanRoute)}</span></div>
+      <div class="tekmer-search__preview-actions">
+        <a href="${item.url}" class="tekmer-search__preview-cta">
+          <span>${ui.previewOpen}</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <span class="tekmer-search__preview-hint">${ui.previewHint}</span>
+      </div>
     </div>`;
 
   pane.querySelector('.tekmer-search__preview-cta')?.addEventListener('click', () => {
@@ -520,12 +598,12 @@ function renderResults() {
   const visible = matched
     .filter(({ item }) => activeCategory === 'all' || item.category === activeCategory)
     .sort((a, b) => b.score - a.score)
-    .slice(0, rawQ ? 18 : 7)
+    .slice(0, rawQ ? 18 : 5)
     .map(({ item }) => item);
 
   currentVisibleItems = visible;
   if (activeIdx >= visible.length) activeIdx = 0;
-  dialogEl.querySelector('#siteSearchMeta').textContent = ui.resultsCount(visible.length);
+  dialogEl.querySelector('#siteSearchMeta').textContent = rawQ ? ui.resultsCount(visible.length) : ui.suggestedLabel;
 
   const listEl = dialogEl.querySelector('#siteSearchList');
   if (!visible.length) {

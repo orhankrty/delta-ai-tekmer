@@ -62,25 +62,24 @@
 
     <section class="section-pad" aria-label="Firma rehberi ve filtreleme">
       <div class="container">
-        <div class="mock-notice mb-4" role="note">
-          <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+        <div class="institutional-note mb-4" role="note">
+          <i class="bi bi-building-check" aria-hidden="true"></i>
           <div>
-            <strong>Ekosistem Rehberi Bilgilendirmesi:</strong> Gerçek yerleşik firmalar ve logoları
-            <code>assets/js/data/companies.js</code> dosyasına eklendiğinde arama ve sektör filtreleri otomatik güncellenir.
+            <strong>Ekosistem Rehberi:</strong> Delta AI TEKMER yerleşkesine kabul edilen teknoloji girişimleri ve Ar-Ge firmaları dönemsel olarak güncellenerek bu rehberde listelenir.
           </div>
         </div>
 
         <div class="directory-toolbar mb-4" data-reveal>
-          <div class="row g-3 align-items-end">
-            <div class="col-lg-5">
-              <label for="companySearch" class="form-label small fw-semibold text-primary mb-2">Firma, Sektör veya Teknoloji Ara</label>
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+              <label for="companySearch" class="visually-hidden">Firma, Sektör veya Teknoloji Ara</label>
               <div class="tekmer-soft-search">
                 <i class="bi bi-search tekmer-soft-search__icon" aria-hidden="true"></i>
                 <input
                   type="search"
                   id="companySearch"
                   class="tekmer-soft-search__input"
-                  placeholder="Örn. Yapay Zeka, IoT, MedTech, FinTech..."
+                  placeholder="Firma, sektör veya teknoloji ara (örn. Yapay Zeka, IoT, MedTech)..."
                   aria-describedby="companyCount"
                   data-slash-focus
                 >
@@ -90,22 +89,23 @@
                 <kbd class="tekmer-soft-search__kbd d-none d-sm-inline" aria-hidden="true">/</kbd>
               </div>
             </div>
-            <div class="col-lg-7">
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                <span class="small fw-semibold text-primary">Sektör Filtresi</span>
-                <div class="directory-sort-group" role="group" aria-label="Firma sıralama">
-                  <button type="button" class="directory-sort-btn" data-company-sort="default" aria-pressed="true">Öne Çıkan</button>
-                  <button type="button" class="directory-sort-btn" data-company-sort="az" aria-pressed="false">A–Z</button>
-                </div>
+            <div class="col-lg-5 d-flex flex-wrap align-items-center justify-content-lg-end gap-3">
+              <div id="companyCount" class="small fw-semibold text-secondary" aria-live="polite"></div>
+              <div class="directory-sort-group" role="group" aria-label="Firma sıralama">
+                <button type="button" class="directory-sort-btn" data-company-sort="default" aria-pressed="true">Öne Çıkan</button>
+                <button type="button" class="directory-sort-btn" data-company-sort="az" aria-pressed="false">A–Z</button>
               </div>
-              <div id="sectorFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="Sektör filtreleri"></div>
             </div>
           </div>
-          <div id="sectorDistBar" class="sector-dist-bar mt-3 pt-3 border-top" aria-label="Sektörel dağılım göstergesi"></div>
+
+          <div class="directory-toolbar__filters">
+            <div id="sectorFilters" class="d-flex flex-wrap gap-2" role="group" aria-label="Sektör filtreleri"></div>
+          </div>
+
+          <div id="sectorDistBar" class="sector-dist-wrap" aria-label="Sektörel dağılım göstergesi"></div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-          <div id="companyCount" class="small fw-semibold text-secondary" aria-live="polite"></div>
+        <div class="d-flex justify-content-end mb-4">
           <a href="basvuru.html" class="small fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
             <span>Firmanız Burada Yer Alsın</span>
             <i class="bi bi-arrow-right" aria-hidden="true"></i>

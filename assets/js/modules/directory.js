@@ -34,17 +34,28 @@ function initCompanyDirectory() {
 
   if (distBar) {
     const sectorsOnly = COMPANY_SECTORS.filter((s) => s.id !== 'all');
-    distBar.innerHTML = sectorsOnly
-      .map((sec) => {
+    const trackHtml = sectorsOnly
+      .map((sec, idx) => {
+        const cnt = sectorCount(sec.id);
+        const pct = Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100);
+        const growClass = `seg-grow-${Math.min(6, Math.max(1, cnt))}`;
+        return `<button type="button" class="sector-share-seg sector-share-seg--t${idx % 6} ${growClass}" data-dist-sector="${sec.id}" aria-pressed="false" aria-label="${sec.label} %${pct}" title="${sec.label} • %${pct}"></button>`;
+      })
+      .join('');
+    const legendHtml = sectorsOnly
+      .map((sec, idx) => {
         const cnt = sectorCount(sec.id);
         const pct = Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100);
         return `
-          <button type="button" class="sector-dist-pill" data-dist-sector="${sec.id}" aria-pressed="false">
-            <span class="sector-dist-pill__label">${sec.label}</span>
-            <span class="sector-dist-pill__pct" data-no-i18n>%${pct}</span>
+          <button type="button" class="sector-share-key" data-dist-sector="${sec.id}" aria-pressed="false">
+            <span class="sector-share-dot sector-share-seg--t${idx % 6}" aria-hidden="true"></span>
+            <span>${sec.label}</span>
+            <span class="sector-share-pct" data-no-i18n>%${pct}</span>
           </button>`;
       })
       .join('');
+
+    distBar.innerHTML = `<div class="sector-share-track" role="group" aria-label="Sektör oranları">${trackHtml}</div><div class="sector-share-legend">${legendHtml}</div>`;
 
     distBar.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-dist-sector]');
