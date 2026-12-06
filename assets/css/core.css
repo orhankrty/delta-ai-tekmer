@@ -766,8 +766,8 @@ html[dir="rtl"] .tekmer-hscroll {
   .topic-chip,
   .tour-hotspot-chip,
   .sector-filter-btn,
-  .tour-hud-btn,
-  .tour-dock-btn,
+  .tour-bar-btn,
+  .tour-strip-arrow,
   .btn-sm {
     min-block-size: 44px;
     min-inline-size: 44px;

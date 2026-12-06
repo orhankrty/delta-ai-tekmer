@@ -1,5 +1,6 @@
 import { TOUR_SCENES } from '../data/tour-scenes.js';
 import { announceA11y, prefersReducedMotion, showToast } from '../core/utils.js';
+import { registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
 
 let viewerInstance = null;
 let virtualTourPlugin = null;
@@ -9,14 +10,22 @@ let activeSceneId = resolveInitialScene();
 let viewMode = resolveInitialMode();
 let guidedTourActive = false;
 let guidedTimer = 0;
-let breathRaf = 0;
+let cinemaWide = false;
+let stageVisible = true;
+let stageWidth = 900;
+let stageHeight = 520;
+let lastRadarDeg = null;
 let breathPhase = 0;
 let panX = 0;
 let panY = 0;
+let velX = 0;
+let velY = 0;
 let zoom = 1.12;
 let dragging = false;
 let dragStartX = 0;
 let dragStartY = 0;
+let lastPtrX = 0;
+let lastPtrY = 0;
 let panStartX = 0;
 let panStartY = 0;
 let activeMarkerId = null;
@@ -25,16 +34,19 @@ const visitedScenes = new Set([activeSceneId]);
 const panoCache = new Map();
 const imageCache = new Map();
 
+const COMPASS_DIRS = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
+
 document.addEventListener('DOMContentLoaded', () => {
   renderFloorplan();
   renderSpaceDeck();
-  renderDockDots();
   bindStageInteractions();
   bindControls();
+  bindRailTabs();
+  observeStageGeometry();
   applyViewMode(viewMode, false);
   syncAllUI(activeSceneId);
   renderArchScene(activeSceneId, false);
-  startAmbientPan();
+  syncStageLoop();
 });
 
 function resolveInitialScene() {
@@ -46,6 +58,37 @@ function resolveInitialScene() {
 function resolveInitialMode() {
   const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
   return scene?.ready ? 'sphere' : 'stage';
+}
+
+function observeStageGeometry() {
+  const stage = document.getElementById('tourArchStage');
+  const cockpit = document.getElementById('tourCockpit');
+  if (!stage) return;
+
+  const measure = () => {
+    stageWidth = Math.max(1, stage.clientWidth);
+    stageHeight = Math.max(1, stage.clientHeight);
+    applyStageTransform(false);
+  };
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
+  }
+  measure();
+
+  if ('IntersectionObserver' in window && cockpit) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        stageVisible = Boolean(entries[0]?.isIntersecting);
+        syncStageLoop();
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(cockpit);
+  }
+
+  window.addEventListener('tekmer:motionchange', () => syncStageLoop());
 }
 
 function loadRoomImage(src) {
@@ -119,10 +162,8 @@ async function buildCleanSphereTexture(scene) {
 }
 
 function clampPan() {
-  const stage = document.getElementById('tourArchStage');
-  if (!stage) return;
-  const maxX = ((zoom - 1) * stage.clientWidth) / (2 * zoom);
-  const maxY = ((zoom - 1) * stage.clientHeight) / (2 * zoom);
+  const maxX = ((zoom - 1) * stageWidth) / (2 * zoom);
+  const maxY = ((zoom - 1) * stageHeight) / (2 * zoom);
   panX = Math.max(-maxX, Math.min(maxX, panX));
   panY = Math.max(-maxY, Math.min(maxY, panY));
 }
@@ -136,38 +177,43 @@ function applyStageTransform(smooth = false) {
   canvas.style.setProperty('--stage-pan-x', `${panX.toFixed(1)}px`);
   canvas.style.setProperty('--stage-pan-y', `${panY.toFixed(1)}px`);
 
-  const stage = document.getElementById('tourArchStage');
-  const maxX = Math.max(1, ((zoom - 1) * (stage?.clientWidth || 800)) / (2 * zoom));
-  const yawDeg = Math.round((-panX / maxX) * 42);
+  const maxX = Math.max(1, ((zoom - 1) * stageWidth) / (2 * zoom));
+  const yawDeg = Math.round((((-panX / maxX) * 48) % 360 + 360) % 360);
   updateFloorplanRadar(yawDeg);
 }
 
-function startAmbientPan() {
-  if (prefersReducedMotion() || breathRaf) return;
-  let lastTs = performance.now();
-  const step = (now) => {
-    breathRaf = 0;
-    if (prefersReducedMotion() || viewMode !== 'stage') return;
-    const dt = Math.min(60, now - lastTs);
-    lastTs = now;
-    if (!dragging && !activeMarkerId && !document.hidden) {
-      breathPhase += dt * (guidedTourActive ? 0.00055 : 0.00024);
-      const stage = document.getElementById('tourArchStage');
-      if (stage) {
-        const amp = Math.min(28, ((zoom - 1) * stage.clientWidth) / (2.8 * zoom));
-        panX = Math.sin(breathPhase) * amp;
-        applyStageTransform(false);
-      }
-    }
-    breathRaf = requestAnimationFrame(step);
-  };
-  breathRaf = requestAnimationFrame(step);
+function syncStageLoop() {
+  const shouldRun = stageVisible && viewMode === 'stage' && !prefersReducedMotion();
+  if (shouldRun) {
+    registerFrameTask('tour-stage-physics', tickStagePhysics);
+  } else {
+    unregisterFrameTask('tour-stage-physics');
+  }
 }
 
-function stopAmbientPan() {
-  if (breathRaf) {
-    cancelAnimationFrame(breathRaf);
-    breathRaf = 0;
+function tickStagePhysics(_now, dt) {
+  if (viewMode !== 'stage' || !stageVisible || prefersReducedMotion()) {
+    syncStageLoop();
+    return;
+  }
+
+  if (dragging) return;
+
+  if (Math.abs(velX) > 0.15 || Math.abs(velY) > 0.15) {
+    panX += velX * dt;
+    panY += velY * dt;
+    const decay = Math.pow(0.9, dt);
+    velX *= decay;
+    velY *= decay;
+    applyStageTransform(false);
+    return;
+  }
+
+  if (!activeMarkerId) {
+    breathPhase += dt * (guidedTourActive ? 0.0085 : 0.0036);
+    const amp = Math.min(26, ((zoom - 1) * stageWidth) / (2.8 * zoom));
+    panX = Math.sin(breathPhase) * amp;
+    applyStageTransform(false);
   }
 }
 
@@ -181,6 +227,8 @@ function renderArchScene(sceneId, animate = true) {
   hidePinPopover();
   panX = 0;
   panY = 0;
+  velX = 0;
+  velY = 0;
   zoom = 1.12;
   breathPhase = 0;
 
@@ -191,7 +239,7 @@ function renderArchScene(sceneId, animate = true) {
       img.alt = scene.name;
       applyStageTransform(false);
       requestAnimationFrame(() => img.classList.remove('is-swapping'));
-    }, 150);
+    }, 140);
   } else {
     img.src = scene.fallbackImage;
     img.alt = scene.name;
@@ -220,26 +268,45 @@ function renderArchScene(sceneId, animate = true) {
     });
   }
 
-  if (portalsBar) {
-    const byId = new Map(TOUR_SCENES.map((s) => [s.id, s]));
-    portalsBar.innerHTML = (scene.links || [])
-      .map((lnk) => {
-        const target = byId.get(lnk.nodeId);
-        if (!target) return '';
-        return `
-          <button type="button" class="tour-portal-pill" data-portal-room="${target.id}">
-            <i class="bi ${target.icon}" aria-hidden="true"></i>
-            <span>${target.shortName}</span>
-            <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
-          </button>`;
-      })
-      .join('');
+  const byId = new Map(TOUR_SCENES.map((s) => [s.id, s]));
+  const portalMarkup = (scene.links || [])
+    .map((lnk) => {
+      const target = byId.get(lnk.nodeId);
+      if (!target) return '';
+      return `
+        <button type="button" class="tour-portal-pill" data-portal-room="${target.id}">
+          <i class="bi ${target.icon}" aria-hidden="true"></i>
+          <span>${target.shortName}</span>
+          <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
+        </button>`;
+    })
+    .join('');
 
+  if (portalsBar) {
+    portalsBar.innerHTML = portalMarkup;
     portalsBar.querySelectorAll('[data-portal-room]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         selectScene(btn.dataset.portalRoom);
       });
+    });
+  }
+
+  const railPortals = document.getElementById('tourRailPortals');
+  if (railPortals) {
+    railPortals.innerHTML = (scene.links || [])
+      .map((lnk) => {
+        const target = byId.get(lnk.nodeId);
+        if (!target) return '';
+        return `
+          <button type="button" class="tour-hotspot-chip" data-portal-room="${target.id}">
+            <i class="bi ${target.icon}" aria-hidden="true"></i>
+            <span>${target.shortName}</span>
+          </button>`;
+      })
+      .join('');
+    railPortals.querySelectorAll('[data-portal-room]').forEach((btn) => {
+      btn.addEventListener('click', () => selectScene(btn.dataset.portalRoom));
     });
   }
 }
@@ -248,6 +315,8 @@ function focusSceneMarker(scene, markerId) {
   const marker = (scene.markers || []).find((m) => m.id === markerId);
   if (!marker) return;
   activeMarkerId = markerId;
+  velX = 0;
+  velY = 0;
 
   if (viewMode === 'sphere' && viewerInstance) {
     viewerInstance.animate({
@@ -263,11 +332,10 @@ function focusSceneMarker(scene, markerId) {
     return;
   }
 
-  const stage = document.getElementById('tourArchStage');
-  if (stage && marker.stagePos) {
+  if (marker.stagePos) {
     zoom = Math.max(zoom, 1.24);
-    panX = ((50 - marker.stagePos.x) / 100) * stage.clientWidth * 0.45;
-    panY = ((50 - marker.stagePos.y) / 100) * stage.clientHeight * 0.35;
+    panX = ((50 - marker.stagePos.x) / 100) * stageWidth * 0.45;
+    panY = ((50 - marker.stagePos.y) / 100) * stageHeight * 0.35;
     applyStageTransform(true);
   }
 
@@ -385,7 +453,7 @@ function applyViewMode(mode, notify = true) {
   sphereBtn?.setAttribute('aria-pressed', String(viewMode === 'sphere'));
 
   if (viewMode === 'sphere') {
-    stopAmbientPan();
+    syncStageLoop();
     ensureSphereViewer().then(() => {
       virtualTourPlugin?.setCurrentNode(activeSceneId).catch(() => {});
       viewerInstance?.autoSize?.();
@@ -393,9 +461,37 @@ function applyViewMode(mode, notify = true) {
     if (notify) announceA11y('360 derece küre görünümüne geçildi.', 'tourLiveAnnouncer');
   } else {
     renderArchScene(activeSceneId, false);
-    startAmbientPan();
+    syncStageLoop();
     if (notify) announceA11y('Doğal mimari sahne görünümüne geçildi.', 'tourLiveAnnouncer');
   }
+}
+
+function toggleCinemaWide() {
+  const cockpit = document.getElementById('tourCockpit');
+  const btn = document.getElementById('tourCinemaBtn');
+  if (!cockpit) return;
+  cinemaWide = !cinemaWide;
+  cockpit.classList.toggle('is-cinema-wide', cinemaWide);
+  btn?.setAttribute('aria-pressed', String(cinemaWide));
+  setTimeout(() => {
+    viewerInstance?.autoSize?.();
+  }, 320);
+}
+
+function bindRailTabs() {
+  const tabs = Array.from(document.querySelectorAll('[data-rail-tab]'));
+  const overview = document.getElementById('tourPanelOverview');
+  const hotspots = document.getElementById('tourPanelHotspots');
+  if (!tabs.length || !overview || !hotspots) return;
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.railTab;
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+      overview.hidden = target !== 'overview';
+      hotspots.hidden = target !== 'hotspots';
+    });
+  });
 }
 
 function bindStageInteractions() {
@@ -405,8 +501,12 @@ function bindStageInteractions() {
   stage.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
     dragging = true;
+    velX = 0;
+    velY = 0;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
+    lastPtrX = e.clientX;
+    lastPtrY = e.clientY;
     panStartX = panX;
     panStartY = panY;
     stage.classList.add('is-dragging');
@@ -416,6 +516,10 @@ function bindStageInteractions() {
 
   stage.addEventListener('pointermove', (e) => {
     if (!dragging) return;
+    velX = (e.clientX - lastPtrX) * 0.65;
+    velY = (e.clientY - lastPtrY) * 0.65;
+    lastPtrX = e.clientX;
+    lastPtrY = e.clientY;
     panX = panStartX + (e.clientX - dragStartX);
     panY = panStartY + (e.clientY - dragStartY);
     applyStageTransform(false);
@@ -429,6 +533,19 @@ function bindStageInteractions() {
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
 
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (!e.ctrlKey && Math.abs(e.deltaY) < 4) return;
+      if (e.ctrlKey) {
+        e.preventDefault();
+        zoom = Math.max(1.0, Math.min(1.6, zoom - Math.sign(e.deltaY) * 0.08));
+        applyStageTransform(false);
+      }
+    },
+    { passive: false }
+  );
+
   stage.addEventListener('dblclick', (e) => {
     if (e.target.closest('button')) return;
     zoom = zoom > 1.25 ? 1.12 : 1.38;
@@ -436,6 +553,8 @@ function bindStageInteractions() {
       panX = 0;
       panY = 0;
     }
+    velX = 0;
+    velY = 0;
     applyStageTransform(true);
   });
 
@@ -488,7 +607,7 @@ function renderFloorplan() {
           <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(108,214,255,0.08)" stroke-width="0.8"/>
         </pattern>
         <radialGradient id="tourFovGrad" cx="50%" cy="100%" r="100%">
-          <stop offset="0%" stop-color="#29bdf5" stop-opacity="0.56"/>
+          <stop offset="0%" stop-color="#29bdf5" stop-opacity="0.58"/>
           <stop offset="100%" stop-color="#29bdf5" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -523,33 +642,19 @@ function renderSpaceDeck() {
 
   deck.innerHTML = TOUR_SCENES.map(
     (s, idx) => `
-      <button type="button" class="tour-deck-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
-        <span class="tour-deck-card__media">
-          <img src="${s.fallbackImage}" alt="" width="320" height="190" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
-          <span class="tour-deck-card__num">${String(idx + 1).padStart(2, '0')}</span>
-          <span class="tour-deck-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+      <button type="button" class="tour-strip-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
+        <span class="tour-strip-card__thumb">
+          <img src="${s.fallbackImage}" alt="" width="120" height="76" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+          <span class="tour-strip-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
         </span>
-        <span class="tour-deck-card__body">
-          <span class="tour-deck-card__cat">${s.category}</span>
-          <span class="tour-deck-card__name">${s.name}</span>
+        <span class="tour-strip-card__meta">
+          <span class="tour-strip-card__num" data-no-i18n>${String(idx + 1).padStart(2, '0')}</span>
+          <span class="tour-strip-card__name">${s.shortName}</span>
         </span>
       </button>`
   ).join('');
 
   deck.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-tour-room]');
-    if (btn) selectScene(btn.dataset.tourRoom);
-  });
-}
-
-function renderDockDots() {
-  const wrap = document.getElementById('tourDots');
-  if (!wrap) return;
-  wrap.innerHTML = TOUR_SCENES.map(
-    (s, idx) =>
-      `<button type="button" class="tour-dock-dot" data-tour-room="${s.id}" aria-label="${idx + 1}. ${s.name}" title="${s.name}" aria-current="${s.id === activeSceneId}"></button>`
-  ).join('');
-  wrap.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tour-room]');
     if (btn) selectScene(btn.dataset.tourRoom);
   });
@@ -561,13 +666,14 @@ function bindControls() {
   document.getElementById('tourGuidedBtn')?.addEventListener('click', toggleGuidedTour);
   document.getElementById('tourModeStageBtn')?.addEventListener('click', () => applyViewMode('stage'));
   document.getElementById('tourModeSphereBtn')?.addEventListener('click', () => applyViewMode('sphere'));
+  document.getElementById('tourCinemaBtn')?.addEventListener('click', toggleCinemaWide);
 
   document.getElementById('tourZoomInBtn')?.addEventListener('click', () => {
     if (viewMode === 'sphere' && viewerInstance) {
       viewerInstance.zoom(Math.min(95, (viewerInstance.getZoomLevel?.() || 50) + 14));
       return;
     }
-    zoom = Math.min(1.55, zoom + 0.14);
+    zoom = Math.min(1.6, zoom + 0.14);
     applyStageTransform(true);
   });
 
@@ -594,6 +700,8 @@ function bindControls() {
     }
     panX = 0;
     panY = 0;
+    velX = 0;
+    velY = 0;
     zoom = 1.12;
     applyStageTransform(true);
   });
@@ -624,7 +732,10 @@ function bindControls() {
     else if (e.key === ']') stepScene(1);
     else if (e.key === 'Escape') hidePinPopover();
     else if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
-    else if (e.key === ' ' && ae?.closest('.tour-stage-wrap')) {
+    else if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey) toggleCinemaWide();
+    else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      applyViewMode(viewMode === 'stage' ? 'sphere' : 'stage');
+    } else if (e.key === ' ' && ae?.closest('.tour-stage-wrap')) {
       e.preventDefault();
       toggleGuidedTour();
     }
@@ -632,10 +743,10 @@ function bindControls() {
 }
 
 function toggleFullscreen() {
-  const stage = document.querySelector('.tour-stage-wrap');
-  if (!stage) return;
+  const cockpit = document.getElementById('tourCockpit');
+  if (!cockpit) return;
   if (document.fullscreenElement) document.exitFullscreen?.();
-  else stage.requestFullscreen?.().catch(() => {});
+  else cockpit.requestFullscreen?.().catch(() => {});
 }
 
 function restartGuidedBar() {
@@ -655,7 +766,7 @@ function toggleGuidedTour() {
   const btn = document.getElementById('tourGuidedBtn');
   if (btn) {
     btn.setAttribute('aria-pressed', 'true');
-    btn.innerHTML = '<i class="bi bi-pause-circle-fill" aria-hidden="true"></i><span>Turu Durdur</span>';
+    btn.innerHTML = '<i class="bi bi-pause-circle-fill" aria-hidden="true"></i><span class="d-none d-lg-inline">Turu Durdur</span>';
   }
   restartGuidedBar();
   const advance = () => {
@@ -673,7 +784,7 @@ function stopGuidedTour() {
   const btn = document.getElementById('tourGuidedBtn');
   if (btn) {
     btn.setAttribute('aria-pressed', 'false');
-    btn.innerHTML = '<i class="bi bi-play-circle-fill" aria-hidden="true"></i><span>Rehberli Tur</span>';
+    btn.innerHTML = '<i class="bi bi-play-circle-fill" aria-hidden="true"></i><span class="d-none d-lg-inline">Rehberli Tur</span>';
   }
   document.getElementById('tourGuidedProgress')?.classList.remove('is-running');
 }
@@ -689,6 +800,7 @@ function selectScene(sceneId, keepGuided = false) {
   if (!scene) return;
   if (!keepGuided && guidedTourActive) stopGuidedTour();
   activeSceneId = sceneId;
+  lastRadarDeg = null;
   visitedScenes.add(sceneId);
   syncAllUI(sceneId);
   renderArchScene(sceneId, true);
@@ -709,6 +821,9 @@ function syncAllUI(sceneId) {
     el.setAttribute('aria-current', String(isActive));
     el.classList.toggle('is-active', isActive);
     el.classList.toggle('is-visited', isVisited);
+    if (isActive && el.classList.contains('tour-strip-card')) {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    }
   });
 
   document.querySelectorAll('.fp-link').forEach((line) => {
@@ -720,10 +835,13 @@ function syncAllUI(sceneId) {
   const hudName = document.getElementById('tourRoomHudName');
   const visitedBadge = document.getElementById('tourVisitedCount');
   const visitedBar = document.getElementById('tourVisitedBar');
+  const hotspotCountEl = document.getElementById('tourHotspotCount');
+
   if (stepEl) stepEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(TOUR_SCENES.length).padStart(2, '0')}`;
   if (hudName) hudName.textContent = scene.name;
   if (visitedBadge) visitedBadge.textContent = `${visitedScenes.size} / ${TOUR_SCENES.length} Keşfedildi`;
   if (visitedBar) visitedBar.value = visitedScenes.size;
+  if (hotspotCountEl) hotspotCountEl.textContent = String((scene.markers || []).length);
 
   const titleEl = document.getElementById('tourActiveTitle');
   const capEl = document.getElementById('tourActiveCapacity');
@@ -762,10 +880,20 @@ function syncAllUI(sceneId) {
 }
 
 function updateFloorplanRadar(deg) {
+  const norm = ((Math.round(deg) % 360) + 360) % 360;
+  if (norm === lastRadarDeg) return;
+  lastRadarDeg = norm;
+
   const fovGroup = document.getElementById('tourFovGroup');
   const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
   if (fovGroup && scene?.floor) {
-    fovGroup.setAttribute('transform', `translate(${scene.floor.x}, ${scene.floor.y}) rotate(${deg})`);
+    fovGroup.setAttribute('transform', `translate(${scene.floor.x}, ${scene.floor.y}) rotate(${norm})`);
+  }
+
+  const compassEl = document.getElementById('tourCompassText');
+  if (compassEl) {
+    const dir = COMPASS_DIRS[Math.round(norm / 45) % 8];
+    compassEl.textContent = `${dir} • ${norm}°`;
   }
 }
 
