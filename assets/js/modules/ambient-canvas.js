@@ -1,17 +1,86 @@
 import { prefersReducedMotion } from '../core/utils.js';
+import { getCachedRect, registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
 
 const instances = new Map();
 let globalListenersBound = false;
+let instanceSeq = 0;
+let spriteAtlas = null;
 
 const HOST_CONFIGS = [
-  { selector: '.hero-section', nodes: 30, meteors: true, density: 1.0 },
-  { selector: '.page-hero', nodes: 20, meteors: true, density: 0.85 },
-  { selector: '.section-dark', nodes: 18, meteors: true, density: 0.72 },
-  { selector: '.cta-showcase', nodes: 16, meteors: true, density: 0.76 },
-  { selector: '.investup-banner', nodes: 20, meteors: true, density: 0.82 },
-  { selector: '.tour-visit-panel', nodes: 12, meteors: false, density: 0.68 },
-  { selector: '.newsletter-band', nodes: 14, meteors: false, density: 0.68 }
+  { selector: '.hero-section', nodes: 32, meteors: true, density: 1.0 },
+  { selector: '.page-hero', nodes: 22, meteors: true, density: 0.88 },
+  { selector: '.section-dark', nodes: 20, meteors: true, density: 0.78 },
+  { selector: '.cta-showcase', nodes: 18, meteors: true, density: 0.8 },
+  { selector: '.investup-banner', nodes: 22, meteors: true, density: 0.85 },
+  { selector: '.tour-visit-panel', nodes: 14, meteors: false, density: 0.72 },
+  { selector: '.newsletter-band', nodes: 16, meteors: false, density: 0.72 }
 ];
+
+const BUCKET_STYLES = [
+  'rgba(108, 214, 255, 0.08)',
+  'rgba(108, 214, 255, 0.14)',
+  'rgba(108, 214, 255, 0.22)',
+  'rgba(108, 214, 255, 0.32)'
+];
+
+const DELTA_UNIT = [
+  [0, -1],
+  [0.866025, 0.5],
+  [-0.866025, 0.5]
+];
+
+const HEX_UNIT = [
+  [1, 0],
+  [0.5, 0.866025],
+  [-0.5, 0.866025],
+  [-1, 0],
+  [-0.5, -0.866025],
+  [0.5, -0.866025]
+];
+
+function createRadialSprite(size, stops) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const g = c.getContext('2d');
+  if (!g) return c;
+  const r = size * 0.5;
+  const grad = g.createRadialGradient(r, r, 0, r, r, r);
+  stops.forEach(([off, col]) => grad.addColorStop(off, col));
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+function getSpriteAtlas() {
+  if (spriteAtlas) return spriteAtlas;
+  spriteAtlas = {
+    cyanNode: createRadialSprite(32, [
+      [0, 'rgba(235, 251, 255, 1)'],
+      [0.26, 'rgba(41, 189, 245, 0.95)'],
+      [0.58, 'rgba(41, 189, 245, 0.24)'],
+      [1, 'rgba(41, 189, 245, 0)']
+    ]),
+    whiteNode: createRadialSprite(32, [
+      [0, 'rgba(255, 255, 255, 1)'],
+      [0.28, 'rgba(214, 242, 255, 0.88)'],
+      [0.6, 'rgba(108, 214, 255, 0.18)'],
+      [1, 'rgba(108, 214, 255, 0)']
+    ]),
+    pulseSpark: createRadialSprite(40, [
+      [0, 'rgba(255, 255, 255, 1)'],
+      [0.22, 'rgba(186, 241, 255, 0.94)'],
+      [0.55, 'rgba(41, 189, 245, 0.34)'],
+      [1, 'rgba(41, 189, 245, 0)']
+    ]),
+    pointerOrb: createRadialSprite(160, [
+      [0, 'rgba(41, 189, 245, 0.16)'],
+      [0.45, 'rgba(41, 189, 245, 0.06)'],
+      [1, 'rgba(41, 189, 245, 0)']
+    ])
+  };
+  return spriteAtlas;
+}
 
 export function initAmbientCanvases() {
   if (!globalListenersBound) {
@@ -22,17 +91,6 @@ export function initAmbientCanvases() {
         mountAllCanvases();
       }
     });
-
-    document.addEventListener('visibilitychange', () => {
-      instances.forEach((inst) => {
-        if (document.hidden) {
-          inst.pause();
-        } else if (inst.isVisible && !prefersReducedMotion()) {
-          inst.resume();
-        }
-      });
-    });
-
     globalListenersBound = true;
   }
 
@@ -49,7 +107,7 @@ function mountAllCanvases() {
   HOST_CONFIGS.forEach((cfg) => {
     document.querySelectorAll(cfg.selector).forEach((host) => {
       if (instances.has(host)) return;
-      const nodeCount = Math.max(10, Math.round(cfg.nodes * (isCompact ? 0.55 : 1)));
+      const nodeCount = Math.max(12, Math.round(cfg.nodes * (isCompact ? 0.6 : 1)));
       const instance = createConstellationInstance(host, {
         nodeCount,
         meteors: cfg.meteors,
@@ -75,19 +133,24 @@ function createConstellationInstance(host, opts) {
   host.classList.add('ambient-canvas-host');
   host.insertBefore(canvas, host.firstChild);
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
   if (!ctx) {
     canvas.remove();
     return null;
   }
 
+  const atlas = getSpriteAtlas();
+  const taskId = `ambient-canvas-${++instanceSeq}`;
+  const linkDist = 148;
+  const linkDistSq = linkDist * linkDist;
+  const pointerDist = 185;
+  const pointerDistSq = pointerDist * pointerDist;
+
   let width = 0;
   let height = 0;
-  let hostRect = null;
   let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  let rafId = null;
-  let lastFrameAt = 0;
   let isVisible = true;
+  let isRegistered = false;
   let destroyed = false;
 
   const pointer = { x: -9999, y: -9999, active: false };
@@ -96,14 +159,33 @@ function createConstellationInstance(host, opts) {
   const meteors = [];
   const ripples = [];
   const pulses = [];
+  const buckets = [[], [], [], []];
+  const pointerLinks = [];
+  const grid = new Map();
   let nextMeteorAt = performance.now() + 1800 + Math.random() * 2400;
-  let nextPulseAt = performance.now() + 900 + Math.random() * 1200;
+  let nextPulseAt = performance.now() + 850 + Math.random() * 1100;
+
+  function syncTaskState() {
+    const shouldRun = !destroyed && isVisible && !prefersReducedMotion() && width > 0 && height > 0;
+    if (shouldRun && !isRegistered) {
+      isRegistered = true;
+      registerFrameTask(taskId, step);
+    } else if (!shouldRun && isRegistered) {
+      isRegistered = false;
+      unregisterFrameTask(taskId);
+    }
+  }
 
   function resize() {
-    hostRect = host.getBoundingClientRect();
-    width = Math.max(1, Math.floor(hostRect.width));
-    height = Math.max(1, Math.floor(hostRect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const rect = host.getBoundingClientRect();
+    const nextW = Math.max(1, Math.floor(rect.width));
+    const nextH = Math.max(1, Math.floor(rect.height));
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (nextW === width && nextH === height && nextDpr === dpr) return;
+
+    width = nextW;
+    height = nextH;
+    dpr = nextDpr;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -111,29 +193,30 @@ function createConstellationInstance(host, opts) {
     if (nodes.length === 0) {
       seedScene();
     }
+    syncTaskState();
   }
 
   function seedScene() {
     nodes.length = 0;
     for (let i = 0; i < opts.nodeCount; i++) {
-      const depth = 0.45 + Math.random() * 0.85;
+      const depth = 0.5 + Math.random() * 0.85;
       const angle = Math.random() * Math.PI * 2;
-      const speed = (0.16 + Math.random() * 0.28) * depth;
+      const speed = (0.17 + Math.random() * 0.28) * depth;
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        r: (1.1 + Math.random() * 1.9) * depth,
-        alpha: 0.22 + Math.random() * 0.42,
+        size: (8 + Math.random() * 11) * depth,
+        alpha: 0.28 + Math.random() * 0.48,
         phase: Math.random() * Math.PI * 2,
-        cyan: Math.random() > 0.32
+        cyan: Math.random() > 0.3
       });
     }
 
     geos.length = 0;
     const kinds = ['delta', 'ring', 'delta', 'hex'];
-    const geoCount = Math.min(7, Math.max(4, Math.round(opts.nodeCount / 6)));
+    const geoCount = Math.min(7, Math.max(4, Math.round(opts.nodeCount / 5)));
     for (let g = 0; g < geoCount; g++) {
       geos.push({
         x: (width / (geoCount + 1)) * (g + 1) + (Math.random() - 0.5) * 90,
@@ -142,91 +225,94 @@ function createConstellationInstance(host, opts) {
         vx: (Math.random() - 0.5) * 0.16,
         vy: -0.08 - Math.random() * 0.14,
         rot: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 0.0042,
+        vRot: (Math.random() - 0.5) * 0.0044,
         kind: kinds[g % kinds.length],
-        alpha: 0.12 + Math.random() * 0.15
+        alpha: 0.14 + Math.random() * 0.15
       });
     }
   }
 
   function drawDeltaPrism(cx, cy, r, rot, alpha) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rot);
-    const pts = [];
-    for (let i = 0; i < 3; i++) {
-      const a = -Math.PI / 2 + ((Math.PI * 2) / 3) * i;
-      pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-    }
+    const cos = Math.cos(rot);
+    const sin = Math.sin(rot);
+    const x0 = cx + (DELTA_UNIT[0][0] * cos - DELTA_UNIT[0][1] * sin) * r;
+    const y0 = cy + (DELTA_UNIT[0][0] * sin + DELTA_UNIT[0][1] * cos) * r;
+    const x1 = cx + (DELTA_UNIT[1][0] * cos - DELTA_UNIT[1][1] * sin) * r;
+    const y1 = cy + (DELTA_UNIT[1][0] * sin + DELTA_UNIT[1][1] * cos) * r;
+    const x2 = cx + (DELTA_UNIT[2][0] * cos - DELTA_UNIT[2][1] * sin) * r;
+    const y2 = cy + (DELTA_UNIT[2][0] * sin + DELTA_UNIT[2][1] * cos) * r;
+
+    ctx.globalAlpha = alpha * 0.24;
+    ctx.fillStyle = '#29bdf5';
     ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    ctx.lineTo(pts[1][0], pts[1][1]);
-    ctx.lineTo(pts[2][0], pts[2][1]);
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.lineTo(x2, y2);
     ctx.closePath();
-    ctx.fillStyle = `rgba(41, 189, 245, ${(alpha * 0.22).toFixed(3)})`;
     ctx.fill();
-    ctx.strokeStyle = `rgba(108, 214, 255, ${(alpha * 1.15).toFixed(3)})`;
+
+    ctx.globalAlpha = Math.min(1, alpha * 1.15);
+    ctx.strokeStyle = '#6cd6ff';
     ctx.lineWidth = 1.1;
     ctx.stroke();
 
-    ctx.beginPath();
-    ctx.arc(pts[0][0], pts[0][1], 2.1, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 2.2).toFixed(3)})`;
-    ctx.fill();
-    ctx.restore();
+    ctx.globalAlpha = Math.min(1, alpha * 2.1);
+    ctx.drawImage(atlas.whiteNode, x0 - 6, y0 - 6, 12, 12);
   }
 
-  function spawnMeteor() {
-    if (!opts.meteors || meteors.length >= 2 || width < 320) return;
-    const startX = width * (0.15 + Math.random() * 0.78);
-    const startY = Math.random() * (height * 0.45);
-    const angle = (22 + Math.random() * 18) * (Math.PI / 180);
-    const speed = 3.2 + Math.random() * 2.2;
-    meteors.push({
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      len: 75 + Math.random() * 65,
-      life: 0,
-      maxLife: 70 + Math.random() * 45
-    });
-  }
-
-  function drawPolygon(cx, cy, r, sides, rot, alpha) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rot);
+  function drawHex(cx, cy, r, rot, alpha) {
+    const cos = Math.cos(rot);
+    const sin = Math.sin(rot);
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#6cd6ff';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    for (let i = 0; i < sides; i++) {
-      const a = ((Math.PI * 2) / sides) * i;
-      const px = Math.cos(a) * r;
-      const py = Math.sin(a) * r;
+    for (let i = 0; i < 6; i++) {
+      const ux = HEX_UNIT[i][0];
+      const uy = HEX_UNIT[i][1];
+      const px = cx + (ux * cos - uy * sin) * r;
+      const py = cy + (ux * sin + uy * cos) * r;
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
     ctx.closePath();
-    ctx.strokeStyle = `rgba(108, 214, 255, ${alpha.toFixed(3)})`;
-    ctx.lineWidth = 1;
     ctx.stroke();
-    ctx.restore();
   }
 
-  function step(now) {
-    if (destroyed || !isVisible || document.hidden || prefersReducedMotion()) {
-      rafId = null;
-      return;
-    }
+  function spawnMeteor() {
+    if (!opts.meteors || meteors.length >= 2 || width < 320) return;
+    const startX = width * (0.14 + Math.random() * 0.76);
+    const startY = Math.random() * (height * 0.45);
+    const angle = (22 + Math.random() * 18) * (Math.PI / 180);
+    const speed = 3.2 + Math.random() * 2.2;
+    const vx = Math.cos(angle) * speed;
+    const vy = Math.sin(angle) * speed;
+    const mag = Math.hypot(vx, vy) || 1;
+    meteors.push({
+      x: startX,
+      y: startY,
+      vx,
+      vy,
+      dxNorm: vx / mag,
+      dyNorm: vy / mag,
+      len: 78 + Math.random() * 68,
+      life: 0,
+      maxLife: 72 + Math.random() * 44
+    });
+  }
 
-    const elapsed = lastFrameAt ? now - lastFrameAt : 25;
-    if (lastFrameAt && elapsed < 24) {
-      rafId = requestAnimationFrame(step);
+  function step(now, dt) {
+    if (destroyed || !isVisible || prefersReducedMotion()) {
+      syncTaskState();
       return;
     }
-    const dt = Math.min(2.2, elapsed / 16.67);
-    lastFrameAt = now;
 
     ctx.clearRect(0, 0, width, height);
+
+    if (pointer.active) {
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(atlas.pointerOrb, pointer.x - 80, pointer.y - 80, 160, 160);
+    }
 
     for (let g = 0; g < geos.length; g++) {
       const item = geos[g];
@@ -234,26 +320,30 @@ function createConstellationInstance(host, opts) {
       item.y += item.vy * dt;
       item.rot += item.vRot * dt;
 
-      if (item.y < -40) item.y = height + 40;
-      if (item.x < -40) item.x = width + 40;
-      if (item.x > width + 40) item.x = -40;
+      if (item.y < -42) item.y = height + 42;
+      if (item.x < -42) item.x = width + 42;
+      if (item.x > width + 42) item.x = -42;
 
       if (item.kind === 'delta') {
         drawDeltaPrism(item.x, item.y, item.size, item.rot, item.alpha);
       } else if (item.kind === 'hex') {
-        drawPolygon(item.x, item.y, item.size, 6, item.rot, item.alpha);
+        drawHex(item.x, item.y, item.size, item.rot, item.alpha);
       } else {
+        ctx.globalAlpha = item.alpha;
+        ctx.strokeStyle = '#6cd6ff';
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(item.x, item.y, item.size * 0.72, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(108, 214, 255, ${item.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
 
-    const linkDist = 142;
-    const pointerDist = 175;
-    let pulseCandidate = null;
+    grid.clear();
+    buckets[0].length = 0;
+    buckets[1].length = 0;
+    buckets[2].length = 0;
+    buckets[3].length = 0;
+    pointerLinks.length = 0;
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
@@ -263,10 +353,14 @@ function createConstellationInstance(host, opts) {
       if (pointer.active) {
         const pdx = pointer.x - n.x;
         const pdy = pointer.y - n.y;
-        const pd = Math.hypot(pdx, pdy);
-        if (pd < pointerDist && pd > 24) {
-          n.x += (pdx / pd) * 0.14 * dt;
-          n.y += (pdy / pd) * 0.14 * dt;
+        const pdSq = pdx * pdx + pdy * pdy;
+        if (pdSq < pointerDistSq && pdSq > 16) {
+          const pd = Math.sqrt(pdSq);
+          if (pd > 24) {
+            n.x += (pdx / pd) * 0.15 * dt;
+            n.y += (pdy / pd) * 0.15 * dt;
+          }
+          pointerLinks.push(n.x, n.y);
         }
       }
 
@@ -275,54 +369,83 @@ function createConstellationInstance(host, opts) {
       if (n.y < -12) n.y = height + 12;
       else if (n.y > height + 12) n.y = -12;
 
-      if (pointer.active) {
-        const dx = pointer.x - n.x;
-        const dy = pointer.y - n.y;
-        const d = Math.hypot(dx, dy);
-        if (d < pointerDist && d > 1) {
-          const ratio = 1 - d / pointerDist;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.strokeStyle = `rgba(108, 214, 255, ${(ratio * 0.36).toFixed(3)})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
+      const cx = Math.floor(n.x / linkDist);
+      const cy = Math.floor(n.y / linkDist);
+      const key = (cx << 12) ^ cy;
+      let cell = grid.get(key);
+      if (!cell) {
+        cell = [];
+        grid.set(key, cell);
       }
+      cell.push(i);
+    }
 
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x;
-        const dy = n.y - m.y;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < linkDist * linkDist) {
-          const dist = Math.sqrt(distSq);
-          const alpha = (1 - dist / linkDist) * 0.21 * opts.density;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, m.y);
-          ctx.strokeStyle = `rgba(108, 214, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.85;
-          ctx.stroke();
-          if (!pulseCandidate && dist > 48 && pulses.length < 5 && now >= nextPulseAt) {
-            pulseCandidate = [n, m];
+    let pulseCandidate = null;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const cx = Math.floor(n.x / linkDist);
+      const cy = Math.floor(n.y / linkDist);
+
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oy = -1; oy <= 1; oy++) {
+          const cell = grid.get(((cx + ox) << 12) ^ (cy + oy));
+          if (!cell) continue;
+          for (let c = 0; c < cell.length; c++) {
+            const j = cell[c];
+            if (j <= i) continue;
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < linkDistSq) {
+              const ratio = 1 - Math.sqrt(distSq) / linkDist;
+              const bIdx = Math.min(3, Math.floor(ratio * 4 * opts.density));
+              buckets[bIdx].push(n.x, n.y, m.x, m.y);
+              if (!pulseCandidate && distSq > 2304 && pulses.length < 6 && now >= nextPulseAt) {
+                pulseCandidate = [n, m];
+              }
+            }
           }
         }
       }
+    }
 
-      const pulse = 0.78 + Math.sin(now * 0.0014 + n.phase) * 0.22;
-      const a = n.alpha * pulse;
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 0.9;
+    for (let b = 0; b < 4; b++) {
+      const segs = buckets[b];
+      if (segs.length === 0) continue;
+      ctx.strokeStyle = BUCKET_STYLES[b];
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = n.cyan
-        ? `rgba(41, 189, 245, ${a.toFixed(3)})`
-        : `rgba(255, 255, 255, ${(a * 0.85).toFixed(3)})`;
-      ctx.fill();
+      for (let s = 0; s < segs.length; s += 4) {
+        ctx.moveTo(segs[s], segs[s + 1]);
+        ctx.lineTo(segs[s + 2], segs[s + 3]);
+      }
+      ctx.stroke();
+    }
+
+    if (pointer.active && pointerLinks.length > 0) {
+      ctx.strokeStyle = 'rgba(108, 214, 255, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let p = 0; p < pointerLinks.length; p += 2) {
+        ctx.moveTo(pointerLinks[p], pointerLinks[p + 1]);
+        ctx.lineTo(pointer.x, pointer.y);
+      }
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const pulse = 0.78 + Math.sin(now * 0.0014 + n.phase) * 0.22;
+      const half = n.size * 0.5;
+      ctx.globalAlpha = Math.min(1, n.alpha * pulse * 1.15);
+      ctx.drawImage(n.cyan ? atlas.cyanNode : atlas.whiteNode, n.x - half, n.y - half, n.size, n.size);
     }
 
     if (pulseCandidate) {
       pulses.push({ a: pulseCandidate[0], b: pulseCandidate[1], t: 0, speed: 0.018 + Math.random() * 0.014 });
-      nextPulseAt = now + 750 + Math.random() * 1100;
+      nextPulseAt = now + 720 + Math.random() * 1050;
     }
 
     for (let p = pulses.length - 1; p >= 0; p--) {
@@ -334,51 +457,47 @@ function createConstellationInstance(host, opts) {
       }
       const px = sp.a.x + (sp.b.x - sp.a.x) * sp.t;
       const py = sp.a.y + (sp.b.y - sp.a.y) * sp.t;
-      const fade = Math.sin(sp.t * Math.PI);
-      ctx.beginPath();
-      ctx.arc(px, py, 2.3, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(232, 249, 255, ${(fade * 0.92).toFixed(3)})`;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(px, py, 6.2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(41, 189, 245, ${(fade * 0.26).toFixed(3)})`;
-      ctx.fill();
+      ctx.globalAlpha = Math.sin(sp.t * Math.PI) * 0.95;
+      ctx.drawImage(atlas.pulseSpark, px - 10, py - 10, 20, 20);
     }
 
     if (opts.meteors && now >= nextMeteorAt) {
       spawnMeteor();
-      nextMeteorAt = now + 2600 + Math.random() * 3400;
+      nextMeteorAt = now + 2400 + Math.random() * 3200;
     }
 
     for (let k = meteors.length - 1; k >= 0; k--) {
       const mt = meteors[k];
-      mt.x += mt.vx;
-      mt.y += mt.vy;
-      mt.life += 1;
+      mt.x += mt.vx * dt;
+      mt.y += mt.vy * dt;
+      mt.life += dt;
 
-      const progress = mt.life / mt.maxLife;
+      const progress = Math.min(1, mt.life / mt.maxLife);
       const fade = Math.sin(progress * Math.PI);
-      const mag = Math.hypot(mt.vx, mt.vy) || 1;
-      const tailX = mt.x - (mt.vx / mag) * mt.len;
-      const tailY = mt.y - (mt.vy / mag) * mt.len;
+      const tailX = mt.x - mt.dxNorm * mt.len;
+      const tailY = mt.y - mt.dyNorm * mt.len;
+      const midX = mt.x - mt.dxNorm * mt.len * 0.42;
+      const midY = mt.y - mt.dyNorm * mt.len * 0.42;
 
-      const grad = ctx.createLinearGradient(mt.x, mt.y, tailX, tailY);
-      grad.addColorStop(0, `rgba(224, 247, 255, ${(fade * 0.65).toFixed(3)})`);
-      grad.addColorStop(0.35, `rgba(41, 189, 245, ${(fade * 0.36).toFixed(3)})`);
-      grad.addColorStop(1, 'rgba(41, 189, 245, 0)');
-
-      ctx.beginPath();
-      ctx.moveTo(mt.x, mt.y);
-      ctx.lineTo(tailX, tailY);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.8;
       ctx.lineCap = 'round';
+      ctx.globalAlpha = fade * 0.24;
+      ctx.strokeStyle = '#29bdf5';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(midX, midY);
+      ctx.lineTo(tailX, tailY);
       ctx.stroke();
 
+      ctx.globalAlpha = fade * 0.72;
+      ctx.strokeStyle = '#dff7ff';
+      ctx.lineWidth = 1.9;
       ctx.beginPath();
-      ctx.arc(mt.x, mt.y, 1.9, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.78).toFixed(3)})`;
-      ctx.fill();
+      ctx.moveTo(mt.x, mt.y);
+      ctx.lineTo(midX, midY);
+      ctx.stroke();
+
+      ctx.globalAlpha = fade * 0.92;
+      ctx.drawImage(atlas.pulseSpark, mt.x - 8, mt.y - 8, 16, 16);
 
       if (mt.life >= mt.maxLife || mt.x > width + 140 || mt.y > height + 140) {
         meteors.splice(k, 1);
@@ -387,54 +506,60 @@ function createConstellationInstance(host, opts) {
 
     for (let r = ripples.length - 1; r >= 0; r--) {
       const rp = ripples[r];
-      rp.radius += 2.6;
-      rp.alpha *= 0.955;
+      rp.radius += 2.6 * dt;
+      rp.alpha *= Math.pow(0.955, dt);
 
+      ctx.globalAlpha = rp.alpha;
+      ctx.strokeStyle = '#6cd6ff';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(108, 214, 255, ${rp.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.4;
       ctx.stroke();
 
       if (rp.radius > 16) {
+        ctx.globalAlpha = rp.alpha * 0.55;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 0.9;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.radius * 0.64, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(rp.alpha * 0.55).toFixed(3)})`;
-        ctx.lineWidth = 0.9;
         ctx.stroke();
       }
 
-      if (rp.alpha < 0.015 || rp.radius > 190) {
+      if (rp.alpha < 0.015 || rp.radius > 195) {
         ripples.splice(r, 1);
       }
     }
 
-    rafId = requestAnimationFrame(step);
+    ctx.globalAlpha = 1;
   }
 
   function onPointerDown(e) {
     if (prefersReducedMotion()) return;
-    const rect = hostRect || (hostRect = host.getBoundingClientRect());
-    ripples.push({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      radius: 8,
-      alpha: 0.52
-    });
-    if (ripples.length > 4) ripples.shift();
+    const rect = getCachedRect(host);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    ripples.push({ x, y, radius: 8, alpha: 0.56 });
+    if (ripples.length > 5) ripples.shift();
+
+    const origin = { x, y };
+    let sent = 0;
+    for (let i = 0; i < nodes.length && sent < 3; i++) {
+      const n = nodes[i];
+      const dx = n.x - x;
+      const dy = n.y - y;
+      if (dx * dx + dy * dy < pointerDistSq && pulses.length < 10) {
+        pulses.push({ a: origin, b: n, t: 0, speed: 0.032 + Math.random() * 0.014 });
+        sent++;
+      }
+    }
   }
 
   function onPointerMove(e) {
-    const rect = hostRect || (hostRect = host.getBoundingClientRect());
+    const rect = getCachedRect(host);
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
     pointer.active = true;
   }
-
-  const invalidateRect = () => {
-    hostRect = null;
-  };
-  window.addEventListener('scroll', invalidateRect, { passive: true });
 
   function onPointerLeave() {
     pointer.active = false;
@@ -445,11 +570,8 @@ function createConstellationInstance(host, opts) {
 
   const io = new IntersectionObserver(
     (entries) => {
-      const visible = entries[0]?.isIntersecting ?? true;
-      isVisible = visible;
-      if (visible && !rafId && !destroyed && !document.hidden && !prefersReducedMotion()) {
-        rafId = requestAnimationFrame(step);
-      }
+      isVisible = entries[0]?.isIntersecting ?? true;
+      syncTaskState();
     },
     { threshold: 0.02 }
   );
@@ -457,9 +579,7 @@ function createConstellationInstance(host, opts) {
 
   const onContentVisibility = (e) => {
     isVisible = !e.skipped;
-    if (isVisible && !rafId && !destroyed && !document.hidden && !prefersReducedMotion()) {
-      rafId = requestAnimationFrame(step);
-    }
+    syncTaskState();
   };
   host.addEventListener('contentvisibilityautostatechange', onContentVisibility);
 
@@ -468,30 +588,18 @@ function createConstellationInstance(host, opts) {
   host.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
   resize();
-  rafId = requestAnimationFrame(step);
 
   return {
     get isVisible() {
       return isVisible;
     },
-    pause() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    },
-    resume() {
-      if (!rafId && !destroyed) {
-        rafId = requestAnimationFrame(step);
-      }
-    },
     destroy() {
       destroyed = true;
-      if (rafId) cancelAnimationFrame(rafId);
+      isRegistered = false;
+      unregisterFrameTask(taskId);
       ro.disconnect();
       io.disconnect();
       host.removeEventListener('contentvisibilityautostatechange', onContentVisibility);
-      window.removeEventListener('scroll', invalidateRect);
       host.removeEventListener('pointermove', onPointerMove);
       host.removeEventListener('pointerdown', onPointerDown);
       host.removeEventListener('pointerleave', onPointerLeave);
