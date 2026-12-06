@@ -1111,17 +1111,17 @@ html[data-contrast="high"] .text-gradient {
 
 .section-dot-rail {
   position: fixed;
-  inset-inline-end: 1rem;
+  inset-inline-end: 0.65rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: calc(var(--z-sticky) - 5);
   display: none;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.36rem;
+  gap: 0.42rem;
+  padding: 0.48rem 0.22rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(14, 29, 97, 0.09);
   box-shadow: 0 14px 36px -10px rgba(6, 16, 41, 0.16);
 }

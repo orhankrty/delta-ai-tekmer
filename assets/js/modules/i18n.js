@@ -35,6 +35,7 @@ const DYNAMIC_RULES = [
     ar: (m) => `مع فريق مكون من ${m[1]} أفراد (${translatePhrase(m[2], 'ar')}) بموجب القانون 5746، تستفيد من إعفاء ضريبة الدخل بنسبة ${m[3]}%، ودعم الضمان الاجتماعي بنسبة 50%، وخصم البحث والتطوير 100%، إضافة إلى إعفاءات الدمغة والجمارك.`
   },
   { re: /^(\d+)\s+firma gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} companies (total ${m[2]})`, de: (m) => `${m[1]} Unternehmen angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} شركة (الإجمالي ${m[2]})` },
+  { re: /^(\d+)\s+hizmet alanı gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} service areas (total ${m[2]})`, de: (m) => `${m[1]} Servicebereiche angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} مجال خدمة (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s+medya öğesi listeleniyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} media items (total ${m[2]})`, de: (m) => `${m[1]} Medienelemente angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} عنصر وسائط (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s*\/\s*(\d+)\s+karakter$/, en: (m) => `${m[1]} / ${m[2]} characters`, de: (m) => `${m[1]} / ${m[2]} Zeichen`, ar: (m) => `${m[1]} / ${m[2]} حرف` },
   { re: /^(\d+)\.\s+(.+)$/, en: (m) => `${m[1]}. ${translatePhrase(m[2], 'en')}`, de: (m) => `${m[1]}. ${translatePhrase(m[2], 'de')}`, ar: (m) => `${m[1]}. ${translatePhrase(m[2], 'ar')}` },

@@ -91,7 +91,7 @@ export function initPreloader() {
 
   const arcEl = overlay.querySelector('.tekmer-preloader__arc');
   const pctEl = overlay.querySelector('.tekmer-preloader__pct');
-  const targetDuration = sessionStorage.getItem(SESSION_KEY) === '1' ? 920 : 1450;
+  const targetDuration = sessionStorage.getItem(SESSION_KEY) === '1' ? 420 : 1080;
   const startTime = performance.now();
   let rafId = 0;
 
@@ -117,8 +117,8 @@ export function initPreloader() {
       setTimeout(() => {
         overlay.classList.add('is-done');
         overlay.remove();
-      }, 620);
-    }, 70);
+      }, 520);
+    }, 55);
   };
 
   const tick = (now) => {
