@@ -1,11 +1,12 @@
 import { prefersReducedMotion } from '../core/utils.js';
 import { getCachedRect, invalidateRectCache, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
 
-const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-shell, .tour-deck-card';
+const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-info-panel, .services-finder-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
-const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .program-card, .tour-deck-card';
+const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .program-card, .board-card, .company-card';
 const MAGNETIC_SELECTORS = '.btn-tekmer-accent, .btn-tekmer, .back-to-top';
-const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card--featured, .cta-showcase, .investup-banner, .tour-shell, .form-card, .newsletter-band';
+const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card--featured, .cta-showcase, .investup-banner, .tour-cockpit, .form-card, .newsletter-band';
+const RIPPLE_SELECTORS = '.btn-tekmer, .btn-tekmer-accent, .btn-tekmer-outline, .btn-tekmer-glass, .edu-pill-btn, .sector-filter-btn, .service-goal-chip, .tour-strip-card, .tour-portal-pill';
 
 const PAGE_SATELLITES = {
   'biz-kimiz.html': [['bi-percent', '5746 Kanun', '%100 Ar-Ge İndirimi'], ['bi-award-fill', 'KOSGEB Programı', 'Delta AI TEKMER']],
@@ -42,6 +43,9 @@ export function initKineticEngine() {
     initScrollParallaxFallback();
     initProcessBeam();
     initHeroWordTicker();
+    initClickShockwaves();
+    initSectionDotRail();
+    initVelocityMarquee();
 
     window.addEventListener('tekmer:motionchange', (e) => {
       if (e.detail?.reduced) {
@@ -252,8 +256,12 @@ function initUnifiedPointerEngine() {
     }
     if (activeSpot) {
       const r = getCachedRect(activeSpot);
-      activeSpot.style.setProperty('--spot-x', `${(targetX - r.left).toFixed(1)}px`);
-      activeSpot.style.setProperty('--spot-y', `${(targetY - r.top).toFixed(1)}px`);
+      const localX = targetX - r.left;
+      const localY = targetY - r.top;
+      activeSpot.style.setProperty('--spot-x', `${localX.toFixed(1)}px`);
+      activeSpot.style.setProperty('--spot-y', `${localY.toFixed(1)}px`);
+      const normX = r.width > 0 ? (localX / r.width - 0.5) * 2 : 0;
+      activeSpot.style.setProperty('--sheen-shift', `${(normX * 42).toFixed(1)}px`);
     }
 
     const tilt = t?.closest?.('.kinetic-tilt') || null;
@@ -572,4 +580,107 @@ function resetAllTransforms() {
     el.style.transform = '';
     el.classList.remove('is-tilting', 'is-magnetic-active');
   });
+}
+
+function initClickShockwaves() {
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (prefersReducedMotion() || e.button !== 0) return;
+      const host = e.target?.closest?.(RIPPLE_SELECTORS);
+      if (!host) return;
+      const r = getCachedRect(host);
+      const size = Math.max(r.width, r.height, 44);
+      const wave = document.createElement('span');
+      wave.className = 'kinetic-ripple';
+      wave.setAttribute('aria-hidden', 'true');
+      wave.style.setProperty('--rip-x', `${(e.clientX - r.left).toFixed(1)}px`);
+      wave.style.setProperty('--rip-y', `${(e.clientY - r.top).toFixed(1)}px`);
+      wave.style.setProperty('--rip-size', `${Math.round(size)}px`);
+      host.classList.add('kinetic-ripple-host');
+      host.appendChild(wave);
+      wave.addEventListener('animationend', () => wave.remove(), { once: true });
+      setTimeout(() => wave.remove(), 750);
+    },
+    { passive: true }
+  );
+}
+
+function initSectionDotRail() {
+  if (!('IntersectionObserver' in window) || document.querySelector('.section-dot-rail')) return;
+  const sections = Array.from(document.querySelectorAll('main > section')).filter((sec) => {
+    const h = sec.querySelector('h1, h2');
+    return Boolean(h && h.textContent.trim().length > 1);
+  });
+  if (sections.length < 3) return;
+
+  const rail = document.createElement('nav');
+  rail.className = 'section-dot-rail';
+  rail.setAttribute('aria-label', 'Sayfa bölümleri hızlı gezinti');
+
+  const items = sections.map((sec, idx) => {
+    if (!sec.id) sec.id = `bolum-${idx + 1}`;
+    const heading = sec.querySelector('h1, h2');
+    const rawLabel = (heading?.getAttribute('aria-label') || heading?.textContent || '').replace(/\s+/g, ' ').trim();
+    const shortLabel = rawLabel.length > 34 ? `${rawLabel.slice(0, 32)}…` : rawLabel;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-dot-rail__btn';
+    btn.dataset.targetSection = sec.id;
+    btn.setAttribute('aria-label', rawLabel);
+    btn.innerHTML = `<span class="section-dot-rail__dot" aria-hidden="true"></span><span class="section-dot-rail__tip">${shortLabel}</span>`;
+    btn.addEventListener('click', () => {
+      sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
+    rail.appendChild(btn);
+    return { sec, btn };
+  });
+
+  document.body.appendChild(rail);
+
+  const setActive = (id) => {
+    items.forEach(({ sec, btn }) => {
+      const match = sec.id === id;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-current', match ? 'true' : 'false');
+    });
+  };
+  setActive(sections[0].id);
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      let best = null;
+      entries.forEach((en) => {
+        if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) {
+          best = en;
+        }
+      });
+      if (best) setActive(best.target.id);
+    },
+    { rootMargin: '-28% 0px -48% 0px', threshold: [0.05, 0.25, 0.5] }
+  );
+  sections.forEach((sec) => obs.observe(sec));
+}
+
+function initVelocityMarquee() {
+  const tracks = Array.from(document.querySelectorAll('.marquee-track'));
+  if (!tracks.length) return;
+  let decayTimer = 0;
+
+  subscribeScroll(({ velocity }) => {
+    if (prefersReducedMotion()) return;
+    const boost = Math.min(2.4, Math.abs(velocity) * 0.85);
+    const rate = 1 + boost;
+    tracks.forEach((track) => {
+      const anims = track.getAnimations?.();
+      if (anims && anims[0]) anims[0].playbackRate = rate;
+    });
+    clearTimeout(decayTimer);
+    decayTimer = setTimeout(() => {
+      tracks.forEach((track) => {
+        const anims = track.getAnimations?.();
+        if (anims && anims[0]) anims[0].playbackRate = 1;
+      });
+    }, 180);
+  }, false);
 }

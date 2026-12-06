@@ -84,11 +84,11 @@ function renderEcosystemMarquee() {
     const chips = SITE_CONFIG.ecosystemStrip
       .map(
         (item) => `
-        <div class="marquee-logo-chip">
+        <a href="firmalar.html" class="marquee-logo-chip text-decoration-none">
           <i class="bi ${item.icon}" aria-hidden="true"></i>
           <span>${item.name}</span>
           <span class="badge text-bg-light border fw-normal">${item.sector}</span>
-        </div>
+        </a>
       `
       )
       .join('');
@@ -99,26 +99,26 @@ function renderEcosystemMarquee() {
   const reverseTrack = document.getElementById('ecosystemMarqueeReverseTrack');
   if (reverseTrack) {
     const pillars = [
-      { icon: 'bi-percent', label: '5746 Ar-Ge İndirimi', tag: '%100 Matrah' },
-      { icon: 'bi-award-fill', label: 'KOSGEB İŞGEM/TEKMER', tag: 'Resmi Destek' },
-      { icon: 'bi-cpu-fill', label: 'FabLab Prototipleme', tag: '3D & CNC' },
-      { icon: 'bi-graph-up-arrow', label: 'LEAP Yatırım Ağı', tag: 'Akıllı Sermaye' },
-      { icon: 'bi-badge-vr-fill', label: '360° Sanal Ofis Turu', tag: '8 Mekan' },
-      { icon: 'bi-mic-fill', label: 'Podcast & Medya Stüdyosu', tag: 'Yayın Hazır' },
-      { icon: 'bi-geo-alt-fill', label: 'Ballıca Kampüsü', tag: '19 Mayıs / Samsun' },
-      { icon: 'bi-shield-check', label: 'Ücretsiz Danışmanlık', tag: 'Hukuk & Mali' },
-      { icon: 'bi-lightning-charge-fill', label: 'Invest-Up Samsun', tag: 'Demo Day' },
-      { icon: 'bi-clock-history', label: '7/24 Kartlı Erişim', tag: 'Güvenli Ofis' }
+      { icon: 'bi-percent', label: '5746 Ar-Ge İndirimi', tag: '%100 Matrah', href: 'biz-kimiz.html#tesvikler' },
+      { icon: 'bi-award-fill', label: 'KOSGEB İŞGEM/TEKMER', tag: 'Resmi Destek', href: 'biz-kimiz.html' },
+      { icon: 'bi-cpu-fill', label: 'FabLab Prototipleme', tag: '3D & CNC', href: 'hizmetlerimiz.html#fablab' },
+      { icon: 'bi-graph-up-arrow', label: 'LEAP Yatırım Ağı', tag: 'Akıllı Sermaye', href: 'leap.html' },
+      { icon: 'bi-badge-vr-fill', label: '360° Sanal Ofis Turu', tag: '8 Mekan', href: 'sanal-tur.html' },
+      { icon: 'bi-mic-fill', label: 'Podcast & Medya Stüdyosu', tag: 'Yayın Hazır', href: 'hizmetlerimiz.html#podcast' },
+      { icon: 'bi-geo-alt-fill', label: 'Ballıca Kampüsü', tag: '19 Mayıs / Samsun', href: 'iletisim.html' },
+      { icon: 'bi-shield-check', label: 'Ücretsiz Danışmanlık', tag: 'Hukuk & Mali', href: 'hizmetlerimiz.html#danismanlik' },
+      { icon: 'bi-lightning-charge-fill', label: 'Invest-Up Samsun', tag: 'Demo Day', href: 'leap.html#invest-up' },
+      { icon: 'bi-clock-history', label: '7/24 Kartlı Erişim', tag: 'Güvenli Ofis', href: 'hizmetlerimiz.html#ofisler' }
     ];
 
     const revChips = pillars
       .map(
         (p) => `
-        <div class="marquee-logo-chip marquee-logo-chip--accent">
+        <a href="${p.href}" class="marquee-logo-chip marquee-logo-chip--accent text-decoration-none">
           <i class="bi ${p.icon}" aria-hidden="true"></i>
           <span>${p.label}</span>
           <span class="badge border fw-normal">${p.tag}</span>
-        </div>
+        </a>
       `
       )
       .join('');
