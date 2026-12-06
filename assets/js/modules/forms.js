@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCharCounters();
   initTopicChips();
   initCampusStatus();
-  initTekmerForm('startupApplicationForm', { prefix: 'STKM', formTitle: 'Girişim Başvurunuz', hasStepper: true });
+  initTekmerForm('startupApplicationForm', { prefix: 'DAIT', formTitle: 'Girişim Başvurunuz', hasStepper: true });
   initTekmerForm('contactMessageForm', { prefix: 'ILTS', formTitle: 'İletişim Mesajınız', hasStepper: false });
 });
 
@@ -245,26 +245,39 @@ function renderErrorSummary(box, list, errors) {
 function createStepperSync(form) {
   const stepperItems = Array.from(document.querySelectorAll('[data-stepper-item]'));
   const sections = Array.from(form.querySelectorAll('[data-form-step]'));
+  const reqFields = Array.from(form.querySelectorAll('[required]'));
+  const progBar = document.getElementById('applyProgressBar');
+  const progPct = document.getElementById('applyProgressPct');
   if (!stepperItems.length || !sections.length) return () => {};
+
+  const isFieldComplete = (f) => {
+    if (f.type === 'checkbox') return f.checked;
+    const v = f.value.trim();
+    if (!v) return false;
+    if (f.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if (f.hasAttribute('data-phone-mask')) return v.replace(/\D/g, '').length === 11;
+    if (f.dataset.minChars) return v.length >= Number(f.dataset.minChars);
+    return true;
+  };
+
   return (activeField) => {
     const activeSection = activeField?.closest('[data-form-step]')?.dataset.formStep || '1';
     sections.forEach((sec) => {
       const stepNo = sec.dataset.formStep;
       const item = stepperItems.find((el) => el.dataset.stepperItem === stepNo);
       if (!item) return;
-      const complete = Array.from(sec.querySelectorAll('[required]')).every((f) => {
-        if (f.type === 'checkbox') return f.checked;
-        const v = f.value.trim();
-        if (!v) return false;
-        if (f.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-        if (f.hasAttribute('data-phone-mask')) return v.replace(/\D/g, '').length === 11;
-        if (f.dataset.minChars) return v.length >= Number(f.dataset.minChars);
-        return true;
-      });
+      const complete = Array.from(sec.querySelectorAll('[required]')).every(isFieldComplete);
       item.classList.toggle('is-complete', complete);
       item.classList.toggle('is-active', stepNo === activeSection && !complete);
       const numEl = item.querySelector('.apply-stepper__num');
       if (numEl) numEl.innerHTML = complete ? '<i class="bi bi-check-lg" aria-hidden="true"></i>' : stepNo;
     });
+
+    if (reqFields.length) {
+      const done = reqFields.filter(isFieldComplete).length;
+      const pct = Math.round((done / reqFields.length) * 100);
+      if (progBar) progBar.value = pct;
+      if (progPct) progPct.textContent = `%${pct}`;
+    }
   };
 }

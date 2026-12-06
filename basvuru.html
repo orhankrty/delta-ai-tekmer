@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Girişim Başvuru Formu | Samsun TEKMER</title>
-  <meta name="description" content="Samsun TEKMER Ballıca Kampüsü kiralık ofis, ortak çalışma, FabLab, hızlandırma programları ve 5746 Ar-Ge teşvikleri için online girişim başvurusu yapın.">
+  <title>Girişim Başvuru Formu | Delta AI TEKMER</title>
+  <meta name="description" content="Delta AI TEKMER Ballıca Kampüsü kiralık ofis, ortak çalışma, FabLab, hızlandırma programları ve 5746 Ar-Ge teşvikleri için online girişim başvurusu yapın.">
   <meta name="theme-color" content="#0e1d61">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Girişim Başvuru Formu | Samsun TEKMER">
-  <meta property="og:description" content="3 adımlı online başvuru formu ile Samsun TEKMER teknoloji ekosistemine katılın.">
+  <meta property="og:title" content="Girişim Başvuru Formu | Delta AI TEKMER">
+  <meta property="og:description" content="3 adımlı online başvuru formu ile Delta AI TEKMER teknoloji ekosistemine katılın.">
   <meta property="og:image" content="assets/images/hero/hero-hub.jpg">
 
-  <link rel="canonical" href="https://samsuntekmer.com.tr/basvuru.html">
+  <link rel="canonical" href="https://deltaaitekmer.com.tr/basvuru.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
@@ -48,7 +48,7 @@
           </ol>
         </nav>
         <h1 id="applyHeroTitle" class="page-hero__title">
-          Samsun TEKMER <span class="text-gradient">Girişim Başvurusu</span>
+          Delta AI TEKMER <span class="text-gradient">Girişim Başvurusu</span>
         </h1>
         <p class="page-hero__lead">
           5746 sayılı Kanun Ar-Ge teşviklerinden, KOSGEB destekli modern ofis ve FabLab altyapısından,
@@ -102,13 +102,21 @@
               </li>
             </ol>
 
-            <div class="form-card">
+            <div class="apply-progress-card mb-3" data-reveal>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                <span class="small fw-semibold text-primary"><i class="bi bi-check2-circle text-info me-1" aria-hidden="true"></i>Başvuru Tamamlanma Durumu</span>
+                <span id="applyProgressPct" class="badge rounded-pill text-bg-light border text-primary fw-bold">%0</span>
+              </div>
+              <progress id="applyProgressBar" class="apply-progress-bar" max="100" value="0" aria-label="Başvuru tamamlanma yüzdesi"></progress>
+            </div>
+
+            <div class="form-card" data-reveal>
               <form
                 id="startupApplicationForm"
                 class="tekmer-form"
                 novalidate
                 data-endpoint="/api/applications"
-                aria-label="Samsun TEKMER Girişim Başvuru Formu"
+                aria-label="Delta AI TEKMER Girişim Başvuru Formu"
               >
                 <div class="form-error-summary" role="alert" tabindex="-1" data-error-summary hidden>
                   <div class="form-error-summary__title">
@@ -400,13 +408,13 @@
                 <p class="text-secondary mb-3 mx-auto mw-34">
                   Teşekkürler <strong data-applicant-name>Girişimci</strong>. Başvurunuz şu anda
                   <strong>Front-End Demo Modu</strong>nda doğrulandı; gerçek sunucu (API) bağlantısı yapıldığında
-                  Samsun TEKMER Değerlendirme Kurulu sistemine doğrudan aktarılacaktır.
+                  Delta AI TEKMER Değerlendirme Kurulu sistemine doğrudan aktarılacaktır.
                 </p>
                 <div class="mb-4">
                   <div class="small text-secondary mb-1">Örnek Başvuru Takip Kodunuz</div>
                   <span class="form-success-panel__ref">
                     <i class="bi bi-hash" aria-hidden="true"></i>
-                    <span data-ref-code>STKM-2026-0000</span>
+                    <span data-ref-code>DAIT-2026-0000</span>
                   </span>
                 </div>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -495,7 +503,7 @@
           <p>Bu başvuru formu aracılığıyla ilettiğiniz ad-soyad, e-posta, telefon, isteğe bağlı şirket/üniversite ve Ar-Ge proje özeti bilgileri yalnızca:</p>
           <ul>
             <li>Ön başvuru uygunluğunun ve 5746 sayılı Kanun kapsamının incelenmesi,</li>
-            <li>Samsun TEKMER Değerlendirme Kurulu ve Seçici Kurul sunumlarının planlanması,</li>
+            <li>Delta AI TEKMER Değerlendirme Kurulu ve Seçici Kurul sunumlarının planlanması,</li>
             <li>KOSGEB İŞGEM/TEKMER mevzuatı gereği yasal kayıt ve raporlama yükümlülüklerinin yerine getirilmesi</li>
           </ul>
           <p class="mb-0">amaçlarıyla işlenir ve yetkisiz üçüncü taraflarla paylaşılmaz.</p>

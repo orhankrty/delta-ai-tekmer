@@ -307,7 +307,61 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--tekmer-border);
   font-size: 0.83rem;
+}
+
+.company-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(0, 160, 224, 0.24);
+  background: rgba(0, 160, 224, 0.08);
+  color: var(--tekmer-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.company-detail-btn:hover {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.tekmer-soft-modal {
+  border-radius: 24px;
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  box-shadow: 0 28px 68px -14px rgba(6, 16, 41, 0.22);
+}
+
+.company-modal-note {
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3f9ff 0%, #eaf4fe 100%);
+  border: 1px solid rgba(0, 160, 224, 0.20);
+}
+
+.media-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 0.35rem;
+  border-radius: 999px;
+  background: rgba(14, 29, 97, 0.08);
+  color: var(--tekmer-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.sector-filter-btn[aria-pressed="true"] .media-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--palette-white);
 }

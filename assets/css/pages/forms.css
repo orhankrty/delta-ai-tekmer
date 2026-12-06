@@ -298,6 +298,43 @@
   cursor: pointer;
 }
 
+.apply-progress-card {
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  box-shadow: 0 8px 20px rgba(14, 29, 97, 0.04);
+}
+
+.apply-progress-bar {
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(14, 29, 97, 0.08);
+  display: block;
+}
+
+.apply-progress-bar::-webkit-progress-bar {
+  background: rgba(14, 29, 97, 0.08);
+  border-radius: 999px;
+}
+
+.apply-progress-bar::-webkit-progress-value {
+  background: var(--tekmer-grad-accent);
+  border-radius: 999px;
+  transition: width 260ms var(--ease-out-expo);
+}
+
+.apply-progress-bar::-moz-progress-bar {
+  background: var(--tekmer-grad-accent);
+  border-radius: 999px;
+  transition: width 260ms var(--ease-out-expo);
+}
+
 .consent-box .form-check-label {
   font-size: 0.88rem;
   line-height: 1.55;

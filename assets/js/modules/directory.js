@@ -1,6 +1,7 @@
 import { COMPANY_SECTORS, COMPANIES_DATA } from '../data/companies.js';
 import { normalizeText } from '../core/utils.js';
 import { observeMotionElements } from './motion.js';
+import { refreshKineticBindings } from './kinetic.js';
 
 document.addEventListener('DOMContentLoaded', initCompanyDirectory);
 
@@ -16,9 +17,41 @@ function initCompanyDirectory() {
   let activeSector = 'all';
   let query = '';
 
+  const sectorCount = (id) =>
+    id === 'all' ? COMPANIES_DATA.length : COMPANIES_DATA.filter((c) => c.sector === id).length;
+
   filtersContainer.innerHTML = COMPANY_SECTORS.map(
-    (sec) => `<button type="button" class="sector-filter-btn" data-sector="${sec.id}" aria-pressed="${sec.id === 'all'}">${sec.label}</button>`
+    (sec) => `
+      <button type="button" class="sector-filter-btn" data-sector="${sec.id}" aria-pressed="${sec.id === 'all'}">
+        <span>${sec.label}</span>
+        <span class="media-filter-count">${sectorCount(sec.id)}</span>
+      </button>`
   ).join('');
+
+  const openCompanyModal = (companyId) => {
+    const c = COMPANIES_DATA.find((item) => item.id === companyId);
+    const modalEl = document.getElementById('companyDetailModal');
+    if (!c || !modalEl) return;
+
+    const iconEl = modalEl.querySelector('[data-cd-icon]');
+    const nameEl = modalEl.querySelector('[data-cd-name]');
+    const sectorEl = modalEl.querySelector('[data-cd-sector]');
+    const stageEl = modalEl.querySelector('[data-cd-stage]');
+    const summaryEl = modalEl.querySelector('[data-cd-summary]');
+    const linkEl = modalEl.querySelector('[data-cd-website]');
+
+    if (iconEl) iconEl.className = `bi ${c.icon}`;
+    if (nameEl) nameEl.textContent = c.name;
+    if (sectorEl) sectorEl.textContent = c.sectorLabel;
+    if (stageEl) stageEl.textContent = c.stage;
+    if (summaryEl) summaryEl.textContent = c.summary;
+    if (linkEl) {
+      linkEl.setAttribute('href', c.website);
+      linkEl.setAttribute('aria-label', `${c.name} web sitesini yeni sekmede aç`);
+    }
+
+    window.bootstrap?.Modal?.getOrCreateInstance(modalEl)?.show();
+  };
 
   const render = () => {
     const q = normalizeText(query.trim());
@@ -51,16 +84,28 @@ function initCompanyDirectory() {
             <p class="company-card__desc">${c.summary}</p>
             <div class="company-card__meta">
               <span class="text-secondary fw-medium">${c.stage}</span>
-              <a href="${c.website}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1" aria-label="${c.name} web sitesini yeni sekmede aç">
-                <span>Web Sitesi</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-              </a>
+              <div class="d-inline-flex align-items-center gap-2">
+                <button type="button" class="company-detail-btn" data-open-company="${c.id}">
+                  <span>İncele</span>
+                  <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                </button>
+                <a href="${c.website}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1" aria-label="${c.name} web sitesini yeni sekmede aç">
+                  <span>Web</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
             </div>
           </article>
         </div>`
       )
       .join('');
     observeMotionElements(grid);
+    refreshKineticBindings(grid);
   };
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-open-company]');
+    if (btn) openCompanyModal(btn.dataset.openCompany);
+  });
 
   filtersContainer.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-sector]');

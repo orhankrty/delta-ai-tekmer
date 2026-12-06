@@ -1,19 +1,61 @@
 import { PROGRAMS_TRACKS, PROGRAMS_FAQ } from '../data/programs.js';
 import { observeMotionElements } from '../modules/motion.js';
+import { refreshKineticBindings } from '../modules/kinetic.js';
+
+const PROGRAM_STAGES = [
+  { id: 'all', label: 'Tüm Programlar' },
+  { id: 'early', label: 'Fikir & Ön Kuluçka', ids: ['girisimcilik-kampi', 'hackathon'] },
+  { id: 'growth', label: 'Hızlandırma & Ölçek', ids: ['hizlandirma', 'workup-rise-leap'] },
+  { id: 'mentor', label: 'Mentorluk & Ağ', ids: ['mentorluk', 'workup-rise-leap'] }
+];
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderProgramTracks();
+  initProgramFilters();
   renderFaq();
   observeMotionElements();
 });
 
-function renderProgramTracks() {
+function initProgramFilters() {
+  const filtersWrap = document.getElementById('programStageFilters');
   const grid = document.getElementById('programsGrid');
   if (!grid) return;
 
-  grid.innerHTML = PROGRAMS_TRACKS.map(
-    (p, idx) => `
-      <div class="col-md-6 ${idx === 4 ? 'col-lg-12' : 'col-lg-6'}" data-reveal data-reveal-delay="${(idx % 2) * 80}">
+  let activeStage = 'all';
+
+  if (filtersWrap) {
+    filtersWrap.innerHTML = PROGRAM_STAGES.map((st) => {
+      const count = st.id === 'all' ? PROGRAMS_TRACKS.length : st.ids.length;
+      return `
+        <button type="button" class="sector-filter-btn" data-program-stage="${st.id}" aria-pressed="${st.id === 'all'}">
+          <span>${st.label}</span>
+          <span class="media-filter-count">${count}</span>
+        </button>`;
+    }).join('');
+
+    filtersWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-program-stage]');
+      if (!btn) return;
+      activeStage = btn.dataset.programStage || 'all';
+      filtersWrap.querySelectorAll('[data-program-stage]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderProgramTracks(activeStage);
+    });
+  }
+
+  renderProgramTracks(activeStage);
+}
+
+function renderProgramTracks(stageId = 'all') {
+  const grid = document.getElementById('programsGrid');
+  if (!grid) return;
+
+  const stageObj = PROGRAM_STAGES.find((s) => s.id === stageId);
+  const items = stageObj && stageObj.ids ? PROGRAMS_TRACKS.filter((p) => stageObj.ids.includes(p.id)) : PROGRAMS_TRACKS;
+
+  grid.innerHTML = items
+    .map((p, idx) => {
+      const fullSpan = items.length % 2 === 1 && idx === items.length - 1;
+      return `
+      <div class="col-md-6 ${fullSpan ? 'col-lg-12' : 'col-lg-6'} filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 2) * 80}">
         <article id="${p.id}" class="program-card">
           <div class="program-card__header">
             <div class="program-card__icon" aria-hidden="true">
@@ -44,9 +86,12 @@ function renderProgramTracks() {
             </a>
           </div>
         </article>
-      </div>
-    `
-  ).join('');
+      </div>`;
+    })
+    .join('');
+
+  observeMotionElements(grid);
+  refreshKineticBindings(grid);
 }
 
 function renderFaq() {

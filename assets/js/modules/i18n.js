@@ -41,7 +41,7 @@ const DYNAMIC_RULES = [
   { re: /^Vitrin görseli (\d+) \/ (\d+)$/, en: (m) => `Showcase slide ${m[1]} of ${m[2]}`, de: (m) => `Showcase-Folie ${m[1]} von ${m[2]}`, ar: (m) => `شريحة العرض ${m[1]} من ${m[2]}` },
   { re: /^Formda (\d+) adet düzeltilmesi gereken alan bulunuyor\. Hata özetine odaklanıldı\.$/, en: (m) => `There are ${m[1]} fields that need attention. Focus moved to error summary.`, de: (m) => `${m[1]} Felder müssen überprüft werden. Fokus auf die Fehlerübersicht gesetzt.`, ar: (m) => `يوجد ${m[1]} حقول تحتاج إلى تصحيح. تم نقل التركيز إلى ملخص الأخطاء.` },
   { re: /^Lütfen en az (\d+) karakter açıklama yazın \(şu an (\d+)\)\.$/, en: (m) => `Please write at least ${m[1]} characters (currently ${m[2]}).`, de: (m) => `Bitte geben Sie mindestens ${m[1]} Zeichen ein (aktuell ${m[2]}).`, ar: (m) => `يرجى كتابة ${m[1]} حرفاً على الأقل (حالياً ${m[2]}).` },
-  { re: /^©\s*(\d{4})\s*Samsun TEKMER\. Tüm hakları saklıdır\.$/, en: (m) => `© ${m[1]} Samsun TEKMER. All rights reserved.`, de: (m) => `© ${m[1]} Samsun TEKMER. Alle Rechte vorbehalten.`, ar: (m) => `© ${m[1]} سامسون تيكمر. جميع الحقوق محفوظة.` },
+  { re: /^©\s*(\d{4})\s*Delta AI TEKMER\. Tüm hakları saklıdır\.$/, en: (m) => `© ${m[1]} Delta AI TEKMER. All rights reserved.`, de: (m) => `© ${m[1]} Delta AI TEKMER. Alle Rechte vorbehalten.`, ar: (m) => `© ${m[1]} دلتا AI تيكمر. جميع الحقوق محفوظة.` },
   { re: /^(\d+)\s*\/\s*(\d+)\s+Keşfedildi$/, en: (m) => `${m[1]} / ${m[2]} Explored`, de: (m) => `${m[1]} / ${m[2]} Erkundet`, ar: (m) => `تم استكشاف ${m[1]} / ${m[2]}` },
   {
     re: /^(K|KD|D|GD|G|GB|B|KB)\s*•\s*(\d+)°$/,
@@ -52,13 +52,13 @@ const DYNAMIC_RULES = [
   { re: /^(.+)\s+web sitesini yeni sekmede aç$/, en: (m) => `Open ${m[1]} website in a new tab`, de: (m) => `${m[1]} Website in neuem Tab öffnen`, ar: (m) => `فتح موقع ${m[1]} في علامة تبويب جديدة` },
   { re: /^(.+)\s+videosunu aç$/, en: (m) => `Open ${translatePhrase(m[1], 'en')} video`, de: (m) => `Video „${translatePhrase(m[1], 'de')}“ öffnen`, ar: (m) => `تشغيل فيديو ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+fotoğrafını büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} photo`, de: (m) => `Foto „${translatePhrase(m[1], 'de')}“ vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
-  { re: /^360 derece sanal turda (.+) alanına geçildi\.$/, en: (m) => `Navigated to ${translatePhrase(m[1], 'en')} in the 360° virtual tour.`, de: (m) => `In der 360°-Tour zu ${translatePhrase(m[1], 'de')} gewechselt.`, ar: (m) => `تم الانتقال إلى ${translatePhrase(m[1], 'ar')} في جولة 360° الافتراضية.` }
+  { re: /^(?:360 derece )?[Ss]anal turda (.+) alanına geçildi\.$/, en: (m) => `Navigated to ${translatePhrase(m[1], 'en')} in the virtual tour.`, de: (m) => `In der virtuellen Tour zu ${translatePhrase(m[1], 'de')} gewechselt.`, ar: (m) => `تم الانتقال إلى ${translatePhrase(m[1], 'ar')} في الجولة الافتراضية.` }
 ];
 
 const INLINE_FRAGMENTS = {
-  en: { ve: 'and', ile: 'with', veya: 'or', 'İş Birliği ile': 'In Cooperation With', 'Akademik / Ekosistem Paydaşları': 'Academic & Ecosystem Partners', 'Animasyonları Aç': 'Enable Animations', 'Akışı Duraklat': 'Pause Stream', 'Akışı Devam Ettir': 'Resume Stream', 'Detaylı Bilgi': 'Learn More', 'Samsun TEKMER': 'Samsun TEKMER' },
-  de: { ve: 'und', ile: 'mit', veya: 'oder', 'İş Birliği ile': 'in Zusammenarbeit mit', 'Akademik / Ekosistem Paydaşları': 'Akademische & Ökosystem-Partner', 'Animasyonları Aç': 'Animationen aktivieren', 'Akışı Duraklat': 'Laufband pausieren', 'Akışı Devam Ettir': 'Laufband fortsetzen', 'Detaylı Bilgi': 'Mehr erfahren', 'Samsun TEKMER': 'Samsun TEKMER' },
-  ar: { ve: 'و', ile: 'مع', veya: 'أو', 'İş Birliği ile': 'بالتعاون مع', 'Akademik / Ekosistem Paydaşları': 'الشركاء الأكاديميون وشركاء المنظومة', 'Animasyonları Aç': 'تفعيل الحركات', 'Akışı Duraklat': 'إيقاف الشريط مؤقتاً', 'Akışı Devam Ettir': 'استئناف الشريط', 'Detaylı Bilgi': 'مزيد من التفاصيل', 'Samsun TEKMER': 'سامسون تيكمر', KOSGEB: 'كوسغيب (KOSGEB)' }
+  en: { ve: 'and', ile: 'with', veya: 'or', 'İş Birliği ile': 'In Cooperation With', 'Akademik / Ekosistem Paydaşları': 'Academic & Ecosystem Partners', 'Animasyonları Aç': 'Enable Animations', 'Akışı Duraklat': 'Pause Stream', 'Akışı Devam Ettir': 'Resume Stream', 'Detaylı Bilgi': 'Learn More', 'Delta AI TEKMER': 'Delta AI TEKMER' },
+  de: { ve: 'und', ile: 'mit', veya: 'oder', 'İş Birliği ile': 'in Zusammenarbeit mit', 'Akademik / Ekosistem Paydaşları': 'Akademische & Ökosystem-Partner', 'Animasyonları Aç': 'Animationen aktivieren', 'Akışı Duraklat': 'Laufband pausieren', 'Akışı Devam Ettir': 'Laufband fortsetzen', 'Detaylı Bilgi': 'Mehr erfahren', 'Delta AI TEKMER': 'Delta AI TEKMER' },
+  ar: { ve: 'و', ile: 'مع', veya: 'أو', 'İş Birliği ile': 'بالتعاون مع', 'Akademik / Ekosistem Paydaşları': 'الشركاء الأكاديميون وشركاء المنظومة', 'Animasyonları Aç': 'تفعيل الحركات', 'Akışı Duraklat': 'إيقاف الشريط مؤقتاً', 'Akışı Devam Ettir': 'استئناف الشريط', 'Detaylı Bilgi': 'مزيد من التفاصيل', 'Delta AI TEKMER': 'دلتا AI تيكمر', KOSGEB: 'كوسغيب (KOSGEB)' }
 };
 
 export function getCurrentLang() {
@@ -163,7 +163,7 @@ function translatePhrase(raw, lang) {
   for (const sep of [' | ', ' — ', ' • ']) {
     if (trimmed.includes(sep)) {
       const parts = trimmed.split(sep);
-      const mapped = parts.map((p) => (p === 'Samsun TEKMER' ? (lang === 'ar' ? 'سامسون تيكمر' : p) : translatePhrase(p, lang)));
+      const mapped = parts.map((p) => (p === 'Delta AI TEKMER' ? (lang === 'ar' ? 'دلتا AI تيكمر' : p) : translatePhrase(p, lang)));
       if (mapped.some((v, i) => v !== parts[i])) return mapped.join(sep);
     }
   }

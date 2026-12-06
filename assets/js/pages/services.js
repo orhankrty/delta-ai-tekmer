@@ -28,6 +28,18 @@ function renderSubnav() {
   ).join('');
 }
 
+const SERVICE_TOUR_ROOM = {
+  danismanlik: 'lobi',
+  ofisler: 'kiralik-ofisler',
+  fablab: 'fablab',
+  etkinlik: 'etkinlik-salonu',
+  toplantisalonu: 'toplanti-salonu',
+  podcast: 'podcast-studyosu',
+  teras: 'kafeterya-teras',
+  kafeterya: 'kafeterya-teras',
+  oyunalani: 'kafeterya-teras'
+};
+
 function renderServiceBlocks() {
   const container = document.getElementById('servicesListContainer');
   if (!container) return;
@@ -90,9 +102,9 @@ function renderServiceBlocks() {
                   <span>Bu Alandan Yararlan</span>
                   <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
-                <a href="sanal-tur.html" class="btn-tekmer-outline">
-                  <i class="bi bi-badge-vr" aria-hidden="true"></i>
-                  <span>360° Turda Gör</span>
+                <a href="sanal-tur.html?oda=${SERVICE_TOUR_ROOM[s.id] || 'lobi'}" class="btn-tekmer-outline">
+                  <i class="bi bi-compass" aria-hidden="true"></i>
+                  <span>Mekânı İnteraktif Gez</span>
                 </a>
               </div>
             </div>
