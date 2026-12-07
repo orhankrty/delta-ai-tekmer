@@ -79,7 +79,7 @@ const CORE_PAGES = [
   {
     category: 'media',
     title: 'Ballıca Kampüsü Ekosistem Kokpiti & 360° Tur',
-    desc: '8 ekosistem istasyonlu etkileşimli kokpit, canlı radar haritası, 360° küre görünümü ve görsel arşiv.',
+    desc: '8 ekosistem istasyonlu etkileşimli kokpit, etkileşimli bilgi noktaları, 360° küre görünümü ve görsel arşiv.',
     url: 'sanal-tur.html',
     icon: 'bi-badge-hd',
     keywords: '360 hd virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
