@@ -1,118 +1,85 @@
 export const MEDIA_CATEGORIES = [
   { id: 'all', label: 'Tümü' },
-  { id: 'video', label: 'Tanıtım Videoları' },
-  { id: 'ofisler', label: 'Ofis & Çalışma Alanları' },
-  { id: 'fablab', label: 'FabLab & Stüdyo' },
-  { id: 'etkinlik', label: 'Etkinlik & Teras' }
+  { id: 'duyuru', label: 'Tanıtım & Duyuru' },
+  { id: 'kampus', label: 'Kampüs & Çalışma Alanı' },
+  { id: 'arge', label: 'Yapay Zekâ & Millî Teknoloji' },
+  { id: 'ekosistem', label: 'Dörtlü Sarmal & Ekosistem' }
 ];
 
 export const MEDIA_ITEMS = [
   {
     id: 'vid-tanitim',
     type: 'video',
-    category: 'video',
-    categoryLabel: 'Tanıtım Filmi',
+    category: 'duyuru',
+    categoryLabel: 'Resmî Tanıtım',
     duration: '02:15',
-    title: 'Delta AI TEKMER Tanıtım Filmi — Ballıca Kampüsü',
+    title: 'DELTA AI TEKMER — KOSGEB Onayı & 19,5 Milyon TL Kuruluş Desteği',
     description:
-      'Ballıca Kampüsü girişimcilik ekosistemi, 5746 sayılı Kanun teşvikleri ve modern çalışma alanlarını tanıtan kurumsal kampüs filmi.',
+      'Samsun Üniversitesi öncülüğünde KOSGEB resmî onayı alan DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi’nin vizyonu ve Ballıca Kampüsü hedefleri.',
     poster: 'assets/images/hero/hero-hub.jpg',
     src: 'assets/images/hero/hero-hub.jpg',
     isVideoReady: false,
-    alt: 'Delta AI TEKMER tanıtım filmi kapak görseli'
+    alt: 'DELTA AI TEKMER kurumsal tanıtım ve KOSGEB onayı kapak görseli'
   },
   {
-    id: 'vid-fablab',
+    id: 'vid-milli-teknoloji',
     type: 'video',
-    category: 'video',
-    categoryLabel: 'Mekân Tanıtımı',
-    duration: '01:40',
-    title: 'FabLab & Donanım Girişimciliği Turu',
+    category: 'arge',
+    categoryLabel: 'Ar-Ge & Üniversite',
+    duration: '01:50',
+    title: 'Millî Teknoloji Atölyesi & TEKNOFEST’ten Girişime Yolculuk',
     description:
-      '3D yazıcılar, masaüstü CNC router ve elektronik ölçüm tezgahlarıyla donanım girişimlerinin prototipleme yolculuğu.',
+      'Samsun Üniversitesi araştırma projeleri, proje tabanlı eğitim yaklaşımı ve Millî Teknoloji Atölyesi ile bütünleşik Ar-Ge ve prototipleme ekosistemi.',
     poster: 'assets/images/hero/hero-fablab.jpg',
     src: 'assets/images/hero/hero-fablab.jpg',
     isVideoReady: false,
-    alt: 'Delta AI TEKMER FabLab tanıtım videosu kapağı'
+    alt: 'Samsun Üniversitesi Millî Teknoloji Atölyesi ve TEKNOFEST Ar-Ge görseli'
   },
   {
-    id: 'vid-investup',
+    id: 'vid-dortlu-sarmal',
     type: 'video',
-    category: 'video',
-    categoryLabel: 'Etkinlik Özeti',
-    duration: '03:05',
-    title: 'Yatırımcı & Girişimci Buluşmaları — Aftermovie',
+    category: 'ekosistem',
+    categoryLabel: 'Dörtlü Sarmal',
+    duration: '02:40',
+    title: 'Dörtlü Sarmal İş Birliği & 8 Öncelikli Dönüşüm Sektörü',
     description:
-      'Demo Day sahne sunumları, hackathonlar ve Invest-Up Samsun yatırımcı buluşmalarından öne çıkan kurumsal kareler.',
+      'Üniversite, özel sektör, STK ve kamu kurumlarının iş birliğiyle savunma, havacılık, sağlık, otomotiv, makine-imalat, tarım, lojistik ve enerjide dijitalleşme.',
     poster: 'assets/images/hero/hero-event.jpg',
     src: 'assets/images/hero/hero-event.jpg',
     isVideoReady: false,
-    alt: 'Delta AI TEKMER etkinlik salonu aftermovie kapağı'
+    alt: 'Dörtlü Sarmal iş birliği ve ekosistem buluşmaları kapak görseli'
   },
   {
-    id: 'img-atrium',
+    id: 'img-ballica',
     type: 'photo',
-    category: 'ofisler',
-    categoryLabel: 'Ofis & Çalışma Alanları',
-    title: 'Ana Avlu & Kiralık Ofis Katları',
-    description: 'Doğal ışık alan çok katlı çalışma avlusu ve cam bölmeli modern teknoloji ofisleri.',
-    poster: 'assets/images/hero/hero-hub.jpg',
-    src: 'assets/images/hero/hero-hub.jpg',
-    alt: 'Delta AI TEKMER ana avlu ve çok katlı girişim ofisleri'
-  },
-  {
-    id: 'img-coworking',
-    type: 'photo',
-    category: 'ofisler',
-    categoryLabel: 'Ofis & Çalışma Alanları',
-    title: 'Ortak Çalışma & Danışmanlık Lounge',
-    description: 'Ballıca Kampüsü yeşilliğine bakan ferah ortak çalışma masaları ve toplantı odaları.',
+    category: 'kampus',
+    categoryLabel: 'Kampüs & Çalışma Alanı',
+    title: 'Samsun Üniversitesi Ballıca Kampüsü Minimal Çalışma Ortamı',
+    description: '2026 yılı sonunda faaliyete geçmesi hedeflenen, yalın ve üretken girişim çalışma ortamı vizyonu.',
     poster: 'assets/images/services/about-campus.jpg',
     src: 'assets/images/services/about-campus.jpg',
-    alt: 'Delta AI TEKMER ortak çalışma alanı ve cam toplantı odaları'
+    alt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER minimal çalışma ortamı'
   },
   {
-    id: 'img-fablab',
+    id: 'img-yapay-zeka',
     type: 'photo',
-    category: 'fablab',
-    categoryLabel: 'FabLab & Stüdyo',
-    title: 'FabLab Prototipleme Laboratuvarı',
-    description: '3D yazıcılar, masaüstü CNC router ve hassas elektronik ölçüm tezgahlarıyla donanım üretim üssü.',
+    category: 'arge',
+    categoryLabel: 'Yapay Zekâ & Millî Teknoloji',
+    title: 'Yapay Zekâ, Büyük Veri ve Prototipleme Odak Alanı',
+    description: 'Veri analitiği, yazılım mimarisi ve akademik doğrulama süreçlerinin yürütüldüğü teknoloji geliştirme altyapısı.',
     poster: 'assets/images/hero/hero-fablab.jpg',
     src: 'assets/images/hero/hero-fablab.jpg',
-    alt: 'Delta AI TEKMER FabLab donanım laboratuvarı'
+    alt: 'Yapay zekâ ve büyük veri Ar-Ge çalışma alanı'
   },
   {
-    id: 'img-podcast',
+    id: 'img-ekosistem',
     type: 'photo',
-    category: 'fablab',
-    categoryLabel: 'FabLab & Stüdyo',
-    title: 'Podcast & Medya Kayıt Stüdyosu',
-    description: 'Akustik ahşap ve lacivert panelli, profesyonel kondenser mikrofonlu yayın stüdyosu.',
-    poster: 'assets/images/services/podcast-studio.jpg',
-    src: 'assets/images/services/podcast-studio.jpg',
-    alt: 'Delta AI TEKMER profesyonel podcast kayıt stüdyosu'
-  },
-  {
-    id: 'img-auditorium',
-    type: 'photo',
-    category: 'etkinlik',
-    categoryLabel: 'Etkinlik & Teras',
-    title: 'Demo Day & Konferans Salonu',
-    description: '70–150 kişilik amfi oturma düzeni ve geniş sahne ekranıyla lansman ve paneller.',
-    poster: 'assets/images/hero/hero-event.jpg',
-    src: 'assets/images/hero/hero-event.jpg',
-    alt: 'Delta AI TEKMER konferans ve Demo Day salonu'
-  },
-  {
-    id: 'img-terrace',
-    type: 'photo',
-    category: 'etkinlik',
-    categoryLabel: 'Etkinlik & Teras',
-    title: 'Karadeniz Manzaralı Teras & Kafeterya',
-    description: 'Açık hava networking buluşmaları, kahve molaları ve girişimci sohbetleri için kampüs terası.',
-    poster: 'assets/images/services/terrace-lounge.jpg',
-    src: 'assets/images/services/terrace-lounge.jpg',
-    alt: 'Delta AI TEKMER deniz manzaralı açık hava networking terası'
+    category: 'ekosistem',
+    categoryLabel: 'Dörtlü Sarmal & Ekosistem',
+    title: 'Ön Kuluçkadan Küresel Ölçeklenmeye 5 Yıllık Yol Haritası',
+    description: 'İlk 3 yılda 24, 5 yılda 30 girişimi destekleme ve en az 12 girişimi uluslararası pazarlara taşıma hedefi.',
+    poster: 'assets/images/hero/hero-hub.jpg',
+    src: 'assets/images/hero/hero-hub.jpg',
+    alt: 'DELTA AI TEKMER girişim ekosistemi ve ölçeklenme vizyonu'
   }
 ];

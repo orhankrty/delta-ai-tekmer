@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function resolveInitialScene() {
   const param = new URLSearchParams(window.location.search).get('oda') || window.location.hash.replace('#', '');
   const match = TOUR_SCENES.find((s) => s.id === param);
-  return match ? match.id : TOUR_SCENES[0]?.id || 'lobi';
+  return match ? match.id : TOUR_SCENES[0]?.id || 'giris-danisma';
 }
 
 function resolveInitialMode() {
@@ -613,9 +613,9 @@ function renderFloorplan() {
       </defs>
       <rect width="340" height="248" fill="url(#fpGrid)" />
       <path class="fp-shell" d="M 32 72 L 135 28 L 235 28 L 310 66 L 310 190 L 222 232 L 118 232 L 32 198 Z" />
-      <text class="fp-zone" x="46" y="54">BATI</text>
-      <text class="fp-zone" x="256" y="54">DOĞU</text>
-      <text class="fp-zone" x="142" y="20">AR-GE &amp; MEDYA</text>
+      <text class="fp-zone" x="42" y="54">KULUÇKA</text>
+      <text class="fp-zone" x="252" y="54">SANAYİ</text>
+      <text class="fp-zone" x="128" y="20">MİLLÎ TEKNOLOJİ</text>
       ${linksSvg.join('')}
       <g id="tourFovGroup" transform="translate(${initScene.floor.x}, ${initScene.floor.y}) rotate(0)">
         <path d="M 0 0 L -22 -44 A 48 48 0 0 1 22 -44 Z" fill="url(#tourFovGrad)" />
@@ -708,10 +708,10 @@ function bindControls() {
 
   document.getElementById('tourShareBtn')?.addEventListener('click', async () => {
     const COPIED = {
-      tr: 'Mekân bağlantısı kopyalandı',
-      en: 'Room link copied',
-      de: 'Raum-Link kopiert',
-      ar: 'تم نسخ رابط المساحة'
+      tr: 'İstasyon bağlantısı kopyalandı',
+      en: 'Station link copied',
+      de: 'Stations-Link kopiert',
+      ar: 'تم نسخ رابط المحطة'
     };
     const url = `${window.location.origin}${window.location.pathname}?oda=${activeSceneId}`;
     const lang = document.documentElement.lang || 'tr';
