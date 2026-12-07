@@ -81,8 +81,8 @@ const CORE_PAGES = [
     title: 'Ballıca Kampüsü Ekosistem Kokpiti & 360° Tur',
     desc: '8 ekosistem istasyonlu etkileşimli kokpit, canlı radar haritası, 360° küre görünümü ve görsel arşiv.',
     url: 'sanal-tur.html',
-    icon: 'bi-badge-vr',
-    keywords: '360 virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
+    icon: 'bi-badge-hd',
+    keywords: '360 hd virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
   },
   {
     category: 'pages',
@@ -170,7 +170,7 @@ export function buildSearchIndex() {
     title: `360° Tur: ${r.name}`,
     desc: `${r.capacity} — ${r.description}`,
     url: `sanal-tur.html?oda=${r.id}`,
-    icon: r.icon || 'bi-badge-vr',
+    icon: r.icon || 'bi-badge-hd',
     keywords: `${r.category} 360 sanal tur panorama istasyon station`
   }));
 

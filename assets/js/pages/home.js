@@ -167,7 +167,7 @@ function renderEcosystemMarquee() {
       { icon: 'bi-rocket-takeoff-fill', label: 'Ön Kuluçka & Kuluçka', tag: 'Bütüncül Destek', href: 'programlarimiz.html' },
       { icon: 'bi-patch-check-fill', label: 'Fikrî & Sınai Mülkiyet', tag: 'Hak Koruması', href: 'hizmetlerimiz.html#fikri-mulkiyet' },
       { icon: 'bi-cash-coin', label: 'Finansman & Yatırımcı', tag: 'Yatırımcı Bağlantısı', href: 'is-birligi-agi.html' },
-      { icon: 'bi-badge-vr-fill', label: '360° Ekosistem Kokpiti', tag: '8 İstasyon', href: 'sanal-tur.html' },
+      { icon: 'bi-badge-hd-fill', label: '360° Ekosistem Kokpiti', tag: '8 İstasyon', href: 'sanal-tur.html' },
       { icon: 'bi-globe2', label: '2026 Sonu Açılış', tag: '12+ Ölçeklenme', href: 'basvuru.html' }
     ];
 

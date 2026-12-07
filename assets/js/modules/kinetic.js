@@ -16,7 +16,7 @@ const PAGE_SATELLITES = {
   'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Bütüncül Süreçler', '6 Odak Başlığı'], ['bi-award-fill', 'KOSGEB Destekli', '19,5 Milyon TL Destek']],
   'is-birligi-agi.html': [['bi-diagram-3-fill', 'Dörtlü Sarmal', '4 Paydaşlı İş Birliği'], ['bi-award-fill', '5 Yıllık Hedef', '30 Girişim · 12+ Ölçeklenme']],
   'firmalar.html': [['bi-grid-1x2-fill', 'İhtisas & Sektör', '5 Çekirdek + 8 Sektör'], ['bi-cpu-fill', 'Çekirdek İhtisas', 'Yapay Zekâ & Büyük Veri']],
-  'sanal-tur.html': [['bi-compass-fill', 'Ekosistem Kokpiti', '8 İnteraktif İstasyon'], ['bi-badge-vr-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
+  'sanal-tur.html': [['bi-compass-fill', 'Ekosistem Kokpiti', '8 İnteraktif İstasyon'], ['bi-badge-hd-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
   'basvuru.html': [['bi-send-check-fill', 'Ön Bilgi Formu', '3 Basit Bölüm'], ['bi-calendar-check-fill', 'Açılış Hedefi', '2026 Yılı Sonu']],
   'iletisim.html': [['bi-geo-alt-fill', 'Yerleşke Konumu', 'Ballıca Kampüsü'], ['bi-calendar-check-fill', 'Faaliyet Hedefi', '2026 Yılı Sonu']],
   'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Çerçeve', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
