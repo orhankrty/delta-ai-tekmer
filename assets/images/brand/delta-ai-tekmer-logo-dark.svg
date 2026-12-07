@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 84" width="430" height="84" role="img" aria-label="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 72" width="388" height="72" role="img" aria-label="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)">
   <defs>
     <linearGradient id="datDarkLeft" x1="0%" y1="100%" x2="80%" y2="0%">
       <stop offset="0%" stop-color="#061238"/>
@@ -9,14 +9,14 @@
       <stop offset="100%" stop-color="#006eb8"/>
     </linearGradient>
   </defs>
-  <g transform="translate(6, 9)">
+  <g transform="translate(2, 3)">
     <path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="url(#datDarkLeft)"/>
     <path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="url(#datDarkRight)"/>
     <polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#0b1d54"/>
   </g>
-  <rect x="91" y="18" width="1.5" height="48" fill="#008ad6" fill-opacity="0.32"/>
-  <text x="106" y="45" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="29.5" letter-spacing="1.0" fill="#081642">DELTA</text>
-  <text x="216" y="45" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="500" font-size="29.5" letter-spacing="0.8" fill="#008ad6">AI</text>
-  <text x="257" y="45" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="28.5" letter-spacing="1.6" fill="#081642">TEKMER</text>
-  <text x="106.5" y="65.5" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="9.2" letter-spacing="2.25" fill="#465b84">YAPAY ZEKÂ VE DİJİTALLEŞME MERKEZİ</text>
+  <rect x="81.5" y="9" width="1.6" height="54" fill="#008ad6" fill-opacity="0.34"/>
+  <text x="94" y="39" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="31.5" letter-spacing="0.8" fill="#081642">DELTA</text>
+  <text x="209" y="39" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="500" font-size="31.5" letter-spacing="0.6" fill="#008ad6">AI</text>
+  <text x="250" y="39" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="30.5" letter-spacing="1.25" fill="#081642">TEKMER</text>
+  <text x="94.5" y="60.5" font-family="'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="11.4" letter-spacing="1.85" fill="#324773">YAPAY ZEKÂ VE DİJİTALLEŞME MERKEZİ</text>
 </svg>
