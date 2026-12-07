@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ballıca Kampüsü Ekosistem Kokpiti &amp; 360° Tur | Delta AI TEKMER</title>
-  <meta name="description" content="Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER’in 8 ekosistem istasyonunu tek ekrana sığan yatay kokpit, canlı radar haritası ve 360° küre moduyla keşfedin.">
+  <meta name="description" content="Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER’in 8 ekosistem istasyonunu tek ekrana sığan tam genişlik kokpit, etkileşimli bilgi noktaları ve 360° küre moduyla keşfedin.">
   <meta name="theme-color" content="#0e1d61">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Ballıca Kampüsü Ekosistem Kokpiti &amp; 360° Tur | Delta AI TEKMER">
-  <meta property="og:description" content="8 ekosistem istasyonlu yatay keşif kokpiti, 360° küre görünümü, canlı harita ve medya arşivi.">
+  <meta property="og:description" content="8 ekosistem istasyonlu tam genişlik keşif kokpiti, etkileşimli bilgi noktaları, 360° küre görünümü ve medya arşivi.">
   <meta property="og:image" content="assets/images/campus/tekmer-exterior-sign.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -126,9 +126,6 @@
               <button type="button" id="tourResetViewBtn" class="tour-bar-btn" aria-label="Görünümü sıfırla" title="Görünümü Sıfırla">
                 <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
               </button>
-              <button type="button" id="tourCinemaBtn" class="tour-bar-btn d-none d-xl-inline-flex" aria-pressed="false" aria-label="Geniş sinema modu (C)" title="Geniş Sahne (C)">
-                <i class="bi bi-layout-sidebar-inset-reverse" aria-hidden="true"></i>
-              </button>
               <button type="button" id="tourFullscreenBtn" class="tour-bar-btn" aria-label="Tam ekran modu (F)" title="Tam Ekran (F)">
                 <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
               </button>
@@ -143,6 +140,11 @@
                   <div id="tourPinsLayer" class="tour-pins-layer"></div>
                 </div>
                 <div class="tour-arch-vignette" aria-hidden="true"></div>
+                <div class="tour-stage-caption" aria-live="polite">
+                  <div class="tour-stage-caption__kicker" id="tourActiveCapacity"></div>
+                  <h3 class="tour-stage-caption__title" id="tourActiveTitle">Karşılama &amp; Ön Kuluçka</h3>
+                  <p class="tour-stage-caption__desc" id="tourActiveDesc"></p>
+                </div>
                 <div id="tourPinPopover" class="tour-pin-popover" role="dialog" aria-live="polite" aria-label="Bilgi noktası detayı" hidden>
                   <div class="tour-pin-popover__head">
                     <span class="tour-pin-popover__eyebrow"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><span>İstasyon Detayı</span></span>
@@ -158,55 +160,6 @@
 
               <div id="tekmerTourViewer" class="tour-sphere-stage" tabindex="0" aria-label="Delta AI TEKMER 360 derece etkileşimli küre görünümü" hidden></div>
             </div>
-
-            <aside class="tour-rail" aria-label="Ekosistem haritası ve aktif istasyon rehberi">
-              <div class="tour-rail__plan">
-                <div class="tour-rail__plan-head">
-                  <h3 class="h6 fw-semibold mb-0 d-flex align-items-center gap-2 text-primary">
-                    <i class="bi bi-map text-info" aria-hidden="true"></i>
-                    <span>Ekosistem Haritası</span>
-                  </h3>
-                  <span id="tourVisitedCount" class="tour-visited-badge">1 / 8 Keşfedildi</span>
-                </div>
-                <progress id="tourVisitedBar" class="tour-visited-progress" max="8" value="1" aria-label="Keşfedilen istasyon ilerlemesi"></progress>
-                <div id="tourFloorplanWrap" class="tour-floorplan-wrap"></div>
-              </div>
-
-              <div class="tour-rail__inspector">
-                <div class="tour-rail-tabs" role="tablist" aria-label="İstasyon rehberi sekmeleri">
-                  <button type="button" id="tourTabOverviewBtn" class="tour-rail-tab" role="tab" aria-selected="true" aria-controls="tourPanelOverview" data-rail-tab="overview">
-                    <i class="bi bi-card-text" aria-hidden="true"></i>
-                    <span>İstasyon Özeti</span>
-                  </button>
-                  <button type="button" id="tourTabHotspotsBtn" class="tour-rail-tab" role="tab" aria-selected="false" aria-controls="tourPanelHotspots" data-rail-tab="hotspots">
-                    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-                    <span>Noktalar</span>
-                    <span id="tourHotspotCount" class="tour-rail-tab__badge" data-no-i18n>2</span>
-                  </button>
-                </div>
-
-                <div id="tourPanelOverview" class="tour-rail-panel" role="tabpanel" aria-labelledby="tourTabOverviewBtn">
-                  <div class="tour-active-cap" id="tourActiveCapacity"></div>
-                  <h3 class="h6 fw-bold text-primary mb-1" id="tourActiveTitle">Karşılama &amp; Ön Kuluçka</h3>
-                  <p class="tour-active-desc" id="tourActiveDesc"></p>
-                  <div id="tourSpecsList" class="tour-specs-row"></div>
-                </div>
-
-                <div id="tourPanelHotspots" class="tour-rail-panel" role="tabpanel" aria-labelledby="tourTabHotspotsBtn" hidden>
-                  <div class="tour-hotspots-label">Sahnedeki İnteraktif Noktalar</div>
-                  <div id="tourHotspotsList" class="d-flex flex-wrap gap-2 mb-3"></div>
-                  <div class="tour-hotspots-label">Bağlantılı İstasyonlar</div>
-                  <div id="tourRailPortals" class="d-flex flex-wrap gap-2"></div>
-                </div>
-
-                <div class="tour-rail__footer">
-                  <a href="basvuru.html" class="tour-visit-cta">
-                    <span>Ekosisteme Ön Başvuru Yap</span>
-                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
-            </aside>
           </div>
 
           <div class="tour-filmstrip" role="toolbar" aria-label="8 ekosistem istasyonu hızlı geçiş şeridi">
@@ -224,7 +177,6 @@
           <span><kbd>Sürükle / Çift Tık</kbd> Sahne &amp; zoom</span>
           <span><kbd>[ / ]</kbd> İstasyon</span>
           <span><kbd>M</kbd> 2.5D / 360°</span>
-          <span><kbd>C</kbd> Geniş görünüm</span>
           <span><kbd>F</kbd> Tam ekran</span>
         </div>
 
