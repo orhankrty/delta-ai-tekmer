@@ -3,23 +3,23 @@ import { prefersReducedMotion } from '../core/utils.js';
 const SESSION_KEY = 'tekmer_preloader_seen';
 const COPY_BY_LANG = {
   tr: {
-    sub: 'Yeni Dünyada Yerinizi Alın',
-    phases: ['Kurumsal Kimlik Hazırlanıyor', 'Ekosistem & Altyapı Yükleniyor', 'Ballıca Kampüsü Hazır'],
+    sub: 'Fikirden Girişime, Projeden Ticarileşmeye',
+    phases: ['Samsun Üniversitesi · KOSGEB Onaylı TEKMER', 'Yapay Zekâ & Dörtlü Sarmal Ekosistemi', 'Ballıca Kampüsü Hazır'],
     skip: 'Geçmek için tıklayın · Esc'
   },
   en: {
-    sub: 'Take Your Place in the New World',
-    phases: ['Preparing Institutional Identity', 'Loading Ecosystem & Infrastructure', 'Ballıca Campus Ready'],
+    sub: 'From Idea to Venture, From Project to Commercialization',
+    phases: ['Samsun University · KOSGEB-Approved TEKMER', 'AI & Quadruple Helix Ecosystem', 'Ballıca Campus Ready'],
     skip: 'Click or press Esc to skip'
   },
   de: {
-    sub: 'Nehmen Sie Ihren Platz in der neuen Welt ein',
-    phases: ['Markenidentität wird geladen', 'Ökosystem & Infrastruktur werden geladen', 'Ballıca-Campus bereit'],
+    sub: 'Von der Idee zum Start-up, vom Projekt zur Kommerzialisierung',
+    phases: ['Universität Samsun · KOSGEB-Zertifiziertes TEKMER', 'KI- & Quadruple-Helix-Ökosystem', 'Ballıca-Campus bereit'],
     skip: 'Zum Überspringen klicken · Esc'
   },
   ar: {
-    sub: 'احجز مكانك في العالم الجديد',
-    phases: ['جارٍ تهيئة الهوية المؤسسية', 'جارٍ تحميل المنظومة والبنية التحتية', 'حرم باليجا جاهز للاستكشاف'],
+    sub: 'من الفكرة إلى الريادة، ومن المشروع إلى التسويق التجاري',
+    phases: ['جامعة سامسون · مركز TEKMER المعتمد من KOSGEB', 'منظومة الذكاء الاصطناعي والحلزون الرباعي', 'حرم باليجا جاهز للاستكشاف'],
     skip: 'انقر أو اضغط Esc للتخطي'
   }
 };

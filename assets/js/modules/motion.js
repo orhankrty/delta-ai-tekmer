@@ -97,14 +97,21 @@ const LOCALE_BY_LANG = {
   ar: 'ar-EG'
 };
 
-const formatNumber = (n) => {
+const formatNumber = (n, decimals = 0) => {
   const lang = document.documentElement.lang || 'tr';
-  return new Intl.NumberFormat(LOCALE_BY_LANG[lang] || 'tr-TR').format(Math.round(n));
+  const locale = LOCALE_BY_LANG[lang] || 'tr-TR';
+  if (decimals > 0) {
+    return new Intl.NumberFormat(locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }).format(n);
+  }
+  return new Intl.NumberFormat(locale).format(Math.round(n));
 };
 
-function formatCounterDisplay(value, prefix, suffix) {
+function formatCounterDisplay(value, prefix, suffix, decimals = 0) {
   const lang = document.documentElement.lang || 'tr';
-  const num = formatNumber(value);
+  const num = formatNumber(value, decimals);
   if (prefix === '%' && suffix === "'e kadar") {
     if (lang === 'en') return `Up to ${num}%`;
     if (lang === 'de') return `Bis zu ${num} %`;
@@ -115,17 +122,25 @@ function formatCounterDisplay(value, prefix, suffix) {
     if (lang === 'de') return `${num} %`;
     if (lang === 'ar') return `${num}%`;
   }
-  if (suffix === ' m²' && lang === 'ar') {
-    return `${num} م²`;
+  if (suffix === ' M ₺') {
+    if (lang === 'en') return `${num}M TL`;
+    if (lang === 'de') return `${num} Mio. TL`;
+    if (lang === 'ar') return `${num} مليون ₺`;
+  }
+  if (suffix === ' Girişim') {
+    if (lang === 'en') return `${num} Startups`;
+    if (lang === 'de') return `${num} Start-ups`;
+    if (lang === 'ar') return `${num} شركة`;
   }
   return `${prefix}${num}${suffix}`;
 }
 
 function setFinalCounter(el) {
   const target = Number(el.dataset.counter || 0);
+  const decimals = Number(el.dataset.decimals || 0);
   const prefix = el.dataset.prefix || '';
   const suffix = el.dataset.suffix || '';
-  el.textContent = formatCounterDisplay(target, prefix, suffix);
+  el.textContent = formatCounterDisplay(target, prefix, suffix, decimals);
 }
 
 function finalizeAllCounters(scope) {
@@ -134,6 +149,7 @@ function finalizeAllCounters(scope) {
 
 function animateCounter(el) {
   const target = Number(el.dataset.counter || 0);
+  const decimals = Number(el.dataset.decimals || 0);
   const prefix = el.dataset.prefix || '';
   const suffix = el.dataset.suffix || '';
   const duration = 1150;
@@ -146,7 +162,7 @@ function animateCounter(el) {
     }
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = formatCounterDisplay(target * eased, prefix, suffix);
+    el.textContent = formatCounterDisplay(target * eased, prefix, suffix, decimals);
     if (progress < 1) {
       requestAnimationFrame(tick);
     } else {

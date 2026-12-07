@@ -1,25 +1,25 @@
 const MEGA_SERVICES = [
-  ['hizmetlerimiz.html#danismanlik', 'bi-briefcase', 'Danışmanlıklar'],
-  ['hizmetlerimiz.html#ofisler', 'bi-building', 'Kiralık Ofisler'],
-  ['hizmetlerimiz.html#fablab', 'bi-cpu', 'FabLab'],
-  ['hizmetlerimiz.html#etkinlik', 'bi-easel', 'Etkinlik Alanları'],
-  ['hizmetlerimiz.html#toplantisalonu', 'bi-people', 'Toplantı Salonları'],
-  ['hizmetlerimiz.html#podcast', 'bi-mic', 'Podcast Stüdyosu'],
-  ['hizmetlerimiz.html#teras', 'bi-sun', 'Teras & Kafeterya'],
-  ['hizmetlerimiz.html#oyunalani', 'bi-controller', 'Oyun Alanı']
+  ['hizmetlerimiz.html#on-kulucka', 'bi-rocket-takeoff', 'Ön Kuluçka & Kuluçka'],
+  ['hizmetlerimiz.html#calisma-alani', 'bi-laptop', 'Minimal Çalışma Alanı'],
+  ['hizmetlerimiz.html#yapay-zeka-veri', 'bi-cpu', 'Yapay Zekâ & Büyük Veri'],
+  ['hizmetlerimiz.html#arge-prototipleme', 'bi-tools', 'Ar-Ge & Millî Teknoloji'],
+  ['hizmetlerimiz.html#egitim-mentorluk', 'bi-mortarboard', 'Eğitim & Mentörlük'],
+  ['hizmetlerimiz.html#sirketlesme-5746', 'bi-calculator', 'Şirketleşme & 5746'],
+  ['hizmetlerimiz.html#fikri-mulkiyet', 'bi-patch-check', 'Fikrî & Sınai Mülkiyet'],
+  ['hizmetlerimiz.html#finansman-yatirim', 'bi-diagram-3', 'Finansman & Global Açılım']
 ];
 
 const CORP_ITEMS = [
-  ['biz-kimiz.html', 'bi-building-check', 'Biz Kimiz & 5746', 'Misyon, mevzuat & teşvik simülatörü'],
+  ['biz-kimiz.html', 'bi-building-check', 'Biz Kimiz & 5746', 'Samsun Üniversitesi, KOSGEB & Dörtlü Sarmal'],
   ['yonetim-kurulu.html', 'bi-person-badge', 'Yönetim Kurulu', 'Kurumsal yönetişim ve liderlik'],
   ['degerlendirme-kurulu.html', 'bi-people', 'Değerlendirme & Seçici Kurul', 'Akademik ve sektörel hakem yapısı'],
   ['kvkk.html', 'bi-shield-check', 'KVKK & Aydınlatma', '6698 sayılı Kanun yasal metinleri']
 ];
 
 const ECO_ITEMS = [
-  ['programlarimiz.html', 'bi-rocket-takeoff', 'Programlarımız', 'Ön kuluçka, hızlandırma & eğitimler'],
-  ['leap.html', 'bi-graph-up-arrow', 'LEAP & Yatırım Ağı', 'Akıllı sermaye & Invest-Up Samsun'],
-  ['firmalar.html', 'bi-grid-1x2', 'Yerleşik Firmalar', 'Ekosistem girişimleri rehberi']
+  ['programlarimiz.html', 'bi-rocket-takeoff', 'Programlarımız', 'Ön kuluçka, kuluçka, eğitim & mentörlük'],
+  ['is-birligi-agi.html', 'bi-diagram-3', 'Dörtlü Sarmal & İş Birliği Ağı', 'Finansmana erişim, sanayi & ölçeklenme'],
+  ['firmalar.html', 'bi-grid-1x2', 'Ekosistem Girişimleri', '8 dönüşüm sektöründen teknoloji girişimleri']
 ];
 
 const LANGS = [
@@ -55,7 +55,7 @@ export function mountSiteShell() {
             <ul class="topbar-social" data-site-socials aria-label="Sosyal medya hesapları"></ul>
             <span class="d-none d-md-inline-flex align-items-center gap-1 opacity-75">
               <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
-              <span>Ballıca Kampüsü, 19 Mayıs / Samsun</span>
+              <span>Samsun Üniversitesi Ballıca Kampüsü, 19 Mayıs / Samsun</span>
             </span>
           </div>
           <div class="d-flex align-items-center gap-2 gap-md-3 ms-auto">
@@ -98,7 +98,7 @@ export function mountSiteShell() {
         <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
           <div class="container">
             <a class="navbar-brand" href="index.html" aria-label="Delta AI TEKMER Ana Sayfa">
-              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi" width="250" height="52">
+              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER — DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi" width="250" height="52">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
               <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
@@ -123,28 +123,28 @@ export function mountSiteShell() {
                   </ul>
                 </li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">İmkânlar</a>
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Destekler</a>
                   <div class="dropdown-menu tekmer-mega-menu">
                     <div class="mega-menu-grid">
                       <div class="mega-menu-col--services">
                         <div>
-                          <div class="mega-menu__eyebrow">Hizmet &amp; Mekânlarımız</div>
+                          <div class="mega-menu__eyebrow">Bütüncül Destek &amp; Yetkinlikler</div>
                           <div class="mega-services-list">
                             ${MEGA_SERVICES.map(([h, i, t]) => `<a class="dropdown-item" href="${h}"><span class="dd-item__icon" aria-hidden="true"><i class="bi ${i}"></i></span><span class="mega-service-label">${t}</span><i class="bi bi-arrow-right-short dd-item__arrow" aria-hidden="true"></i></a>`).join('')}
                           </div>
                         </div>
                         <a href="hizmetlerimiz.html" class="dd-menu__footer mt-3">
-                          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap text-info" aria-hidden="true"></i><span>Tüm 9 Hizmeti İncele</span></span>
+                          <span class="d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap text-info" aria-hidden="true"></i><span>Tüm 9 Destek Alanını İncele</span></span>
                           <i class="bi bi-arrow-right-short dd-menu__footer-arrow" aria-hidden="true"></i>
                         </a>
                       </div>
                       <a href="sanal-tur.html" class="mega-featured-card">
                         <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
                         <div class="mega-featured-card__body">
-                          <span class="mega-featured-card__pill"><i class="bi bi-compass-fill" aria-hidden="true"></i><span>İnteraktif Mekân Turu</span></span>
-                          <div class="fw-bold text-white mb-1">Sanal Ofis Turu &amp; Medya</div>
-                          <div class="small text-white-50 mb-2">8 mekânı mimari stüdyo ve 360° modda keşfedin.</div>
-                          <span class="mega-featured-card__cta"><span>Stüdyoyu Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                          <span class="mega-featured-card__pill"><i class="bi bi-compass-fill" aria-hidden="true"></i><span>Ekosistem &amp; Kampüs Turu</span></span>
+                          <div class="fw-bold text-white mb-1">Ballıca Kampüsü Ekosistem Turu</div>
+                          <div class="small text-white-50 mb-2">8 odak istasyonunu etkileşimli kokpit ve 360° modda keşfedin.</div>
+                          <span class="mega-featured-card__cta"><span>Kokpiti Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </div>
                       </a>
                     </div>
@@ -153,7 +153,7 @@ export function mountSiteShell() {
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ekosistem</a>
                   <ul class="dropdown-menu tekmer-dd-panel">
-                    <li class="dd-menu__eyebrow" role="presentation">Girişim &amp; Yatırım Ağı</li>
+                    <li class="dd-menu__eyebrow" role="presentation">Dörtlü Sarmal &amp; Girişim Ağı</li>
                     ${ddRows(ECO_ITEMS)}
                     <li class="dd-menu__footer-wrap" role="presentation">
                       <a class="dd-menu__footer" href="basvuru.html">
@@ -200,12 +200,12 @@ export function mountSiteShell() {
                 <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; 5746</a><a href="yonetim-kurulu.html">Yönetim Kurulu</a><a href="degerlendirme-kurulu.html">Değerlendirme &amp; Seçici Kurul</a><a href="kvkk.html">KVKK &amp; Aydınlatma</a></div></div>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>İmkânlar &amp; 360°</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobImkanlar"><div class="offcanvas-sublinks"><a href="hizmetlerimiz.html">Tüm Hizmetlerimiz (9 Alan)</a><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></div></div>
+                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>Destekler &amp; 360°</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
+                <div class="collapse" id="mobImkanlar"><div class="offcanvas-sublinks"><a href="hizmetlerimiz.html">Tüm Desteklerimiz (9 Alan)</a><a href="sanal-tur.html">Ekosistem Turu &amp; Medya</a></div></div>
               </li>
               <li class="nav-item">
                 <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false"><span>Ekosistem</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobEkosistem"><div class="offcanvas-sublinks"><a href="programlarimiz.html">Programlarımız</a><a href="leap.html">LEAP &amp; Yatırım Ağı</a><a href="firmalar.html">Yerleşik Firmalar</a></div></div>
+                <div class="collapse" id="mobEkosistem"><div class="offcanvas-sublinks"><a href="programlarimiz.html">Programlarımız</a><a href="is-birligi-agi.html">Dörtlü Sarmal &amp; İş Birliği Ağı</a><a href="firmalar.html">Ekosistem Girişimleri</a></div></div>
               </li>
               <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             </ul>
@@ -216,7 +216,7 @@ export function mountSiteShell() {
               ${LANGS.map(([c, , u], i) => `<button type="button" class="btn btn-sm btn-outline-primary fw-semibold${i === 0 ? ' active' : ''}" data-set-lang="${c}" aria-pressed="${i === 0}">${u}</button>`).join('')}
             </div>
             <a href="basvuru.html" class="btn-tekmer-accent w-100"><span>Girişim Başvurusu Yap</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            <a href="sanal-tur.html" class="btn-tekmer-outline w-100"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Ofisi Gez</span></a>
+            <a href="sanal-tur.html" class="btn-tekmer-outline w-100"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Ekosistem Turu</span></a>
           </div>
         </div>
       </div>`;
@@ -237,9 +237,9 @@ export function mountSiteShell() {
                 <a href="index.html" class="d-inline-block mb-3" aria-label="Delta AI TEKMER Ana Sayfa">
                   <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="Delta AI TEKMER" width="250" height="52" loading="lazy">
                 </a>
-                <p class="small mb-3">KOSGEB İŞGEM/TEKMER programı kapsamında girişimci ve yatırımcıları bir araya getiren, 5746 sayılı Kanun teşvikleriyle büyümeyi hızlandıran teknoloji geliştirme merkezi.</p>
+                <p class="small mb-3">Samsun Üniversitesi öncülüğünde, KOSGEB resmî onayı ve 19,5 Milyon TL kuruluş desteğiyle yapay zekâ, büyük veri ve dijitalleşme girişimlerini ticarileşmeye taşıyan teknoloji merkezi.</p>
                 <div class="d-grid gap-2 small">
-                  <div class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt-fill text-info mt-1" aria-hidden="true"></i><span data-site-address>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</span></div>
+                  <div class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt-fill text-info mt-1" aria-hidden="true"></i><span data-site-address>Samsun Üniversitesi Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</span></div>
                   <div class="d-flex align-items-center gap-2"><i class="bi bi-telephone-fill text-info" aria-hidden="true"></i><a href="tel:+903620000000" class="text-white text-decoration-none" data-site-phone>(0 362) 000 00 00</a></div>
                   <div class="d-flex align-items-center gap-2"><i class="bi bi-envelope-fill text-info" aria-hidden="true"></i><a href="mailto:info@deltaaitekmer.com.tr" class="text-white text-decoration-none" data-site-email>info@deltaaitekmer.com.tr</a></div>
                 </div>
@@ -249,14 +249,14 @@ export function mountSiteShell() {
                 <h2 class="tekmer-footer__heading">Kurumsal</h2>
                 <ul class="footer-links">
                   <li><a href="biz-kimiz.html">Biz Kimiz</a></li>
+                  <li><a href="biz-kimiz.html#dortlu-sarmal">Dörtlü Sarmal Modeli</a></li>
                   <li><a href="yonetim-kurulu.html">Yönetim Kurulu</a></li>
                   <li><a href="degerlendirme-kurulu.html">Değerlendirme Kurulu</a></li>
-                  <li><a href="degerlendirme-kurulu.html#secici-kurul">Seçici Kurul</a></li>
                   <li><a href="iletisim.html">İletişim</a></li>
                 </ul>
               </div>
               <div class="col-6 col-md-4 col-lg-3">
-                <h2 class="tekmer-footer__heading">Hizmetlerimiz</h2>
+                <h2 class="tekmer-footer__heading">Desteklerimiz</h2>
                 <ul class="footer-links">
                   ${MEGA_SERVICES.map(([h, , t]) => `<li><a href="${h}">${t}</a></li>`).join('')}
                 </ul>
@@ -264,10 +264,10 @@ export function mountSiteShell() {
               <div class="col-md-4 col-lg-3">
                 <h2 class="tekmer-footer__heading">Ekosistem &amp; Yasal</h2>
                 <ul class="footer-links">
-                  <li><a href="firmalar.html">Firmalar</a></li>
+                  <li><a href="firmalar.html">Ekosistem Girişimleri</a></li>
                   <li><a href="programlarimiz.html">Programlarımız</a></li>
-                  <li><a href="leap.html">LEAP &amp; Yatırım Ağı</a></li>
-                  <li><a href="sanal-tur.html">360° Sanal Tur &amp; Medya</a></li>
+                  <li><a href="is-birligi-agi.html">Dörtlü Sarmal &amp; İş Birliği Ağı</a></li>
+                  <li><a href="sanal-tur.html">Ekosistem Turu &amp; Medya</a></li>
                   <li><a href="basvuru.html">Girişim Başvuru Formu</a></li>
                   <li>${kvkkLink}</li>
                 </ul>
@@ -279,15 +279,19 @@ export function mountSiteShell() {
           <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div class="d-flex flex-wrap align-items-center gap-3">
               <div class="cooperation-badge">
-                <i class="bi bi-award-fill text-primary fs-5" aria-hidden="true"></i>
-                <div><div class="fw-bold small text-primary lh-1">KOSGEB</div><div class="text-secondary fs-xs">İŞGEM / TEKMER Programı</div></div>
+                <i class="bi bi-mortarboard-fill text-primary fs-5" aria-hidden="true"></i>
+                <div><div class="fw-bold small text-primary lh-1">Samsun Üniversitesi</div><div class="text-secondary fs-xs">Öncü Kurum • Ballıca Kampüsü</div></div>
               </div>
               <div class="cooperation-badge">
-                <i class="bi bi-mortarboard-fill text-info fs-5" aria-hidden="true"></i>
-                <div><div class="fw-bold small text-primary lh-1">Akademik Paydaşlar</div><div class="text-secondary fs-xs">Üniversite – Sanayi İş Birliği</div></div>
+                <i class="bi bi-award-fill text-info fs-5" aria-hidden="true"></i>
+                <div><div class="fw-bold small text-primary lh-1">KOSGEB</div><div class="text-secondary fs-xs">19,5 Milyon TL Onaylı TEKMER</div></div>
+              </div>
+              <div class="cooperation-badge">
+                <i class="bi bi-diagram-3-fill text-primary fs-5" aria-hidden="true"></i>
+                <div><div class="fw-bold small text-primary lh-1">Dörtlü Sarmal</div><div class="text-secondary fs-xs">Üniversite • Özel Sektör • STK • Kamu</div></div>
               </div>
             </div>
-            <div class="small fw-medium" data-cooperation-caption><strong>KOSGEB</strong> ve <strong>Akademik / Ekosistem Paydaşları</strong> İş Birliği ile</div>
+            <div class="small fw-medium" data-cooperation-caption><strong>Samsun Üniversitesi</strong> Öncülüğünde • <strong>KOSGEB</strong> Resmî Onaylı • <strong>Dörtlü Sarmal</strong> İş Birliği</div>
           </div>
         </div>
         <div class="tekmer-footer__bottom">
@@ -310,8 +314,8 @@ export function mountSiteShell() {
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi kapat"></button>
             </div>
             <div class="modal-body small text-secondary">
-              <p><strong>Delta AI TEKMER</strong> (Veri Sorumlusu) tarafından paylaşılan kişisel verileriniz 6698 sayılı KVKK ve 5746 sayılı Kanun kapsamında işlenmektedir.</p>
-              <p class="mb-0">Başvurularınız için <strong>Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong> adresini veya <strong data-site-email>info@deltaaitekmer.com.tr</strong> e-posta adresini kullanabilirsiniz.</p>
+              <p><strong>DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)</strong> (Veri Sorumlusu) tarafından paylaşılan kişisel verileriniz 6698 sayılı KVKK ve 5746 sayılı Kanun kapsamında işlenmektedir.</p>
+              <p class="mb-0">Başvurularınız için <strong>Samsun Üniversitesi Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun</strong> adresini veya <strong data-site-email>info@deltaaitekmer.com.tr</strong> e-posta adresini kullanabilirsiniz.</p>
             </div>
             <div class="modal-footer">
               <a href="kvkk.html" class="btn btn-outline-primary btn-sm rounded-pill px-3">Tam Metne Git</a>
