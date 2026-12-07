@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const PROCESS_DETAILS = [
-  { tag: 'Adım 01 • ~5 Dakika', title: 'Online Ön Başvuru', tip: 'Şirket kuruluşu şartı olmadan öğrenci, akademisyen, araştırmacı veya girişimci olarak projenizin yenilikçi yönü ve ekip yapısıyla başvurabilirsiniz.', cta: 'Başvuru Formuna Git', href: 'basvuru.html' },
-  { tag: 'Adım 02 • ~10 İş Günü', title: 'Değerlendirme Kurulu', tip: 'Samsun Üniversitesi akademisyenleri, KOSGEB ve sektör temsilcilerinden oluşan bağımsız kurul önünde projenizi sunarsınız.', cta: 'Kurul Kriterlerini Gör', href: 'degerlendirme-kurulu.html' },
-  { tag: 'Adım 03 • Kuluçka & Alan', title: 'Kuluçka & Çalışma Ortamı', tip: 'Ön kuluçka veya kuluçka programına kabul sonrası Samsun Üniversitesi Ballıca Kampüsü’ndeki yalın çalışma ortamına yerleşim sağlanır.', cta: 'Ekosistem Turunu Aç', href: 'sanal-tur.html?oda=ortak-calisma' },
-  { tag: 'Adım 04 • Rehberlik & 5746', title: 'Şirketleşme & 5746 Tescil', tip: 'Şirketleşme, fikrî ve sınai mülkiyet koruması ile 5746 sayılı Kanun kapsamındaki vergi ve SGK teşvik süreçleri aktif hâle getirilir.', cta: '5746 Rehberini İncele', href: 'biz-kimiz.html#tesvikler' },
-  { tag: 'Adım 05 • Ölçeklenme', title: 'Finansman & Ölçeklenme', tip: 'KOSGEB, TÜBİTAK hibeleri, yatırımcı bağlantıları ve Dörtlü Sarmal iş birliği ağıyla ulusal ve uluslararası pazarlara açılım desteklenir.', cta: 'İş Birliği Ağına Git', href: 'is-birligi-agi.html' }
+  { tag: 'Adım 01 • Fikir & Proje', title: 'Fikirden Projeye Dönüşüm', tip: 'Öğrenciler, akademisyenler, girişimciler, araştırmacılar ve teknoloji geliştiriciler yapay zekâ ve dijitalleşme odağında yenilikçi fikirlerini projeye dönüştürür.', cta: 'Ön Bilgi Formuna Git', href: 'basvuru.html' },
+  { tag: 'Adım 02 • Ön Kuluçka', title: 'Ön Kuluçka, Eğitim & Mentörlük', tip: 'Eğitim, mentörlük, proje tabanlı yaklaşım ve Samsun Üniversitesi akademik bilgi birikimiyle projenin girişim modeli olgunlaştırılır.', cta: 'Kabul Kapsamını Gör', href: 'degerlendirme-kurulu.html' },
+  { tag: 'Adım 03 • Kuluçka & Ar-Ge', title: 'Kuluçka, Ar-Ge & Prototipleme', tip: 'Ballıca Kampüsü’nde fiziksel çalışma alanı, Ar-Ge, prototipleme, Millî Teknoloji Atölyesi ve TEKNOFEST kapasitesiyle ürün geliştirilir.', cta: 'Ekosistem Turunu Aç', href: 'sanal-tur.html?oda=ortak-calisma' },
+  { tag: 'Adım 04 • Şirketleşme', title: 'Şirketleşme & Fikrî Mülkiyet', tip: 'Teknoloji tabanlı yeni şirketlerin kurulması ile fikrî ve sınai mülkiyet haklarının korunmasına yönelik bütüncül destek sunulur.', cta: 'Destek Alanlarını İncele', href: 'hizmetlerimiz.html#sirketlesme' },
+  { tag: 'Adım 05 • Kuluçka Sonrası', title: 'Finansman & Uluslararası Açılım', tip: 'Finansmana erişim, yatırımcı bağlantıları ve Dörtlü Sarmal iş birliği ağıyla ulusal ve uluslararası pazarlara ölçeklenme desteklenir.', cta: 'İş Birliği Ağına Git', href: 'is-birligi-agi.html' }
 ];
 
 function initInteractiveProcessSteps() {
@@ -102,8 +102,11 @@ function renderAnnouncements() {
   const wrapper = document.getElementById('announcementsWrapper');
   if (!wrapper) return;
 
-  wrapper.innerHTML = ANNOUNCEMENTS_DATA.map(
-    (item) => `
+  wrapper.innerHTML = ANNOUNCEMENTS_DATA.map((item) => {
+    const isExt = Boolean(item.external);
+    const linkAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const arrowIcon = isExt ? 'bi-box-arrow-up-right' : 'bi-arrow-right';
+    return `
       <div class="swiper-slide h-auto">
         <article class="news-card">
           <div class="news-card__media">
@@ -124,15 +127,15 @@ function renderAnnouncements() {
             </div>
             <h3 class="news-card__title">${item.title}</h3>
             <p class="small text-secondary mb-3 flex-grow-1">${item.summary}</p>
-            <a href="${item.link}" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
+            <a href="${item.link}"${linkAttrs} class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1">
               <span>${item.linkLabel}</span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              <i class="bi ${arrowIcon}" aria-hidden="true"></i>
             </a>
           </div>
         </article>
       </div>
-    `
-  ).join('');
+    `;
+  }).join('');
 }
 
 function renderEcosystemMarquee() {
@@ -156,14 +159,14 @@ function renderEcosystemMarquee() {
   const reverseTrack = document.getElementById('ecosystemMarqueeReverseTrack');
   if (reverseTrack) {
     const pillars = [
-      { icon: 'bi-award-fill', label: '19,5 Milyon TL KOSGEB', tag: '3 Yıl Hibe', href: 'biz-kimiz.html' },
+      { icon: 'bi-award-fill', label: '19,5 Milyon TL KOSGEB', tag: '3 Yıl Geri Ödemesiz', href: 'biz-kimiz.html#destek-rehberi' },
       { icon: 'bi-mortarboard-fill', label: 'Samsun Üniversitesi', tag: 'Ballıca Kampüsü', href: 'biz-kimiz.html' },
       { icon: 'bi-diagram-3-fill', label: 'Dörtlü Sarmal Modeli', tag: '4 Paydaş', href: 'biz-kimiz.html#dortlu-sarmal' },
-      { icon: 'bi-percent', label: '5746 Ar-Ge İndirimi', tag: '%100 Matrah', href: 'biz-kimiz.html#tesvikler' },
+      { icon: 'bi-graph-up-arrow', label: 'İlk 3 Yıl: 24 Girişim', tag: '5 Yılda 30', href: 'biz-kimiz.html#destek-rehberi' },
       { icon: 'bi-tools', label: 'Millî Teknoloji Atölyesi', tag: 'TEKNOFEST', href: 'hizmetlerimiz.html#arge-prototipleme' },
-      { icon: 'bi-rocket-takeoff-fill', label: 'Ön Kuluçka & Kuluçka', tag: '24 / 30 Girişim', href: 'programlarimiz.html' },
-      { icon: 'bi-patch-check-fill', label: 'Fikrî & Sınai Mülkiyet', tag: 'Patent & Telif', href: 'hizmetlerimiz.html#fikri-mulkiyet' },
-      { icon: 'bi-cash-coin', label: 'Finansman & Yatırımcı', tag: 'Hibe & Fon', href: 'is-birligi-agi.html' },
+      { icon: 'bi-rocket-takeoff-fill', label: 'Ön Kuluçka & Kuluçka', tag: 'Bütüncül Destek', href: 'programlarimiz.html' },
+      { icon: 'bi-patch-check-fill', label: 'Fikrî & Sınai Mülkiyet', tag: 'Hak Koruması', href: 'hizmetlerimiz.html#fikri-mulkiyet' },
+      { icon: 'bi-cash-coin', label: 'Finansman & Yatırımcı', tag: 'Yatırımcı Bağlantısı', href: 'is-birligi-agi.html' },
       { icon: 'bi-badge-vr-fill', label: '360° Ekosistem Kokpiti', tag: '8 İstasyon', href: 'sanal-tur.html' },
       { icon: 'bi-globe2', label: '2026 Sonu Açılış', tag: '12+ Ölçeklenme', href: 'basvuru.html' }
     ];

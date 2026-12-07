@@ -1,100 +1,100 @@
 import { showToast } from '../core/utils.js';
 
-const EDUCATION_TIERS = {
-  lisans: {
-    label: 'Lisans / Diğer Ar-Ge Personeli',
-    stopajRate: 80,
-    note: 'Diğer Ar-Ge ve destek personeli için %80 gelir vergisi stopajı teşviki uygulanır.'
+const PROFILES = {
+  ogrenci: {
+    label: 'Öğrenci / TEKNOFEST',
+    title: 'Üniversite Teknoloji Altyapısı',
+    note: 'Samsun Üniversitesi’nin Millî Teknoloji Atölyesi, TEKNOFEST çalışmaları ve proje tabanlı eğitim yaklaşımıyla fikirlerin projeye ve girişime dönüşümü desteklenir.'
   },
-  yuksek: {
-    label: 'Yüksek Lisans / Temel Bilimler Lisans',
-    stopajRate: 90,
-    note: 'Yüksek lisans mezunları ve temel bilimler lisans mezunları için %90 stopaj teşviki uygulanır.'
+  akademisyen: {
+    label: 'Akademisyen / Araştırmacı',
+    title: 'Akademik Birikim & Ar-Ge Köprüsü',
+    note: 'Samsun Üniversitesi’nin araştırma projeleri, akademik bilgi birikimi ve üniversite–sanayi iş birlikleriyle Ar-Ge çıktılarının ekonomik ve toplumsal değere dönüşümü hedeflenir.'
   },
-  doktora: {
-    label: 'Doktora / Temel Bilimler Yüksek Lisans',
-    stopajRate: 95,
-    note: 'Doktoralı personel ve temel bilimler yüksek lisans mezunları için %95 stopaj teşviki uygulanır.'
+  girisimci: {
+    label: 'Girişimci / Teknoloji Geliştirici',
+    title: 'İhtisas & 8 Dönüşüm Sektörü Odağı',
+    note: 'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojilerinde savunma, havacılık, sağlık, otomotiv, makine-imalat, tarım, lojistik ve enerji çözümleri desteklenir.'
+  },
+  isdunyasi: {
+    label: 'İş Dünyası Ortağı',
+    title: 'Dörtlü Sarmal İş Birliği Ortamı',
+    note: 'Özel sektörün üretim deneyimi ve pazar bilgisi; üniversitenin araştırma altyapısı, STK iş birliği ağları ve kamu destek mekanizmalarıyla bir araya getirilir.'
   }
 };
 
-const TEAM_PRESETS = [
-  { id: 'core', label: 'Çekirdek Ekip (2)', team: 2, tier: 'lisans' },
-  { id: 'mvp', label: 'MVP Ekibi (5)', team: 5, tier: 'yuksek' },
-  { id: 'scale', label: 'Scale-Up AI (12)', team: 12, tier: 'doktora' }
-];
+const STAGES = {
+  'on-kulucka': {
+    label: 'Ön Kuluçka',
+    stepLabel: 'Evre 1 / 3',
+    widthClass: 'w-33',
+    valuenow: 33,
+    supports: 'Eğitim, mentörlük, proje geliştirme ve yenilikçi fikirlerin teknoloji tabanlı projeye dönüşümü.'
+  },
+  kulucka: {
+    label: 'Kuluçka',
+    stepLabel: 'Evre 2 / 3',
+    widthClass: 'w-66',
+    valuenow: 66,
+    supports: 'Fiziksel çalışma alanı, Ar-Ge, prototipleme, şirketleşme ile fikrî ve sınai mülkiyet hakları desteği.'
+  },
+  'kulucka-sonrasi': {
+    label: 'Kuluçka Sonrası',
+    stepLabel: 'Evre 3 / 3',
+    widthClass: 'w-100',
+    valuenow: 100,
+    supports: 'Finansmana erişim, yatırımcı bağlantıları ve ulusal/uluslararası pazarlara açılma desteği.'
+  }
+};
 
 export function initIncentiveSimulator() {
   const root = document.getElementById('incentiveSimulator');
   if (!root) return;
 
-  const teamRange = document.getElementById('simTeamSize');
-  const teamBadge = document.getElementById('simTeamValue');
-  const tierButtons = root.querySelectorAll('[data-edu-tier]');
-  const stopajValEl = document.getElementById('simStopajRate');
-  const stopajBarEl = document.getElementById('simStopajBar');
-  const noteEl = document.getElementById('simTierNote');
+  const profileButtons = root.querySelectorAll('[data-eco-profile]');
+  const stageButtons = root.querySelectorAll('[data-eco-stage]');
+  const stageStepEl = document.getElementById('simStageStep');
+  const stageBarEl = document.getElementById('simStageBar');
+  const stageNoteEl = document.getElementById('simStageNote');
+  const profileTitleEl = document.getElementById('simProfileTitle');
+  const profileNoteEl = document.getElementById('simProfileNote');
   const summaryEl = document.getElementById('simLiveSummary');
   const copyBtn = document.getElementById('simCopySummaryBtn');
 
-  let currentTier = 'yuksek';
+  let currentProfile = 'girisimci';
+  let currentStage = 'kulucka';
   let latestSummary = '';
 
-  const leftCol = teamRange?.closest('.col-lg-5');
-  if (leftCol && !leftCol.querySelector('.sim-presets-wrap')) {
-    const presetWrap = document.createElement('div');
-    presetWrap.className = 'sim-presets-wrap mb-3';
-    presetWrap.innerHTML = `<div class="small fw-semibold text-secondary mb-2">Hızlı Ekip Senaryoları</div><div class="d-flex flex-wrap gap-2" role="group" aria-label="Hızlı Ar-Ge ekip senaryoları">${TEAM_PRESETS.map(
-      (p) => `<button type="button" class="sim-preset-btn" data-sim-preset="${p.id}" aria-pressed="${p.id === 'mvp'}">${p.label}</button>`
-    ).join('')}</div>`;
-    teamRange.closest('.mb-4')?.before(presetWrap);
-
-    presetWrap.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sim-preset]');
-      if (!btn) return;
-      const preset = TEAM_PRESETS.find((p) => p.id === btn.dataset.simPreset);
-      if (!preset) return;
-      if (teamRange) teamRange.value = String(preset.team);
-      currentTier = preset.tier;
-      render();
-    });
-  }
-
-  const syncPresets = (teamCount) => {
-    root.querySelectorAll('[data-sim-preset]').forEach((btn) => {
-      const preset = TEAM_PRESETS.find((p) => p.id === btn.dataset.simPreset);
-      btn.setAttribute('aria-pressed', String(Boolean(preset && preset.team === teamCount && preset.tier === currentTier)));
-    });
-  };
-
   const render = () => {
-    const teamCount = Number(teamRange?.value || 5);
-    const tier = EDUCATION_TIERS[currentTier] || EDUCATION_TIERS.lisans;
+    const profile = PROFILES[currentProfile] || PROFILES.girisimci;
+    const stage = STAGES[currentStage] || STAGES.kulucka;
 
-    if (teamBadge) teamBadge.textContent = `${teamCount} Ar-Ge Personeli`;
-    if (stopajValEl) stopajValEl.textContent = `%${tier.stopajRate}`;
-    if (stopajBarEl) {
-      stopajBarEl.classList.remove('w-80', 'w-90', 'w-95');
-      stopajBarEl.classList.add(`w-${tier.stopajRate}`);
-      stopajBarEl.setAttribute('aria-valuenow', String(tier.stopajRate));
+    if (stageStepEl) stageStepEl.textContent = stage.stepLabel;
+    if (stageBarEl) {
+      stageBarEl.classList.remove('w-33', 'w-66', 'w-100');
+      stageBarEl.classList.add(stage.widthClass);
+      stageBarEl.setAttribute('aria-valuenow', String(stage.valuenow));
     }
-    if (noteEl) noteEl.textContent = tier.note;
-    tierButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.eduTier === currentTier)));
-    syncPresets(teamCount);
+    if (stageNoteEl) stageNoteEl.textContent = stage.supports;
+    if (profileTitleEl) profileTitleEl.textContent = profile.title;
+    if (profileNoteEl) profileNoteEl.textContent = profile.note;
 
-    latestSummary = `Delta AI TEKMER 5746 Özeti: ${teamCount} kişilik ${tier.label} ekibinde %${tier.stopajRate} gelir vergisi stopajı teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnası.`;
+    profileButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.ecoProfile === currentProfile)));
+    stageButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.ecoStage === currentStage)));
+
+    latestSummary = `DELTA AI TEKMER Destek Özeti (${profile.label} • ${stage.label}): ${stage.supports} Samsun Üniversitesi Ballıca Kampüsü’nde 2026 yılı sonu açılış hedefi, 19,5 Milyon TL KOSGEB kuruluş desteği ve 5 yılda 30 girişim vizyonuyla yürütülür.`;
     if (summaryEl) {
-      summaryEl.textContent = `${teamCount} kişilik ${tier.label} ekibinde 5746 sayılı Kanun kapsamında %${tier.stopajRate} gelir vergisi stopajı teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnalarından yararlanabilirsiniz.`;
+      summaryEl.textContent = `${profile.label} profili için ${stage.label} evresinde: ${stage.supports}`;
     }
   };
 
   copyBtn?.addEventListener('click', async () => {
     if (!latestSummary) return;
     const COPIED = {
-      tr: '5746 teşvik özeti panoya kopyalandı',
-      en: 'Law 5746 summary copied to clipboard',
-      de: '5746-Förderübersicht kopiert',
-      ar: 'تم نسخ ملخص حوافز القانون 5746'
+      tr: 'Destek özeti panoya kopyalandı',
+      en: 'Support summary copied to clipboard',
+      de: 'Förderübersicht in die Zwischenablage kopiert',
+      ar: 'تم نسخ ملخص الدعم إلى الحافظة'
     };
     const lang = document.documentElement.lang || 'tr';
     try {
@@ -105,10 +105,16 @@ export function initIncentiveSimulator() {
     }
   });
 
-  teamRange?.addEventListener('input', render);
-  tierButtons.forEach((btn) => {
+  profileButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentTier = btn.dataset.eduTier || 'lisans';
+      currentProfile = btn.dataset.ecoProfile || 'girisimci';
+      render();
+    });
+  });
+
+  stageButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentStage = btn.dataset.ecoStage || 'kulucka';
       render();
     });
   });

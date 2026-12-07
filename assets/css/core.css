@@ -363,6 +363,8 @@ img {
 .text-white-85 { color: rgba(255, 255, 255, 0.84) !important; }
 .mw-34 { max-width: 34rem; }
 .mw-44 { max-width: 44rem; }
+.w-33 { width: 33.333%; }
+.w-66 { width: 66.666%; }
 .w-80 { width: 80%; }
 .w-90 { width: 90%; }
 .w-95 { width: 95%; }
