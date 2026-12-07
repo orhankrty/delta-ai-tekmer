@@ -5,20 +5,19 @@ export const SERVICES_DATA = [
     category: 'Girişim Geliştirme',
     shortDesc: 'Fikir aşamasından ticarileşmeye uzanan ön kuluçka, kuluçka ve kuluçka sonrası bütüncül destek süreçleri.',
     paragraphs: [
-      'DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER), öğrencilerin, akademisyenlerin, araştırmacıların ve girişimcilerin yenilikçi fikirlerini ölçeklenebilir teknoloji girişimlerine dönüştüren uçtan uca bir kuluçka modeli sunar.',
-      'Ön kuluçka, kuluçka ve kuluçka sonrası süreçleri kapsayan bu yapı; ilk 3 yılda 24, 5 yıl içinde ise toplam 30 yüksek katma değerli teknoloji girişimini sürdürülebilir biçimde desteklemeyi hedefler.',
-      'İş fikri doğrulama, MVP geliştirme, müşteri keşfi ve ticarileşme adımları akademik danışmanlar ile sektör profesyonellerinin eşliğinde yapılandırılmış bir takvimde ilerler.'
+      'DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER); öğrenciler, akademisyenler, girişimciler, araştırmacılar, teknoloji geliştiriciler ve iş dünyasından ortaklar için teknoloji tabanlı fikirlerin projeye, projelerin girişime, girişimlerin ise ticarileşebilir ürün ve hizmetlere dönüşmesini destekler.',
+      'Ön kuluçka, kuluçka ve kuluçka sonrası süreçleri kapsayan bütüncül destek modeliyle ilk üç yılda 24, beş yıl içerisinde ise toplam 30 teknoloji girişiminin desteklenmesi hedeflenir.'
     ],
     features: [
       'Ön Kuluçka, Kuluçka & Kuluçka Sonrası',
       'Öğrenci, Akademisyen & Araştırmacı Odaklı',
       'İlk 3 Yılda 24, 5 Yılda 30 Girişim Hedefi',
-      'Yapılandırılmış Ticarileşme Yol Haritası'
+      'Fikirden Ticarileşmeye Bütüncül Destek'
     ],
     icon: 'bi-rocket-takeoff',
-    highlight: 'Uçtan Uca Kuluçka',
+    highlight: 'Bütüncül Kuluçka',
     homeHref: 'programlarimiz.html#on-kulucka',
-    homeCta: 'Programları İncele',
+    homeCta: 'Süreçleri İncele',
     image: 'assets/images/hero/hero-hub.jpg',
     imageWidth: 1376,
     imageHeight: 768,
@@ -26,71 +25,71 @@ export const SERVICES_DATA = [
   },
   {
     id: 'calisma-alani',
-    title: 'Minimal Çalışma Alanı',
-    category: 'Fiziksel Çalışma Ortamı',
-    shortDesc: 'Samsun Üniversitesi Ballıca Kampüsü’nde odaklanmış, yalın ve üretken girişim çalışma ortamı.',
+    title: 'Fiziksel Çalışma Alanı',
+    category: 'Ballıca Kampüsü',
+    shortDesc: 'Samsun Üniversitesi Ballıca Kampüsü’nde öğrenciler, akademisyenler, girişimciler ve iş dünyası için ortak buluşma ve üretim alanı.',
     paragraphs: [
-      'DELTA AI TEKMER, gösterişten uzak, üretkenliği ve iş birliğini merkeze alan minimal bir fiziksel çalışma ortamı olarak Samsun Üniversitesi Ballıca Kampüsü’nde konumlanır.',
-      'Değerlendirme süreçlerinden geçerek merkeze kabul edilen teknoloji girişimleri; yüksek hızlı bağlantı, temel çalışma masası altyapısı, 5746 mevzuatına uyumlu kurumsal adres ve üniversitenin araştırma birimleriyle doğrudan temas avantajı kazanır.'
+      '2026 yılı sonunda Samsun Üniversitesi Ballıca Kampüsü’nde faaliyetlerine başlaması hedeflenen DELTA AI TEKMER; öğrenciler, akademisyenler, girişimciler, araştırmacılar, teknoloji geliştiriciler ve iş dünyasından ortaklar için ortak bir buluşma ve üretim alanı olarak konumlandırılır.',
+      'Merkez bünyesinde girişimcilere yalnızca fiziksel çalışma alanı sunulmakla kalınmaz; üniversitenin akademik bilgi birikimi, teknoloji altyapısı ve bütüncül kuluçka destekleriyle doğrudan bütünleşik bir çalışma ortamı sağlanır.'
     ],
     features: [
-      'Yalın & Odaklı Çalışma Masası Altyapısı',
       'Samsun Üniversitesi Ballıca Kampüsü Konumu',
-      '5746 Mevzuatına Uyumlu Resmî Merkez Adresi',
-      'Akademik Birimler & Girişimcilerle Doğrudan Temas'
+      '2026 Yılı Sonu Faaliyete Başlama Hedefi',
+      'Ortak Buluşma ve Üretim Alanı',
+      'Akademik Birimler & İş Dünyasıyla Doğrudan Temas'
     ],
     icon: 'bi-laptop',
     highlight: 'Ballıca Kampüsü',
     homeHref: 'hizmetlerimiz.html#calisma-alani',
-    homeCta: 'Çalışma Ortamını Gör',
+    homeCta: 'Çalışma Alanını Gör',
     image: 'assets/images/services/about-campus.jpg',
     imageWidth: 1200,
     imageHeight: 896,
-    imageAlt: 'Samsun Üniversitesi Ballıca Kampüsü bünyesinde yalın ve odaklı DELTA AI TEKMER çalışma ortamı'
+    imageAlt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER ortak buluşma ve çalışma alanı'
   },
   {
     id: 'yapay-zeka-veri',
     title: 'Yapay Zekâ & Büyük Veri',
     category: 'Çekirdek İhtisas',
-    shortDesc: 'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme odaklı teknoloji geliştirme desteği.',
+    shortDesc: 'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri alanlarında ihtisaslaşmış destek.',
     paragraphs: [
-      'Merkezin temel ihtisas odağı; yapay zekâ, yazılım mühendisliği, büyük veri, veri analitiği ve dijitalleşme teknolojileri ekseninde yüksek katma değerli ürünlerin geliştirilmesidir.',
-      'Geliştirilen çözümler; savunma sanayii, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerji başta olmak üzere 8 öncelikli sektörün dijital dönüşümüne doğrudan katkı sunacak biçimde kurgulanır.'
+      'DELTA AI TEKMER; yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri alanlarında ihtisaslaşarak yeni nesil teknoloji alanlarında proje geliştirme, Ar-Ge ve inovasyon faaliyetlerini destekler.',
+      'Savunma sanayii, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerji başta olmak üzere farklı sektörlerin dijital dönüşüm ihtiyaçlarına yönelik yenilikçi çözümler geliştiren girişimler desteklenir.'
     ],
     features: [
-      'Yapay Zekâ & Makine Öğrenmesi Uygulamaları',
-      'Büyük Veri & Karar Destek Analitiği',
-      '8 Stratejik Sektörde Dijital Dönüşüm',
-      'Yazılım Mimarisi & Ürünleştirme Desteği'
+      'Yapay Zekâ & Yazılım Teknolojileri',
+      'Büyük Veri & Veri Analitiği',
+      'Dijitalleşme Teknolojileri İhtisası',
+      '8 Öncelikli Sektörde Dijital Dönüşüm'
     ],
     icon: 'bi-cpu',
-    highlight: '8 Dönüşüm Sektörü',
-    homeHref: 'hizmetlerimiz.html#yapay-zeka-veri',
-    homeCta: 'İhtisas Alanını Gör',
+    highlight: '5 Çekirdek Alan',
+    homeHref: 'firmalar.html',
+    homeCta: 'İhtisas ve Sektörleri Gör',
     image: 'assets/images/hero/hero-rd-lab.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Yapay zekâ, büyük veri ve yazılım geliştirme süreçlerine odaklı teknik çalışma ortamı'
+    imageAlt: 'Yapay zekâ, yazılım, büyük veri ve veri analitiği ihtisas çalışma ortamı'
   },
   {
     id: 'arge-prototipleme',
-    title: 'Ar-Ge & Millî Teknoloji',
+    title: 'Ar-Ge & Prototipleme',
     category: 'Üniversite Altyapısı',
-    shortDesc: 'Samsun Üniversitesi araştırma projeleri, Millî Teknoloji Atölyesi ve TEKNOFEST ile bütünleşik Ar-Ge.',
+    shortDesc: 'Samsun Üniversitesi araştırma projeleri, Millî Teknoloji Atölyesi ve TEKNOFEST ile bütünleşik Ar-Ge ve prototipleme.',
     paragraphs: [
-      'DELTA AI TEKMER; Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarıyla doğrudan bütünleşik bir Ar-Ge ve prototipleme köprüsü kurar.',
-      'Üniversite bünyesindeki laboratuvar imkânları ve akademik danışmanlık gücüyle öğrencilerin ve girişimcilerin Ar-Ge prototipleri akademik doğrulamadan gerçek sanayi uygulamalarına taşınır.'
+      'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi, TEKNOFEST çalışmaları ve üniversite–sanayi iş birlikleriyle oluşturduğu teknoloji geliştirme kapasitesi DELTA AI TEKMER aracılığıyla girişimcilik ve ticarileşme boyutuna taşınır.',
+      'Merkez bünyesinde Ar-Ge, prototipleme ve inovasyon faaliyetleri desteklenerek yenilikçi fikirlerin katma değerli teknoloji, ürün ve hizmetlere dönüştürülmesi sağlanır.'
     ],
     features: [
       'Millî Teknoloji Atölyesi ile Bütünleşik Yapı',
-      'TEKNOFEST Projelerinin Girişime Dönüşümü',
-      'Proje Tabanlı Eğitim & Akademik Doğrulama',
-      'Üniversite–Sanayi Ortak Ar-Ge Projeleri'
+      'TEKNOFEST Çalışmalarının Ticarileşmesi',
+      'Proje Tabanlı Eğitim & Araştırma Projeleri',
+      'Üniversite–Sanayi İş Birliğiyle Ar-Ge & Prototipleme'
     ],
     icon: 'bi-tools',
     highlight: 'Millî Teknoloji Köprüsü',
     homeHref: 'hizmetlerimiz.html#arge-prototipleme',
-    homeCta: 'Ar-Ge Köprüsünü Gör',
+    homeCta: 'Ar-Ge Altyapısını Gör',
     image: 'assets/images/hero/hero-rd-lab.jpg',
     imageWidth: 1376,
     imageHeight: 768,
@@ -99,113 +98,113 @@ export const SERVICES_DATA = [
   {
     id: 'egitim-mentorluk',
     title: 'Eğitim & Mentörlük',
-    category: 'Yetkinlik & Danışmanlık',
-    shortDesc: 'KOSGEB desteği kapsamındaki uygulamalı eğitimler, teknik danışmanlık ve birebir mentörlük programları.',
+    category: 'KOSGEB Destekli Hizmetler',
+    shortDesc: 'KOSGEB 19,5 Milyon TL kuruluş desteğiyle sürdürülebilir eğitim, mentörlük ve danışmanlık mekanizması.',
     paragraphs: [
-      'KOSGEB’in 3 yıl boyunca sağladığı 19,5 Milyon TL geri ödemesiz kuruluş desteği; personel, eğitim, danışmanlık, organizasyon ve operasyonel hizmetlerin sürdürülebilir biçimde yürütülmesini güvence altına alır.',
-      'Girişimciler; ürün geliştirme, iş modeli kurgulama, pazar doğrulama, teknik mimari ve sunum hazırlığı konularında akademisyenler ve deneyimli iş dünyası mentörlerinden düzenli rehberlik alır.'
+      'KOSGEB tarafından üç yıllık dönemde sağlanacak 19,5 Milyon TL’lik geri ödemesiz kuruluş desteği; merkezin personel, eğitim, danışmanlık, organizasyon, tanıtım ve diğer uygun operasyonel giderlerinin karşılanmasında kullanılacaktır.',
+      'Bu sayede ön kuluçka, kuluçka ve kuluçka sonrası aşamalardaki girişimcilere sunulan eğitim, mentörlük ve danışmanlık hizmetlerinin etkin ve sürdürülebilir biçimde yürütülmesi sağlanır.'
     ],
     features: [
-      'Uygulamalı Girişimcilik & Teknoloji Eğitimleri',
-      'Akademik & Sektörel Birebir Mentörlük',
-      'İş Modeli & Pazar Doğrulama Atölyeleri',
-      'KOSGEB Onaylı Sürekli Danışmanlık Mekanizması'
+      '19,5 Milyon TL KOSGEB Destekli Eğitim & Danışmanlık',
+      'Girişimcilik & Teknoloji Mentörlüğü',
+      'Akademik Bilgi Birikimi ile Pazar Deneyimi Buluşması',
+      '3 Yıllık Sürdürülebilir Operasyonel Altyapı'
     ],
     icon: 'bi-mortarboard',
     highlight: '19,5M TL Destekli Yapı',
     homeHref: 'programlarimiz.html#mentorluk',
-    homeCta: 'Eğitimleri İncele',
+    homeCta: 'Eğitim & Mentörlüğü Gör',
     image: 'assets/images/hero/hero-event.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'DELTA AI TEKMER eğitim, teknik danışmanlık ve birebir mentörlük oturumları'
+    imageAlt: 'DELTA AI TEKMER eğitim, danışmanlık ve mentörlük faaliyetleri'
   },
   {
-    id: 'sirketlesme-5746',
-    title: 'Şirketleşme & 5746 Teşvik',
-    category: 'Mevzuat & Mali Rehberlik',
-    shortDesc: 'Şirketleşme rehberliği ile 5746 sayılı Kanun kapsamındaki Ar-Ge, stopaj ve SGK teşvik danışmanlığı.',
+    id: 'sirketlesme',
+    title: 'Şirketleşme Desteği',
+    category: 'Girişim Kurulumu',
+    shortDesc: 'Yenilikçi teknoloji projelerinin teknoloji tabanlı yeni şirketlere dönüşüm ve ticarileşme desteği.',
     paragraphs: [
-      'Teknoloji projelerinin sürdürülebilir bir ticari işletmeye dönüşmesi sürecinde şirket kuruluşu, ortaklık yapısı, sözleşmeler ve mevzuat uyumu alanlarında yapılandırılmış rehberlik sunulur.',
-      'KOSGEB onaylı TEKMER statüsü sayesinde girişimler 5746 sayılı Kanun kapsamındaki %100 Ar-Ge ve tasarım indirimi, %80–95 gelir vergisi stopaj teşviki, %50 SGK işveren hissesi ve damga vergisi istisnasından mevzuata uygun biçimde yararlanma konusunda yönlendirilir.'
+      'DELTA AI TEKMER bünyesinde yenilikçi fikirlerin teknoloji tabanlı girişimlere dönüşmesi, teknoloji tabanlı yeni şirketlerin kurulması ve nitelikli istihdamın artırılması desteklenir.',
+      'Ön kuluçka aşamasında olgunlaşan projelerin kuluçka döneminde şirketleşme adımlarını sağlam temeller üzerinde tamamlaması için bütüncül destek ve danışmanlık sağlanır.'
     ],
     features: [
-      'Şirketleşme & Kurumsal Yapılanma Rehberliği',
-      '%100 5746 Ar-Ge & Tasarım İndirimi Danışmanlığı',
-      '%80–95 Gelir Vergisi Stopaj & %50 SGK Teşviki',
-      'Damga Vergisi İstisnası & Mali Mevzuat Uyumu'
+      'Teknoloji Tabanlı Yeni Şirketlerin Kurulması',
+      'Projeden Girişime Yapılandırılmış Geçiş',
+      'Yüksek Katma Değerli Ürün ve Hizmet Geliştirme',
+      'Nitelikli İstihdamı Artıran Ticarileşme Odağı'
     ],
-    icon: 'bi-calculator',
-    highlight: '5746 Vergi Avantajı',
-    homeHref: 'biz-kimiz.html#tesvikler',
-    homeCta: '5746 Simülatörüne Git',
+    icon: 'bi-building-add',
+    highlight: 'Yeni Şirket Kurulumu',
+    homeHref: 'hizmetlerimiz.html#sirketlesme',
+    homeCta: 'Şirketleşme Desteğini Gör',
     image: 'assets/images/services/about-campus.jpg',
     imageWidth: 1200,
     imageHeight: 896,
-    imageAlt: '5746 sayılı Kanun Ar-Ge teşvikleri ve şirketleşme süreçleri danışmanlık rehberliği'
+    imageAlt: 'Teknoloji tabanlı yeni şirketlerin kurulması ve ticarileşme desteği'
   },
   {
     id: 'fikri-mulkiyet',
     title: 'Fikrî & Sınai Mülkiyet',
-    category: 'Hukuk & Ticarileşme',
-    shortDesc: 'Patent, faydalı model, yazılım telifi ve marka tescil süreçlerinde uzman rehberlik ve koruma stratejisi.',
+    category: 'Hak Koruması & Ticarileşme',
+    shortDesc: 'Yenilikçi teknoloji çıktılarının fikrî ve sınai mülkiyet hakları kapsamında korunmasına yönelik destek.',
     paragraphs: [
-      'Yapay zekâ algoritmaları, özgün yazılım mimarileri ve Ar-Ge çıktılarının ulusal ve uluslararası ölçekte korunması ticarileşmenin en kritik adımlarından biridir.',
-      'DELTA AI TEKMER, girişimcilerin buluş bildiriminden patent, faydalı model, marka ve endüstriyel tasarım başvurularına kadar fikrî ve sınai mülkiyet haklarını doğru stratejiyle güvence altına almalarına destek olur.'
+      'Yapay zekâ, yazılım, büyük veri ve dijitalleşme projelerinden ortaya çıkan özgün teknoloji, ürün ve hizmetlerin ticarileşme sürecinde fikrî ve sınai mülkiyet hakları büyük önem taşır.',
+      'DELTA AI TEKMER’in bütüncül destek modeli kapsamında girişimcilere fikrî ve sınai mülkiyet hakları konusunda yönlendirme ve destek sağlanır.'
     ],
     features: [
-      'Patent & Faydalı Model Başvuru Rehberliği',
-      'Yazılım Telif & Lisanslama Stratejisi',
-      'Marka & Endüstriyel Tasarım Tescil Süreci',
-      'Ticarileşme & Teknoloji Transferi Hukuku'
+      'Fikrî ve Sınai Mülkiyet Hakları Desteği',
+      'Yenilikçi Fikirlerin Ticarileşme Güvencesi',
+      'Akademik Araştırma Çıktılarının Korunması',
+      'Ulusal ve Uluslararası Pazar Hazırlığı'
     ],
     icon: 'bi-patch-check',
-    highlight: 'IP & Patent Koruma',
+    highlight: 'Fikrî Mülkiyet Desteği',
     homeHref: 'hizmetlerimiz.html#fikri-mulkiyet',
-    homeCta: 'Mülkiyet Sürecini Gör',
+    homeCta: 'Mülkiyet Desteğini Gör',
     image: 'assets/images/hero/hero-hub.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Fikrî ve sınai mülkiyet hakları, patent ve teknoloji ticarileşme danışmanlığı'
+    imageAlt: 'Fikrî ve sınai mülkiyet hakları desteği ve ticarileşme danışmanlığı'
   },
   {
     id: 'finansman-yatirim',
-    title: 'Finansman & Yatırımcı Köprüsü',
-    category: 'Büyüme & Hibe Erişimi',
-    shortDesc: 'KOSGEB, TÜBİTAK ve ulusal/uluslararası hibe mekanizmaları ile yatırımcı bağlantılarına erişim.',
+    title: 'Finansman & Yatırımcı Ağı',
+    category: 'Büyüme & Erişim',
+    shortDesc: 'Girişimciler için finansmana erişim, kamu destek mekanizmaları ve yatırımcı bağlantıları desteği.',
     paragraphs: [
-      'Erken aşama teknoloji girişimlerinin Ar-Ge ve büyüme finansmanına ulaşabilmesi için KOSGEB destekleri, TÜBİTAK çağrıları, kalkınma ajansı hibeleri ve uluslararası fon programlarına proje hazırlama rehberliği sağlanır.',
-      'Ticarileşme olgunluğuna erişen girişimler; kurumsal sanayi ortakları, melek yatırımcılar ve girişim sermayesi ekosistemleriyle doğrudan buluşturularak finansmana erişim süreçleri hızlandırılır.'
+      'DELTA AI TEKMER, girişimcilerin büyüme ve ticarileşme aşamalarında ihtiyaç duydukları finansmana erişim ve yatırımcı bağlantıları konularında bütüncül destek sunar.',
+      'KOSGEB ve kamu destek mekanizmalarının yanı sıra özel sektör ve sivil toplum kuruluşlarının iş birliği ağlarıyla girişimlerin büyümesine katkı sağlanır.'
     ],
     features: [
-      'KOSGEB & TÜBİTAK Hibe Proje Danışmanlığı',
-      'Yatırımcı Hazırlığı & Finansal Modelleme',
-      'Kurumsal Sanayi & Pilot Müşteri Eşleşmesi',
-      'Ulusal ve Uluslararası Fon Çağrı Takibi'
+      'Finansmana Erişim Desteği',
+      'Yatırımcı Bağlantıları Oluşturma',
+      'Kamu Destek Mekanizmalarıyla Entegrasyon',
+      'Özel Sektör ve Pazar Bilgisiyle Buluşma'
     ],
     icon: 'bi-cash-coin',
-    highlight: 'Hibe & Yatırımcı Erişimi',
+    highlight: 'Finansman & Yatırımcı',
     homeHref: 'is-birligi-agi.html',
     homeCta: 'İş Birliği Ağına Git',
     image: 'assets/images/hero/hero-event.jpg',
     imageWidth: 1376,
     imageHeight: 768,
-    imageAlt: 'Girişimciler için KOSGEB, TÜBİTAK hibe danışmanlığı ve yatırımcı bağlantı oturumları'
+    imageAlt: 'Girişimciler için finansmana erişim ve yatırımcı bağlantıları desteği'
   },
   {
     id: 'global-isbirligi',
-    title: 'Global Pazar & Dörtlü Sarmal',
+    title: 'Global Açılım & Dörtlü Sarmal',
     category: 'Ölçeklenme & İş Birliği',
-    shortDesc: 'Üniversite, özel sektör, STK ve kamu iş birliğiyle en az 12 girişimin küresel pazarlara açılması.',
+    shortDesc: 'Üniversite, özel sektör, STK ve kamu iş birliğiyle en az 12 girişimin daha geniş pazarlara ulaşması.',
     paragraphs: [
-      'Üniversite, özel sektör, sivil toplum kuruluşları (STK) ve kamu kurumlarını bir araya getiren Dörtlü Sarmal modeli; DELTA AI TEKMER girişimlerine hem bölgesel hem de küresel ölçekte güçlü bir iş birliği ağı sunar.',
-      'Merkezimiz, 5 yıl içinde desteklenen girişimlerden en az 12’sinin ölçeklenerek ulusal ve uluslararası pazarlara ulaşmasını, Samsun’dan doğan nitelikli teknoloji ihracatını büyütmeyi hedefler.'
+      'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmalarını bir araya getiren Dörtlü Sarmal modeli; yenilikçi fikirlerin girişime dönüşmesi ve ticarileşmesi için bütüncül bir iş birliği ortamı oluşturur.',
+      'DELTA AI TEKMER; beş yıl içinde desteklediği 30 girişimden en az 12’sinin büyüyerek daha geniş ulusal ve uluslararası pazarlara ulaşmasına katkı sağlamayı ve Samsun ile Karadeniz Bölgesi’nin girişimcilik ekosistemini güçlendirmeyi hedefler.'
     ],
     features: [
       'Üniversite • Özel Sektör • STK • Kamu Ağı',
-      'En Az 12 Girişimin Küresel Ölçeklenme Hedefi',
-      'Uluslararası Pazar & İhracat Hazırlığı',
-      'Samsun ve Karadeniz Bölgesel Dönüşüm Liderliği'
+      'En Az 12 Girişimin Daha Geniş Pazarlara Ulaşması',
+      'Uluslararası Pazarlara Açılma Desteği',
+      'Samsun ve Karadeniz Bölgesi’nde Güçlü Altyapı'
     ],
     icon: 'bi-diagram-3',
     highlight: 'Dörtlü Sarmal Modeli',

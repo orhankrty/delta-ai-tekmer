@@ -6,7 +6,7 @@ const SERVICE_GOALS = {
   all: null,
   incubation: ['on-kulucka', 'calisma-alani', 'egitim-mentorluk'],
   ai: ['yapay-zeka-veri', 'arge-prototipleme'],
-  incentive: ['sirketlesme-5746', 'fikri-mulkiyet'],
+  incentive: ['sirketlesme', 'fikri-mulkiyet'],
   growth: ['finansman-yatirim', 'global-isbirligi']
 };
 
@@ -16,7 +16,7 @@ const SERVICE_TOUR_ROOM = {
   'yapay-zeka-veri': 'yapay-zeka-odagi',
   'arge-prototipleme': 'milli-teknoloji',
   'egitim-mentorluk': 'mentorluk-egitim',
-  'sirketlesme-5746': 'giris-danisma',
+  sirketlesme: 'giris-danisma',
   'fikri-mulkiyet': 'mentorluk-egitim',
   'finansman-yatirim': 'finansman-yatirim',
   'global-isbirligi': 'global-olceklenme'

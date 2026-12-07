@@ -17,11 +17,11 @@ const MATCHER_PROFILES = {
   },
   mvp: {
     ids: ['kulucka', 'mentorluk'],
-    note: 'Çalışan ürüne ulaşan ekipler için Kuluçka & Şirketleşme Programı ile 5746 rehberliği ve Eğitim & Birebir Mentörlük öneriyoruz.'
+    note: 'Projeden girişime geçen ekipler için Kuluçka & Şirketleşme Süreci ile KOSGEB destekli Eğitim, Mentörlük & Danışmanlık başlıkları öne çıkıyor.'
   },
   ai: {
     ids: ['delta-ai-lab', 'olceklenme'],
-    note: 'Yapay zekâ, büyük veri ve 8 dönüşüm sektöründe büyüyen girişimler için Yapay Zekâ & Dijitalleşme Lab ve Kuluçka Sonrası Ölçeklenme rotası öne çıkıyor.'
+    note: 'Yapay zekâ, büyük veri ve 8 dönüşüm sektöründe büyüyen girişimler için Yapay Zekâ ve Dijitalleşme İhtisası ile Kuluçka Sonrası Uluslararası Açılım süreci öne çıkıyor.'
   }
 };
 

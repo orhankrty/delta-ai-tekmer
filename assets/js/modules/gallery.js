@@ -16,26 +16,24 @@ function initMediaGallery() {
 
   filtersEl.innerHTML = MEDIA_CATEGORIES.map((cat) => {
     const n = cat.id === 'all' ? MEDIA_ITEMS.length : MEDIA_ITEMS.filter((it) => it.category === cat.id).length;
-    return `<button type="button" class="sector-filter-btn" data-media-cat="${cat.id}" aria-pressed="${cat.id === 'all'}"><span>${cat.label}</span><span class="media-filter-count">${n}</span></button>`;
+    return `<button type="button" class="sector-filter-btn" data-media-cat="${cat.id}" aria-pressed="${cat.id === 'all'}"><span>${cat.label}</span><span class="media-filter-count" data-no-i18n>${n}</span></button>`;
   }).join('');
 
   const render = () => {
     const items = MEDIA_ITEMS.filter((it) => activeCat === 'all' || it.category === activeCat);
-    if (countEl) countEl.textContent = `${items.length} medya öğesi listeleniyor (toplam ${MEDIA_ITEMS.length})`;
+    if (countEl) countEl.textContent = `${items.length} görsel kart listeleniyor (toplam ${MEDIA_ITEMS.length})`;
 
     grid.innerHTML = items
-      .map((item, idx) => {
-        const isVideo = item.type === 'video';
-        return `
+      .map(
+        (item, idx) => `
           <div class="col-md-6 col-lg-4 d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 60}">
             <article class="media-card w-100">
-              <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="delta-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} ${isVideo ? 'videosunu aç' : 'fotoğrafını büyüt'}">
+              <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="delta-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} görselini büyüt">
                 <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
                 <span class="media-card__type-badge">
-                  <i class="bi ${isVideo ? 'bi-camera-video-fill' : 'bi-image-fill'} text-info" aria-hidden="true"></i>
-                  <span>${isVideo ? item.duration || 'Video' : item.categoryLabel}</span>
+                  <i class="bi bi-image-fill text-info" aria-hidden="true"></i>
+                  <span>${item.categoryLabel}</span>
                 </span>
-                ${isVideo ? '<span class="media-card__play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>' : ''}
               </a>
               <div class="media-card__body">
                 <div class="small fw-semibold text-info text-uppercase mb-1">${item.categoryLabel}</div>
@@ -43,8 +41,8 @@ function initMediaGallery() {
                 <p class="small text-secondary mb-0">${item.description}</p>
               </div>
             </article>
-          </div>`;
-      })
+          </div>`
+      )
       .join('');
 
     observeMotionElements(grid);

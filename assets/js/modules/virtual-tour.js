@@ -462,7 +462,7 @@ function applyViewMode(mode, notify = true) {
   } else {
     renderArchScene(activeSceneId, false);
     syncStageLoop();
-    if (notify) announceA11y('Doğal mimari sahne görünümüne geçildi.', 'tourLiveAnnouncer');
+    if (notify) announceA11y('Ekosistem sahne görünümüne geçildi.', 'tourLiveAnnouncer');
   }
 }
 
@@ -601,7 +601,7 @@ function renderFloorplan() {
   const initScene = byId.get(activeSceneId) || TOUR_SCENES[0];
 
   wrap.innerHTML = `
-    <svg class="tour-floorplan-svg" viewBox="0 0 340 248" role="img" aria-label="Delta AI TEKMER 8 mekanlı kat planı">
+    <svg class="tour-floorplan-svg" viewBox="0 0 340 248" role="img" aria-label="DELTA AI TEKMER 8 istasyonlu ekosistem haritası">
       <defs>
         <pattern id="fpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(108,214,255,0.08)" stroke-width="0.8"/>

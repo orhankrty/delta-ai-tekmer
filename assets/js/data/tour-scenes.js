@@ -1,18 +1,18 @@
 export const TOUR_SCENES = [
   {
     id: 'giris-danisma',
-    name: 'Karşılama & 5746 Danışma',
+    name: 'Karşılama & Ön Kuluçka',
     shortName: 'Karşılama',
-    category: 'Giriş & Başvuru',
+    category: 'Giriş & Yönlendirme',
     icon: 'bi-door-open',
     ready: false,
     panorama: 'assets/media/360/giris-danisma-360.jpg',
     fallbackImage: 'assets/images/hero/hero-hub.jpg',
     capacity: 'Ballıca Kampüsü • 2026 Sonu Açılış Hedefi',
-    specs: ['KOSGEB Resmî Onaylı', '5746 Danışma', 'Ön Kuluçka Kabulü'],
+    specs: ['KOSGEB Resmî Onaylı', '19,5 Milyon TL Destek', 'Ön Kuluçka & Kuluçka'],
     floor: { x: 170, y: 212, zone: 'Giriş' },
     description:
-      'Samsun Üniversitesi Ballıca Kampüsü’nde konumlanan DELTA AI TEKMER’in karşılama, ön başvuru yönlendirme ve 5746 / KOSGEB mevzuat danışma noktası.',
+      'Samsun Üniversitesi Ballıca Kampüsü’nde konumlanan DELTA AI TEKMER’in karşılama, ön kuluçka yönlendirme ve ekosistem bilgilendirme noktası.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -24,32 +24,32 @@ export const TOUR_SCENES = [
         id: 'm-danisma',
         position: { yaw: '10deg', pitch: '-6deg' },
         stagePos: { x: 56, y: 54 },
-        tooltip: '5746 & KOSGEB Danışma Noktası',
-        content: '19,5 Milyon TL KOSGEB onaylı TEKMER yapısı, başvuru adımları ve 5746 teşvik süreçleri hakkında yüz yüze yönlendirme.'
+        tooltip: 'KOSGEB Resmî Onaylı TEKMER',
+        content: 'KOSGEB Teknoloji Merkezi Destek Programı kapsamında TEKMER adı kullanım hakkı ve 3 yıl boyunca 19,5 Milyon TL geri ödemesiz kuruluş desteği.'
       },
       {
         id: 'm-kabul',
         position: { yaw: '-25deg', pitch: '-2deg' },
         stagePos: { x: 26, y: 44 },
-        tooltip: 'Ön Kuluçka & Kuluçka Kabulü',
-        content: 'Öğrenci, akademisyen, araştırmacı ve girişimciler için şeffaf başvuru ve değerlendirme koordinasyonu.'
+        tooltip: 'Ön Kuluçka & Kuluçka Yönlendirmesi',
+        content: 'Öğrenciler, akademisyenler, girişimciler, araştırmacılar ve teknoloji geliştiriciler için fikirden girişime başlangıç noktası.'
       }
     ]
   },
   {
     id: 'ortak-calisma',
-    name: 'Minimal Çalışma Alanı',
+    name: 'Fiziksel Çalışma Alanı',
     shortName: 'Çalışma Alanı',
-    category: 'Yalın Fiziksel Ortam',
+    category: 'Ballıca Kampüsü',
     icon: 'bi-laptop',
     ready: false,
     panorama: 'assets/media/360/ortak-calisma-360.jpg',
     fallbackImage: 'assets/images/services/about-campus.jpg',
-    capacity: 'Ballıca Kampüsü • Odaklı Çalışma Ortamı',
-    specs: ['Yalın Masa Düzeni', 'Yüksek Hızlı Ağ', '5746 Resmî Adres'],
+    capacity: 'Samsun Üniversitesi Ballıca Kampüsü',
+    specs: ['Ortak Üretim Alanı', 'Bütüncül Destek', '2026 Sonu Açılış'],
     floor: { x: 170, y: 138, zone: 'Merkez' },
     description:
-      'Gösterişten uzak, üretkenliği merkeze alan minimal çalışma masalarıyla teknoloji ekiplerinin Ballıca Kampüsü içinde odaklanarak proje geliştirdiği fiziksel merkez alanı.',
+      'Öğrenciler, akademisyenler, girişimciler, araştırmacılar, teknoloji geliştiriciler ve iş dünyası ortakları için ortak buluşma ve üretim alanı.',
     defaultYaw: '15deg',
     defaultPitch: '0deg',
     links: [
@@ -62,15 +62,15 @@ export const TOUR_SCENES = [
         id: 'm-yalin',
         position: { yaw: '25deg', pitch: '-8deg' },
         stagePos: { x: 64, y: 52 },
-        tooltip: 'Yalın & Odaklı Çalışma Ortamı',
-        content: 'Ön kuluçka ve kuluçka ekiplerinin akademik çevreyle iç içe, sade ve verimli biçimde çalıştığı paylaşımlı çalışma düzeni.'
+        tooltip: 'Ortak Buluşma ve Üretim Alanı',
+        content: 'Üniversitenin akademik bilgi birikimiyle Samsun’un sanayi, girişimcilik ve teknoloji potansiyelini bir araya getiren çalışma ortamı.'
       },
       {
         id: 'm-adres',
         position: { yaw: '-20deg', pitch: '-4deg' },
         stagePos: { x: 32, y: 42 },
-        tooltip: 'Ballıca Kampüsü 5746 Adresi',
-        content: 'Kabul edilen teknoloji girişimleri için 5746 sayılı Kanun kapsamına uyumlu kurumsal yerleşim noktası.'
+        tooltip: 'Ballıca Kampüsü Konumu',
+        content: '2026 yılı sonunda Samsun Üniversitesi Ballıca Kampüsü’nde faaliyetlerine başlaması hedeflenen teknoloji merkezi.'
       }
     ]
   },
@@ -84,10 +84,10 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/yapay-zeka-odagi-360.jpg',
     fallbackImage: 'assets/images/hero/hero-rd-lab.jpg',
     capacity: 'Yapay Zekâ • Yazılım • Büyük Veri',
-    specs: ['Veri Analitiği', 'Dijitalleşme', '8 Hedef Sektör'],
+    specs: ['Veri Analitiği', 'Dijitalleşme', '8 Dönüşüm Sektörü'],
     floor: { x: 270, y: 152, zone: 'İhtisas' },
     description:
-      'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme odaklı projelerin 8 öncelikli sektörün gerçek ihtiyaçlarına göre ürünleştirildiği çekirdek ihtisas istasyonu.',
+      'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri alanlarında 8 öncelikli sektörün dönüşümüne yönelik çözümlerin geliştirildiği ihtisas odağı.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -99,15 +99,15 @@ export const TOUR_SCENES = [
         id: 'm-ai-veri',
         position: { yaw: '-15deg', pitch: '-5deg' },
         stagePos: { x: 42, y: 48 },
-        tooltip: 'Yapay Zekâ & Veri Analitiği',
-        content: 'Makine öğrenmesi, karar destek sistemleri ve ölçeklenebilir yazılım mimarileri için teknik geliştirme odağı.'
+        tooltip: '5 Çekirdek Teknoloji İhtisası',
+        content: 'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri ekseninde proje geliştirme ve inovasyon.'
       },
       {
         id: 'm-sekiz-sektor',
         position: { yaw: '28deg', pitch: '-3deg' },
         stagePos: { x: 72, y: 40 },
-        tooltip: '8 Dönüşüm Sektörü',
-        content: 'Savunma, havacılık, sağlık, otomotiv, makine-imalat, tarım, lojistik ve enerji sektörlerine yönelik dijitalleşme çözümleri.'
+        tooltip: '8 Öncelikli Dönüşüm Sektörü',
+        content: 'Savunma sanayii, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerji sektörlerine yönelik çözümler.'
       }
     ]
   },
@@ -115,16 +115,16 @@ export const TOUR_SCENES = [
     id: 'milli-teknoloji',
     name: 'Millî Teknoloji & TEKNOFEST Köprüsü',
     shortName: 'Millî Teknoloji',
-    category: 'Üniversite Ar-Ge',
+    category: 'Üniversite Altyapısı',
     icon: 'bi-tools',
     ready: false,
     panorama: 'assets/media/360/milli-teknoloji-360.jpg',
     fallbackImage: 'assets/images/hero/hero-rd-lab.jpg',
-    capacity: 'Samsun Üniversitesi Araştırma Altyapısı',
+    capacity: 'Samsun Üniversitesi Teknoloji Altyapısı',
     specs: ['Millî Teknoloji Atölyesi', 'TEKNOFEST', 'Proje Tabanlı Eğitim'],
     floor: { x: 105, y: 78, zone: 'Ar-Ge' },
     description:
-      'Samsun Üniversitesi araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarıyla bütünleşik Ar-Ge ve prototipleme bağlantısı.',
+      'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarıyla bütünleşik Ar-Ge ve prototipleme bağlantısı.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -137,31 +137,31 @@ export const TOUR_SCENES = [
         position: { yaw: '-30deg', pitch: '-8deg' },
         stagePos: { x: 32, y: 54 },
         tooltip: 'Millî Teknoloji Atölyesi',
-        content: 'Üniversitenin Millî Teknoloji Atölyesi ile entegre prototipleme, teknik test ve mühendislik doğrulama desteği.'
+        content: 'Samsun Üniversitesi Millî Teknoloji Atölyesi aracılığıyla oluşturulan teknoloji geliştirme kapasitesinin girişimciliğe katkısı.'
       },
       {
         id: 'm-teknofest',
         position: { yaw: '35deg', pitch: '-8deg' },
         stagePos: { x: 68, y: 50 },
-        tooltip: 'TEKNOFEST’ten Girişime Geçiş',
-        content: 'Öğrenci ve akademisyenlerin yarışma ve araştırma çıktılarının ticarileşebilir teknoloji girişimlerine taşınması.'
+        tooltip: 'TEKNOFEST & Araştırma Projeleri',
+        content: 'TEKNOFEST çalışmaları, proje tabanlı eğitim ve akademik araştırmaların girişimcilik ve ticarileşmeye taşınması.'
       }
     ]
   },
   {
     id: 'mentorluk-egitim',
-    name: 'Eğitim, Mentörlük & Kurullar',
+    name: 'Eğitim, Mentörlük & Mülkiyet',
     shortName: 'Eğitim',
-    category: 'Yetkinlik & Hukuk',
+    category: 'Yetkinlik & Danışmanlık',
     icon: 'bi-mortarboard',
     ready: false,
     panorama: 'assets/media/360/mentorluk-egitim-360.jpg',
     fallbackImage: 'assets/images/hero/hero-event.jpg',
-    capacity: 'KOSGEB Destekli Sürekli Eğitim & Danışmanlık',
-    specs: ['Birebir Mentörlük', 'Fikrî Mülkiyet', 'Şirketleşme'],
+    capacity: '19,5 Milyon TL KOSGEB Destekli Hizmetler',
+    specs: ['Eğitim & Mentörlük', 'Şirketleşme', 'Fikrî & Sınai Mülkiyet'],
     floor: { x: 70, y: 184, zone: 'Kuluçka' },
     description:
-      'Girişimcilik eğitimleri, birebir akademik ve sektörel mentörlük, şirketleşme rehberliği ile fikrî ve sınai mülkiyet hakları danışmanlığının yürütüldüğü gelişim istasyonu.',
+      'Eğitim, mentörlük, danışmanlık, şirketleşme ile fikrî ve sınai mülkiyet hakları desteklerinin sürdürülebilir biçimde yürütüldüğü gelişim istasyonu.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -173,15 +173,15 @@ export const TOUR_SCENES = [
         id: 'm-mentor',
         position: { yaw: '0deg', pitch: '-4deg' },
         stagePos: { x: 50, y: 44 },
-        tooltip: 'Akademik & Sektörel Mentörlük',
-        content: 'İş modeli doğrulama, ürün geliştirme ve ticarileşme adımlarında uzman akademisyen ve iş dünyası rehberliği.'
+        tooltip: 'Eğitim, Mentörlük & Danışmanlık',
+        content: 'Üç yıllık KOSGEB kuruluş desteği kapsamında eğitim, danışmanlık ve organizasyon hizmetlerinin etkin biçimde yürütülmesi.'
       },
       {
         id: 'm-ip',
         position: { yaw: '-28deg', pitch: '-10deg' },
         stagePos: { x: 24, y: 62 },
-        tooltip: 'Fikrî & Sınai Mülkiyet Desteği',
-        content: 'Patent, faydalı model, yazılım telifi ve marka tescili süreçlerinde koruma ve lisanslama yönlendirmesi.'
+        tooltip: 'Şirketleşme & Fikrî Mülkiyet Hakları',
+        content: 'Teknoloji tabanlı yeni şirketlerin kurulması ve fikrî ve sınai mülkiyet haklarının korunması desteği.'
       }
     ]
   },
@@ -195,10 +195,10 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/sanayi-isbirligi-360.jpg',
     fallbackImage: 'assets/images/services/about-campus.jpg',
     capacity: 'Üniversite • Özel Sektör • STK • Kamu',
-    specs: ['4 Paydaşlı Model', 'Pilot Uygulama', 'Sektör Ortaklığı'],
+    specs: ['Dörtlü Sarmal', 'Üniversite–Sanayi', 'STK İş Birliği Ağları'],
     floor: { x: 268, y: 80, zone: 'Sanayi' },
     description:
-      'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu kurumlarını aynı ekosistemde buluşturan Dörtlü Sarmal iş birliği ve sanayi doğrulama istasyonu.',
+      'Üniversitenin akademik bilgi birikimi, özel sektörün üretim deneyimi ve pazar bilgisi, STK iş birliği ağları ve kamu desteklerini birleştiren Dörtlü Sarmal istasyonu.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -210,32 +210,32 @@ export const TOUR_SCENES = [
         id: 'm-sarmal',
         position: { yaw: '10deg', pitch: '-5deg' },
         stagePos: { x: 54, y: 46 },
-        tooltip: 'Dörtlü Sarmal Paydaş Ağı',
-        content: 'Samsun Üniversitesi öncülüğünde sanayi kuruluşları, STK’lar ve kamu kurumlarıyla yürütülen ortak inovasyon modeli.'
+        tooltip: 'Dörtlü Sarmal İş Birliği Modeli',
+        content: 'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmalarının bütüncül iş birliği ortamı.'
       },
       {
         id: 'm-pilot',
         position: { yaw: '-24deg', pitch: '-6deg' },
         stagePos: { x: 28, y: 56 },
-        tooltip: 'Sanayi Pilot & Saha Doğrulaması',
-        content: 'Girişimlerin geliştirdiği yapay zekâ çözümlerinin gerçek üretim ve hizmet ortamlarında test edilmesi.'
+        tooltip: 'Sanayi Deneyimi & Pazar Bilgisi',
+        content: 'Özel sektör ortaklarının üretim deneyimi ve pazar bilgisinin akademik araştırma altyapısıyla buluşması.'
       }
     ]
   },
   {
     id: 'finansman-yatirim',
-    name: 'KOSGEB & Finansman Erişimi',
+    name: 'KOSGEB & Finansmana Erişim',
     shortName: 'Finansman',
-    category: 'Hibe & Yatırımcı',
+    category: 'Destek & Yatırımcı',
     icon: 'bi-cash-coin',
     ready: false,
     panorama: 'assets/media/360/finansman-yatirim-360.jpg',
     fallbackImage: 'assets/images/hero/hero-event.jpg',
     capacity: '19,5 Milyon TL KOSGEB Onaylı Merkez',
-    specs: ['KOSGEB & TÜBİTAK', 'Yatırımcı Bağlantısı', 'Finansal Hazırlık'],
+    specs: ['KOSGEB Desteği', 'Finansmana Erişim', 'Yatırımcı Bağlantıları'],
     floor: { x: 185, y: 54, zone: 'Finansman' },
     description:
-      'KOSGEB ve TÜBİTAK Ar-Ge hibelerine erişim, kurumsal fon programları ve erken aşama yatırımcı bağlantılarının koordine edildiği büyüme istasyonu.',
+      'Girişimciler için finansmana erişim, kamu destek mekanizmaları ve yatırımcı bağlantılarının geliştirildiği destek istasyonu.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -247,32 +247,32 @@ export const TOUR_SCENES = [
         id: 'm-kosgeb',
         position: { yaw: '0deg', pitch: '-10deg' },
         stagePos: { x: 48, y: 52 },
-        tooltip: '19,5 Milyon TL KOSGEB Destekli Yapı',
-        content: '3 yıl boyunca geri ödemesiz kuruluş desteğiyle sürdürülebilir eğitim, danışmanlık ve operasyonel hizmet kapasitesi.'
+        tooltip: '19,5 Milyon TL KOSGEB Kuruluş Desteği',
+        content: '3 yıl boyunca geri ödemesiz kuruluş desteğiyle personel, eğitim, danışmanlık, organizasyon, tanıtım ve operasyonel giderlerin desteklenmesi.'
       },
       {
         id: 'm-yatirimci',
         position: { yaw: '26deg', pitch: '-4deg' },
         stagePos: { x: 74, y: 38 },
-        tooltip: 'Yatırımcı & Hibe Eşleşmeleri',
-        content: 'Ar-Ge hibeleri, kamu çağrıları ve yatırımcı buluşmalarıyla girişimlerin büyüme sermayesine ulaşması.'
+        tooltip: 'Finansmana Erişim & Yatırımcı Bağlantıları',
+        content: 'Bütüncül destek modeli kapsamında girişimcilerin finansmana erişim ve yatırımcı bağlantılarıyla güçlendirilmesi.'
       }
     ]
   },
   {
     id: 'global-olceklenme',
-    name: 'Kuluçka Sonrası & Global Açılım',
-    shortName: 'Global',
-    category: 'Ölçeklenme & İhracat',
+    name: 'Kuluçka Sonrası & Uluslararası Açılım',
+    shortName: 'Uluslararası',
+    category: 'Ölçeklenme Hedefi',
     icon: 'bi-globe2',
     ready: false,
     panorama: 'assets/media/360/global-olceklenme-360.jpg',
     fallbackImage: 'assets/images/hero/hero-hub.jpg',
-    capacity: '5 Yılda 30 Girişim • En Az 12 Ölçeklenme',
-    specs: ['İlk 3 Yılda 24 Girişim', '12+ Ölçeklenme', 'Uluslararası Pazar'],
+    capacity: 'İlk 3 Yılda 24 • 5 Yılda 30 Girişim',
+    specs: ['24 / 30 Girişim', 'En Az 12 Ölçeklenme', 'Uluslararası Pazarlar'],
     floor: { x: 68, y: 112, zone: 'Ölçeklenme' },
     description:
-      'İlk 3 yılda 24, 5 yılda 30 teknoloji girişimini destekleyerek en az 12 girişimi ulusal ve uluslararası pazarlara taşıyan kuluçka sonrası ölçeklenme istasyonu.',
+      'İlk üç yılda 24, beş yıl içinde 30 teknoloji girişimini destekleyerek en az 12 girişimin büyüyerek daha geniş ulusal ve uluslararası pazarlara ulaşmasına katkı sağlayan ölçeklenme odağı.',
     defaultYaw: '0deg',
     defaultPitch: '0deg',
     links: [
@@ -284,15 +284,15 @@ export const TOUR_SCENES = [
         id: 'm-hedef',
         position: { yaw: '20deg', pitch: '-4deg' },
         stagePos: { x: 60, y: 46 },
-        tooltip: '24 / 30 Girişim & 12+ Ölçeklenme',
-        content: 'Ölçülebilir 5 yıllık büyüme hedefleriyle Samsun’dan doğan sürdürülebilir teknoloji girişimleri.'
+        tooltip: '24 / 30 Girişim & En Az 12 Ölçeklenme',
+        content: 'İlk üç yılda 24, beş yıl içinde toplam 30 teknoloji girişimi ve en az 12 girişimin daha geniş pazarlara ulaşma hedefi.'
       },
       {
         id: 'm-ihracat',
         position: { yaw: '-24deg', pitch: '-6deg' },
         stagePos: { x: 28, y: 58 },
-        tooltip: 'Uluslararası Pazarlara Açılım',
-        content: 'Kuluçka sonrası dönemde global iş ortaklıkları, yazılım ihracatı ve uluslararası büyüme rehberliği.'
+        tooltip: 'Samsun’dan Uluslararası Pazarlara',
+        content: 'Kuluçka sonrası süreçte yüksek katma değerli ürünlerle ulusal ve uluslararası pazarlara açılma desteği.'
       }
     ]
   }
