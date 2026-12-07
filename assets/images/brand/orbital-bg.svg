@@ -12,6 +12,11 @@
   <circle cx="300" cy="300" r="260" stroke="url(#orbGrad1)" stroke-width="2" stroke-dasharray="10 10"/>
   <ellipse cx="300" cy="300" rx="280" ry="130" transform="rotate(-28 300 300)" stroke="url(#orbGrad1)" stroke-width="2.5"/>
   <ellipse cx="300" cy="300" rx="260" ry="110" transform="rotate(34 300 300)" stroke="url(#orbGrad2)" stroke-width="1.75"/>
+  <g transform="translate(192, 198) scale(3.0)" opacity="0.22">
+    <path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" stroke="#ffffff" stroke-width="0.95" fill="none"/>
+    <path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" stroke="#6cd6ff" stroke-width="0.95" fill="none"/>
+    <polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#6cd6ff" fill-opacity="0.45"/>
+  </g>
   <circle cx="480" cy="180" r="6" fill="#29bdf5" fill-opacity="0.85"/>
   <circle cx="130" cy="410" r="4.5" fill="#ffffff" fill-opacity="0.7"/>
 </svg>

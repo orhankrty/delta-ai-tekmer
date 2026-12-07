@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 68" width="72" height="68" role="img" aria-label="DELTA AI TEKMER Amblemi">
+  <defs>
+    <linearGradient id="datMarkLightLeft" x1="0%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#d6eeff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="datMarkLightRight" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#7ee6ff"/>
+      <stop offset="100%" stop-color="#009ce0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 1)">
+    <path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="url(#datMarkLightLeft)"/>
+    <path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="url(#datMarkLightRight)"/>
+    <polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#6cd6ff"/>
+  </g>
+</svg>
