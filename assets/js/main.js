@@ -80,20 +80,11 @@ function initCopyToClipboard() {
 function hydrateSiteConfig() {
   const { contact, brand, cooperation, socials } = SITE_CONFIG;
 
-  document.querySelectorAll('[data-site-phone]').forEach((el) => {
-    el.textContent = contact.phoneDisplay;
-    if (el.tagName === 'A') el.setAttribute('href', contact.phoneHref);
-  });
-  document.querySelectorAll('[data-site-phone-href]').forEach((el) => el.setAttribute('href', contact.phoneHref));
-  document.querySelectorAll('[data-site-email]').forEach((el) => {
-    el.textContent = contact.email;
-    if (el.tagName === 'A') el.setAttribute('href', `mailto:${contact.email}`);
-  });
   document.querySelectorAll('[data-site-address]').forEach((el) => {
     el.textContent = contact.fullAddress;
   });
-  document.querySelectorAll('[data-site-hours]').forEach((el) => {
-    el.textContent = contact.workingHours;
+  document.querySelectorAll('[data-site-launch]').forEach((el) => {
+    el.textContent = contact.launchNote;
   });
   document.querySelectorAll('[data-site-map]').forEach((iframe) => {
     if (iframe.tagName === 'IFRAME' && contact.mapEmbedUrl && iframe.getAttribute('src') !== contact.mapEmbedUrl) {
@@ -110,7 +101,7 @@ function hydrateSiteConfig() {
     list.innerHTML = socials
       .map(
         (s) =>
-          `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${brand.name} ${s.label}"><i class="bi ${s.icon}" aria-hidden="true"></i></a></li>`
+          `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${brand.name} — ${s.label}"><i class="bi ${s.icon}" aria-hidden="true"></i></a></li>`
       )
       .join('');
   });
@@ -289,7 +280,7 @@ function initNewsletterForm() {
       input.setAttribute('aria-invalid', 'true');
       input.classList.add('is-invalid');
       feedback.className = 'small mt-2 text-warning fw-medium';
-      feedback.textContent = 'Lütfen geçerli bir e-posta adresi girin (ör. ad@firma.com.tr).';
+      feedback.textContent = 'Lütfen geçerli bir e-posta adresi girin.';
       input.focus();
       return;
     }
@@ -297,7 +288,7 @@ function initNewsletterForm() {
     input.classList.remove('is-invalid');
     input.classList.add('is-valid');
     feedback.className = 'small mt-2 text-info fw-medium';
-    feedback.textContent = 'Kaydınız alındı (Demo Modu). Delta AI TEKMER duyuruları ve çağrıları e-posta adresinize iletilecektir.';
+    feedback.textContent = 'Talebiniz kaydedildi. Resmî çağrı ve duyurular samsun.edu.tr üzerinden paylaşılmaktadır.';
     form.reset();
     setTimeout(() => input.classList.remove('is-valid'), 4000);
   });

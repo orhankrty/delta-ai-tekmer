@@ -1,5 +1,2 @@
 User-agent: *
 Allow: /
-
-# Gerçek alan adı yayına alındığında aşağıdaki URL'yi güncelleyin
-Sitemap: https://deltaaitekmer.com.tr/sitemap.xml

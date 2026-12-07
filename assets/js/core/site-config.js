@@ -4,27 +4,29 @@ export const SITE_CONFIG = {
     legalName: 'DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)',
     slogan: 'Fikirden Girişime, Projeden Ticarileşmeye',
     tagline: 'Samsun Üniversitesi Öncülüğünde Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi',
-    isMockMode: true,
+    launchTarget: '2026 yılı sonunda Ballıca Kampüsü’nde faaliyete geçmesi hedefleniyor',
     year: 2026
+  },
+  officialSources: {
+    universityUrl: 'https://samsun.edu.tr',
+    kosgebApprovalUrl: 'https://samsun.edu.tr/samsun-universitesinin-delta-ai-tekmer-projesine-kosgebden-resmi-onay-ve-195-milyon-tl-destek/',
+    establishmentUrl: 'https://samsun.edu.tr/samsun-universitesinden-bolgeye-deger-katacak-yeni-adim-delta-ai-yapay-zeka-ve-dijitallesme-teknoloji-merkezi-kuruluyor/'
   },
   contact: {
     addressTitle: 'Samsun Üniversitesi Ballıca Kampüsü',
-    addressLine1: 'Samsun Üniversitesi Ballıca Kampüsü, İstiklal Mah.',
-    addressLine2: '55420 19 Mayıs / Samsun',
-    fullAddress: 'Samsun Üniversitesi Ballıca Kampüsü, İstiklal Mah., 55420 19 Mayıs / Samsun',
+    addressLine1: 'Samsun Üniversitesi Ballıca Kampüsü',
+    addressLine2: 'Samsun',
+    fullAddress: 'Samsun Üniversitesi Ballıca Kampüsü, Samsun',
+    launchNote: '2026 yılı sonunda faaliyete geçmesi hedefleniyor',
+    officialPortalLabel: 'samsun.edu.tr',
+    officialPortalUrl: 'https://samsun.edu.tr',
     coordinates: { lat: 41.5137, lng: 36.1094 },
-    phoneDisplay: '(0 362) 000 00 00',
-    phoneHref: 'tel:+903620000000',
-    email: 'info@deltaaitekmer.com.tr',
-    workingHours: 'Pazartesi – Cuma: 08:30 – 18:00',
     mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=36.0940%2C41.5050%2C36.1250%2C41.5220&layer=mapnik&marker=41.5137%2C36.1094'
   },
   socials: [
-    { id: 'linkedin', label: 'LinkedIn', icon: 'bi-linkedin', url: 'https://www.linkedin.com/company/deltaaitekmer' },
-    { id: 'instagram', label: 'Instagram', icon: 'bi-instagram', url: 'https://instagram.com/deltaaitekmer' },
-    { id: 'x', label: 'X (Twitter)', icon: 'bi-twitter-x', url: 'https://x.com/deltaaitekmer' },
-    { id: 'youtube', label: 'YouTube', icon: 'bi-youtube', url: 'https://www.youtube.com/@deltaaitekmer' },
-    { id: 'university', label: 'Samsun Üniversitesi', icon: 'bi-mortarboard-fill', url: 'https://samsun.edu.tr' }
+    { id: 'university', label: 'Samsun Üniversitesi', icon: 'bi-mortarboard-fill', url: 'https://samsun.edu.tr' },
+    { id: 'kosgeb-announcement', label: 'KOSGEB Onay Duyurusu', icon: 'bi-award-fill', url: 'https://samsun.edu.tr/samsun-universitesinin-delta-ai-tekmer-projesine-kosgebden-resmi-onay-ve-195-milyon-tl-destek/' },
+    { id: 'launch-announcement', label: 'Kuruluş Duyurusu', icon: 'bi-newspaper', url: 'https://samsun.edu.tr/samsun-universitesinden-bolgeye-deger-katacak-yeni-adim-delta-ai-yapay-zeka-ve-dijitallesme-teknoloji-merkezi-kuruluyor/' }
   ],
   cooperation: {
     captionHtml: '<strong>Samsun Üniversitesi</strong> Öncülüğünde • <strong>KOSGEB</strong> Resmî Onaylı • <strong>Dörtlü Sarmal</strong> İş Birliği',
@@ -36,20 +38,21 @@ export const SITE_CONFIG = {
   },
   metrics: [
     { value: 19.5, decimals: 1, prefix: '', suffix: ' M ₺', label: 'KOSGEB Kuruluş Desteği', sub: '3 yıl boyunca geri ödemesiz resmî onaylı destek' },
-    { value: 30, decimals: 0, prefix: '', suffix: ' Girişim', label: '5 Yıllık Girişim Hedefi', sub: 'İlk 3 yılda 24, 5 yılda 30 teknoloji girişimi' },
-    { value: 12, decimals: 0, prefix: '', suffix: '+', label: 'Ölçeklenme Hedefi', sub: 'Ulusal ve uluslararası pazarlara ulaşan girişimler' },
-    { value: 100, decimals: 0, prefix: '%', suffix: '', label: '5746 Ar-Ge & Tasarım İndirimi', sub: 'Stopaj (%80–95) ve SGK (%50) vergi avantajları' }
+    { value: 24, decimals: 0, prefix: '', suffix: ' Girişim', label: 'İlk 3 Yıl Girişim Hedefi', sub: 'Kuruluş döneminin ilk üç yılında desteklenecek girişimler' },
+    { value: 30, decimals: 0, prefix: '', suffix: ' Girişim', label: '5 Yıllık Girişim Hedefi', sub: 'Beş yıl içerisinde desteklenmesi hedeflenen toplam girişim' },
+    { value: 12, decimals: 0, prefix: '', suffix: '+', label: 'Daha Geniş Pazarlara Ölçeklenme', sub: 'Büyüyerek ulusal ve uluslararası pazarlara ulaşacak en az 12 girişim' }
   ],
   ecosystemStrip: [
     { name: 'Yapay Zekâ & Büyük Veri', sector: 'Çekirdek İhtisas', icon: 'bi-cpu' },
+    { name: 'Yazılım & Veri Analitiği', sector: 'Çekirdek İhtisas', icon: 'bi-code-slash' },
     { name: 'Savunma Sanayii', sector: 'Dönüşüm Sektörü', icon: 'bi-shield-check' },
-    { name: 'Havacılık & İHA', sector: 'Dönüşüm Sektörü', icon: 'bi-airplane' },
-    { name: 'Sağlık Teknolojileri', sector: 'Dönüşüm Sektörü', icon: 'bi-heart-pulse' },
-    { name: 'Otomotiv & Mobilite', sector: 'Dönüşüm Sektörü', icon: 'bi-ev-front' },
-    { name: 'Makine & Akıllı İmalat', sector: 'Dönüşüm Sektörü', icon: 'bi-gear-wide-connected' },
-    { name: 'Akıllı Tarım', sector: 'Dönüşüm Sektörü', icon: 'bi-flower1' },
-    { name: 'Lojistik & Tedarik', sector: 'Dönüşüm Sektörü', icon: 'bi-box-seam' },
-    { name: 'Enerji Sistemleri', sector: 'Dönüşüm Sektörü', icon: 'bi-lightning-charge' },
+    { name: 'Havacılık', sector: 'Dönüşüm Sektörü', icon: 'bi-airplane' },
+    { name: 'Sağlık', sector: 'Dönüşüm Sektörü', icon: 'bi-heart-pulse' },
+    { name: 'Otomotiv', sector: 'Dönüşüm Sektörü', icon: 'bi-ev-front' },
+    { name: 'Makine ve İmalat', sector: 'Dönüşüm Sektörü', icon: 'bi-gear-wide-connected' },
+    { name: 'Tarım', sector: 'Dönüşüm Sektörü', icon: 'bi-flower1' },
+    { name: 'Lojistik', sector: 'Dönüşüm Sektörü', icon: 'bi-box-seam' },
+    { name: 'Enerji', sector: 'Dönüşüm Sektörü', icon: 'bi-lightning-charge' },
     { name: 'Millî Teknoloji & TEKNOFEST', sector: 'Samsun Üniversitesi', icon: 'bi-rocket-takeoff' }
   ]
 };
