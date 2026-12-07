@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBoardHashTabs();
 });
 
-function createMonogramPortrait(initials, seedIndex) {
+function createMonogramPortrait(initials, seedIndex, subtitle = 'Δ DELTA AI TEKMER') {
   const palettes = [
     ['#061029', '#0e1d61', '#29bdf5'],
     ['#0b1a4a', '#192b75', '#00a0e0'],
@@ -29,6 +29,7 @@ function createMonogramPortrait(initials, seedIndex) {
     ['#0a153a', '#292b58', '#29bdf5']
   ];
   const [bg1, bg2, accent] = palettes[seedIndex % palettes.length];
+  const cleanSub = String(subtitle || 'Δ DELTA AI TEKMER').replace(/[<>&"]/g, '').toUpperCase().slice(0, 34);
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
       <defs>
@@ -41,9 +42,9 @@ function createMonogramPortrait(initials, seedIndex) {
       <path d="M200 32 L292 204 H108 Z" fill="none" stroke="${accent}" stroke-opacity="0.18" stroke-width="1.6"/>
       <circle cx="330" cy="45" r="110" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="2"/>
       <ellipse cx="200" cy="150" rx="150" ry="62" transform="rotate(-22 200 150)" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="2"/>
-      <circle cx="200" cy="134" r="54" fill="rgba(255,255,255,0.09)" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
-      <text x="200" y="148" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="36" letter-spacing="2" fill="#ffffff">${initials}</text>
-      <text x="200" y="218" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="600" font-size="11.5" letter-spacing="2" fill="rgba(255,255,255,0.68)">Δ DELTA AI TEKMER</text>
+      <circle cx="200" cy="128" r="52" fill="rgba(255,255,255,0.09)" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
+      <text x="200" y="141" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="${initials.length > 2 ? '30' : '36'}" letter-spacing="2" fill="#ffffff">${initials}</text>
+      <text x="200" y="212" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="600" font-size="11" letter-spacing="1.6" fill="rgba(255,255,255,0.72)">${cleanSub}</text>
     </svg>
   `.trim();
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
@@ -77,8 +78,8 @@ function ensureMemberModal() {
           <div class="small fw-semibold text-info mb-2" data-bm-org></div>
           <p class="small text-secondary mb-3" data-bm-bio></p>
           <div class="company-modal-note small">
-            <div class="fw-bold text-primary mb-1"><i class="bi bi-shield-check text-info me-1" aria-hidden="true"></i>Resmî Kaynak &amp; 2026 Sonu Takvimi</div>
-            <span class="text-secondary">DELTA AI TEKMER, Samsun Üniversitesi öncülüğünde KOSGEB Teknoloji Merkezi Destek Programı kapsamında onaylanmıştır ve 2026 yılı sonunda Ballıca Kampüsü’nde faaliyete geçmesi hedeflenmektedir.</span>
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-shield-check text-info me-1" aria-hidden="true"></i>Dörtlü Sarmal Yönetim Kurulu Yapısı</div>
+            <span class="text-secondary">DELTA AI TEKMER, Samsun Üniversitesi öncülüğünde üniversite, özel sektör, sivil toplum kuruluşları ve KOSGEB temsilcilerinden oluşan 10 koltuklu Dörtlü Sarmal yönetim kurulu yapısıyla faaliyet göstermektedir.</span>
           </div>
         </div>
         <div class="modal-footer border-0 pt-0">
@@ -98,7 +99,14 @@ function openMemberModal(memberId) {
   const modalEl = document.getElementById('boardMemberModal');
   if (!m || !modalEl) return;
 
-  modalEl.querySelector('[data-bm-initials]').textContent = m.initials;
+  const avatarEl = modalEl.querySelector('[data-bm-initials]');
+  if (avatarEl) {
+    if (m.photo) {
+      avatarEl.innerHTML = `<img src="${m.photo}" alt="${m.name}" class="board-modal-avatar__img" width="56" height="56">`;
+    } else {
+      avatarEl.textContent = m.initials;
+    }
+  }
   modalEl.querySelector('[data-bm-name]').textContent = m.name;
   modalEl.querySelector('[data-bm-role]').textContent = m.role;
   modalEl.querySelector('[data-bm-focus]').textContent = m.focus;
@@ -126,21 +134,31 @@ function renderBoardGrid(containerId, members) {
 
   container.innerHTML = members
     .map((m, idx) => {
-      const imgSrc = m.photo || createMonogramPortrait(m.initials, idx);
-      const delay = (idx % 3) * 70;
+      const imgSrc = m.photo || createMonogramPortrait(m.initials, idx, m.seatLabel || m.organization);
+      const delay = (idx % 3) * 65;
+      const cardClasses = [
+        'board-card',
+        'w-100',
+        m.isChair ? 'board-card--chair' : '',
+        m.photo ? 'board-card--photo' : ''
+      ]
+        .filter(Boolean)
+        .join(' ');
+      const imgW = m.photo ? 800 : 400;
+      const imgH = m.photo ? 600 : 300;
       return `
         <div class="${colClass} d-flex" data-reveal data-reveal-delay="${delay}">
-          <article class="board-card w-100">
+          <article class="${cardClasses}">
             <div class="board-card__media">
               <img
                 src="${imgSrc}"
                 alt="${m.name} — ${m.role}"
-                width="400"
-                height="300"
-                loading="lazy"
+                width="${imgW}"
+                height="${imgH}"
+                loading="${idx < 3 ? 'eager' : 'lazy'}"
                 decoding="async"
               >
-              <span class="board-card__role-pill">${m.role}</span>
+              <span class="board-card__role-pill${m.isChair ? ' board-card__role-pill--chair' : ''}">${m.role}</span>
             </div>
             <div class="board-card__body">
               <h3 class="board-card__name">${m.name}</h3>
@@ -160,7 +178,7 @@ function renderBoardGrid(containerId, members) {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="board-card__linkedin"
-                    aria-label="${m.name} resmî duyuru bağlantısı (yeni sekmede açılır)"
+                    aria-label="${m.name} kurumsal profil bağlantısı (yeni sekmede açılır)"
                   >
                     <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                   </a>

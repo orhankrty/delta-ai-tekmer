@@ -30,11 +30,11 @@ const CORE_PAGES = [
   },
   {
     category: 'pages',
-    title: 'Yönetişim Yapısı & Dörtlü Sarmal',
-    desc: 'Samsun Üniversitesi öncülüğünde üniversite, özel sektör, STK ve KOSGEB iş birliğine dayalı temsil yapısı.',
+    title: 'Yönetim Kurulu — 10 Üyeli Dörtlü Sarmal',
+    desc: 'Prof. Dr. Mahmut Aydın başkanlığında Samsun Üniversitesi, Samsun Yurt Savunma, Kefeli Ambalaj, Qualive Teknoloji, SAMSİAD, SAMÜ Vakfı, KOSGEB ve TEKMER Genel Müdürlüğü.',
     url: 'yonetim-kurulu.html',
-    icon: 'bi-diagram-3',
-    keywords: 'board vorstand مجلس الإدارة yönetişim dörtlü sarmal mahmut aydın'
+    icon: 'bi-people-fill',
+    keywords: 'board vorstand مجلس الإدارة yönetim kurulu mahmut aydın ertuğrul çam zafer cömert kazım kefeli kefeli ambalaj samsun yurt savunma qualive samsiad vakıf kosgeb genel müdür'
   },
   {
     category: 'pages',

@@ -644,7 +644,7 @@ function renderSpaceDeck() {
     (s, idx) => `
       <button type="button" class="tour-strip-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
         <span class="tour-strip-card__thumb">
-          <img src="${s.fallbackImage}" alt="" width="120" height="76" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async">
+          <img src="${s.fallbackImage}" alt="" width="120" height="76" loading="eager" decoding="async">
           <span class="tour-strip-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
         </span>
         <span class="tour-strip-card__meta">

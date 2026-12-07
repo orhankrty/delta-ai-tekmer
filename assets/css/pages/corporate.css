@@ -206,9 +206,14 @@
   border-color: var(--tekmer-accent);
 }
 
+.board-card--chair {
+  border-color: rgba(0, 160, 224, 0.34);
+  box-shadow: 0 12px 30px -12px rgba(14, 29, 97, 0.14);
+}
+
 .board-card__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   background: var(--tekmer-grad-dark);
   overflow: hidden;
   display: flex;
@@ -220,22 +225,36 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
   display: block;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.board-card:hover .board-card__media img {
+  transform: scale(1.03);
 }
 
 .board-card__role-pill {
   position: absolute;
-  left: 0.9rem;
-  bottom: 0.9rem;
-  padding: 0.3rem 0.75rem;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.28rem 0.72rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(6, 16, 41, 0.90);
-  border: 1px solid rgba(41, 189, 245, 0.45);
+  background: rgba(6, 16, 41, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--palette-white);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-card__role-pill--chair {
+  background: rgba(0, 146, 208, 0.94);
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
 .board-card__body {
@@ -386,8 +405,8 @@
 }
 
 .board-modal-avatar {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 15px;
   background: var(--tekmer-grad-dark);
   color: var(--tekmer-accent-light);
@@ -397,7 +416,16 @@
   font-weight: 800;
   font-size: 1.05rem;
   flex-shrink: 0;
+  overflow: hidden;
   box-shadow: 0 8px 20px rgba(14, 29, 97, 0.2);
+}
+
+.board-modal-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
 }
 
 .criteria-weight-bar {
@@ -637,6 +665,17 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
+}
+
+.rector-quote-card__photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid rgba(0, 160, 224, 0.24);
+  box-shadow: 0 6px 16px rgba(14, 29, 97, 0.12);
+  flex-shrink: 0;
 }
 
 .rector-quote-card__avatar {
