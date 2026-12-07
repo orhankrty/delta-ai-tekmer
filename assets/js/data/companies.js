@@ -1,8 +1,8 @@
 export const COMPANY_SECTORS = [
   { id: 'all', label: 'Tümü' },
-  { id: 'core-tech', label: 'Çekirdek İhtisas (5)' },
-  { id: 'industry-defense', label: 'Savunma, Havacılık & Sanayi (4)' },
-  { id: 'life-infra', label: 'Sağlık, Tarım, Lojistik & Enerji (4)' }
+  { id: 'core-tech', label: 'Çekirdek İhtisas' },
+  { id: 'industry-defense', label: 'Savunma, Havacılık & Sanayi' },
+  { id: 'life-infra', label: 'Sağlık, Tarım, Lojistik & Enerji' }
 ];
 
 export const COMPANIES_DATA = [

@@ -26,17 +26,17 @@ let observerConnected = false;
 let isApplying = false;
 
 const DYNAMIC_RULES = [
-  { re: /^(\d+)\s+Ar-Ge Personeli$/, en: (m) => `${m[1]} R&D Personnel`, de: (m) => `${m[1]} F&E-Mitarbeitende`, ar: (m) => `${m[1]} باحث ومطوّر` },
-  { re: /^(\d+)\s+Kişi$/, en: (m) => `${m[1]} People`, de: (m) => `${m[1]} Pers.`, ar: (m) => `${m[1]} أشخاص` },
   {
-    re: /^(\d+)\s+kişilik\s+(.+?)\s+ekibinde 5746 sayılı Kanun kapsamında %(\d+) gelir vergisi stopaj[ıi]? teşviki, %50 SGK işveren hissesi desteği, %100 Ar-Ge indirimi ile damga ve gümrük vergisi istisnalarından yararlanabilirsiniz\.$/,
-    en: (m) => `With a ${m[1]}-person ${translatePhrase(m[2], 'en')} team under Law No. 5746, you qualify for ${m[3]}% income tax withholding exemption, 50% SSI employer support, 100% R&D deduction, plus stamp and customs duty exemptions.`,
-    de: (m) => `Mit einem ${m[1]}-köpfigen Team (${translatePhrase(m[2], 'de')}) profitieren Sie nach Gesetz Nr. 5746 von ${m[3]} % Lohnsteuerbefreiung, 50 % Sozialversicherungszuschuss, 100 % F&E-Abzug sowie Stempel- und Zollbefreiungen.`,
-    ar: (m) => `مع فريق مكون من ${m[1]} أفراد (${translatePhrase(m[2], 'ar')}) بموجب القانون 5746، تستفيد من إعفاء ضريبة الدخل بنسبة ${m[3]}%، ودعم الضمان الاجتماعي بنسبة 50%، وخصم البحث والتطوير 100%، إضافة إلى إعفاءات الدمغة والجمارك.`
+    re: /^(.+?)\s+profili için\s+(.+?)\s+evresinde:\s+(.+)$/,
+    en: (m) => `For ${translatePhrase(m[1], 'en')} at the ${translatePhrase(m[2], 'en')} stage: ${translatePhrase(m[3], 'en')}`,
+    de: (m) => `Für ${translatePhrase(m[1], 'de')} in der Phase ${translatePhrase(m[2], 'de')}: ${translatePhrase(m[3], 'de')}`,
+    ar: (m) => `لفئة ${translatePhrase(m[1], 'ar')} في مرحلة ${translatePhrase(m[2], 'ar')}: ${translatePhrase(m[3], 'ar')}`
   },
-  { re: /^(\d+)\s+firma gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} companies (total ${m[2]})`, de: (m) => `${m[1]} Unternehmen angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} شركة (الإجمالي ${m[2]})` },
+  { re: /^Evre (\d+) \/ (\d+)$/, en: (m) => `Stage ${m[1]} / ${m[2]}`, de: (m) => `Phase ${m[1]} / ${m[2]}`, ar: (m) => `المرحلة ${m[1]} / ${m[2]}` },
+  { re: /^Aşama (\d+) \/ (\d+)$/, en: (m) => `Step ${m[1]} / ${m[2]}`, de: (m) => `Schritt ${m[1]} / ${m[2]}`, ar: (m) => `الخطوة ${m[1]} / ${m[2]}` },
+  { re: /^(\d+)\s+odak alanı gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} focus areas (total ${m[2]})`, de: (m) => `${m[1]} Fokusbereiche angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} مجال تركيز (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s+(?:hizmet|destek) alanı gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} support areas (total ${m[2]})`, de: (m) => `${m[1]} Förderbereiche angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} مجال دعم (الإجمالي ${m[2]})` },
-  { re: /^(\d+)\s+medya öğesi listeleniyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} media items (total ${m[2]})`, de: (m) => `${m[1]} Medienelemente angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} عنصر وسائط (الإجمالي ${m[2]})` },
+  { re: /^(\d+)\s+görsel kart listeleniyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} visual cards (total ${m[2]})`, de: (m) => `${m[1]} Bildkarten angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} بطاقة مرئية (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s*\/\s*(\d+)\s+karakter$/, en: (m) => `${m[1]} / ${m[2]} characters`, de: (m) => `${m[1]} / ${m[2]} Zeichen`, ar: (m) => `${m[1]} / ${m[2]} حرف` },
   { re: /^(\d+)\.\s+(.+)$/, en: (m) => `${m[1]}. ${translatePhrase(m[2], 'en')}`, de: (m) => `${m[1]}. ${translatePhrase(m[2], 'de')}`, ar: (m) => `${m[1]}. ${translatePhrase(m[2], 'ar')}` },
   { re: /^360° Tur:\s+(.+)$/, en: (m) => `360° Tour: ${translatePhrase(m[1], 'en')}`, de: (m) => `360°-Tour: ${translatePhrase(m[1], 'de')}`, ar: (m) => `جولة 360°: ${translatePhrase(m[1], 'ar')}` },
@@ -51,13 +51,12 @@ const DYNAMIC_RULES = [
     de: (m) => `${({ K: 'N', KD: 'NO', D: 'O', GD: 'SO', G: 'S', GB: 'SW', B: 'W', KB: 'NW' })[m[1]]} • ${m[2]}°`,
     ar: (m) => `${({ K: 'ش', KD: 'ش.ق', D: 'ق', GD: 'ج.ق', G: 'ج', GB: 'ج.غ', B: 'غ', KB: 'ش.غ' })[m[1]]} • ${m[2]}°`
   },
-  { re: /^(.+)\s+web sitesini yeni sekmede aç$/, en: (m) => `Open ${m[1]} website in a new tab`, de: (m) => `${m[1]} Website in neuem Tab öffnen`, ar: (m) => `فتح موقع ${m[1]} في علامة تبويب جديدة` },
-  { re: /^(.+)\s+LinkedIn profili \(yeni sekmede açılır\)$/, en: (m) => `${m[1]} LinkedIn profile (opens in a new tab)`, de: (m) => `LinkedIn-Profil von ${m[1]} (öffnet in neuem Tab)`, ar: (m) => `ملف ${m[1]} على لينكدإن (يفتح في علامة تبويب جديدة)` },
+  { re: /^(.+)\s+resmî duyurusunu yeni sekmede aç$/, en: (m) => `Open official announcement for ${translatePhrase(m[1], 'en')} in a new tab`, de: (m) => `Offizielle Mitteilung zu ${translatePhrase(m[1], 'de')} in neuem Tab öffnen`, ar: (m) => `فتح الإعلان الرسمي لـ ${translatePhrase(m[1], 'ar')} في علامة تبويب جديدة` },
+  { re: /^(.+)\s+resmî duyuru bağlantısı \(yeni sekmede açılır\)$/, en: (m) => `${translatePhrase(m[1], 'en')} official announcement link (opens in a new tab)`, de: (m) => `Offizielle Mitteilung zu ${translatePhrase(m[1], 'de')} (öffnet in neuem Tab)`, ar: (m) => `رابط الإعلان الرسمي لـ ${translatePhrase(m[1], 'ar')} (يفتح في علامة تبويب جديدة)` },
   { re: /^(.+)\s+detayını göster$/, en: (m) => `Show details for ${translatePhrase(m[1], 'en')}`, de: (m) => `Details zu ${translatePhrase(m[1], 'de')} anzeigen`, ar: (m) => `عرض تفاصيل ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+görselini büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} image`, de: (m) => `Bild für ${translatePhrase(m[1], 'de')} vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+öne çıkan özellikler$/, en: (m) => `${translatePhrase(m[1], 'en')} key highlights`, de: (m) => `Highlights: ${translatePhrase(m[1], 'de')}`, ar: (m) => `أبرز مزايا ${translatePhrase(m[1], 'ar')}` },
   { re: /^(\d+)\.\s+görsele geç$/, en: (m) => `Go to slide ${m[1]}`, de: (m) => `Zu Folie ${m[1]} wechseln`, ar: (m) => `الانتقال إلى الشريحة ${m[1]}` },
-  { re: /^(.+)\s+videosunu aç$/, en: (m) => `Open ${translatePhrase(m[1], 'en')} video`, de: (m) => `Video „${translatePhrase(m[1], 'de')}“ öffnen`, ar: (m) => `تشغيل فيديو ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+fotoğrafını büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} photo`, de: (m) => `Foto „${translatePhrase(m[1], 'de')}“ vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
   { re: /^(?:360 derece )?[Ss]anal turda (.+) alanına geçildi\.$/, en: (m) => `Navigated to ${translatePhrase(m[1], 'en')} in the virtual tour.`, de: (m) => `In der virtuellen Tour zu ${translatePhrase(m[1], 'de')} gewechselt.`, ar: (m) => `تم الانتقال إلى ${translatePhrase(m[1], 'ar')} في الجولة الافتراضية.` }
 ];
@@ -145,6 +144,7 @@ export async function setLanguage(lang) {
       metaDescEl.setAttribute('content', lang === 'tr' ? originalMetaDesc : translatePhrase(originalMetaDesc, lang));
     }
     translateSubtree(document.body, lang);
+    document.documentElement.dataset.i18nApplied = lang;
   } finally {
     observer?.takeRecords();
     isApplying = false;
