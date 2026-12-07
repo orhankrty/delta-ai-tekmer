@@ -140,11 +140,46 @@ function initStickyHeader() {
   });
 }
 
+function clampDropdownToViewport(item) {
+  const menu = item?.querySelector(':scope > .dropdown-menu');
+  if (!menu || menu.classList.contains('tekmer-mega-menu') || window.innerWidth < 1200) {
+    if (menu) menu.style.removeProperty('--dd-shift-x');
+    return;
+  }
+
+  menu.style.setProperty('--dd-shift-x', '0px');
+  const pad = 16;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const mRect = menu.getBoundingClientRect();
+  if (!mRect.width) return;
+
+  let shift = 0;
+  if (mRect.right > vw - pad) shift = (vw - pad) - mRect.right;
+  if (mRect.left + shift < pad) shift = pad - mRect.left;
+  menu.style.setProperty('--dd-shift-x', `${Math.round(shift)}px`);
+}
+
 function initSmartNavDropdowns() {
   initDropdownHoverPills();
-  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
   const items = Array.from(document.querySelectorAll('.tekmer-navbar .navbar-nav > .nav-item.dropdown'));
   if (!items.length) return;
+
+  items.forEach((item) => {
+    item.addEventListener('show.bs.dropdown', () => {
+      requestAnimationFrame(() => clampDropdownToViewport(item));
+    });
+    item.addEventListener('shown.bs.dropdown', () => {
+      clampDropdownToViewport(item);
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    items.forEach((item) => {
+      if (item.querySelector(':scope > .dropdown-menu.show')) clampDropdownToViewport(item);
+    });
+  }, { passive: true });
+
+  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
 
   const isAnyOpen = () => items.some((it) => it.querySelector(':scope > .dropdown-toggle')?.getAttribute('aria-expanded') === 'true');
 

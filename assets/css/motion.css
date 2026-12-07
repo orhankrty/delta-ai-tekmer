@@ -503,7 +503,9 @@
 }
 
 .tekmer-navbar .navbar-nav { position: relative; }
-.tekmer-navbar .navbar-nav > .nav-item { position: relative; z-index: 1; }
+.tekmer-navbar .navbar-nav > .nav-item:not(.dropdown-mega-host) { position: relative; z-index: 1; }
+.tekmer-navbar .navbar-nav > .nav-item.dropdown-mega-host { position: static; }
+.tekmer-navbar .navbar-nav > .nav-item.dropdown-mega-host > .nav-link { position: relative; z-index: 1; }
 
 .nav-kinetic-pill {
   position: absolute;
@@ -815,7 +817,7 @@ main > section.section-surface {
 .has-sliding-pill { position: relative; }
 .has-sliding-pill > button,
 .has-sliding-pill > a,
-.has-sliding-pill > .nav-item { position: relative; z-index: 1; }
+.has-sliding-pill > .nav-item:not(.dropdown-mega-host) { position: relative; z-index: 1; }
 
 .filter-kinetic-pill {
   position: absolute;

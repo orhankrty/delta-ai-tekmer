@@ -11,8 +11,8 @@ const MEGA_SERVICES = [
 
 const CORP_ITEMS = [
   ['biz-kimiz.html', 'bi-building-check', 'Biz Kimiz & Rektör Mesajı', 'Samsun Üniversitesi, KOSGEB & Dörtlü Sarmal'],
-  ['yonetim-kurulu.html', 'bi-diagram-3', 'Yönetişim Yapısı', 'Dörtlü Sarmal paydaş temsil modeli'],
-  ['degerlendirme-kurulu.html', 'bi-people', 'Kabul Kapsamı & Hedef Kitle', 'İhtisas alanları ve ticarileşme süreci'],
+  ['yonetim-kurulu.html', 'bi-people-fill', 'Yönetim Kurulu', '10 üyeli Dörtlü Sarmal yönetim kurulu'],
+  ['degerlendirme-kurulu.html', 'bi-person-check', 'Kabul Kapsamı & Hedef Kitle', 'İhtisas alanları ve ticarileşme süreci'],
   ['kvkk.html', 'bi-shield-check', 'KVKK & Bilgilendirme', '6698 sayılı Kanun kapsamında bilgilendirme']
 ];
 
@@ -64,7 +64,7 @@ export function mountSiteShell() {
               <span data-no-i18n>samsun.edu.tr</span>
             </a>
             <div class="dropdown">
-              <button type="button" class="a11y-trigger dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Erişilebilirlik ayarlarını aç">
+              <button type="button" class="a11y-trigger dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" aria-label="Erişilebilirlik ayarlarını aç">
                 <i class="bi bi-universal-access-circle" aria-hidden="true"></i>
                 <span class="d-none d-sm-inline">Erişilebilirlik</span>
               </button>
@@ -110,7 +110,7 @@ export function mountSiteShell() {
               <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-2">
                 <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal</a>
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Kurumsal</a>
                   <ul class="dropdown-menu tekmer-dd-panel">
                     <li class="dd-menu__eyebrow" role="presentation">Kurumsal Yapı</li>
                     ${ddRows(CORP_ITEMS)}
@@ -122,8 +122,8 @@ export function mountSiteShell() {
                     </li>
                   </ul>
                 </li>
-                <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Destekler</a>
+                <li class="nav-item dropdown dropdown-mega-host">
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Destekler</a>
                   <div class="dropdown-menu tekmer-mega-menu">
                     <div class="mega-menu-grid">
                       <div class="mega-menu-col--services">
@@ -139,19 +139,19 @@ export function mountSiteShell() {
                         </a>
                       </div>
                       <a href="sanal-tur.html" class="mega-featured-card">
-                        <img src="assets/images/hero/hero-hub.jpg" alt="" class="mega-featured-card__img" width="480" height="280" loading="lazy" fetchpriority="low">
+                        <img src="assets/images/campus/tekmer-exterior-sign.jpg" alt="" class="mega-featured-card__img" width="1440" height="900" loading="lazy" fetchpriority="low">
                         <div class="mega-featured-card__body">
-                          <span class="mega-featured-card__pill"><i class="bi bi-compass-fill" aria-hidden="true"></i><span>Ekosistem &amp; Kampüs Turu</span></span>
-                          <div class="fw-bold text-white mb-1">Ballıca Kampüsü Ekosistem Turu</div>
-                          <div class="small text-white-50 mb-2">8 odak istasyonunu etkileşimli kokpit ve 360° modda keşfedin.</div>
-                          <span class="mega-featured-card__cta"><span>Kokpiti Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                          <span class="mega-featured-card__pill"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Tur</span></span>
+                          <div class="mega-featured-card__title">Ballıca Kampüsü</div>
+                          <div class="mega-featured-card__desc">8 istasyonu 2.5D ve 360° modda keşfedin.</div>
+                          <span class="mega-featured-card__cta"><span>Turu Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                         </div>
                       </a>
                     </div>
                   </div>
                 </li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ekosistem</a>
+                  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Ekosistem</a>
                   <ul class="dropdown-menu tekmer-dd-panel">
                     <li class="dd-menu__eyebrow" role="presentation">Dörtlü Sarmal &amp; Girişim Ağı</li>
                     ${ddRows(ECO_ITEMS)}
@@ -172,7 +172,7 @@ export function mountSiteShell() {
                   <kbd class="d-none d-xl-inline">Ctrl K</kbd>
                 </button>
                 <div class="dropdown" data-no-i18n>
-                  <button type="button" class="nav-lang-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Dil Seçimi">
+                  <button type="button" class="nav-lang-btn dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Dil Seçimi">
                     <i class="bi bi-globe2 text-info" aria-hidden="true"></i>
                     <span data-current-lang-code>TR</span>
                   </button>
@@ -197,7 +197,7 @@ export function mountSiteShell() {
               <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
               <li class="nav-item">
                 <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false"><span>Kurumsal</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; Rektör Mesajı</a><a href="yonetim-kurulu.html">Yönetişim Yapısı</a><a href="degerlendirme-kurulu.html">Kabul Kapsamı &amp; Hedef Kitle</a><a href="kvkk.html">KVKK &amp; Bilgilendirme</a></div></div>
+                <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; Rektör Mesajı</a><a href="yonetim-kurulu.html">Yönetim Kurulu</a><a href="degerlendirme-kurulu.html">Kabul Kapsamı &amp; Hedef Kitle</a><a href="kvkk.html">KVKK &amp; Bilgilendirme</a></div></div>
               </li>
               <li class="nav-item">
                 <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>Destekler &amp; 360°</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
@@ -250,7 +250,7 @@ export function mountSiteShell() {
                 <ul class="footer-links">
                   <li><a href="biz-kimiz.html">Biz Kimiz</a></li>
                   <li><a href="biz-kimiz.html#dortlu-sarmal">Dörtlü Sarmal Modeli</a></li>
-                  <li><a href="yonetim-kurulu.html">Yönetişim Yapısı</a></li>
+                  <li><a href="yonetim-kurulu.html">Yönetim Kurulu</a></li>
                   <li><a href="degerlendirme-kurulu.html">Kabul Kapsamı</a></li>
                   <li><a href="iletisim.html">İletişim</a></li>
                 </ul>
