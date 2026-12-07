@@ -9,17 +9,17 @@ const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card-
 const RIPPLE_SELECTORS = '.btn-tekmer, .btn-tekmer-accent, .btn-tekmer-outline, .btn-tekmer-glass, .edu-pill-btn, .sector-filter-btn, .service-goal-chip, .tour-strip-card, .tour-portal-pill';
 
 const PAGE_SATELLITES = {
-  'biz-kimiz.html': [['bi-award-fill', 'KOSGEB Onaylı', '19,5 Milyon TL Destek'], ['bi-diagram-3-fill', 'Dörtlü Sarmal', '5746 & Samsun Üni.']],
-  'yonetim-kurulu.html': [['bi-shield-check', 'Kurumsal Yönetişim', 'Dörtlü Sarmal Yapı'], ['bi-diagram-3-fill', 'Stratejik Liderlik', 'Üniversite – Sanayi']],
-  'degerlendirme-kurulu.html': [['bi-mortarboard-fill', 'Bilimsel Hakemlik', 'Seçici & Değerlendirme'], ['bi-clock-history', 'Şeffaf Süreç', 'Bağımsız İnceleme']],
+  'biz-kimiz.html': [['bi-award-fill', 'KOSGEB Onaylı', '19,5 Milyon TL Destek'], ['bi-diagram-3-fill', 'Dörtlü Sarmal', 'Samsun Üniversitesi']],
+  'yonetim-kurulu.html': [['bi-diagram-3-fill', 'Yönetişim Modeli', 'Dörtlü Sarmal Yapı'], ['bi-mortarboard-fill', 'Öncü Kurum', 'Samsun Üniversitesi']],
+  'degerlendirme-kurulu.html': [['bi-people-fill', 'Hedef Kitle', '6 Katılımcı Grubu'], ['bi-signpost-split-fill', 'Dönüşüm Süreci', 'Fikirden Ticarileşmeye']],
   'hizmetlerimiz.html': [['bi-grid-3x3-gap-fill', 'Bütüncül Destek', '9 Yetkinlik Alanı'], ['bi-mortarboard-fill', 'Ballıca Kampüsü', 'Samsun Üniversitesi']],
-  'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Gelişim Rotaları', '6 Aktif Program'], ['bi-people-fill', 'KOSGEB Destekli', 'Eğitim & Mentörlük']],
-  'is-birligi-agi.html': [['bi-diagram-3-fill', 'Dörtlü Sarmal', '4 Paydaşlı İş Birliği'], ['bi-award-fill', 'Stratejik Hedef', '30 Girişim · 12+ Global']],
-  'firmalar.html': [['bi-grid-1x2-fill', 'Dönüşüm Ekosistemi', '8 Stratejik Sektör'], ['bi-cpu-fill', 'Çekirdek İhtisas', 'Yapay Zekâ & Büyük Veri']],
+  'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Bütüncül Süreçler', '6 Odak Başlığı'], ['bi-award-fill', 'KOSGEB Destekli', '19,5 Milyon TL Destek']],
+  'is-birligi-agi.html': [['bi-diagram-3-fill', 'Dörtlü Sarmal', '4 Paydaşlı İş Birliği'], ['bi-award-fill', '5 Yıllık Hedef', '30 Girişim · 12+ Ölçeklenme']],
+  'firmalar.html': [['bi-grid-1x2-fill', 'İhtisas & Sektör', '5 Çekirdek + 8 Sektör'], ['bi-cpu-fill', 'Çekirdek İhtisas', 'Yapay Zekâ & Büyük Veri']],
   'sanal-tur.html': [['bi-compass-fill', 'Ekosistem Kokpiti', '8 İnteraktif İstasyon'], ['bi-badge-vr-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
-  'basvuru.html': [['bi-send-check-fill', 'Hızlı Ön Başvuru', '3 Basit Bölüm'], ['bi-shield-lock-fill', 'Ücretsiz İnceleme', 'Gizlilik Güvencesi']],
-  'iletisim.html': [['bi-geo-alt-fill', 'Yerleşke Konumu', 'Ballıca Kampüsü'], ['bi-clock-fill', 'Çalışma Saatleri', 'Hafta İçi 08:30–18:00']],
-  'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Uyumluluk', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
+  'basvuru.html': [['bi-send-check-fill', 'Ön Bilgi Formu', '3 Basit Bölüm'], ['bi-calendar-check-fill', 'Açılış Hedefi', '2026 Yılı Sonu']],
+  'iletisim.html': [['bi-geo-alt-fill', 'Yerleşke Konumu', 'Ballıca Kampüsü'], ['bi-calendar-check-fill', 'Faaliyet Hedefi', '2026 Yılı Sonu']],
+  'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Çerçeve', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
 };
 
 const slidingPillGroups = [];

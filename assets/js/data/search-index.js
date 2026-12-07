@@ -7,55 +7,55 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'Ana Sayfa — DELTA AI TEKMER',
-    desc: '19,5 Milyon TL KOSGEB onayı, Dörtlü Sarmal, 5746 teşvikleri, 9 bütüncül destek ve 360° ekosistem kokpiti.',
+    desc: '19,5 Milyon TL KOSGEB onayı, Dörtlü Sarmal, 9 bütüncül destek alanı ve 360° ekosistem kokpiti.',
     url: 'index.html',
     icon: 'bi-house-door',
     keywords: 'delta ai home startseite الرئيسية anasayfa tekmer ballica samsun kosgeb 19.5'
   },
   {
     category: 'pages',
-    title: 'Biz Kimiz, Dörtlü Sarmal & 5746 Rehberi',
-    desc: 'Samsun Üniversitesi öncülüğü, 19,5M TL KOSGEB onayı, Dörtlü Sarmal, 8 sektör, Rektör mesajı ve 5746 mevzuatı.',
+    title: 'Biz Kimiz, Dörtlü Sarmal & KOSGEB Desteği',
+    desc: 'Samsun Üniversitesi öncülüğü, 19,5 Milyon TL KOSGEB onayı, Dörtlü Sarmal, 8 sektör ve Rektör Prof. Dr. Mahmut Aydın’ın birebir açıklamaları.',
     url: 'biz-kimiz.html',
     icon: 'bi-building-check',
-    keywords: 'about über uns من نحن 5746 4691 teknopark kosgeb vergi istisna dörtlü sarmal mahmut aydın rektör'
+    keywords: 'about über uns من نحن kosgeb 19.5 dörtlü sarmal mahmut aydın rektör samsun üniversitesi'
   },
   {
     category: 'pages',
-    title: '5746 Teşvik Oranı Simülatörü',
-    desc: 'Ar-Ge ekip büyüklüğüne ve eğitim düzeyine göre stopaj ve SGK teşvik hesaplama.',
-    url: 'biz-kimiz.html#tesvikler',
-    icon: 'bi-calculator',
-    keywords: 'simulator calculator rechner محاكي stopaj sgk arge incentive förderung حوافز'
+    title: 'Ekosistem Destek Rehberi & 5 Yıllık Hedefler',
+    desc: 'Hedef profilinize ve kuluçka evrenize göre DELTA AI TEKMER destek başlıklarını inceleyin.',
+    url: 'biz-kimiz.html#destek-rehberi',
+    icon: 'bi-compass',
+    keywords: 'rehber guide destek ön kuluçka kuluçka kosgeb 24 30 12 girişim hedef'
   },
   {
     category: 'pages',
-    title: 'Yönetim Kurulu',
-    desc: 'DELTA AI TEKMER Dörtlü Sarmal yönetişim yapısı ve yönetim kurulu üyeleri.',
+    title: 'Yönetişim Yapısı & Dörtlü Sarmal',
+    desc: 'Samsun Üniversitesi öncülüğünde üniversite, özel sektör, STK ve KOSGEB iş birliğine dayalı temsil yapısı.',
     url: 'yonetim-kurulu.html',
-    icon: 'bi-person-badge',
-    keywords: 'board vorstand مجلس الإدارة yönetim kurulu liderlik'
+    icon: 'bi-diagram-3',
+    keywords: 'board vorstand مجلس الإدارة yönetişim dörtlü sarmal mahmut aydın'
   },
   {
     category: 'pages',
-    title: 'Değerlendirme & Seçici Kurul',
-    desc: 'Başvuru değerlendirme kriterleri, Samsun Üniversitesi, KOSGEB ve sektörel hakem kurulları.',
+    title: 'Kabul Kapsamı & Hedef Kitle',
+    desc: '6 hedef kitle grubu, 5 çekirdek ihtisas alanı ve fikirden ticarileşmeye 4 dönüşüm aşaması.',
     url: 'degerlendirme-kurulu.html',
     icon: 'bi-people',
-    keywords: 'evaluation selection committee bewertung لجنة التقييم seçici kurul jüri'
+    keywords: 'öğrenci akademisyen girişimci araştırmacı teknoloji geliştirici iş dünyası kapsam hedef kitle'
   },
   {
     category: 'pages',
     title: 'Desteklerimiz & Ekosistem Yetkinlikleri (9 Alan)',
-    desc: 'Ön kuluçka, minimal çalışma alanı, yapay zekâ ve büyük veri, Millî Teknoloji Ar-Ge, 5746, fikrî mülkiyet ve global açılım.',
+    desc: 'Ön kuluçka, fiziksel çalışma alanı, yapay zekâ ve büyük veri, Ar-Ge, eğitim-mentörlük, şirketleşme, fikrî mülkiyet ve global açılım.',
     url: 'hizmetlerimiz.html',
     icon: 'bi-grid-3x3-gap',
-    keywords: 'services leistungen خدمات destekler milli teknoloji teknofest patent 5746'
+    keywords: 'services leistungen خدمات destekler milli teknoloji teknofest fikrî mülkiyet şirketleşme'
   },
   {
     category: 'pages',
-    title: 'Programlarımız & SSS',
-    desc: 'Ön kuluçka, kuluçka, Yapay Zekâ Lab, Millî Teknoloji köprüsü, eğitim-mentörlük ve sık sorulan sorular.',
+    title: 'Program & Süreçler + SSS',
+    desc: 'Ön kuluçka, kuluçka, Yapay Zekâ İhtisası, Millî Teknoloji Atölyesi & TEKNOFEST, eğitim-mentörlük ve sık sorulan sorular.',
     url: 'programlarimiz.html',
     icon: 'bi-rocket-takeoff',
     keywords: 'programs programme برامج incubation faq sss kuluçka teknofest mentörlük'
@@ -63,31 +63,31 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'Dörtlü Sarmal & İş Birliği Ağı',
-    desc: 'Finansmana erişim, 19,5M TL KOSGEB hedefleri (24/30/12+), sanayi ortaklıkları ve uluslararası ölçeklenme.',
+    desc: 'Finansmana erişim, 19,5 Milyon TL KOSGEB hedefleri (24/30/12+), özel sektör, STK ve uluslararası açılım.',
     url: 'is-birligi-agi.html',
     icon: 'bi-diagram-3',
-    keywords: 'dörtlü sarmal quadruple helix finansman hibe tübitak kosgeb yatırımcı ölçeklenme global'
+    keywords: 'dörtlü sarmal quadruple helix finansman kosgeb yatırımcı ölçeklenme uluslararası'
   },
   {
     category: 'pages',
-    title: 'Ekosistem Girişimleri & 8 Dönüşüm Sektörü',
-    desc: 'Savunma, havacılık, sağlık, otomotiv, imalat, tarım, lojistik ve enerji sektörlerindeki yapay zekâ girişimleri.',
+    title: 'İhtisas Alanları & 8 Dönüşüm Sektörü',
+    desc: '5 çekirdek ihtisas alanı ile savunma, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerji sektörleri.',
     url: 'firmalar.html',
     icon: 'bi-grid-1x2',
-    keywords: 'companies startups unternehmen شركات firmalar girişimler savunma havacılık sağlık tarım enerji'
+    keywords: 'sectors sektoren قطاعات ihtisas yapay zeka yazılım büyük veri savunma havacılık sağlık tarım enerji'
   },
   {
     category: 'media',
     title: 'Ballıca Kampüsü Ekosistem Kokpiti & 360° Tur',
-    desc: '8 ekosistem istasyonlu etkileşimli kokpit, canlı radar haritası, 360° küre görünümü ve medya arşivi.',
+    desc: '8 ekosistem istasyonlu etkileşimli kokpit, canlı radar haritası, 360° küre görünümü ve görsel arşiv.',
     url: 'sanal-tur.html',
     icon: 'bi-badge-vr',
     keywords: '360 virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
   },
   {
     category: 'pages',
-    title: 'Girişim Başvuru Formu',
-    desc: '3 adımlı online ön kuluçka, kuluçka ve 5746 Ar-Ge proje ön başvuru formu.',
+    title: 'Ön Bilgi & Başvuru Formu',
+    desc: '3 adımlı ön kuluçka, kuluçka ve proje ön bilgi formu.',
     url: 'basvuru.html',
     icon: 'bi-send',
     keywords: 'apply application bewerbung تقديم başvuru kuluçka form'
@@ -95,25 +95,25 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'İletişim & Ballıca Kampüsü Haritası',
-    desc: 'Samsun Üniversitesi Ballıca Kampüsü adresi, telefon, ulaşım haritası ve iletişim formu.',
+    desc: 'Samsun Üniversitesi Ballıca Kampüsü konumu, resmî samsun.edu.tr duyuruları ve iletişim formu.',
     url: 'iletisim.html',
     icon: 'bi-geo-alt',
-    keywords: 'contact kontakt تواصل iletişim adres ballıca kampüsü 19 mayıs samsun harita map'
+    keywords: 'contact kontakt تواصل iletişim konum ballıca kampüsü samsun harita map samsun.edu.tr'
   },
   {
     category: 'pages',
-    title: '6698 Sayılı KVKK & Aydınlatma Metinleri',
-    desc: 'Kişisel verilerin korunması politikası, web aydınlatması, CCTV ve Madde 11 hakları.',
+    title: '6698 Sayılı KVKK & Gizlilik Bilgilendirmesi',
+    desc: 'Kişisel verilerin korunması ilkeleri, çerez şeffaflığı ve Madde 11 hakları.',
     url: 'kvkk.html',
     icon: 'bi-shield-check',
-    keywords: 'kvkk privacy datenschutz خصوصية yasal legal cctv kamera aydınlatma'
+    keywords: 'kvkk privacy datenschutz خصوصية yasal legal gizlilik bilgilendirme'
   }
 ];
 
 export const QUICK_ACTIONS = [
   {
-    title: 'Girişim Başvurusu Yap',
-    desc: '3 adımlı online kuluçka ve 5746 proje ön başvurusu',
+    title: 'Ön Bilgi & Başvuru Formu',
+    desc: '3 adımlı ön kuluçka ve kuluçka bilgi formu',
     url: 'basvuru.html',
     icon: 'bi-send-check-fill'
   },
@@ -124,14 +124,14 @@ export const QUICK_ACTIONS = [
     icon: 'bi-compass-fill'
   },
   {
-    title: '5746 Teşvik Simülatörü',
-    desc: 'Ar-Ge personeli stopaj ve SGK avantajını hesapla',
-    url: 'biz-kimiz.html#tesvikler',
-    icon: 'bi-calculator-fill'
+    title: 'Ekosistem Destek Rehberi',
+    desc: 'Profilinize ve evrenize göre resmî destek kapsamı',
+    url: 'biz-kimiz.html#destek-rehberi',
+    icon: 'bi-award-fill'
   },
   {
     title: 'Dörtlü Sarmal & İş Birliği Ağı',
-    desc: '19,5M TL KOSGEB hedefleri, hibe ve ölçeklenme kanalları',
+    desc: '19,5 Milyon TL KOSGEB hedefleri ve 6 paydaş kanalı',
     url: 'is-birligi-agi.html',
     icon: 'bi-diagram-3-fill'
   }
@@ -162,7 +162,7 @@ export function buildSearchIndex() {
     desc: `${c.sectorLabel} — ${c.summary}`,
     url: `firmalar.html?firma=${c.id}`,
     icon: c.icon,
-    keywords: `${c.sectorLabel} ${c.stage || ''} girişim firma startup`
+    keywords: `${c.sectorLabel} ${c.stage || ''} sektör ihtisas odak`
   }));
 
   const rooms = TOUR_SCENES.map((r) => ({

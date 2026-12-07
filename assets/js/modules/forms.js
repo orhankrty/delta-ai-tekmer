@@ -2,21 +2,21 @@ import { announceA11y, prefersReducedMotion } from '../core/utils.js';
 
 const DRAFT_KEY = 'delta_ai_tekmer_app_draft_v1';
 
-const TRANSPORT_MODES = {
-  car: {
-    title: 'Özel Araç ile Ballıca Kampüsü',
-    duration: '~25 Dakika',
-    desc: 'Samsun–Sinop Devlet Karayolu (D010) üzerinden 19 Mayıs / Ballıca Kampüsü girişine doğrudan ulaşabilir, ücretsiz ziyaretçi otoparkından yararlanabilirsiniz.'
+const CAMPUS_INFO_TABS = {
+  campus: {
+    title: 'Samsun Üniversitesi Ballıca Kampüsü',
+    badge: '2026 Yılı Sonu',
+    desc: 'DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi’nin 2026 yılı sonunda Samsun Üniversitesi Ballıca Kampüsü’nde faaliyetlerine başlaması hedeflenmektedir.'
   },
-  transit: {
-    title: 'Toplu Taşıma & Ekspres Hatlar',
-    duration: '~35 Dakika',
-    desc: 'Samsun Büyükşehir Belediyesi ekspres kampüs otobüsleri ve 19 Mayıs ilçe dolmuş hatları gün boyu Ballıca Kampüsü ana kapısına doğrudan servis sağlar.'
+  kosgeb: {
+    title: 'KOSGEB Resmî Onay ve 19,5 Milyon TL Destek',
+    badge: '3 Yıl Geri Ödemesiz',
+    desc: 'KOSGEB Teknoloji Merkezi Destek Programı kapsamında merkezin kuruluş desteği başvurusu ve TEKMER adı kullanım hakkı resmî olarak onaylanmıştır.'
   },
-  airport: {
-    title: 'Samsun Çarşamba Havalimanı (SZF)',
-    duration: '~45 Dakika',
-    desc: 'Samsun Çarşamba Havalimanı’ndan sahil çevre yolu (D010) batı istikametiyle kesintisiz karayolu üzerinden Ballıca Kampüsü’ne ulaşabilirsiniz.'
+  sources: {
+    title: 'Samsun Üniversitesi Resmî Duyuru Kanalları',
+    badge: 'samsun.edu.tr',
+    desc: 'Kuruluş hazırlıkları, iş birlikleri, başvuru çağrıları ve faaliyete geçiş duyuruları Samsun Üniversitesi’nin resmî internet sitesi üzerinden kamuoyuyla paylaşılmaktadır.'
   }
 };
 
@@ -24,10 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initPhoneMasks();
   initCharCounters();
   initTopicChips();
-  initCampusStatus();
   initTransportTabs();
-  initTekmerForm('startupApplicationForm', { prefix: 'DAIT', formTitle: 'Girişim Başvurunuz', hasStepper: true, persistDraft: true });
-  initTekmerForm('contactMessageForm', { prefix: 'ILTS', formTitle: 'İletişim Mesajınız', hasStepper: false, persistDraft: false });
+  initTekmerForm('startupApplicationForm', { formTitle: 'Ön Bilgi Formunuz', hasStepper: true, persistDraft: true });
+  initTekmerForm('contactMessageForm', { formTitle: 'İletişim Mesajınız', hasStepper: false, persistDraft: false });
 });
 
 function initTransportTabs() {
@@ -38,12 +37,12 @@ function initTransportTabs() {
   if (!wrap || !titleEl) return;
 
   const select = (mode) => {
-    const info = TRANSPORT_MODES[mode] || TRANSPORT_MODES.car;
+    const info = CAMPUS_INFO_TABS[mode] || CAMPUS_INFO_TABS.campus;
     wrap.querySelectorAll('[data-transport-mode]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.transportMode === mode));
     });
     titleEl.textContent = info.title;
-    if (durEl) durEl.textContent = info.duration;
+    if (durEl) durEl.textContent = info.badge;
     if (descEl) descEl.textContent = info.desc;
   };
 
@@ -72,43 +71,6 @@ function initTopicChips() {
   });
   select.addEventListener('change', sync);
   sync();
-}
-
-function initCampusStatus() {
-  const pill = document.querySelector('[data-campus-status]');
-  const textEl = document.querySelector('[data-campus-status-text]');
-  if (!pill || !textEl) return;
-
-  const COPY = {
-    tr: { open: 'Şu An Açık • 18:00’e kadar', closed: 'Mesai Dışı • Hafta İçi 08:30' },
-    en: { open: 'Open Now • Until 18:00', closed: 'Closed Now • Weekdays 08:30' },
-    de: { open: 'Jetzt geöffnet • Bis 18:00', closed: 'Geschlossen • Mo–Fr 08:30' },
-    ar: { open: 'مفتوح الآن • حتى 18:00', closed: 'خارج الدوام • الإثنين–الجمعة 08:30' }
-  };
-
-  const render = () => {
-    let isOpen = false;
-    try {
-      const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Istanbul',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).formatToParts(new Date());
-      const wk = parts.find((p) => p.type === 'weekday')?.value || '';
-      const mins = Number(parts.find((p) => p.type === 'hour')?.value || 0) * 60 + Number(parts.find((p) => p.type === 'minute')?.value || 0);
-      isOpen = !['Sat', 'Sun'].includes(wk) && mins >= 510 && mins < 1080;
-    } catch {
-      isOpen = true;
-    }
-    const copy = COPY[document.documentElement.lang] || COPY.tr;
-    pill.classList.toggle('is-closed', !isOpen);
-    textEl.textContent = isOpen ? copy.open : copy.closed;
-  };
-
-  render();
-  window.addEventListener('tekmer:langchange', render);
 }
 
 function initPhoneMasks() {
@@ -263,12 +225,9 @@ function initTekmerForm(formId, config) {
 
     if (summaryBox) summaryBox.hidden = true;
     clearDraft();
-    const refNumber = `${config.prefix}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     if (successPanel) {
-      const refEl = successPanel.querySelector('[data-ref-code]');
       const nameEl = successPanel.querySelector('[data-applicant-name]');
       const nameField = form.querySelector('[name="fullName"]');
-      if (refEl) refEl.textContent = refNumber;
       if (nameEl && nameField) nameEl.textContent = nameField.value.trim();
       form.hidden = true;
       successPanel.hidden = false;
@@ -276,7 +235,7 @@ function initTekmerForm(formId, config) {
       successPanel.focus({ preventScroll: false });
       successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    announceA11y(`${config.formTitle} demo modunda başarıyla alındı. Takip numaranız: ${refNumber}.`);
+    announceA11y(`${config.formTitle} başarıyla doğrulandı.`);
   });
 
   successPanel?.querySelector('[data-reset-form]')?.addEventListener('click', () => {
@@ -316,16 +275,16 @@ function validateField(field) {
     errorMsg = field.dataset.errorMsg || 'Bu alanın doldurulması zorunludur.';
   } else if (val) {
     if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
-      errorMsg = 'Lütfen geçerli bir e-posta adresi girin (ör. ad@firma.com.tr).';
+      errorMsg = 'Lütfen geçerli bir e-posta adresi girin.';
     } else if (field.hasAttribute('data-phone-mask')) {
       const digits = val.replace(/\D/g, '');
-      if (digits.length !== 11 || !digits.startsWith('0')) errorMsg = 'Lütfen 11 haneli geçerli bir telefon numarası girin (ör. 0 (532) 000 00 00).';
+      if (digits.length !== 11 || !digits.startsWith('0')) errorMsg = 'Lütfen 0 ile başlayan 11 haneli geçerli bir telefon numarası girin.';
     } else if (field.type === 'url') {
       try {
         const parsed = new URL(/^https?:\/\//i.test(val) ? val : `https://${val}`);
-        if (!parsed.hostname.includes('.')) errorMsg = 'Lütfen geçerli bir web adresi girin (ör. https://girisiminiz.com).';
+        if (!parsed.hostname.includes('.')) errorMsg = 'Lütfen geçerli bir web adresi girin.';
       } catch {
-        errorMsg = 'Lütfen geçerli bir web adresi girin (ör. https://girisiminiz.com).';
+        errorMsg = 'Lütfen geçerli bir web adresi girin.';
       }
     } else if (field.dataset.minChars && val.length < Number(field.dataset.minChars)) {
       errorMsg = `Lütfen en az ${field.dataset.minChars} karakter açıklama yazın (şu an ${val.length}).`;

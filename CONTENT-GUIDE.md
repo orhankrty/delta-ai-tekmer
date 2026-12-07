@@ -4,26 +4,26 @@ Bu proje **resmî Samsun Üniversitesi & KOSGEB verilerini tek merkezden yönetm
 
 ---
 
-## 1. İletişim, Adres, Telefon ve Paydaş Güncelleme
-Tüm sayfalardaki üst bar, alt bilgi, e-posta, sosyal medya ve iş birliği bilgileri tek dosyadan yönetilir:
+## 1. Resmî Kaynak, Konum ve Metrik Güncelleme
+Tüm sayfalardaki üst bar, alt bilgi, konum, resmî bağlantılar, iş birliği rozetleri ve 4 temel metrik (`19,5 M ₺`, `24`, `30`, `12+`) tek dosyadan yönetilir:
 - **Dosya:** `assets/js/core/site-config.js`
-- Değiştirilebilir alanlar: `contact` (adres, telefon, e-posta, koordinat, harita), `socials`, `cooperation`, `metrics`, `ecosystemStrip`.
+- Değiştirilebilir alanlar: `brand`, `officialSources`, `contact`, `socials`, `cooperation`, `metrics`, `ecosystemStrip`.
 
 ## 2. Sayfa Veri Manifestleri (`assets/js/data/`)
 | Dosya | Hangi İçeriği Yönetir? |
 |---|---|
 | `assets/js/data/services.js` | Ana sayfa 9'lu 3D flip destek kartları + `hizmetlerimiz.html` tam içerikleri |
-| `assets/js/data/boards.js` | Yönetim, Değerlendirme ve Seçici Kurul üyeleri (`photo` boşsa otomatik SVG monogram üretir) |
-| `assets/js/data/companies.js` | `firmalar.html` 8 dönüşüm sektörü girişim rehberi ve filtre kategorileri |
-| `assets/js/data/programs.js` | `programlarimiz.html` 6 program rotası, SSS ve ana sayfa resmî duyuru akışı |
-| `assets/js/data/ecosystem-network.js` | `is-birligi-agi.html` Dörtlü Sarmal paydaş kanalları ve KOSGEB 5 yıllık stratejik hedefleri |
+| `assets/js/data/boards.js` | `yonetim-kurulu.html` Dörtlü Sarmal yönetişim temsili + `degerlendirme-kurulu.html` 6 hedef kitle ve 6 ihtisas/destek süreci |
+| `assets/js/data/companies.js` | `firmalar.html` 5 çekirdek ihtisas alanı ve 8 öncelikli dönüşüm sektörü dizini (13 kart) |
+| `assets/js/data/programs.js` | `programlarimiz.html` 6 süreç başlığı, SSS ve ana sayfa resmî `samsun.edu.tr` duyuruları |
+| `assets/js/data/ecosystem-network.js` | `is-birligi-agi.html` Dörtlü Sarmal paydaş kanalları ve KOSGEB 5 yıllık hedefleri |
 | `assets/js/data/tour-scenes.js` | `sanal-tur.html` 8 istasyonlu Ballıca Kampüsü Ekosistem Kokpiti sahneleri, bağlantıları ve bilgi noktaları |
-| `assets/js/data/media.js` | `sanal-tur.html` tanıtım ve görsel medya arşivi kayıtları |
+| `assets/js/data/media.js` | `sanal-tur.html` görsel arşiv kayıtları |
 
-## 3. 360° Çekimler & Videoları Değiştirme
+## 3. 360° Çekimler & Görselleri Değiştirme
 - **360° Panoramalar:** `assets/media/360/README.md`
 - **Videolar:** `assets/media/videos/README.md`
-- **Fotoğraflar:** `assets/images/hero/` ve `assets/images/services/` altındaki görselleri değiştirerek veya `media.js` / `services.js` içinden yeni yollar vererek güncelleyebilirsiniz.
+- **Fotoğraflar:** `assets/images/hero/` ve `assets/images/services/` altındaki görselleri değiştirerek güncelleyebilirsiniz.
 
 ## 4. Marka Renklerini & Temayı Değiştirme (Tek Dosya)
 - **Dosya:** `assets/css/core.css`

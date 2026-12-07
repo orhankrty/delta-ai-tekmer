@@ -1,16 +1,11 @@
-# Delta AI TEKMER — Video & Altyazı Ekleme Rehberi
+# DELTA AI TEKMER — Görsel & Video Medya Ekleme Rehberi
 
-Bu klasör tanıtım filmleri, mekan turları ve etkinlik aftermovie videoları için ayrılmıştır.
+Bu klasör, ileride eklenecek resmî DELTA AI TEKMER tanıtım videoları ve altyazı dosyaları için ayrılmıştır.
 
 ## Önerilen Video Özellikleri
-- **Format:** `.mp4` (H.264 / AAC — tüm tarayıcılarda donanım hızlandırmalı oynatma) veya harici **YouTube / Vimeo** linki.
-- **Çözünürlük:** `1920 × 1080` (Full HD), 24–30 fps, web optimizasyonlu (`faststart` / moov atom başta).
-- **Erişilebilirlik (WCAG 1.2.2):** Konuşma içeren tanıtım videoları için aynı isimle Türkçe `.vtt` altyazı dosyası eklenmesi önerilir (örn. `tanitim.mp4` + `tanitim.tr.vtt`).
+- **Format:** `.mp4` (H.264 / AAC) veya doğrulanmış resmî video bağlantısı.
+- **Çözünürlük:** `1920 × 1080` (Full HD), 24–30 fps, web optimizasyonlu (`faststart`).
+- **Erişilebilirlik (WCAG 1.2.2):** Konuşma içeren videolar için aynı isimle `.vtt` altyazı dosyası eklenmesi önerilir.
 
 ## Siteye Bağlama
-`assets/js/data/media.js` içinde ilgili video kaydının `src` alanını güncelleyin:
-
-```javascript
-src: 'assets/media/videos/tanitim.mp4', // veya 'https://www.youtube.com/watch?v=...'
-isVideoReady: true,
-```
+Resmî bir video içeriği hazır olduğunda `assets/js/data/media.js` içine yeni medya kaydı ekleyebilirsiniz.

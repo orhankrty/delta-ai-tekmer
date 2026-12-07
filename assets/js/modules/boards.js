@@ -4,11 +4,11 @@ import { refreshKineticBindings } from './kinetic.js';
 
 const ALL_MEMBERS = [...MANAGEMENT_BOARD, ...EVALUATION_BOARD, ...SELECTION_COMMITTEE];
 
-const CRITERIA_WEIGHTS = [
-  { id: 'c1', label: 'Yenilikçilik & Ar-Ge', pct: 35, tip: 'Teknik özgünlük, algoritma veya donanım mimarisi ve mevcut çözümlerden ayrışan Ar-Ge niteliğini somutlaştırın.' },
-  { id: 'c2', label: 'Pazar & Ticarileşme', pct: 25, tip: 'Hedef müşteri segmenti, B2B/B2C gelir modeli ve ilk 12 aylık ticarileşme yol haritasını netleştirin.' },
-  { id: 'c3', label: 'Ekip Yetkinliği', pct: 25, tip: 'Kurucu ortakların tamamlayıcı yetkinlikleri, teknik teslim kapasitesi ve projeye ayrılan zaman oranını belirtin.' },
-  { id: 'c4', label: 'Katma Değer & Etki', pct: 15, tip: 'İhracat potansiyeli, bölgesel nitelikli istihdam ve Delta AI TEKMER ekosistemine sağlayacağınız sinerjiyi vurgulayın.' }
+const JOURNEY_STAGES = [
+  { id: 'c1', label: 'Fikirden Projeye', step: 'Aşama 1 / 4', tip: 'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme odağında yenilikçi fikirlerin teknoloji tabanlı projelere dönüştürülmesi hedeflenir.' },
+  { id: 'c2', label: 'Projeden Girişime', step: 'Aşama 2 / 4', tip: 'Ön kuluçka, eğitim, mentörlük, Millî Teknoloji Atölyesi, TEKNOFEST ve Ar-Ge prototipleme destekleriyle projeler girişime dönüşür.' },
+  { id: 'c3', label: 'Şirketleşme & Mülkiyet', step: 'Aşama 3 / 4', tip: 'Kuluçka sürecinde teknoloji tabanlı yeni şirketlerin kurulması ile fikrî ve sınai mülkiyet hakları süreçleri desteklenir.' },
+  { id: 'c4', label: 'Ticarileşme & Ölçeklenme', step: 'Aşama 4 / 4', tip: 'Finansmana erişim, yatırımcı bağlantıları ve Dörtlü Sarmal ağıyla ticarileşebilir ürünlerin ulusal ve uluslararası pazarlara ulaşması desteklenir.' }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -62,7 +62,7 @@ function ensureMemberModal() {
       <div class="modal-content tekmer-soft-modal">
         <div class="modal-header border-0 pb-0">
           <div class="d-flex align-items-center gap-3">
-            <div class="board-modal-avatar" data-bm-initials aria-hidden="true">AY</div>
+            <div class="board-modal-avatar" data-bm-initials aria-hidden="true">Δ</div>
             <div>
               <h2 class="modal-title h5 fw-bold text-primary mb-1" id="boardMemberModalTitle" data-bm-name></h2>
               <div class="d-flex flex-wrap gap-2">
@@ -77,15 +77,15 @@ function ensureMemberModal() {
           <div class="small fw-semibold text-info mb-2" data-bm-org></div>
           <p class="small text-secondary mb-3" data-bm-bio></p>
           <div class="company-modal-note small">
-            <div class="fw-bold text-primary mb-1"><i class="bi bi-shield-check text-info me-1" aria-hidden="true"></i>Kurumsal Yönetişim &amp; Tarafsızlık</div>
-            <span class="text-secondary">Delta AI TEKMER kurulları, 5746 sayılı Kanun ve KOSGEB TEKMER ilkeleri çerçevesinde bağımsız değerlendirme yürütür.</span>
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-shield-check text-info me-1" aria-hidden="true"></i>Resmî Kaynak &amp; 2026 Sonu Takvimi</div>
+            <span class="text-secondary">DELTA AI TEKMER, Samsun Üniversitesi öncülüğünde KOSGEB Teknoloji Merkezi Destek Programı kapsamında onaylanmıştır ve 2026 yılı sonunda Ballıca Kampüsü’nde faaliyete geçmesi hedeflenmektedir.</span>
           </div>
         </div>
         <div class="modal-footer border-0 pt-0">
           <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Kapat</button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-tekmer btn-sm" data-bm-linkedin>
-            <i class="bi bi-linkedin" aria-hidden="true"></i>
-            <span>LinkedIn Profili</span>
+          <a href="https://samsun.edu.tr" target="_blank" rel="noopener noreferrer" class="btn-tekmer btn-sm" data-bm-source>
+            <span data-bm-source-label>Resmî Duyuru</span>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -104,10 +104,14 @@ function openMemberModal(memberId) {
   modalEl.querySelector('[data-bm-focus]').textContent = m.focus;
   modalEl.querySelector('[data-bm-org]').textContent = m.organization;
   modalEl.querySelector('[data-bm-bio]').textContent = m.bio;
-  const lnk = modalEl.querySelector('[data-bm-linkedin]');
+  const lnk = modalEl.querySelector('[data-bm-source]');
+  const lnkLbl = modalEl.querySelector('[data-bm-source-label]');
   if (lnk) {
-    lnk.setAttribute('href', m.linkedin);
-    lnk.setAttribute('aria-label', `${m.name} LinkedIn profili (yeni sekmede açılır)`);
+    lnk.setAttribute('href', m.sourceUrl || 'https://samsun.edu.tr');
+    lnk.setAttribute('aria-label', `${m.name} resmî duyuru bağlantısı (yeni sekmede açılır)`);
+  }
+  if (lnkLbl) {
+    lnkLbl.textContent = m.sourceLabel || 'Resmî Duyuru';
   }
 
   window.bootstrap?.Modal?.getOrCreateInstance(modalEl)?.show();
@@ -152,13 +156,13 @@ function renderBoardGrid(containerId, members) {
                     <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
                   </button>
                   <a
-                    href="${m.linkedin}"
+                    href="${m.sourceUrl || 'https://samsun.edu.tr'}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="board-card__linkedin"
-                    aria-label="${m.name} LinkedIn profili (yeni sekmede açılır)"
+                    aria-label="${m.name} resmî duyuru bağlantısı (yeni sekmede açılır)"
                   >
-                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                   </a>
                 </div>
               </div>
@@ -187,20 +191,20 @@ function initCriteriaWeightExplorer() {
 
   const cards = Array.from(document.querySelectorAll('[data-criteria-card]'));
   const select = (id) => {
-    const item = CRITERIA_WEIGHTS.find((c) => c.id === id) || CRITERIA_WEIGHTS[0];
+    const item = JOURNEY_STAGES.find((c) => c.id === id) || JOURNEY_STAGES[0];
     wrap.querySelectorAll('[data-criteria-btn]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.criteriaBtn === item.id));
     });
     cards.forEach((c) => c.classList.toggle('is-criteria-active', c.dataset.criteriaCard === item.id));
     tipEl.textContent = item.tip;
-    if (scoreEl) scoreEl.textContent = `%${item.pct}`;
+    if (scoreEl) scoreEl.textContent = item.step;
   };
 
-  wrap.innerHTML = CRITERIA_WEIGHTS.map(
+  wrap.innerHTML = JOURNEY_STAGES.map(
     (c, i) => `
       <button type="button" class="criteria-weight-pill" data-criteria-btn="${c.id}" aria-pressed="${i === 0}">
         <span>${c.label}</span>
-        <strong data-no-i18n>%${c.pct}</strong>
+        <strong data-no-i18n>0${i + 1}</strong>
       </button>`
   ).join('');
 
@@ -213,7 +217,7 @@ function initCriteriaWeightExplorer() {
     card.addEventListener('click', () => select(card.dataset.criteriaCard));
   });
 
-  select(CRITERIA_WEIGHTS[0].id);
+  select(JOURNEY_STAGES[0].id);
 }
 
 function initBoardHashTabs() {
@@ -226,7 +230,7 @@ function initBoardHashTabs() {
       const tab = window.bootstrap.Tab.getOrCreateInstance(selectionTabBtn);
       tab.show();
       if (liveRegion) {
-        liveRegion.textContent = 'Seçici Kurul sekmesi görüntülendi.';
+        liveRegion.textContent = 'İhtisas ve Destek Süreçleri sekmesi görüntülendi.';
       }
     }
   };

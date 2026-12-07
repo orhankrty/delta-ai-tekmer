@@ -95,7 +95,7 @@ function initCompanyDirectory() {
     if (summaryEl) summaryEl.textContent = c.summary;
     if (linkEl) {
       linkEl.setAttribute('href', c.website);
-      linkEl.setAttribute('aria-label', `${c.name} web sitesini yeni sekmede aç`);
+      linkEl.setAttribute('aria-label', `${c.name} resmî duyurusunu yeni sekmede aç`);
     }
 
     window.bootstrap?.Modal?.getOrCreateInstance(modalEl)?.show();
@@ -119,7 +119,7 @@ function initCompanyDirectory() {
       filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
     }
 
-    if (countEl) countEl.textContent = `${filtered.length} firma gösteriliyor (toplam ${COMPANIES_DATA.length})`;
+    if (countEl) countEl.textContent = `${filtered.length} odak alanı gösteriliyor (toplam ${COMPANIES_DATA.length})`;
     if (!filtered.length) {
       grid.innerHTML = '';
       if (emptyState) emptyState.hidden = false;
@@ -147,8 +147,8 @@ function initCompanyDirectory() {
                   <span>İncele</span>
                   <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
                 </button>
-                <a href="${c.website}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1" aria-label="${c.name} web sitesini yeni sekmede aç">
-                  <span>Web</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <a href="${c.website}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none d-inline-flex align-items-center gap-1" aria-label="${c.name} resmî duyurusunu yeni sekmede aç">
+                  <span>Kaynak</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                 </a>
               </div>
             </div>

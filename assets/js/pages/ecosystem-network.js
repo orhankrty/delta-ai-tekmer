@@ -12,19 +12,19 @@ const CHANNEL_GROUPS = [
 
 const GROWTH_STAGES = {
   preincubation: {
-    channel: 'Ön Kuluçka & Millî Teknoloji Köprüsü',
-    focus: 'Fikir doğrulama, öğrenci/akademisyen ekibi, proje tabanlı eğitim ve ilk prototip',
-    support: 'Uygulamalı girişimcilik eğitimleri, birebir akademik mentörlük ve Millî Teknoloji Atölyesi entegrasyonu.'
+    channel: 'Ön Kuluçka & Millî Teknoloji Altyapısı',
+    focus: 'Teknoloji tabanlı fikirlerin projeye dönüşümü, öğrenci/akademisyen/araştırmacı iş birliği',
+    support: 'Eğitim, mentörlük, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST katkısı.'
   },
   incubation: {
-    channel: 'Kuluçka, 5746 Teşvik & Hibe Rehberliği',
-    focus: 'Çalışan MVP, şirketleşme hazırlığı ve 8 dönüşüm sektöründen birinde somut Ar-Ge odağı',
-    support: 'Ballıca Kampüsü yalın çalışma alanı, 5746 vergi/SGK teşvik rehberliği, fikrî mülkiyet ve KOSGEB/TÜBİTAK desteği.'
+    channel: 'Kuluçka, Şirketleşme & Fikrî Mülkiyet',
+    focus: 'Projelerin girişime dönüşümü, Ar-Ge, prototipleme ve 8 öncelikli sektörde çözüm geliştirme',
+    support: 'Ballıca Kampüsü fiziksel çalışma alanı, Ar-Ge, prototipleme, şirketleşme ile fikrî ve sınai mülkiyet hakları desteği.'
   },
   scaleup: {
-    channel: 'Kuluçka Sonrası, Yatırımcı & Global Açılım',
-    focus: 'Ticarileşmiş ürün, sanayi pilotları, tekrarlayan gelir ve uluslararası pazar hedefi',
-    support: 'Dörtlü Sarmal sanayi bağlantıları, yatırımcı görüşmeleri ve 12+ ölçeklenme hedefi kapsamında küresel açılım.'
+    channel: 'Kuluçka Sonrası, Finansman & Uluslararası Açılım',
+    focus: 'Ticarileşebilir ürün ve hizmetlerin büyümesi, ulusal ve uluslararası pazarlara erişim',
+    support: 'Finansmana erişim, yatırımcı bağlantıları ve Dörtlü Sarmal ağıyla en az 12 girişimin daha geniş pazarlara ölçeklenmesi.'
   }
 };
 
@@ -80,8 +80,8 @@ function ensureChannelModal() {
           <div class="small fw-semibold text-info mb-2" data-ch-org></div>
           <p class="small text-secondary mb-3" data-ch-summary></p>
           <div class="company-modal-note small">
-            <div class="fw-bold text-primary mb-1"><i class="bi bi-diagram-3-fill text-info me-1" aria-hidden="true"></i>Ekosistem Katılım Kanalı</div>
-            <span class="text-secondary">Paydaş iş birlikleri ve girişim başvuruları DELTA AI TEKMER Değerlendirme Kurulu süreçleri üzerinden koordine edilir.</span>
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-diagram-3-fill text-info me-1" aria-hidden="true"></i>Dörtlü Sarmal İş Birliği</div>
+            <span class="text-secondary">Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmaları Samsun Üniversitesi öncülüğünde bir araya getirilmektedir.</span>
           </div>
         </div>
         <div class="modal-footer border-0 pt-0">
