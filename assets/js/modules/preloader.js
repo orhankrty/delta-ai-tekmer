@@ -70,43 +70,28 @@ export function initPreloader() {
             <circle class="tekmer-preloader__arc" cx="74" cy="74" r="62" fill="none" stroke="url(#plArcGrad)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${RING_CIRC}" stroke-dashoffset="${RING_CIRC}"/>
           </svg>
           <div class="tekmer-preloader__crest" aria-hidden="true">
-            <svg viewBox="0 0 82 82" width="76" height="76" fill="none">
+            <svg viewBox="0 0 72 68" width="76" height="72" fill="none">
               <defs>
-                <linearGradient id="plCrestBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0b1f5e"/>
-                  <stop offset="58%" stop-color="#14328e"/>
-                  <stop offset="100%" stop-color="#094a85"/>
-                </linearGradient>
-                <linearGradient id="plCrestRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8be9ff"/>
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.5"/>
-                </linearGradient>
-                <linearGradient id="plFL" x1="15%" y1="100%" x2="80%" y2="0%">
-                  <stop offset="0%" stop-color="#d2ecff"/>
+                <linearGradient id="plFL" x1="0%" y1="100%" x2="80%" y2="0%">
+                  <stop offset="0%" stop-color="#d6eeff"/>
                   <stop offset="100%" stop-color="#ffffff"/>
                 </linearGradient>
-                <linearGradient id="plFR" x1="18%" y1="0%" x2="88%" y2="100%">
-                  <stop offset="0%" stop-color="#8be9ff"/>
-                  <stop offset="52%" stop-color="#29bdf5"/>
-                  <stop offset="100%" stop-color="#0082c8"/>
-                </linearGradient>
-                <linearGradient id="plFB" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stop-color="#b4e2ff"/>
-                  <stop offset="100%" stop-color="#29bdf5"/>
+                <linearGradient id="plFR" x1="10%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stop-color="#7ee6ff"/>
+                  <stop offset="100%" stop-color="#009ce0"/>
                 </linearGradient>
               </defs>
-              <rect class="tekmer-preloader__shield" x="4" y="4" width="74" height="74" rx="17" fill="url(#plCrestBg)" stroke="url(#plCrestRim)" stroke-width="1.4"/>
-              <rect x="7.8" y="7.8" width="66.4" height="66.4" rx="13.5" fill="none" stroke="rgba(124,228,255,0.28)" stroke-width="1"/>
-              <path class="tekmer-preloader__facet tekmer-preloader__facet--a" d="M41 17 L46.6 26.8 L30.2 55.2 L24.6 64 H16.8 C14.6 64 13.3 61.6 14.4 59.7 L38.4 18.1 C39.1 16.8 40.4 16.6 41 17 Z" fill="url(#plFL)" stroke="#ffffff" stroke-width="1.15"/>
-              <path class="tekmer-preloader__facet tekmer-preloader__facet--b" d="M46.6 26.8 L67.6 59.7 C68.7 61.6 67.4 64 65.2 64 H57.4 L41 35.6 L46.6 26.8 Z" fill="url(#plFR)" stroke="#7ce4ff" stroke-width="1.15"/>
-              <path class="tekmer-preloader__facet tekmer-preloader__facet--c" d="M30.2 55.2 H51.8 L57.4 64 H24.6 Z" fill="url(#plFB)" stroke="#6cd6ff" stroke-width="1.15"/>
-              <path class="tekmer-preloader__core-spark" d="M41 41.2 L45.4 47.6 L41 52 L36.6 47.6 Z" fill="#ffffff"/>
+              <g transform="translate(0, 1)">
+                <path class="tekmer-preloader__facet tekmer-preloader__facet--a" d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="url(#plFL)" stroke="#ffffff" stroke-width="1.2"/>
+                <path class="tekmer-preloader__facet tekmer-preloader__facet--b" d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="url(#plFR)" stroke="#7ce4ff" stroke-width="1.2"/>
+                <polygon class="tekmer-preloader__core-spark" points="36,36.5 42.6,48.5 29.4,48.5" fill="#6cd6ff"/>
+              </g>
             </svg>
             <span class="tekmer-preloader__sheen"></span>
           </div>
         </div>
         <div class="tekmer-preloader__brand">
-          <span class="tekmer-preloader__title">DELTA <span class="tekmer-preloader__ai">AI</span> TEKMER</span>
+          <span class="tekmer-preloader__title"><span>DELTA</span><span class="tekmer-preloader__ai">AI</span><span class="tekmer-preloader__tekmer">TEKMER</span></span>
           <span class="tekmer-preloader__sub">${copy.sub}</span>
         </div>
         <div class="tekmer-preloader__progress-block" data-no-i18n>

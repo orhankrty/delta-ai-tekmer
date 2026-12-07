@@ -320,6 +320,10 @@ function createSearchDialog() {
       <aside id="siteSearchPreview" class="tekmer-search__preview" aria-label="Seçili sonuç önizlemesi"></aside>
     </div>
     <div class="tekmer-search__foot">
+      <span class="tekmer-search__brand" data-no-i18n>
+        <img src="assets/images/brand/delta-ai-tekmer-mark.svg" alt="" width="16" height="15" aria-hidden="true">
+        <span>DELTA AI TEKMER</span>
+      </span>
       <span><kbd>Tab</kbd> <em data-sh="hintTab">Kategori</em></span>
       <span class="ms-auto"><kbd>↑</kbd> <kbd>↓</kbd> <em data-sh="hintNav">Gezin</em></span>
       <span><kbd>Enter</kbd> <em data-sh="hintOpen">Aç</em></span>

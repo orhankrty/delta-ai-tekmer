@@ -490,63 +490,42 @@ html[data-contrast="high"] .institutional-note {
 
 .tekmer-preloader__crest {
   position: relative;
-  width: 78px;
+  width: 82px;
   height: 78px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
   animation: preloaderPrismFloat 3.1s ease-in-out infinite;
 }
 
-.tekmer-preloader__shield {
-  stroke-dasharray: 310;
-  stroke-dashoffset: 310;
-  fill-opacity: 0;
-  animation: preloaderShieldBuild 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 .tekmer-preloader__facet {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
   fill-opacity: 0;
-  animation: preloaderFacetBuild 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: preloaderFacetBuild 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.tekmer-preloader__facet--a { animation-delay: 240ms; }
-.tekmer-preloader__facet--b { animation-delay: 420ms; }
-.tekmer-preloader__facet--c { animation-delay: 600ms; }
+.tekmer-preloader__facet--a { animation-delay: 140ms; }
+.tekmer-preloader__facet--b { animation-delay: 360ms; }
 
-.tekmer-preloader.is-repeat .tekmer-preloader__shield { animation-duration: 640ms; }
 .tekmer-preloader.is-repeat .tekmer-preloader__facet { animation-duration: 720ms; }
-.tekmer-preloader.is-repeat .tekmer-preloader__facet--a { animation-delay: 90ms; }
+.tekmer-preloader.is-repeat .tekmer-preloader__facet--a { animation-delay: 70ms; }
 .tekmer-preloader.is-repeat .tekmer-preloader__facet--b { animation-delay: 180ms; }
-.tekmer-preloader.is-repeat .tekmer-preloader__facet--c { animation-delay: 270ms; }
 
 .tekmer-preloader__core-spark {
   opacity: 0;
-  transform-origin: 41px 47.6px;
+  transform-origin: 36px 44.5px;
   transform: scale(0.2);
-  animation: preloaderSparkIn 620ms var(--ease-spring-snappy) 880ms forwards;
+  animation: preloaderSparkIn 620ms var(--ease-spring-snappy) 760ms forwards;
 }
 
 .tekmer-preloader.is-repeat .tekmer-preloader__core-spark {
-  animation-delay: 420ms;
+  animation-delay: 360ms;
 }
 
 .tekmer-preloader__sheen {
-  position: absolute;
-  inset: -15% -40%;
-  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.48) 50%, transparent 64%);
-  transform: translate3d(-115%, 0, 0);
-  animation: preloaderSheenSweep 1.35s var(--ease-out-expo) 980ms forwards;
-  pointer-events: none;
-}
-
-.tekmer-preloader.is-repeat .tekmer-preloader__sheen {
-  animation-delay: 500ms;
-  animation-duration: 850ms;
+  display: none;
 }
 
 .tekmer-preloader__brand {
@@ -558,26 +537,25 @@ html[data-contrast="high"] .institutional-note {
 
 .tekmer-preloader__title {
   display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  font-size: 1.24rem;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.28rem;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   color: #ffffff;
   animation: preloaderTrackIn 960ms var(--ease-out-expo) 180ms both;
 }
 
 .tekmer-preloader__ai {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.08rem 0.44rem 0.08rem 0.56rem;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #6cd6ff 0%, #009be0 100%);
-  color: #051133;
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 500;
+  color: #46ccff;
   letter-spacing: 0.1em;
+}
+
+.tekmer-preloader__tekmer {
+  font-weight: 700;
+  color: #eef6ff;
+  letter-spacing: 0.16em;
 }
 
 .tekmer-preloader__sub {
@@ -671,30 +649,19 @@ html[data-contrast="high"] .institutional-note {
   50% { transform: translate3d(0, -4px, 0); }
 }
 
-@keyframes preloaderShieldBuild {
-  0% { stroke-dashoffset: 310; fill-opacity: 0; }
-  55% { stroke-dashoffset: 0; fill-opacity: 0.35; }
-  100% { stroke-dashoffset: 0; fill-opacity: 1; }
-}
-
 @keyframes preloaderFacetBuild {
-  0% { stroke-dashoffset: 220; fill-opacity: 0; }
-  55% { stroke-dashoffset: 0; fill-opacity: 0.25; }
-  100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.22; }
+  0% { stroke-dashoffset: 260; fill-opacity: 0; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0.28; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0.18; }
 }
 
 @keyframes preloaderSparkIn {
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes preloaderSheenSweep {
-  from { transform: translate3d(-115%, 0, 0); }
-  to { transform: translate3d(135%, 0, 0); }
-}
-
 @keyframes preloaderTrackIn {
-  from { opacity: 0; letter-spacing: 0.34em; transform: translate3d(0, 8px, 0); }
-  to { opacity: 1; letter-spacing: 0.22em; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; letter-spacing: 0.28em; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; letter-spacing: 0.16em; transform: translate3d(0, 0, 0); }
 }
 
 html[data-motion="off"] .tekmer-preloader,

@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBoardHashTabs();
 });
 
-function createMonogramPortrait(initials, seedIndex, subtitle = 'Δ DELTA AI TEKMER') {
+function createMonogramPortrait(initials, seedIndex, subtitle = 'DELTA AI TEKMER') {
   const palettes = [
     ['#061029', '#0e1d61', '#29bdf5'],
     ['#0b1a4a', '#192b75', '#00a0e0'],
@@ -29,7 +29,7 @@ function createMonogramPortrait(initials, seedIndex, subtitle = 'Δ DELTA AI TEK
     ['#0a153a', '#292b58', '#29bdf5']
   ];
   const [bg1, bg2, accent] = palettes[seedIndex % palettes.length];
-  const cleanSub = String(subtitle || 'Δ DELTA AI TEKMER').replace(/[<>&"]/g, '').toUpperCase().slice(0, 34);
+  const cleanSub = String(subtitle || 'DELTA AI TEKMER').replace(/[<>&"]/g, '').toUpperCase().slice(0, 34);
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
       <defs>
@@ -39,9 +39,18 @@ function createMonogramPortrait(initials, seedIndex, subtitle = 'Δ DELTA AI TEK
         </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#g)"/>
-      <path d="M200 32 L292 204 H108 Z" fill="none" stroke="${accent}" stroke-opacity="0.18" stroke-width="1.6"/>
+      <g transform="translate(108, 36) scale(2.55)" opacity="0.16">
+        <path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="none" stroke="#ffffff" stroke-width="1"/>
+        <path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="none" stroke="${accent}" stroke-width="1"/>
+        <polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="${accent}" fill-opacity="0.45"/>
+      </g>
+      <g transform="translate(22, 18) scale(0.32)" opacity="0.88">
+        <path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="#ffffff"/>
+        <path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="${accent}"/>
+        <polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#7ce4ff"/>
+      </g>
       <circle cx="330" cy="45" r="110" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="2"/>
-      <ellipse cx="200" cy="150" rx="150" ry="62" transform="rotate(-22 200 150)" fill="none" stroke="${accent}" stroke-opacity="0.25" stroke-width="2"/>
+      <ellipse cx="200" cy="150" rx="150" ry="62" transform="rotate(-22 200 150)" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="1.8"/>
       <circle cx="200" cy="128" r="52" fill="rgba(255,255,255,0.09)" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
       <text x="200" y="141" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="${initials.length > 2 ? '30' : '36'}" letter-spacing="2" fill="#ffffff">${initials}</text>
       <text x="200" y="212" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="600" font-size="11" letter-spacing="1.6" fill="rgba(255,255,255,0.72)">${cleanSub}</text>

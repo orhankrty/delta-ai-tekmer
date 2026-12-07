@@ -98,7 +98,7 @@ export function mountSiteShell() {
         <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
           <div class="container">
             <a class="navbar-brand" href="index.html" aria-label="Delta AI TEKMER Ana Sayfa">
-              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="250" height="52">
+              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="236" height="46">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
               <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
@@ -141,7 +141,7 @@ export function mountSiteShell() {
                       <a href="sanal-tur.html" class="mega-featured-card">
                         <img src="assets/images/campus/tekmer-exterior-sign.jpg" alt="" class="mega-featured-card__img" width="1440" height="900" loading="lazy" fetchpriority="low">
                         <div class="mega-featured-card__body">
-                          <span class="mega-featured-card__pill"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Tur</span></span>
+                          <span class="mega-featured-card__pill"><i class="bi bi-badge-hd" aria-hidden="true"></i><span>360° Tur</span></span>
                           <div class="mega-featured-card__title">Ballıca Kampüsü</div>
                           <div class="mega-featured-card__desc">8 istasyonu 2.5D ve 360° modda keşfedin.</div>
                           <span class="mega-featured-card__cta"><span>Turu Aç</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
@@ -188,7 +188,7 @@ export function mountSiteShell() {
       </header>
       <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
         <div class="offcanvas-header">
-          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="202" height="42">
+          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="195" height="38">
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column justify-content-between">
@@ -216,7 +216,7 @@ export function mountSiteShell() {
               ${LANGS.map(([c, , u], i) => `<button type="button" class="btn btn-sm btn-outline-primary fw-semibold${i === 0 ? ' active' : ''}" data-set-lang="${c}" aria-pressed="${i === 0}">${u}</button>`).join('')}
             </div>
             <a href="basvuru.html" class="btn-tekmer-accent w-100"><span>Ön Başvuru Formu</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-            <a href="sanal-tur.html" class="btn-tekmer-outline w-100"><i class="bi bi-badge-vr" aria-hidden="true"></i><span>360° Ekosistem Turu</span></a>
+            <a href="sanal-tur.html" class="btn-tekmer-outline w-100"><i class="bi bi-badge-hd" aria-hidden="true"></i><span>360° Ekosistem Turu</span></a>
           </div>
         </div>
       </div>`;
@@ -235,7 +235,7 @@ export function mountSiteShell() {
             <div class="row g-4 g-lg-5">
               <div class="col-lg-4">
                 <a href="index.html" class="d-inline-block mb-3" aria-label="Delta AI TEKMER Ana Sayfa">
-                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="250" height="52" loading="lazy">
+                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="246" height="48" loading="lazy">
                 </a>
                 <p class="small mb-3">Samsun Üniversitesi öncülüğünde, özel sektör ve sivil toplum kuruluşlarının iş birliğiyle KOSGEB tarafından onaylanan ve 3 yıl boyunca 19,5 Milyon TL kuruluş desteğinden yararlanacak yapay zekâ ve dijitalleşme teknoloji merkezi.</p>
                 <div class="d-grid gap-2 small">
@@ -298,7 +298,7 @@ export function mountSiteShell() {
           <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <span>© <span data-site-year>2026</span> Delta AI TEKMER. Tüm hakları saklıdır.</span>
             <span class="footer-credit">
-              <span class="footer-credit__mark" aria-hidden="true">Δ</span>
+              <span class="footer-credit__mark" aria-hidden="true"><svg viewBox="0 0 72 68" width="15" height="14" fill="none"><path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="#ffffff"/><path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="#46ccff"/><polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#7ce4ff"/></svg></span>
               <span class="footer-credit__role">Tasarım &amp; Geliştirme</span>
               <span class="footer-credit__sep" aria-hidden="true">·</span>
               <span class="footer-credit__author" data-no-i18n>Hüseyin Orhan Kırtay</span>
