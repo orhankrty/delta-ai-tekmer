@@ -6,19 +6,19 @@ import { TOUR_SCENES } from './tour-scenes.js';
 const CORE_PAGES = [
   {
     category: 'pages',
-    title: 'Ana Sayfa — Delta AI TEKMER',
-    desc: '5746 Ar-Ge teşvikleri, kiralık ofisler, FabLab, 360° tur ve ekosistem vitrini.',
+    title: 'Ana Sayfa — DELTA AI TEKMER',
+    desc: '19,5 Milyon TL KOSGEB onayı, Dörtlü Sarmal, 5746 teşvikleri, 9 bütüncül destek ve 360° ekosistem kokpiti.',
     url: 'index.html',
     icon: 'bi-house-door',
-    keywords: 'delta ai home startseite الرئيسية anasayfa tekmer ballica samsun'
+    keywords: 'delta ai home startseite الرئيسية anasayfa tekmer ballica samsun kosgeb 19.5'
   },
   {
     category: 'pages',
-    title: 'Biz Kimiz & 5746 Teşvik Rehberi',
-    desc: 'Kurumsal hikaye, misyon/vizyon, 5746 vs 4691 karşılaştırma tablosu ve mevzuat.',
+    title: 'Biz Kimiz, Dörtlü Sarmal & 5746 Rehberi',
+    desc: 'Samsun Üniversitesi öncülüğü, 19,5M TL KOSGEB onayı, Dörtlü Sarmal, 8 sektör, Rektör mesajı ve 5746 mevzuatı.',
     url: 'biz-kimiz.html',
     icon: 'bi-building-check',
-    keywords: 'about über uns من نحن 5746 4691 teknopark kosgeb vergi istisna tax steuer ضريبة'
+    keywords: 'about über uns من نحن 5746 4691 teknopark kosgeb vergi istisna dörtlü sarmal mahmut aydın rektör'
   },
   {
     category: 'pages',
@@ -31,7 +31,7 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'Yönetim Kurulu',
-    desc: 'Delta AI TEKMER kurumsal yönetişim yapısı ve yönetim kurulu üyeleri.',
+    desc: 'DELTA AI TEKMER Dörtlü Sarmal yönetişim yapısı ve yönetim kurulu üyeleri.',
     url: 'yonetim-kurulu.html',
     icon: 'bi-person-badge',
     keywords: 'board vorstand مجلس الإدارة yönetim kurulu liderlik'
@@ -39,63 +39,63 @@ const CORE_PAGES = [
   {
     category: 'pages',
     title: 'Değerlendirme & Seçici Kurul',
-    desc: 'Başvuru değerlendirme kriterleri, akademik ve sektörel hakem kurulları.',
+    desc: 'Başvuru değerlendirme kriterleri, Samsun Üniversitesi, KOSGEB ve sektörel hakem kurulları.',
     url: 'degerlendirme-kurulu.html',
     icon: 'bi-people',
     keywords: 'evaluation selection committee bewertung لجنة التقييم seçici kurul jüri'
   },
   {
     category: 'pages',
-    title: 'Hizmetlerimiz & Fiziksel İmkânlar (9 Alan)',
-    desc: 'Danışmanlık, kiralık ofis, FabLab, etkinlik, toplantı, podcast, teras, kafeterya, oyun alanı.',
+    title: 'Desteklerimiz & Ekosistem Yetkinlikleri (9 Alan)',
+    desc: 'Ön kuluçka, minimal çalışma alanı, yapay zekâ ve büyük veri, Millî Teknoloji Ar-Ge, 5746, fikrî mülkiyet ve global açılım.',
     url: 'hizmetlerimiz.html',
     icon: 'bi-grid-3x3-gap',
-    keywords: 'services leistungen خدمات office büro مكتب fablab podcast'
+    keywords: 'services leistungen خدمات destekler milli teknoloji teknofest patent 5746'
   },
   {
     category: 'pages',
     title: 'Programlarımız & SSS',
-    desc: 'Ön kuluçka, hızlandırma, 5746 uyum eğitimleri, hackathon ve sık sorulan sorular.',
+    desc: 'Ön kuluçka, kuluçka, Yapay Zekâ Lab, Millî Teknoloji köprüsü, eğitim-mentörlük ve sık sorulan sorular.',
     url: 'programlarimiz.html',
     icon: 'bi-rocket-takeoff',
-    keywords: 'programs programme برامج incubation acceleration faq sss kuluçka hızlandırma'
+    keywords: 'programs programme برامج incubation faq sss kuluçka teknofest mentörlük'
   },
   {
     category: 'pages',
-    title: 'LEAP & Yatırım Ağı — Invest-Up Samsun',
-    desc: 'Akıllı sermaye, melek yatırımcılar, VC/CVC fonları ve Demo Day zirvesi.',
-    url: 'leap.html',
-    icon: 'bi-graph-up-arrow',
-    keywords: 'investment investor kapital استثمار leap invest-up fon sermaye'
+    title: 'Dörtlü Sarmal & İş Birliği Ağı',
+    desc: 'Finansmana erişim, 19,5M TL KOSGEB hedefleri (24/30/12+), sanayi ortaklıkları ve uluslararası ölçeklenme.',
+    url: 'is-birligi-agi.html',
+    icon: 'bi-diagram-3',
+    keywords: 'dörtlü sarmal quadruple helix finansman hibe tübitak kosgeb yatırımcı ölçeklenme global'
   },
   {
     category: 'pages',
-    title: 'Yerleşik Ekosistem Firmaları',
-    desc: 'Yapay zeka, sağlık, havacılık, IoT, FinTech ve oyun girişimleri rehberi.',
+    title: 'Ekosistem Girişimleri & 8 Dönüşüm Sektörü',
+    desc: 'Savunma, havacılık, sağlık, otomotiv, imalat, tarım, lojistik ve enerji sektörlerindeki yapay zekâ girişimleri.',
     url: 'firmalar.html',
     icon: 'bi-grid-1x2',
-    keywords: 'companies startups unternehmen شركات firmalar girişimler'
+    keywords: 'companies startups unternehmen شركات firmalar girişimler savunma havacılık sağlık tarım enerji'
   },
   {
     category: 'media',
-    title: '360° Sanal Ofis Turu & Medya Merkezi',
-    desc: '8 mekânlı 360° etkileşimli ofis turu, tanıtım videoları ve fotoğraf galerisi.',
+    title: 'Ballıca Kampüsü Ekosistem Kokpiti & 360° Tur',
+    desc: '8 ekosistem istasyonlu etkileşimli kokpit, canlı radar haritası, 360° küre görünümü ve medya arşivi.',
     url: 'sanal-tur.html',
     icon: 'bi-badge-vr',
-    keywords: '360 virtual tour rundgang جولة افتراضية video foto galeri media medya'
+    keywords: '360 virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
   },
   {
     category: 'pages',
     title: 'Girişim Başvuru Formu',
-    desc: '3 adımlı online girişim, kiralık ofis ve Ar-Ge proje ön başvuru formu.',
+    desc: '3 adımlı online ön kuluçka, kuluçka ve 5746 Ar-Ge proje ön başvuru formu.',
     url: 'basvuru.html',
     icon: 'bi-send',
-    keywords: 'apply application bewerbung تقديم başvuru ofis kiralama form'
+    keywords: 'apply application bewerbung تقديم başvuru kuluçka form'
   },
   {
     category: 'pages',
     title: 'İletişim & Ballıca Kampüsü Haritası',
-    desc: 'Adres, telefon, çalışma saatleri, ulaşım haritası ve iletişim formu.',
+    desc: 'Samsun Üniversitesi Ballıca Kampüsü adresi, telefon, ulaşım haritası ve iletişim formu.',
     url: 'iletisim.html',
     icon: 'bi-geo-alt',
     keywords: 'contact kontakt تواصل iletişim adres ballıca kampüsü 19 mayıs samsun harita map'
@@ -113,13 +113,13 @@ const CORE_PAGES = [
 export const QUICK_ACTIONS = [
   {
     title: 'Girişim Başvurusu Yap',
-    desc: '3 adımlı online ofis ve 5746 proje ön başvurusu',
+    desc: '3 adımlı online kuluçka ve 5746 proje ön başvurusu',
     url: 'basvuru.html',
     icon: 'bi-send-check-fill'
   },
   {
-    title: '360° Stüdyo Kokpiti',
-    desc: '8 kampüs mekânını mimari sahne ve 360° modda gez',
+    title: '360° Ekosistem Kokpiti',
+    desc: '8 Ballıca Kampüsü istasyonunu etkileşimli modda keşfet',
     url: 'sanal-tur.html',
     icon: 'bi-compass-fill'
   },
@@ -130,10 +130,10 @@ export const QUICK_ACTIONS = [
     icon: 'bi-calculator-fill'
   },
   {
-    title: 'İletişim & Ballıca Haritası',
-    desc: 'Konum, ulaşım seçenekleri ve ziyaret randevusu',
-    url: 'iletisim.html',
-    icon: 'bi-geo-alt-fill'
+    title: 'Dörtlü Sarmal & İş Birliği Ağı',
+    desc: '19,5M TL KOSGEB hedefleri, hibe ve ölçeklenme kanalları',
+    url: 'is-birligi-agi.html',
+    icon: 'bi-diagram-3-fill'
   }
 ];
 
@@ -144,7 +144,7 @@ export function buildSearchIndex() {
     desc: s.shortDesc,
     url: `hizmetlerimiz.html#${s.id}`,
     icon: s.icon,
-    keywords: `${s.category || ''} ${s.highlight || ''} ${(s.features || []).join(' ')} hizmet service`
+    keywords: `${s.category || ''} ${s.highlight || ''} ${(s.features || []).join(' ')} destek hizmet service`
   }));
 
   const programs = PROGRAMS_TRACKS.map((p) => ({
@@ -162,7 +162,7 @@ export function buildSearchIndex() {
     desc: `${c.sectorLabel} — ${c.summary}`,
     url: `firmalar.html?firma=${c.id}`,
     icon: c.icon,
-    keywords: `${c.sectorLabel} ${c.stage || ''} firma startup`
+    keywords: `${c.sectorLabel} ${c.stage || ''} girişim firma startup`
   }));
 
   const rooms = TOUR_SCENES.map((r) => ({
@@ -171,7 +171,7 @@ export function buildSearchIndex() {
     desc: `${r.capacity} — ${r.description}`,
     url: `sanal-tur.html?oda=${r.id}`,
     icon: r.icon || 'bi-badge-vr',
-    keywords: `${r.category} 360 sanal tur panorama oda room`
+    keywords: `${r.category} 360 sanal tur panorama istasyon station`
   }));
 
   return [...CORE_PAGES, ...services, ...programs, ...companies, ...rooms];

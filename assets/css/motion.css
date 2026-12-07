@@ -42,7 +42,7 @@
 .hero-section .ambient-canvas { z-index: 1; opacity: 0.92; }
 .page-hero .ambient-canvas { z-index: 0; opacity: 0.85; }
 .cta-showcase .ambient-canvas,
-.investup-banner .ambient-canvas,
+.ecosystem-banner .ambient-canvas,
 .newsletter-band .ambient-canvas { z-index: 0; opacity: 0.72; }
 
 .cta-showcase > .row,

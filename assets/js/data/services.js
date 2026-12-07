@@ -67,7 +67,7 @@ export const SERVICES_DATA = [
     highlight: '8 Dönüşüm Sektörü',
     homeHref: 'hizmetlerimiz.html#yapay-zeka-veri',
     homeCta: 'İhtisas Alanını Gör',
-    image: 'assets/images/hero/hero-fablab.jpg',
+    image: 'assets/images/hero/hero-rd-lab.jpg',
     imageWidth: 1376,
     imageHeight: 768,
     imageAlt: 'Yapay zekâ, büyük veri ve yazılım geliştirme süreçlerine odaklı teknik çalışma ortamı'
@@ -91,7 +91,7 @@ export const SERVICES_DATA = [
     highlight: 'Millî Teknoloji Köprüsü',
     homeHref: 'hizmetlerimiz.html#arge-prototipleme',
     homeCta: 'Ar-Ge Köprüsünü Gör',
-    image: 'assets/images/hero/hero-fablab.jpg',
+    image: 'assets/images/hero/hero-rd-lab.jpg',
     imageWidth: 1376,
     imageHeight: 768,
     imageAlt: 'Samsun Üniversitesi Millî Teknoloji Atölyesi ve TEKNOFEST odaklı Ar-Ge ve prototipleme çalışmaları'

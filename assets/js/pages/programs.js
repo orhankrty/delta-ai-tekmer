@@ -5,23 +5,23 @@ import { refreshKineticBindings } from '../modules/kinetic.js';
 
 const PROGRAM_STAGES = [
   { id: 'all', label: 'Tüm Programlar' },
-  { id: 'early', label: 'Fikir & Ön Kuluçka', ids: ['girisimcilik-kampi', 'hackathon'] },
-  { id: 'growth', label: 'Hızlandırma & AI', ids: ['hizlandirma', 'workup-rise-leap', 'delta-ai-lab'] },
-  { id: 'mentor', label: 'Mentorluk & Ağ', ids: ['mentorluk', 'workup-rise-leap'] }
+  { id: 'early', label: 'Ön Kuluçka & Millî Teknoloji', ids: ['on-kulucka', 'milli-teknoloji-programi'] },
+  { id: 'incubation', label: 'Kuluçka & Yapay Zekâ', ids: ['kulucka', 'delta-ai-lab'] },
+  { id: 'growth', label: 'Mentörlük & Ölçeklenme', ids: ['mentorluk', 'olceklenme'] }
 ];
 
 const MATCHER_PROFILES = {
   idea: {
-    ids: ['girisimcilik-kampi', 'hackathon'],
-    note: 'Fikir doğrulama ve 24–48 saatte ilk prototip için Girişimcilik Kampı ve Hackathon Maratonları ideal başlangıçtır.'
+    ids: ['on-kulucka', 'milli-teknoloji-programi'],
+    note: 'Fikir doğrulama ve proje tabanlı Ar-Ge çıktılarınızı girişime dönüştürmek için Ön Kuluçka ile Millî Teknoloji & TEKNOFEST Köprüsü ideal başlangıçtır.'
   },
   mvp: {
-    ids: ['hizlandirma', 'mentorluk'],
-    note: 'Çalışan ürüne ulaşan ekipler için 12 haftalık Hızlandırma Programı ve 1-1 Mentorluk eşleşmesini öneriyoruz.'
+    ids: ['kulucka', 'mentorluk'],
+    note: 'Çalışan ürüne ulaşan ekipler için Kuluçka & Şirketleşme Programı ile 5746 rehberliği ve Eğitim & Birebir Mentörlük öneriyoruz.'
   },
   ai: {
-    ids: ['delta-ai-lab', 'workup-rise-leap'],
-    note: 'Yapay zeka ve ölçeklenme odaklı girişimler için Delta AI Lab ve Workup Rise & LEAP yatırım köprüsü öne çıkıyor.'
+    ids: ['delta-ai-lab', 'olceklenme'],
+    note: 'Yapay zekâ, büyük veri ve 8 dönüşüm sektöründe büyüyen girişimler için Yapay Zekâ & Dijitalleşme Lab ve Kuluçka Sonrası Ölçeklenme rotası öne çıkıyor.'
   }
 };
 

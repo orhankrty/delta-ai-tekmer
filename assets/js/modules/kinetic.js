@@ -1,22 +1,22 @@
 import { prefersReducedMotion } from '../core/utils.js';
 import { getCachedRect, invalidateRectCache, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
 
-const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-info-panel, .services-finder-card';
+const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .helix-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-info-panel, .services-finder-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
-const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .program-card, .board-card, .company-card';
+const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .helix-card, .program-card, .board-card, .company-card';
 const MAGNETIC_SELECTORS = '.btn-tekmer-accent, .btn-tekmer, .back-to-top';
-const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card--featured, .cta-showcase, .investup-banner, .tour-cockpit, .form-card, .newsletter-band';
+const BEAM_BORDER_SELECTORS = '.hero-showcase-card, .incentive-sim, .bento-card--featured, .cta-showcase, .ecosystem-banner, .tour-cockpit, .form-card, .newsletter-band';
 const RIPPLE_SELECTORS = '.btn-tekmer, .btn-tekmer-accent, .btn-tekmer-outline, .btn-tekmer-glass, .edu-pill-btn, .sector-filter-btn, .service-goal-chip, .tour-strip-card, .tour-portal-pill';
 
 const PAGE_SATELLITES = {
-  'biz-kimiz.html': [['bi-percent', '5746 Kanun', '%100 Ar-Ge İndirimi'], ['bi-award-fill', 'KOSGEB Programı', 'Delta AI TEKMER']],
-  'yonetim-kurulu.html': [['bi-shield-check', 'Kurumsal Yönetişim', 'Şeffaf & Denetlenebilir'], ['bi-diagram-3-fill', 'Stratejik Liderlik', 'Üniversite – Sanayi']],
-  'degerlendirme-kurulu.html': [['bi-mortarboard-fill', 'Bilimsel Hakemlik', 'Seçici & Değerlendirme'], ['bi-clock-history', 'Hızlı Süreç', 'Ortalama 10 İş Günü']],
-  'hizmetlerimiz.html': [['bi-building-check', 'Fiziksel Altyapı', '9 Tam Hizmet Alanı'], ['bi-key-fill', 'Kesintisiz Çalışma', '7/24 Kartlı Erişim']],
-  'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Gelişim Rotaları', '5 Aktif Program'], ['bi-people-fill', 'Uzman Desteği', 'Ücretsiz Mentorluk']],
-  'leap.html': [['bi-graph-up-arrow', 'Akıllı Sermaye', 'LEAP Yatırım Ağı'], ['bi-lightning-charge-fill', 'Yıllık Zirve', 'Invest-Up Samsun']],
-  'firmalar.html': [['bi-grid-1x2-fill', 'Büyüyen Topluluk', '12+ Teknoloji Girişimi'], ['bi-cpu-fill', 'Geniş Yelpaze', '6 Ar-Ge Sektörü']],
-  'sanal-tur.html': [['bi-compass-fill', 'Mimari Stüdyo', '8 İnteraktif Mekân'], ['bi-badge-vr-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
+  'biz-kimiz.html': [['bi-award-fill', 'KOSGEB Onaylı', '19,5 Milyon TL Destek'], ['bi-diagram-3-fill', 'Dörtlü Sarmal', '5746 & Samsun Üni.']],
+  'yonetim-kurulu.html': [['bi-shield-check', 'Kurumsal Yönetişim', 'Dörtlü Sarmal Yapı'], ['bi-diagram-3-fill', 'Stratejik Liderlik', 'Üniversite – Sanayi']],
+  'degerlendirme-kurulu.html': [['bi-mortarboard-fill', 'Bilimsel Hakemlik', 'Seçici & Değerlendirme'], ['bi-clock-history', 'Şeffaf Süreç', 'Bağımsız İnceleme']],
+  'hizmetlerimiz.html': [['bi-grid-3x3-gap-fill', 'Bütüncül Destek', '9 Yetkinlik Alanı'], ['bi-mortarboard-fill', 'Ballıca Kampüsü', 'Samsun Üniversitesi']],
+  'programlarimiz.html': [['bi-rocket-takeoff-fill', 'Gelişim Rotaları', '6 Aktif Program'], ['bi-people-fill', 'KOSGEB Destekli', 'Eğitim & Mentörlük']],
+  'is-birligi-agi.html': [['bi-diagram-3-fill', 'Dörtlü Sarmal', '4 Paydaşlı İş Birliği'], ['bi-award-fill', 'Stratejik Hedef', '30 Girişim · 12+ Global']],
+  'firmalar.html': [['bi-grid-1x2-fill', 'Dönüşüm Ekosistemi', '8 Stratejik Sektör'], ['bi-cpu-fill', 'Çekirdek İhtisas', 'Yapay Zekâ & Büyük Veri']],
+  'sanal-tur.html': [['bi-compass-fill', 'Ekosistem Kokpiti', '8 İnteraktif İstasyon'], ['bi-badge-vr-fill', 'Çift Görünüm', '2.5D Sahne + 360° Küre']],
   'basvuru.html': [['bi-send-check-fill', 'Hızlı Ön Başvuru', '3 Basit Bölüm'], ['bi-shield-lock-fill', 'Ücretsiz İnceleme', 'Gizlilik Güvencesi']],
   'iletisim.html': [['bi-geo-alt-fill', 'Yerleşke Konumu', 'Ballıca Kampüsü'], ['bi-clock-fill', 'Çalışma Saatleri', 'Hafta İçi 08:30–18:00']],
   'kvkk.html': [['bi-file-earmark-lock-fill', 'Yasal Uyumluluk', '6698 Sayılı KVKK'], ['bi-eye-slash-fill', 'Şeffaf Gizlilik', 'Sıfır Takip Çerezi']]
@@ -351,7 +351,7 @@ function initUnifiedPointerEngine() {
 
 function initViewportAnimationGate() {
   if (!('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.hero-section, .page-hero, .kinetic-section, .section-dark, .cta-showcase, .investup-banner, .newsletter-band');
+  const targets = document.querySelectorAll('.hero-section, .page-hero, .kinetic-section, .section-dark, .cta-showcase, .ecosystem-banner, .newsletter-band');
   if (!targets.length) return;
   const obs = new IntersectionObserver(
     (entries) => entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)),
@@ -442,7 +442,7 @@ function initSplitTitleReveal() {
 }
 
 function initSlidingFilterPills() {
-  ['.tekmer-tabs', '#sectorFilters', '#mediaFilters', '#programStageFilters', '#investorFocusFilters'].forEach((sel) => {
+  ['.tekmer-tabs', '#sectorFilters', '#mediaFilters', '#programStageFilters', '#networkChannelFilters'].forEach((sel) => {
     const group = document.querySelector(sel);
     if (!group || group.dataset.slidingBound) return;
     group.dataset.slidingBound = '1';

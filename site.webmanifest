@@ -1,7 +1,7 @@
 {
-  "name": "Delta AI TEKMER — Delta AI Teknoloji Geliştirme Merkezi",
+  "name": "DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)",
   "short_name": "Delta AI TEKMER",
-  "description": "KOSGEB İŞGEM/TEKMER programı ve 5746 sayılı Kanun teşvikleriyle girişimci ve yatırımcıların Samsun Ballıca Kampüsü buluşma noktası.",
+  "description": "Samsun Üniversitesi öncülüğünde, KOSGEB resmî onayı ve 19,5 Milyon TL kuruluş desteğiyle Ballıca Kampüsü’nde kurulan yapay zekâ ve dijitalleşme teknoloji merkezi.",
   "lang": "tr",
   "start_url": "./index.html",
   "display": "standalone",

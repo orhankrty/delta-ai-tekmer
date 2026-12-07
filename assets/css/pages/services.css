@@ -192,7 +192,7 @@
   box-shadow: none;
 }
 
-.investup-banner {
+.ecosystem-banner {
   background: var(--tekmer-grad-dark);
   border-radius: var(--tekmer-radius-xl);
   padding: clamp(1.75rem, 3.6vw, 2.75rem);
@@ -202,7 +202,7 @@
   box-shadow: var(--tekmer-shadow-lg);
 }
 
-.investup-stat {
+.ecosystem-stat {
   background: linear-gradient(155deg, rgba(16, 36, 94, 0.72) 0%, rgba(6, 16, 41, 0.68) 100%);
   border: 1px solid rgba(108, 214, 255, 0.22);
   border-radius: var(--tekmer-radius-md);
@@ -212,14 +212,14 @@
   contain: layout style paint;
 }
 
-.investup-stat__val {
+.ecosystem-stat__val {
   font-size: clamp(1.65rem, 2.5vw, 2.2rem);
   font-weight: 800;
   color: var(--tekmer-accent-light);
   line-height: 1.1;
 }
 
-.investup-stat__lbl {
+.ecosystem-stat__lbl {
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.84);
   margin-top: 0.35rem;

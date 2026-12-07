@@ -1,148 +1,148 @@
 export const PROGRAMS_TRACKS = [
   {
-    id: 'girisimcilik-kampi',
-    title: 'Girişimcilik Kampı',
+    id: 'on-kulucka',
+    title: 'Ön Kuluçka & Fikir Doğrulama',
     badge: 'Ön Kuluçka',
-    duration: '3 – 5 Günlük Yoğun Kamp',
+    duration: '8 Hafta',
     icon: 'bi-compass-fill',
     description:
-      'Henüz fikir aşamasındaki girişimci adaylarının problem doğrulama, iş modeli kanvası, müşteri görüşmeleri ve ilk sunum (pitch) becerilerini kazandığı odaklı kamp organizasyonudur.',
-    outcomes: ['İş Modeli Doğrulama', 'Müşteri Keşfi Atölyesi', 'Jüri Önünde Demo Sunumu'],
-    ctaText: 'Kampa Başvur',
+      'Öğrenciler, akademisyenler ve araştırmacılar için problem doğrulama, iş modeli kurgulama, müşteri keşfi ve teknoloji fizibilitesi aşamalarını kapsayan yapılandırılmış başlangıç programıdır.',
+    outcomes: ['İş Modeli & Pazar Doğrulama', 'Akademik Mentör Eşleşmesi', 'Kuluçka Kabulüne Hazırlık'],
+    ctaText: 'Ön Kuluçkaya Başvur',
     ctaHref: 'basvuru.html'
   },
   {
-    id: 'hackathon',
-    title: 'Hackathon Maratonları',
-    badge: '24 – 48 Saat',
-    duration: 'Hafta Sonu Maratonu',
-    icon: 'bi-code-slash',
+    id: 'kulucka',
+    title: 'Kuluçka & Şirketleşme Programı',
+    badge: 'Kuluçka & 5746',
+    duration: '12 – 24 Ay',
+    icon: 'bi-building-check',
     description:
-      'Yazılımcı, tasarımcı ve iş geliştirme uzmanlarının 24 saat içerisinde belirli bir tema (Yapay Zeka, Akıllı Şehir, Sağlık, Tarım, Havacılık) etrafında çalışan prototip ürettiği yüksek enerjili yarışmalardır.',
-    outcomes: ['24 Saatlik Hızlı Prototip', 'Teknik Mentor Desteği', 'Ödül & Ön Kuluçka Hakkı'],
-    ctaText: 'Etkinliklere Katıl',
+      'Ballıca Kampüsü’ndeki yalın çalışma ortamı, şirketleşme rehberliği, 5746 sayılı Kanun Ar-Ge teşvikleri ve fikrî mülkiyet korumasıyla teknoloji girişimlerini ticarileşmeye hazırlayan ana programdır.',
+    outcomes: ['Minimal Çalışma Alanı & 5746', 'Şirketleşme & Patent Rehberliği', 'KOSGEB & TÜBİTAK Hibe Desteği'],
+    ctaText: 'Kuluçkaya Başvur',
     ctaHref: 'basvuru.html'
-  },
-  {
-    id: 'mentorluk',
-    title: 'Mentorluk Programı',
-    badge: 'Birebir Rehberlik',
-    duration: 'Sürekli Eşleşme',
-    icon: 'bi-person-hearts',
-    description:
-      'Sektör liderleri, deneyimli kurucular ve yatırımcıların girişimcilere ürün stratejisi, B2B satış, büyüme ve yatırım hazırlığı alanlarında birebir yönlendirme sunduğu yapılandırılmış mentorluk ağıdır.',
-    outcomes: ['1-1 Uzman Eşleşmesi', 'Yatırım Sunumu (Pitch Deck) İnceleme', 'Mentor Olarak Katılım İmkanı'],
-    ctaText: 'Mentor / Girişimci Başvurusu',
-    ctaHref: 'iletisim.html'
-  },
-  {
-    id: 'hizlandirma',
-    title: 'Hızlandırma Programı',
-    badge: 'Büyüme & Ölçeklenme',
-    duration: '12 Hafta',
-    icon: 'bi-rocket-takeoff-fill',
-    description:
-      'Çalışan ürüne (MVP) veya ilk gelire ulaşmış girişimlerin ihtiyaç analizlerinin çıkarıldığı, ulusal/global büyüme stratejilerinin kurgulandığı ve yatırımcılarla buluşturulduğu hızlandırma programıdır.',
-    outcomes: ['İhtiyaç Analizi & Büyüme Planı', '5746 & KOSGEB Entegrasyonu', 'Demo Day & Yatırımcı Günü'],
-    ctaText: 'Hızlandırmaya Başvur',
-    ctaHref: 'basvuru.html'
-  },
-  {
-    id: 'workup-rise-leap',
-    title: 'Workup Rise & LEAP',
-    badge: 'Özel İş Birliği',
-    duration: 'Dönemlik Program',
-    icon: 'bi-stars',
-    description:
-      'Ankara TEKMER & LEAP Investment ekosisteminin güçlü hızlandırma yaklaşımını Samsun’a taşıyan; erken aşama teknoloji girişimlerini kurumsal iş ortakları ve yatırım fonlarıyla buluşturan tematik programdır.',
-    outcomes: ['Kurumsal Müşteri & PoC Fırsatı', 'Akıllı Sermaye Erişimi', 'Ankara – Samsun Ekosistem Köprüsü'],
-    ctaText: 'LEAP Ağına Göz At',
-    ctaHref: 'leap.html'
   },
   {
     id: 'delta-ai-lab',
-    title: 'Delta AI & Derin Teknoloji Lab',
-    badge: 'Yapay Zeka Odaklı',
+    title: 'Yapay Zekâ & Dijitalleşme Lab',
+    badge: 'Çekirdek İhtisas',
     duration: '16 Hafta',
     icon: 'bi-cpu-fill',
     description:
-      'Üretken yapay zeka, makine öğrenmesi, görüntü işleme ve otonom sistem geliştiren ekipler için teknik mimari inceleme, veri seti rehberliği ve 5746 Ar-Ge projelendirme odaklı dikey programdır.',
-    outcomes: ['AI Mimari & Model İncelemesi', '5746 Ar-Ge Proje Dosyası Desteği', 'Kurumsal Pilot & Yatırımcı Vitrin'],
-    ctaText: 'AI Lab’a Başvur',
+      'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri geliştiren ekipler için savunma, havacılık, sağlık, otomotiv, imalat, tarım, lojistik ve enerji odaklı dikey programdır.',
+    outcomes: ['AI & Büyük Veri Mimarisi', '8 Dönüşüm Sektörü Eşleşmesi', '5746 Ar-Ge Proje Dosyası'],
+    ctaText: 'Yapay Zekâ Lab’a Başvur',
     ctaHref: 'basvuru.html'
+  },
+  {
+    id: 'milli-teknoloji-programi',
+    title: 'Millî Teknoloji & TEKNOFEST Köprüsü',
+    badge: 'Üniversite Ar-Ge',
+    duration: 'Dönemlik Program',
+    icon: 'bi-tools',
+    description:
+      'Samsun Üniversitesi araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST ekiplerinin Ar-Ge prototiplerini sürdürülebilir girişimlere dönüştüren bütünleşik programdır.',
+    outcomes: ['Millî Teknoloji Atölyesi Erişimi', 'TEKNOFEST’ten Girişime Geçiş', 'Üniversite–Sanayi Pilotları'],
+    ctaText: 'Ar-Ge Köprüsünü İncele',
+    ctaHref: 'hizmetlerimiz.html#arge-prototipleme'
+  },
+  {
+    id: 'mentorluk',
+    title: 'Eğitim & Birebir Mentörlük',
+    badge: 'KOSGEB Destekli',
+    duration: 'Sürekli Destek',
+    icon: 'bi-mortarboard-fill',
+    description:
+      '19,5 Milyon TL KOSGEB kuruluş desteği kapsamındaki uygulamalı eğitimler, teknik danışmanlık, hukuk ve fikrî mülkiyet rehberliği ile akademisyen ve sektör mentörlük oturumlarını birleştirir.',
+    outcomes: ['1-1 Akademik & Sektörel Mentörlük', 'Fikrî & Sınai Mülkiyet Atölyesi', 'Sunum & Finansman Hazırlığı'],
+    ctaText: 'Mentör / Girişimci İletişimi',
+    ctaHref: 'iletisim.html'
+  },
+  {
+    id: 'olceklenme',
+    title: 'Kuluçka Sonrası & Global Ölçeklenme',
+    badge: 'Ölçeklenme',
+    duration: 'Büyüme Aşaması',
+    icon: 'bi-globe2',
+    description:
+      'Ticarileşmiş ürünlere sahip girişimlerin finansmana erişimini, yatırımcı bağlantılarını ve Dörtlü Sarmal ağı üzerinden ulusal ve uluslararası pazarlara açılmasını destekleyen büyüme rotasıdır.',
+    outcomes: ['Yatırımcı & Kurumsal Bağlantılar', 'En Az 12 Girişim Ölçeklenme', 'Uluslararası Pazarlara Açılım'],
+    ctaText: 'İş Birliği Ağına Göz At',
+    ctaHref: 'is-birligi-agi.html'
   }
 ];
 
 export const PROGRAMS_FAQ = [
   {
     id: 'faq-1',
-    question: 'Delta AI TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?',
+    question: 'DELTA AI TEKMER programlarına başvurmak için şirket kurmuş olmak zorunlu mu?',
     answer:
-      'Girişimcilik Kampı ve Hackathon gibi ön kuluçka etkinliklerine bireysel veya ekip olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun muafiyetlerinden ve kapalı ofis kiralama imkanından yararlanmak için ise Değerlendirme Kurulu onayı sonrası Delta AI TEKMER adresinde şirket veya şube tescili yapılır.'
+      'Ön kuluçka, fikir doğrulama ve Millî Teknoloji & TEKNOFEST ticarileştirme süreçlerine öğrenci, akademisyen, araştırmacı veya bireysel girişimci olarak şirket kurmadan başvurabilirsiniz. 5746 sayılı Kanun teşviklerinden yararlanmak için ise Değerlendirme Kurulu onayı sonrası şirketleşme ve merkez kaydı tamamlanır.'
   },
   {
     id: 'faq-2',
-    question: 'Hangi sektörlerdeki projeler Delta AI TEKMER’e kabul ediliyor?',
+    question: 'Hangi teknoloji ve sektörlerdeki projeler öncelikli olarak kabul ediliyor?',
     answer:
-      'Yazılım, yapay zeka, veri analitiği, FinTech, sağlık/medikal teknolojiler, tarım teknolojileri, havacılık-savunma, IoT/donanım, oyun ve yüksek katma değerli Ar-Ge/tasarım içeren tüm teknoloji projeleri başvurabilir.'
+      'Çekirdek ihtisas alanımız yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileridir. Özellikle savunma sanayii, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerji sektörlerinde dönüşüm üreten projeler öncelikli olarak desteklenir.'
   },
   {
     id: 'faq-3',
-    question: 'Danışmanlık ve mentorluk hizmetleri ücretli mi?',
+    question: 'KOSGEB 19,5 Milyon TL kuruluş desteği girişimcilere nasıl yansır?',
     answer:
-      'Delta AI TEKMER bünyesine kabul edilen girişimlere sunulan hukuk, 5746 mali müşavirlik, Ar-Ge teşvik proje yazımı ve temel mentorluk hizmetleri ücretsiz olarak sağlanmaktadır.'
+      'KOSGEB’in 3 yıl boyunca sağladığı 19,5 Milyon TL geri ödemesiz kuruluş desteği; merkezin personel, eğitim, danışmanlık, organizasyon, tanıtım ve operasyonel hizmetlerini güvence altına alarak girişimcilere sürdürülebilir ve bütüncül bir destek ekosistemi sunulmasını sağlar.'
   },
   {
     id: 'faq-4',
-    question: 'Mentor veya eğitmen olarak Delta AI TEKMER programlarına nasıl katılabilirim?',
+    question: 'Merkez ne zaman ve nerede faaliyete geçecek?',
     answer:
-      'Uzmanlık alanınızı ve kısa özgeçmişinizi İletişim sayfası üzerinden bizimle paylaşabilirsiniz. Program koordinasyon ekibimiz sizinle iletişime geçerek mentor havuzuna kaydınızı tamamlayacaktır.'
+      'DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi’nin 2026 yılı sonunda Samsun Üniversitesi Ballıca Kampüsü’nde faaliyete geçmesi hedeflenmektedir. Ön başvuru ve paydaş iş birliği görüşmeleri şimdiden yürütülmektedir.'
   }
 ];
 
 export const ANNOUNCEMENTS_DATA = [
   {
-    id: 'secici-kurul-1',
-    category: 'Seçici Kurul',
-    date: 'Yakında • Ballıca Kampüsü',
-    title: 'Delta AI TEKMER 1. Dönem Seçici Kurul Başvuruları Açıldı',
+    id: 'kosgeb-195m-onay',
+    category: 'Resmî Onay',
+    date: 'Samsun Üniversitesi • KOSGEB',
+    title: 'DELTA AI TEKMER Projesine KOSGEB’den Resmî Onay ve 19,5 Milyon TL Destek',
     summary:
-      '5746 sayılı Kanun avantajları ve modern ofis altyapısından yararlanmak isteyen teknoloji girişimleri için proje başvuruları alınıyor.',
+      'Samsun Üniversitesi öncülüğünde geliştirilen merkez, KOSGEB Teknoloji Merkezi Destek Programı kapsamında TEKMER adı kullanım hakkı ve 3 yıl boyunca 19,5 Milyon TL geri ödemesiz destek kazandı.',
     image: 'assets/images/hero/hero-hub.jpg',
-    link: 'basvuru.html',
-    linkLabel: 'Hemen Başvur'
+    link: 'biz-kimiz.html',
+    linkLabel: 'Kurumsal Detay'
   },
   {
-    id: 'hackathon-karadeniz',
-    category: 'Hackathon',
-    date: 'Örnek Takvim • 24 Saat',
-    title: 'Karadeniz Yapay Zeka & Akıllı Şehirler Hackathonu',
+    id: 'ballica-2026-acilis',
+    category: 'Kuruluş Takvimi',
+    date: 'Ballıca Kampüsü • 2026 Sonu',
+    title: 'Bölgeye Değer Katacak Yeni Adım: DELTA AI TEKMER Kuruluyor',
     summary:
-      'Üniversite öğrencileri ve erken aşama geliştiricilerin 24 saat boyunca prototip üreteceği ödüllü inovasyon maratonu.',
+      'Üniversite, özel sektör, STK ve kamu kurumlarını birleştiren Dörtlü Sarmal modeliyle 2026 yılı sonunda Ballıca Kampüsü’nde faaliyete geçmesi hedefleniyor.',
+    image: 'assets/images/services/about-campus.jpg',
+    link: 'biz-kimiz.html#dortlu-sarmal',
+    linkLabel: 'Dörtlü Sarmalı İncele'
+  },
+  {
+    id: 'milli-teknoloji-koprusu',
+    category: 'Üniversite Ar-Ge',
+    date: 'Millî Teknoloji & TEKNOFEST',
+    title: 'Millî Teknoloji Atölyesi ve TEKNOFEST Çalışmalarıyla Bütünleşik Yapı',
+    summary:
+      'Samsun Üniversitesi araştırma projeleri ve proje tabanlı eğitim yaklaşımıyla öğrenci ve akademisyenlerin Ar-Ge çıktıları girişime dönüşüyor.',
+    image: 'assets/images/hero/hero-rd-lab.jpg',
+    link: 'hizmetlerimiz.html#arge-prototipleme',
+    linkLabel: 'Ar-Ge Altyapısı'
+  },
+  {
+    id: 'dortlu-sarmal-hedefler',
+    category: 'Stratejik Hedef',
+    date: '5 Yıllık Yol Haritası',
+    title: 'İlk 3 Yılda 24, 5 Yılda 30 Girişim ve 12+ Küresel Ölçeklenme Hedefi',
+    summary:
+      'Ön kuluçkadan kuluçka sonrasına bütüncül destek yapısıyla 8 öncelikli sektörde yapay zekâ ve dijitalleşme girişimleri ulusal ve uluslararası pazarlara hazırlanıyor.',
     image: 'assets/images/hero/hero-event.jpg',
-    link: 'programlarimiz.html#hackathon',
-    linkLabel: 'Program Detayı'
-  },
-  {
-    id: 'fablab-atolye',
-    category: 'FabLab Atölyesi',
-    date: 'Örnek Takvim • Atölye',
-    title: 'Donanım Girişimleri İçin 3D Modelleme & Ön Prototipleme Günü',
-    summary:
-      'FabLab makineleriyle minimum sürdürülebilir ürün (MVP) üretim maliyetlerini düşürmenin pratik yolları.',
-    image: 'assets/images/hero/hero-fablab.jpg',
-    link: 'hizmetlerimiz.html#fablab',
-    linkLabel: 'FabLab İncele'
-  },
-  {
-    id: 'investup-samsun',
-    category: 'Yatırımcı Buluşması',
-    date: 'Örnek Takvim • Zirve',
-    title: 'Yatırımcı – Girişimci Buluşması ve Mentorluk Günü',
-    summary:
-      'Bölgedeki teknoloji girişimcilerini melek yatırımcılar, VC fonları ve sektör mentorlarıyla buluşturan networking oturumu.',
-    image: 'assets/images/services/terrace-lounge.jpg',
-    link: 'leap.html',
-    linkLabel: 'Yatırım Ağına Git'
+    link: 'is-birligi-agi.html',
+    linkLabel: 'İş Birliği Ağına Git'
   }
 ];

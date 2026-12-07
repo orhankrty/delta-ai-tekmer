@@ -11,7 +11,7 @@ const HOST_CONFIGS = [
   { selector: '.page-hero', nodes: 22, meteors: true, density: 0.88 },
   { selector: '.section-dark', nodes: 20, meteors: true, density: 0.78 },
   { selector: '.cta-showcase', nodes: 18, meteors: true, density: 0.8 },
-  { selector: '.investup-banner', nodes: 22, meteors: true, density: 0.85 },
+  { selector: '.ecosystem-banner', nodes: 22, meteors: true, density: 0.85 },
   { selector: '.tour-visit-panel', nodes: 14, meteors: false, density: 0.72 },
   { selector: '.newsletter-band', nodes: 16, meteors: false, density: 0.72 }
 ];

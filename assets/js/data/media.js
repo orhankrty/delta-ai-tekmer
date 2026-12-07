@@ -30,8 +30,8 @@ export const MEDIA_ITEMS = [
     title: 'Millî Teknoloji Atölyesi & TEKNOFEST’ten Girişime Yolculuk',
     description:
       'Samsun Üniversitesi araştırma projeleri, proje tabanlı eğitim yaklaşımı ve Millî Teknoloji Atölyesi ile bütünleşik Ar-Ge ve prototipleme ekosistemi.',
-    poster: 'assets/images/hero/hero-fablab.jpg',
-    src: 'assets/images/hero/hero-fablab.jpg',
+    poster: 'assets/images/hero/hero-rd-lab.jpg',
+    src: 'assets/images/hero/hero-rd-lab.jpg',
     isVideoReady: false,
     alt: 'Samsun Üniversitesi Millî Teknoloji Atölyesi ve TEKNOFEST Ar-Ge görseli'
   },
@@ -67,8 +67,8 @@ export const MEDIA_ITEMS = [
     categoryLabel: 'Yapay Zekâ & Millî Teknoloji',
     title: 'Yapay Zekâ, Büyük Veri ve Prototipleme Odak Alanı',
     description: 'Veri analitiği, yazılım mimarisi ve akademik doğrulama süreçlerinin yürütüldüğü teknoloji geliştirme altyapısı.',
-    poster: 'assets/images/hero/hero-fablab.jpg',
-    src: 'assets/images/hero/hero-fablab.jpg',
+    poster: 'assets/images/hero/hero-rd-lab.jpg',
+    src: 'assets/images/hero/hero-rd-lab.jpg',
     alt: 'Yapay zekâ ve büyük veri Ar-Ge çalışma alanı'
   },
   {
