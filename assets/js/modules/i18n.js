@@ -35,7 +35,7 @@ const DYNAMIC_RULES = [
     ar: (m) => `مع فريق مكون من ${m[1]} أفراد (${translatePhrase(m[2], 'ar')}) بموجب القانون 5746، تستفيد من إعفاء ضريبة الدخل بنسبة ${m[3]}%، ودعم الضمان الاجتماعي بنسبة 50%، وخصم البحث والتطوير 100%، إضافة إلى إعفاءات الدمغة والجمارك.`
   },
   { re: /^(\d+)\s+firma gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} companies (total ${m[2]})`, de: (m) => `${m[1]} Unternehmen angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} شركة (الإجمالي ${m[2]})` },
-  { re: /^(\d+)\s+hizmet alanı gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} service areas (total ${m[2]})`, de: (m) => `${m[1]} Servicebereiche angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} مجال خدمة (الإجمالي ${m[2]})` },
+  { re: /^(\d+)\s+(?:hizmet|destek) alanı gösteriliyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} support areas (total ${m[2]})`, de: (m) => `${m[1]} Förderbereiche angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} مجال دعم (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s+medya öğesi listeleniyor \(toplam (\d+)\)$/, en: (m) => `Showing ${m[1]} media items (total ${m[2]})`, de: (m) => `${m[1]} Medienelemente angezeigt (gesamt ${m[2]})`, ar: (m) => `عرض ${m[1]} عنصر وسائط (الإجمالي ${m[2]})` },
   { re: /^(\d+)\s*\/\s*(\d+)\s+karakter$/, en: (m) => `${m[1]} / ${m[2]} characters`, de: (m) => `${m[1]} / ${m[2]} Zeichen`, ar: (m) => `${m[1]} / ${m[2]} حرف` },
   { re: /^(\d+)\.\s+(.+)$/, en: (m) => `${m[1]}. ${translatePhrase(m[2], 'en')}`, de: (m) => `${m[1]}. ${translatePhrase(m[2], 'de')}`, ar: (m) => `${m[1]}. ${translatePhrase(m[2], 'ar')}` },
@@ -52,15 +52,20 @@ const DYNAMIC_RULES = [
     ar: (m) => `${({ K: 'ش', KD: 'ش.ق', D: 'ق', GD: 'ج.ق', G: 'ج', GB: 'ج.غ', B: 'غ', KB: 'ش.غ' })[m[1]]} • ${m[2]}°`
   },
   { re: /^(.+)\s+web sitesini yeni sekmede aç$/, en: (m) => `Open ${m[1]} website in a new tab`, de: (m) => `${m[1]} Website in neuem Tab öffnen`, ar: (m) => `فتح موقع ${m[1]} في علامة تبويب جديدة` },
+  { re: /^(.+)\s+LinkedIn profili \(yeni sekmede açılır\)$/, en: (m) => `${m[1]} LinkedIn profile (opens in a new tab)`, de: (m) => `LinkedIn-Profil von ${m[1]} (öffnet in neuem Tab)`, ar: (m) => `ملف ${m[1]} على لينكدإن (يفتح في علامة تبويب جديدة)` },
+  { re: /^(.+)\s+detayını göster$/, en: (m) => `Show details for ${translatePhrase(m[1], 'en')}`, de: (m) => `Details zu ${translatePhrase(m[1], 'de')} anzeigen`, ar: (m) => `عرض تفاصيل ${translatePhrase(m[1], 'ar')}` },
+  { re: /^(.+)\s+görselini büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} image`, de: (m) => `Bild für ${translatePhrase(m[1], 'de')} vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
+  { re: /^(.+)\s+öne çıkan özellikler$/, en: (m) => `${translatePhrase(m[1], 'en')} key highlights`, de: (m) => `Highlights: ${translatePhrase(m[1], 'de')}`, ar: (m) => `أبرز مزايا ${translatePhrase(m[1], 'ar')}` },
+  { re: /^(\d+)\.\s+görsele geç$/, en: (m) => `Go to slide ${m[1]}`, de: (m) => `Zu Folie ${m[1]} wechseln`, ar: (m) => `الانتقال إلى الشريحة ${m[1]}` },
   { re: /^(.+)\s+videosunu aç$/, en: (m) => `Open ${translatePhrase(m[1], 'en')} video`, de: (m) => `Video „${translatePhrase(m[1], 'de')}“ öffnen`, ar: (m) => `تشغيل فيديو ${translatePhrase(m[1], 'ar')}` },
   { re: /^(.+)\s+fotoğrafını büyüt$/, en: (m) => `Enlarge ${translatePhrase(m[1], 'en')} photo`, de: (m) => `Foto „${translatePhrase(m[1], 'de')}“ vergrößern`, ar: (m) => `تكبير صورة ${translatePhrase(m[1], 'ar')}` },
   { re: /^(?:360 derece )?[Ss]anal turda (.+) alanına geçildi\.$/, en: (m) => `Navigated to ${translatePhrase(m[1], 'en')} in the virtual tour.`, de: (m) => `In der virtuellen Tour zu ${translatePhrase(m[1], 'de')} gewechselt.`, ar: (m) => `تم الانتقال إلى ${translatePhrase(m[1], 'ar')} في الجولة الافتراضية.` }
 ];
 
 const INLINE_FRAGMENTS = {
-  en: { ve: 'and', ile: 'with', veya: 'or', 'İş Birliği ile': 'In Cooperation With', 'Akademik / Ekosistem Paydaşları': 'Academic & Ecosystem Partners', 'Animasyonları Aç': 'Enable Animations', 'Akışı Duraklat': 'Pause Stream', 'Akışı Devam Ettir': 'Resume Stream', 'Detaylı Bilgi': 'Learn More', 'Delta AI TEKMER': 'Delta AI TEKMER' },
-  de: { ve: 'und', ile: 'mit', veya: 'oder', 'İş Birliği ile': 'in Zusammenarbeit mit', 'Akademik / Ekosistem Paydaşları': 'Akademische & Ökosystem-Partner', 'Animasyonları Aç': 'Animationen aktivieren', 'Akışı Duraklat': 'Laufband pausieren', 'Akışı Devam Ettir': 'Laufband fortsetzen', 'Detaylı Bilgi': 'Mehr erfahren', 'Delta AI TEKMER': 'Delta AI TEKMER' },
-  ar: { ve: 'و', ile: 'مع', veya: 'أو', 'İş Birliği ile': 'بالتعاون مع', 'Akademik / Ekosistem Paydaşları': 'الشركاء الأكاديميون وشركاء المنظومة', 'Animasyonları Aç': 'تفعيل الحركات', 'Akışı Duraklat': 'إيقاف الشريط مؤقتاً', 'Akışı Devam Ettir': 'استئناف الشريط', 'Detaylı Bilgi': 'مزيد من التفاصيل', 'Delta AI TEKMER': 'دلتا AI تيكمر', KOSGEB: 'كوسغيب (KOSGEB)' }
+  en: { ve: 'and', ile: 'with', veya: 'or', 'Öncülüğünde •': 'Led by •', 'Resmî Onaylı •': 'Officially Approved •', 'İş Birliği': 'Cooperation', 'İş Birliği ile': 'In Cooperation With', 'Samsun Üniversitesi': 'Samsun University', 'Dörtlü Sarmal': 'Quadruple Helix', 'Animasyonları Aç': 'Enable Animations', 'Akışı Duraklat': 'Pause Stream', 'Akışı Devam Ettir': 'Resume Stream', 'Detaylı Bilgi': 'Learn More', 'Delta AI TEKMER': 'Delta AI TEKMER', 'DELTA AI TEKMER': 'DELTA AI TEKMER' },
+  de: { ve: 'und', ile: 'mit', veya: 'oder', 'Öncülüğünde •': 'Unter Leitung von •', 'Resmî Onaylı •': 'Offiziell genehmigt •', 'İş Birliği': 'Kooperation', 'İş Birliği ile': 'in Zusammenarbeit mit', 'Samsun Üniversitesi': 'Universität Samsun', 'Dörtlü Sarmal': 'Quadruple Helix', 'Animasyonları Aç': 'Animationen aktivieren', 'Akışı Duraklat': 'Laufband pausieren', 'Akışı Devam Ettir': 'Laufband fortsetzen', 'Detaylı Bilgi': 'Mehr erfahren', 'Delta AI TEKMER': 'Delta AI TEKMER', 'DELTA AI TEKMER': 'DELTA AI TEKMER' },
+  ar: { ve: 'و', ile: 'مع', veya: 'أو', 'Öncülüğünde •': 'بقيادة •', 'Resmî Onaylı •': 'معتمد رسمياً •', 'İş Birliği': 'تعاون', 'İş Birliği ile': 'بالتعاون مع', 'Samsun Üniversitesi': 'جامعة سامسون', 'Dörtlü Sarmal': 'الحلزون الرباعي', 'Animasyonları Aç': 'تفعيل الحركات', 'Akışı Duraklat': 'إيقاف الشريط مؤقتاً', 'Akışı Devam Ettir': 'استئناف الشريط', 'Detaylı Bilgi': 'مزيد من التفاصيل', 'Delta AI TEKMER': 'دلتا AI تيكمر', 'DELTA AI TEKMER': 'دلتا AI تيكمر', KOSGEB: 'كوسغيب (KOSGEB)' }
 };
 
 export function getCurrentLang() {
