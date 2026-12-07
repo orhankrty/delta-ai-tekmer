@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const PROCESS_DETAILS = [
-  { tag: 'Adım 01 • ~5 Dakika', title: 'Online Ön Başvuru', tip: 'Şirket kuruluşu şartı olmadan yalnızca projenizin yenilikçi yönü, ekip yapısı ve alan ihtiyacınızla başvurunuzu oluşturabilirsiniz.', cta: 'Başvuru Formuna Git', href: 'basvuru.html' },
-  { tag: 'Adım 02 • ~10 İş Günü', title: 'Değerlendirme Kurulu', tip: 'KOSGEB, akademi ve sektör uzmanlarından oluşan bağımsız kurul önünde 10 dakikalık proje sunumu gerçekleştirilir.', cta: 'Kurul Kriterlerini Gör', href: 'degerlendirme-kurulu.html' },
-  { tag: 'Adım 03 • Esnek Alan', title: 'Sözleşme & Yerleşim', tip: 'Ekibinizin büyüklüğüne uygun kapalı ofis, esnek kübik veya ortak çalışma alanı seçilerek 7/24 kartlı erişim tanımlanır.', cta: 'Ofisleri 360° İncele', href: 'sanal-tur.html?oda=kiralik-ofisler' },
-  { tag: 'Adım 04 • Ücretsiz Rehberlik', title: 'Şirket / Şube Tescili', tip: 'Mali müşavirlik ve hukuk danışmanlarımız eşliğinde Ballıca Kampüsü adresinde şirket veya şube tescili tamamlanır.', cta: 'Danışmanlık Detayı', href: 'hizmetlerimiz.html#danismanlik' },
-  { tag: 'Adım 05 • %100 Aktif', title: '5746 & Ekosistem', tip: '%80–95 stopaj teşviki, %50 SGK desteği, %100 Ar-Ge indirimi, FabLab prototipleme ve LEAP yatırımcı ağı hemen devreye girer.', cta: '5746 Rehberini İncele', href: 'biz-kimiz.html#tesvikler' }
+  { tag: 'Adım 01 • ~5 Dakika', title: 'Online Ön Başvuru', tip: 'Şirket kuruluşu şartı olmadan öğrenci, akademisyen, araştırmacı veya girişimci olarak projenizin yenilikçi yönü ve ekip yapısıyla başvurabilirsiniz.', cta: 'Başvuru Formuna Git', href: 'basvuru.html' },
+  { tag: 'Adım 02 • ~10 İş Günü', title: 'Değerlendirme Kurulu', tip: 'Samsun Üniversitesi akademisyenleri, KOSGEB ve sektör temsilcilerinden oluşan bağımsız kurul önünde projenizi sunarsınız.', cta: 'Kurul Kriterlerini Gör', href: 'degerlendirme-kurulu.html' },
+  { tag: 'Adım 03 • Kuluçka & Alan', title: 'Kuluçka & Çalışma Ortamı', tip: 'Ön kuluçka veya kuluçka programına kabul sonrası Samsun Üniversitesi Ballıca Kampüsü’ndeki yalın çalışma ortamına yerleşim sağlanır.', cta: 'Ekosistem Turunu Aç', href: 'sanal-tur.html?oda=ortak-calisma' },
+  { tag: 'Adım 04 • Rehberlik & 5746', title: 'Şirketleşme & 5746 Tescil', tip: 'Şirketleşme, fikrî ve sınai mülkiyet koruması ile 5746 sayılı Kanun kapsamındaki vergi ve SGK teşvik süreçleri aktif hâle getirilir.', cta: '5746 Rehberini İncele', href: 'biz-kimiz.html#tesvikler' },
+  { tag: 'Adım 05 • Ölçeklenme', title: 'Finansman & Ölçeklenme', tip: 'KOSGEB, TÜBİTAK hibeleri, yatırımcı bağlantıları ve Dörtlü Sarmal iş birliği ağıyla ulusal ve uluslararası pazarlara açılım desteklenir.', cta: 'İş Birliği Ağına Git', href: 'is-birligi-agi.html' }
 ];
 
 function initInteractiveProcessSteps() {
@@ -73,22 +73,28 @@ function renderMetrics() {
   if (!container) return;
 
   container.innerHTML = SITE_CONFIG.metrics
-    .map(
-      (m, i) => `
+    .map((m, i) => {
+      const decimals = m.decimals || 0;
+      const formatted = new Intl.NumberFormat(
+        'tr-TR',
+        decimals > 0 ? { minimumFractionDigits: decimals, maximumFractionDigits: decimals } : undefined
+      ).format(m.value);
+      return `
       <div class="col-6 col-lg-3" data-reveal data-reveal-delay="${i * 75}">
         <div class="stat-card">
           <div
             class="stat-card__value"
             data-counter="${m.value}"
+            data-decimals="${decimals}"
             data-prefix="${m.prefix}"
             data-suffix="${m.suffix}"
-          >${m.prefix}${new Intl.NumberFormat('tr-TR').format(m.value)}${m.suffix}</div>
+          >${m.prefix}${formatted}${m.suffix}</div>
           <div class="stat-card__label">${m.label}</div>
           <p class="stat-card__sub">${m.sub}</p>
         </div>
       </div>
-    `
-    )
+    `;
+    })
     .join('');
 }
 
@@ -150,16 +156,16 @@ function renderEcosystemMarquee() {
   const reverseTrack = document.getElementById('ecosystemMarqueeReverseTrack');
   if (reverseTrack) {
     const pillars = [
+      { icon: 'bi-award-fill', label: '19,5 Milyon TL KOSGEB', tag: '3 Yıl Hibe', href: 'biz-kimiz.html' },
+      { icon: 'bi-mortarboard-fill', label: 'Samsun Üniversitesi', tag: 'Ballıca Kampüsü', href: 'biz-kimiz.html' },
+      { icon: 'bi-diagram-3-fill', label: 'Dörtlü Sarmal Modeli', tag: '4 Paydaş', href: 'biz-kimiz.html#dortlu-sarmal' },
       { icon: 'bi-percent', label: '5746 Ar-Ge İndirimi', tag: '%100 Matrah', href: 'biz-kimiz.html#tesvikler' },
-      { icon: 'bi-award-fill', label: 'KOSGEB İŞGEM/TEKMER', tag: 'Resmi Destek', href: 'biz-kimiz.html' },
-      { icon: 'bi-cpu-fill', label: 'FabLab Prototipleme', tag: '3D & CNC', href: 'hizmetlerimiz.html#fablab' },
-      { icon: 'bi-graph-up-arrow', label: 'LEAP Yatırım Ağı', tag: 'Akıllı Sermaye', href: 'leap.html' },
-      { icon: 'bi-badge-vr-fill', label: '360° Sanal Ofis Turu', tag: '8 Mekan', href: 'sanal-tur.html' },
-      { icon: 'bi-mic-fill', label: 'Podcast & Medya Stüdyosu', tag: 'Yayın Hazır', href: 'hizmetlerimiz.html#podcast' },
-      { icon: 'bi-geo-alt-fill', label: 'Ballıca Kampüsü', tag: '19 Mayıs / Samsun', href: 'iletisim.html' },
-      { icon: 'bi-shield-check', label: 'Ücretsiz Danışmanlık', tag: 'Hukuk & Mali', href: 'hizmetlerimiz.html#danismanlik' },
-      { icon: 'bi-lightning-charge-fill', label: 'Invest-Up Samsun', tag: 'Demo Day', href: 'leap.html#invest-up' },
-      { icon: 'bi-clock-history', label: '7/24 Kartlı Erişim', tag: 'Güvenli Ofis', href: 'hizmetlerimiz.html#ofisler' }
+      { icon: 'bi-tools', label: 'Millî Teknoloji Atölyesi', tag: 'TEKNOFEST', href: 'hizmetlerimiz.html#arge-prototipleme' },
+      { icon: 'bi-rocket-takeoff-fill', label: 'Ön Kuluçka & Kuluçka', tag: '24 / 30 Girişim', href: 'programlarimiz.html' },
+      { icon: 'bi-patch-check-fill', label: 'Fikrî & Sınai Mülkiyet', tag: 'Patent & Telif', href: 'hizmetlerimiz.html#fikri-mulkiyet' },
+      { icon: 'bi-cash-coin', label: 'Finansman & Yatırımcı', tag: 'Hibe & Fon', href: 'is-birligi-agi.html' },
+      { icon: 'bi-badge-vr-fill', label: '360° Ekosistem Kokpiti', tag: '8 İstasyon', href: 'sanal-tur.html' },
+      { icon: 'bi-globe2', label: '2026 Sonu Açılış', tag: '12+ Ölçeklenme', href: 'basvuru.html' }
     ];
 
     const revChips = pillars
