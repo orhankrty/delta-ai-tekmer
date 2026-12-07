@@ -98,7 +98,7 @@ export function mountSiteShell() {
         <nav class="navbar navbar-expand-xl tekmer-navbar" aria-label="Ana Navigasyon">
           <div class="container">
             <a class="navbar-brand" href="index.html" aria-label="Delta AI TEKMER Ana Sayfa">
-              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="236" height="46">
+              <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="291" height="54">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
               <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
@@ -188,7 +188,7 @@ export function mountSiteShell() {
       </header>
       <div class="offcanvas offcanvas-end tekmer-offcanvas" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
         <div class="offcanvas-header">
-          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="195" height="38">
+          <img id="mobileNavDrawerLabel" src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="Delta AI TEKMER" width="215" height="40">
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menüyü kapat"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column justify-content-between">
@@ -234,8 +234,8 @@ export function mountSiteShell() {
           <div class="container">
             <div class="row g-4 g-lg-5">
               <div class="col-lg-4">
-                <a href="index.html" class="d-inline-block mb-3" aria-label="Delta AI TEKMER Ana Sayfa">
-                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="246" height="48" loading="lazy">
+                <a href="index.html" class="tekmer-footer__brand-link" aria-label="Delta AI TEKMER Ana Sayfa">
+                  <img src="assets/images/brand/delta-ai-tekmer-logo-light.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" class="tekmer-footer__logo" width="323" height="60" loading="lazy">
                 </a>
                 <p class="small mb-3">Samsun Üniversitesi öncülüğünde, özel sektör ve sivil toplum kuruluşlarının iş birliğiyle KOSGEB tarafından onaylanan ve 3 yıl boyunca 19,5 Milyon TL kuruluş desteğinden yararlanacak yapay zekâ ve dijitalleşme teknoloji merkezi.</p>
                 <div class="d-grid gap-2 small">
