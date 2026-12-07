@@ -108,7 +108,7 @@ export const ANNOUNCEMENTS_DATA = [
     title: 'Samsun Üniversitesinin DELTA AI TEKMER Projesine KOSGEB’den Resmî Onay ve 19,5 Milyon TL Destek',
     summary:
       'Samsun Üniversitesi öncülüğünde, özel sektör ve sivil toplum kuruluşlarının iş birliğiyle hayata geçirilecek DELTA AI TEKMER, KOSGEB tarafından onaylandı ve üç yıl boyunca 19,5 milyon TL geri ödemesiz kuruluş desteğinden yararlanacak.',
-    image: 'assets/images/hero/hero-hub.jpg',
+    image: 'assets/images/campus/tekmer-exterior-sign.jpg',
     link: 'https://samsun.edu.tr/samsun-universitesinin-delta-ai-tekmer-projesine-kosgebden-resmi-onay-ve-195-milyon-tl-destek/',
     linkLabel: 'Resmî Duyuruyu Oku',
     external: true
@@ -120,7 +120,7 @@ export const ANNOUNCEMENTS_DATA = [
     title: 'Samsun Üniversitesi’nden Bölgeye Değer Katacak Yeni Adım: DELTA AI TEKMER Kuruluyor',
     summary:
       'Samsun Üniversitesi Ballıca Kampüsü’nde 2026 yılı sonunda faaliyetlerine başlaması hedeflenen merkez; fikirden girişime, projeden ticarileşmeye güçlü bir girişimcilik ekosistemi oluşturacak.',
-    image: 'assets/images/services/about-campus.jpg',
+    image: 'assets/images/campus/tekmer-exterior-wide.jpg',
     link: 'https://samsun.edu.tr/samsun-universitesinden-bolgeye-deger-katacak-yeni-adim-delta-ai-yapay-zeka-ve-dijitallesme-teknoloji-merkezi-kuruluyor/',
     linkLabel: 'Resmî Duyuruyu Oku',
     external: true
@@ -132,7 +132,7 @@ export const ANNOUNCEMENTS_DATA = [
     title: 'Üniversitenin Teknoloji Altyapısı Girişimcilikle Buluşuyor',
     summary:
       'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmaları DELTA AI TEKMER ile ticarileşme süreçlerine taşınıyor.',
-    image: 'assets/images/hero/hero-rd-lab.jpg',
+    image: 'assets/images/campus/tekmer-team-office.jpg',
     link: 'hizmetlerimiz.html#arge-prototipleme',
     linkLabel: 'Ar-Ge Altyapısı',
     external: false
@@ -144,7 +144,7 @@ export const ANNOUNCEMENTS_DATA = [
     title: 'İlk 3 Yılda 24, 5 Yılda 30 Girişim ve En Az 12 Girişimin Ölçeklenmesi',
     summary:
       'Üniversite, özel sektör, STK ve kamu iş birliğiyle ön kuluçkadan kuluçka sonrasına bütüncül destek sunularak Samsun’dan ulusal ve uluslararası pazarlara açılan teknoloji girişimleri yetiştirilecek.',
-    image: 'assets/images/hero/hero-event.jpg',
+    image: 'assets/images/campus/tekmer-entrance-ramp.jpg',
     link: 'is-birligi-agi.html',
     linkLabel: 'İş Birliği Ağına Git',
     external: false

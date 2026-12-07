@@ -18,9 +18,9 @@ export const SERVICES_DATA = [
     highlight: 'Bütüncül Kuluçka',
     homeHref: 'programlarimiz.html#on-kulucka',
     homeCta: 'Süreçleri İncele',
-    image: 'assets/images/hero/hero-hub.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    imageWidth: 1440,
+    imageHeight: 900,
     imageAlt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER ön kuluçka ve kuluçka geliştirme ortamı'
   },
   {
@@ -42,9 +42,9 @@ export const SERVICES_DATA = [
     highlight: 'Ballıca Kampüsü',
     homeHref: 'hizmetlerimiz.html#calisma-alani',
     homeCta: 'Çalışma Alanını Gör',
-    image: 'assets/images/services/about-campus.jpg',
-    imageWidth: 1200,
-    imageHeight: 896,
+    image: 'assets/images/campus/tekmer-coworking.jpg',
+    imageWidth: 1500,
+    imageHeight: 1000,
     imageAlt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER ortak buluşma ve çalışma alanı'
   },
   {
@@ -66,9 +66,9 @@ export const SERVICES_DATA = [
     highlight: '5 Çekirdek Alan',
     homeHref: 'firmalar.html',
     homeCta: 'İhtisas ve Sektörleri Gör',
-    image: 'assets/images/hero/hero-rd-lab.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-team-office.jpg',
+    imageWidth: 1500,
+    imageHeight: 1000,
     imageAlt: 'Yapay zekâ, yazılım, büyük veri ve veri analitiği ihtisas çalışma ortamı'
   },
   {
@@ -90,9 +90,9 @@ export const SERVICES_DATA = [
     highlight: 'Millî Teknoloji Köprüsü',
     homeHref: 'hizmetlerimiz.html#arge-prototipleme',
     homeCta: 'Ar-Ge Altyapısını Gör',
-    image: 'assets/images/hero/hero-rd-lab.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-team-office.jpg',
+    imageWidth: 1500,
+    imageHeight: 1000,
     imageAlt: 'Samsun Üniversitesi Millî Teknoloji Atölyesi ve TEKNOFEST odaklı Ar-Ge ve prototipleme çalışmaları'
   },
   {
@@ -114,9 +114,9 @@ export const SERVICES_DATA = [
     highlight: '19,5M TL Destekli Yapı',
     homeHref: 'programlarimiz.html#mentorluk',
     homeCta: 'Eğitim & Mentörlüğü Gör',
-    image: 'assets/images/hero/hero-event.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-coworking.jpg',
+    imageWidth: 1500,
+    imageHeight: 1000,
     imageAlt: 'DELTA AI TEKMER eğitim, danışmanlık ve mentörlük faaliyetleri'
   },
   {
@@ -138,9 +138,9 @@ export const SERVICES_DATA = [
     highlight: 'Yeni Şirket Kurulumu',
     homeHref: 'hizmetlerimiz.html#sirketlesme',
     homeCta: 'Şirketleşme Desteğini Gör',
-    image: 'assets/images/services/about-campus.jpg',
-    imageWidth: 1200,
-    imageHeight: 896,
+    image: 'assets/images/campus/tekmer-interior-corridor.jpg',
+    imageWidth: 1500,
+    imageHeight: 1000,
     imageAlt: 'Teknoloji tabanlı yeni şirketlerin kurulması ve ticarileşme desteği'
   },
   {
@@ -162,9 +162,9 @@ export const SERVICES_DATA = [
     highlight: 'Fikrî Mülkiyet Desteği',
     homeHref: 'hizmetlerimiz.html#fikri-mulkiyet',
     homeCta: 'Mülkiyet Desteğini Gör',
-    image: 'assets/images/hero/hero-hub.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    imageWidth: 1440,
+    imageHeight: 900,
     imageAlt: 'Fikrî ve sınai mülkiyet hakları desteği ve ticarileşme danışmanlığı'
   },
   {
@@ -186,9 +186,9 @@ export const SERVICES_DATA = [
     highlight: 'Finansman & Yatırımcı',
     homeHref: 'is-birligi-agi.html',
     homeCta: 'İş Birliği Ağına Git',
-    image: 'assets/images/hero/hero-event.jpg',
-    imageWidth: 1376,
-    imageHeight: 768,
+    image: 'assets/images/campus/tekmer-entrance-ramp.jpg',
+    imageWidth: 1440,
+    imageHeight: 960,
     imageAlt: 'Girişimciler için finansmana erişim ve yatırımcı bağlantıları desteği'
   },
   {
@@ -210,9 +210,9 @@ export const SERVICES_DATA = [
     highlight: 'Dörtlü Sarmal Modeli',
     homeHref: 'biz-kimiz.html#dortlu-sarmal',
     homeCta: 'Dörtlü Sarmalı Keşfet',
-    image: 'assets/images/services/about-campus.jpg',
-    imageWidth: 1200,
-    imageHeight: 896,
+    image: 'assets/images/campus/tekmer-exterior-wide.jpg',
+    imageWidth: 1500,
+    imageHeight: 938,
     imageAlt: 'Dörtlü Sarmal iş birliği modeli ile ulusal ve uluslararası pazarlara açılan teknoloji ekosistemi'
   }
 ];

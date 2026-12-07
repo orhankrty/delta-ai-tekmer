@@ -11,7 +11,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Ballıca Kampüsü Ekosistem Kokpiti &amp; 360° Tur | Delta AI TEKMER">
   <meta property="og:description" content="8 ekosistem istasyonlu yatay keşif kokpiti, 360° küre görünümü, canlı harita ve medya arşivi.">
-  <meta property="og:image" content="assets/images/hero/hero-hub.jpg">
+  <meta property="og:image" content="assets/images/campus/tekmer-exterior-sign.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
@@ -83,21 +83,16 @@
       <div class="container-xxl">
         <div class="tour-section-head">
           <div>
-            <h2 id="tourSectionHeading" class="h4 fw-bold text-primary mb-1">Etkileşimli Ekosistem Kokpiti</h2>
-            <div class="tour-telemetry-strip" aria-label="Ekosistem turu özet göstergeleri">
-              <span class="tour-telemetry-pill"><i class="bi bi-compass-fill text-info" aria-hidden="true"></i><span>8 Ekosistem İstasyonu</span></span>
-              <span class="tour-telemetry-pill"><i class="bi bi-map-fill text-info" aria-hidden="true"></i><span>Canlı Radar Haritası</span></span>
-              <span class="tour-telemetry-pill"><i class="bi bi-pin-map-fill text-info" aria-hidden="true"></i><span>16 Bilgi Noktası</span></span>
-              <span class="tour-telemetry-pill"><i class="bi bi-badge-vr-fill text-info" aria-hidden="true"></i><span>2.5D Sahne + 360° Küre</span></span>
-            </div>
+            <h2 id="tourSectionHeading" class="h5 fw-bold text-primary mb-1">Ballıca Kampüsü 360° Turu</h2>
+            <p class="tour-section-meta mb-0">8 İstasyon · 2.5D Sahne &amp; 360° Küre · Ballıca Kampüsü</p>
           </div>
-          <a href="#medya-galerisi" class="btn-tekmer-outline btn-sm py-2 px-3">
-            <i class="bi bi-camera-reels" aria-hidden="true"></i>
-            <span>Medya Arşivine İn</span>
+          <a href="#medya-galerisi" class="tour-anchor-link">
+            <span>Mekân Albümü</span>
+            <i class="bi bi-arrow-down-short" aria-hidden="true"></i>
           </a>
         </div>
 
-        <div id="tourCockpit" class="tour-cockpit mb-4" role="region" aria-label="İnteraktif ekosistem turu kokpiti">
+        <div id="tourCockpit" class="tour-cockpit mb-3" role="region" aria-label="İnteraktif ekosistem turu kokpiti">
           <div id="tourGuidedProgress" class="tour-guided-bar" aria-hidden="true"></div>
 
           <div class="tour-topbar">
@@ -105,12 +100,8 @@
               <span id="tourRoomBadge" class="tour-room-badge">
                 <span class="tour-hud-dot" aria-hidden="true"></span>
                 <span id="tourRoomStepLabel" class="tour-step-num" data-no-i18n>01 / 08</span>
-                <span class="opacity-50" aria-hidden="true">•</span>
+                <span class="opacity-50" aria-hidden="true">·</span>
                 <span id="tourRoomHudName">Karşılama &amp; Ön Kuluçka</span>
-              </span>
-              <span id="tourCompassReadout" class="tour-compass-pill d-none d-md-inline-flex" aria-label="Canlı bakış açısı">
-                <i class="bi bi-compass" aria-hidden="true"></i>
-                <span id="tourCompassText">K • 0°</span>
               </span>
             </div>
 
@@ -118,7 +109,7 @@
               <div class="tour-view-switch" role="group" aria-label="Görüntüleme modu">
                 <button type="button" id="tourModeStageBtn" class="tour-view-switch__btn" data-view-mode="stage" aria-pressed="true">
                   <i class="bi bi-aspect-ratio" aria-hidden="true"></i>
-                  <span>Ekosistem Sahnesi</span>
+                  <span>Sahne</span>
                 </button>
                 <button type="button" id="tourModeSphereBtn" class="tour-view-switch__btn" data-view-mode="sphere" aria-pressed="false">
                   <i class="bi bi-badge-vr" aria-hidden="true"></i>
@@ -132,21 +123,11 @@
                 <i class="bi bi-play-circle-fill" aria-hidden="true"></i>
                 <span class="d-none d-lg-inline">Rehberli Tur</span>
               </button>
-              <div class="tour-bar-divider d-none d-sm-block" aria-hidden="true"></div>
-              <button type="button" id="tourZoomOutBtn" class="tour-bar-btn d-none d-sm-inline-flex" aria-label="Uzaklaştır" title="Uzaklaştır (-)">
-                <i class="bi bi-zoom-out" aria-hidden="true"></i>
-              </button>
-              <button type="button" id="tourZoomInBtn" class="tour-bar-btn d-none d-sm-inline-flex" aria-label="Yakınlaştır" title="Yakınlaştır (+)">
-                <i class="bi bi-zoom-in" aria-hidden="true"></i>
-              </button>
               <button type="button" id="tourResetViewBtn" class="tour-bar-btn" aria-label="Görünümü sıfırla" title="Görünümü Sıfırla">
-                <i class="bi bi-bullseye" aria-hidden="true"></i>
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
               </button>
               <button type="button" id="tourCinemaBtn" class="tour-bar-btn d-none d-xl-inline-flex" aria-pressed="false" aria-label="Geniş sinema modu (C)" title="Geniş Sahne (C)">
                 <i class="bi bi-layout-sidebar-inset-reverse" aria-hidden="true"></i>
-              </button>
-              <button type="button" id="tourShareBtn" class="tour-bar-btn" aria-label="Bu istasyonun doğrudan bağlantısını kopyala" title="İstasyon Linkini Kopyala">
-                <i class="bi bi-share" aria-hidden="true"></i>
               </button>
               <button type="button" id="tourFullscreenBtn" class="tour-bar-btn" aria-label="Tam ekran modu (F)" title="Tam Ekran (F)">
                 <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
@@ -158,7 +139,7 @@
             <div class="tour-stage-wrap">
               <div id="tourArchStage" class="tour-arch-stage" tabindex="0" aria-label="Delta AI TEKMER etkileşimli ekosistem sahnesi">
                 <div id="tourArchCanvas" class="tour-arch-canvas">
-                  <img id="tourArchImage" class="tour-arch-img" src="assets/images/hero/hero-hub.jpg" alt="Karşılama &amp; Ön Kuluçka" width="1376" height="768" decoding="async" fetchpriority="high">
+                  <img id="tourArchImage" class="tour-arch-img" src="assets/images/campus/tekmer-exterior-sign.jpg" alt="Karşılama &amp; Ön Kuluçka" width="1440" height="900" decoding="async" fetchpriority="high">
                   <div id="tourPinsLayer" class="tour-pins-layer"></div>
                 </div>
                 <div class="tour-arch-vignette" aria-hidden="true"></div>
@@ -173,10 +154,6 @@
                   <p id="tourPinPopoverBody" class="tour-pin-popover__body"></p>
                 </div>
                 <div id="tourPortalsBar" class="tour-portals-bar" aria-label="Bağlantılı ekosistem istasyonları"></div>
-                <div class="tour-stage-hint" aria-hidden="true">
-                  <i class="bi bi-arrows-move"></i>
-                  <span>Sürükle &amp; Çift Tıkla</span>
-                </div>
               </div>
 
               <div id="tekmerTourViewer" class="tour-sphere-stage" tabindex="0" aria-label="Delta AI TEKMER 360 derece etkileşimli küre görünümü" hidden></div>
@@ -185,19 +162,14 @@
             <aside class="tour-rail" aria-label="Ekosistem haritası ve aktif istasyon rehberi">
               <div class="tour-rail__plan">
                 <div class="tour-rail__plan-head">
-                  <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2 text-primary">
-                    <i class="bi bi-map-fill text-info" aria-hidden="true"></i>
+                  <h3 class="h6 fw-semibold mb-0 d-flex align-items-center gap-2 text-primary">
+                    <i class="bi bi-map text-info" aria-hidden="true"></i>
                     <span>Ekosistem Haritası</span>
                   </h3>
                   <span id="tourVisitedCount" class="tour-visited-badge">1 / 8 Keşfedildi</span>
                 </div>
                 <progress id="tourVisitedBar" class="tour-visited-progress" max="8" value="1" aria-label="Keşfedilen istasyon ilerlemesi"></progress>
                 <div id="tourFloorplanWrap" class="tour-floorplan-wrap"></div>
-                <div class="tour-floorplan-legend">
-                  <span><i class="tour-legend-dot tour-legend-dot--active" aria-hidden="true"></i>Aktif</span>
-                  <span><i class="tour-legend-dot tour-legend-dot--visited" aria-hidden="true"></i>Gezildi</span>
-                  <span><i class="tour-legend-dot" aria-hidden="true"></i>Diğer İstasyonlar</span>
-                </div>
               </div>
 
               <div class="tour-rail__inspector">
@@ -248,60 +220,33 @@
           </div>
         </div>
 
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-6 d-flex" data-reveal>
-            <div class="tour-info-panel w-100 d-flex flex-column">
-              <div class="d-flex align-items-center gap-2 mb-3">
-                <span class="tour-info-panel__icon" aria-hidden="true"><i class="bi bi-keyboard-fill"></i></span>
-                <div>
-                  <h3 class="h6 fw-bold text-primary mb-0">Akıllı Gezinti Kısayolları</h3>
-                  <p class="small text-secondary mb-0">Masaüstü, tablet ve mobil cihazlarda pürüzsüz kokpit kontrolü</p>
-                </div>
-              </div>
-              <div class="tour-shortcuts-grid mt-auto">
-                <div class="tour-shortcut-tile">
-                  <kbd>Sürükle / Çift Tık</kbd>
-                  <span>Atalet fizikli sahne kaydırma &amp; zoom</span>
-                </div>
-                <div class="tour-shortcut-tile">
-                  <kbd>[ / ]</kbd>
-                  <span>Önceki ve sonraki istasyon geçişi</span>
-                </div>
-                <div class="tour-shortcut-tile">
-                  <kbd>C / M</kbd>
-                  <span>Geniş sinema modu ve 2.5D / 360° geçişi</span>
-                </div>
-                <div class="tour-shortcut-tile">
-                  <kbd>Boşluk / F</kbd>
-                  <span>Rehberli tur ve tam ekran görünüm</span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="tour-shortcut-bar mb-3" aria-label="Gezinti kısayolları">
+          <span><kbd>Sürükle / Çift Tık</kbd> Sahne &amp; zoom</span>
+          <span><kbd>[ / ]</kbd> İstasyon</span>
+          <span><kbd>M</kbd> 2.5D / 360°</span>
+          <span><kbd>C</kbd> Geniş görünüm</span>
+          <span><kbd>F</kbd> Tam ekran</span>
+        </div>
 
-          <div class="col-lg-6 d-flex" data-reveal data-reveal-delay="80">
-            <div class="tour-visit-panel w-100 d-flex flex-column justify-content-between">
-              <div>
-                <span class="section-eyebrow mb-2">
-                  <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-                  <span>Samsun Üniversitesi Ballıca Kampüsü</span>
-                </span>
-                <h3 class="h5 fw-bold text-white mb-2">Merkez ve Destek Süreçleri Hakkında Görüşün</h3>
-                <p class="small text-white-85 mb-3">
-                  2026 yılı sonunda Samsun Üniversitesi Ballıca Kampüsü’nde faaliyete başlaması hedeflenen DELTA AI TEKMER’in çalışma alanı, ön kuluçka süreçleri ve Dörtlü Sarmal iş birlikleri hakkında bilgi alabilirsiniz.
-                </p>
-              </div>
-              <div class="d-flex flex-wrap gap-2">
-                <a href="iletisim.html?konu=ziyaret" class="btn-tekmer-accent btn-sm">
-                  <span>Görüşme Planla</span>
-                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                </a>
-                <a href="hizmetlerimiz.html" class="btn-tekmer-glass btn-sm">
-                  <span>Tüm 9 Destek Alanı</span>
-                  <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
-                </a>
-              </div>
+        <div class="tour-visit-strip" data-reveal>
+          <div>
+            <div class="tour-visit-strip__eyebrow">
+              <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
+              <span>Samsun Üniversitesi Ballıca Kampüsü</span>
             </div>
+            <h3 class="h6 fw-bold text-primary mb-1">Merkez ve Destek Süreçleri Hakkında Görüşün</h3>
+            <p class="small text-secondary mb-0">
+              2026 yılı sonunda Ballıca Kampüsü’nde faaliyete başlaması hedeflenen DELTA AI TEKMER’in çalışma alanı, ön kuluçka ve Dörtlü Sarmal iş birlikleri hakkında bilgi alın.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+            <a href="iletisim.html?konu=ziyaret" class="btn-tekmer btn-sm">
+              <span>Görüşme Planla</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="hizmetlerimiz.html" class="btn-tekmer-outline btn-sm">
+              <span>Tüm 9 Destek Alanı</span>
+            </a>
           </div>
         </div>
       </div>
@@ -312,12 +257,12 @@
         <div class="row justify-content-between align-items-end mb-4 g-3">
           <div class="col-lg-7" data-reveal>
             <span class="section-eyebrow">
-              <i class="bi bi-collection-play" aria-hidden="true"></i>
-              <span>Görsel &amp; Tanıtım Arşivi</span>
+              <i class="bi bi-images" aria-hidden="true"></i>
+              <span>Fiziki Yerleşim &amp; Mekân Görsel Albümü</span>
             </span>
-            <h2 id="galleryHeading" class="section-title mb-1">Medya Arşivi</h2>
+            <h2 id="galleryHeading" class="section-title mb-1">Ballıca Kampüsü Mekân Albümü</h2>
             <p class="text-secondary small mb-0">
-              KOSGEB resmî onayı, Ballıca Kampüsü çalışma ortamı, Millî Teknoloji Atölyesi ve Dörtlü Sarmal başlıklarını kategoriye göre filtreleyin.
+              DELTA AI TEKMER binasının dış cephesi, erişilebilir rampa bağlantısı, ortak çalışma alanları ve iç yönlendirme aksına ait gerçek fotoğrafları inceleyin.
             </p>
           </div>
           <div class="col-lg-5 text-lg-end">

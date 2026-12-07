@@ -1,79 +1,81 @@
 export const MEDIA_CATEGORIES = [
   { id: 'all', label: 'Tümü' },
-  { id: 'duyuru', label: 'Resmî Duyurular' },
-  { id: 'kampus', label: 'Kampüs & Çalışma Alanı' },
-  { id: 'arge', label: 'Yapay Zekâ & Millî Teknoloji' },
-  { id: 'ekosistem', label: 'Dörtlü Sarmal & Hedefler' }
+  { id: 'yerleske', label: 'Yerleşke & Dış Cephe' },
+  { id: 'calisma', label: 'Çalışma Alanları' },
+  { id: 'erisim', label: 'İç Mekân & Erişilebilirlik' }
 ];
 
 export const MEDIA_ITEMS = [
   {
-    id: 'img-kosgeb-onay',
+    id: 'img-bina-tabela',
     type: 'photo',
-    category: 'duyuru',
-    categoryLabel: 'KOSGEB Resmî Onayı',
-    title: 'DELTA AI TEKMER — KOSGEB Onayı & 19,5 Milyon TL Kuruluş Desteği',
+    category: 'yerleske',
+    categoryLabel: '01 / Yerleşke',
+    title: 'DELTA AI TEKMER — Bina Dış Cephe ve Ana Giriş',
     description:
-      'Samsun Üniversitesi öncülüğünde KOSGEB Teknoloji Merkezi Destek Programı kapsamında onaylanan merkezin üç yıllık 19,5 Milyon TL geri ödemesiz kuruluş desteği vizyonu.',
-    poster: 'assets/images/hero/hero-hub.jpg',
-    src: 'assets/images/hero/hero-hub.jpg',
-    alt: 'DELTA AI TEKMER KOSGEB onayı ve 19,5 Milyon TL kuruluş desteği kapak görseli'
+      'Samsun Üniversitesi Ballıca Kampüsü’ndeki DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi binasının ana giriş ve tabela görünümü.',
+    poster: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    src: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    alt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER bina dış cephesi ve ana giriş tabelası'
   },
   {
-    id: 'img-milli-teknoloji',
+    id: 'img-yerleske-genel',
     type: 'photo',
-    category: 'arge',
-    categoryLabel: 'Üniversite Altyapısı',
-    title: 'Millî Teknoloji Atölyesi & TEKNOFEST’ten Girişime Yolculuk',
+    category: 'yerleske',
+    categoryLabel: '01 / Yerleşke',
+    title: 'Ballıca Kampüsü Genel Görünümü & Erişilebilir Giriş',
     description:
-      'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarının girişimciliğe taşınması.',
-    poster: 'assets/images/hero/hero-rd-lab.jpg',
-    src: 'assets/images/hero/hero-rd-lab.jpg',
-    alt: 'Samsun Üniversitesi Millî Teknoloji Atölyesi ve TEKNOFEST Ar-Ge görseli'
+      'Rampa ve ana giriş aksının birlikte çözüldüğü fiziksel erişim noktası, otopark imkânı ve bilgi işlem birim altyapısıyla TEKMER yerleşkesi.',
+    poster: 'assets/images/campus/tekmer-exterior-wide.jpg',
+    src: 'assets/images/campus/tekmer-exterior-wide.jpg',
+    alt: 'DELTA AI TEKMER fiziki yerleşiminin Ballıca Kampüsü içindeki genel görünümü'
   },
   {
-    id: 'img-dortlu-sarmal',
+    id: 'img-ortak-calisma',
     type: 'photo',
-    category: 'ekosistem',
-    categoryLabel: 'Dörtlü Sarmal',
-    title: 'Dörtlü Sarmal İş Birliği & 8 Öncelikli Dönüşüm Sektörü',
+    category: 'calisma',
+    categoryLabel: '02 / Çalışma Alanları',
+    title: 'Ortak Çalışma Alanı',
     description:
-      'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmalarının iş birliğiyle savunma sanayii, havacılık, sağlık, otomotiv, makine ve imalat, tarım, lojistik ve enerjide dönüşüm.',
-    poster: 'assets/images/hero/hero-event.jpg',
-    src: 'assets/images/hero/hero-event.jpg',
-    alt: 'Dörtlü Sarmal iş birliği ve ekosistem görseli'
+      'Esnek masa düzeni, akustik bölmeler, ergonomik oturma grupları ve günlük TEKMER kullanımına uygun aydınlık ortak çalışma ortamı.',
+    poster: 'assets/images/campus/tekmer-coworking.jpg',
+    src: 'assets/images/campus/tekmer-coworking.jpg',
+    alt: 'DELTA AI TEKMER ortak çalışma alanı esnek masa düzeni ve ergonomik koltuklar'
   },
   {
-    id: 'img-ballica',
+    id: 'img-ekip-calisma',
     type: 'photo',
-    category: 'kampus',
-    categoryLabel: 'Kampüs & Çalışma Alanı',
-    title: 'Samsun Üniversitesi Ballıca Kampüsü Ortak Buluşma ve Üretim Alanı',
-    description: '2026 yılı sonunda Ballıca Kampüsü’nde faaliyete başlaması hedeflenen fiziksel çalışma alanı ve bütüncül kuluçka ortamı.',
-    poster: 'assets/images/services/about-campus.jpg',
-    src: 'assets/images/services/about-campus.jpg',
-    alt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER çalışma ortamı'
+    category: 'calisma',
+    categoryLabel: '02 / Çalışma Alanları',
+    title: 'Ekip / Girişimci Çalışma Alanı',
+    description:
+      'Ballıca Kampüsü yeşilliğine bakan, proje ekiplerinin ve girişimcilerin odaklanarak ortak üretim yapabileceği çalışma odası.',
+    poster: 'assets/images/campus/tekmer-team-office.jpg',
+    src: 'assets/images/campus/tekmer-team-office.jpg',
+    alt: 'DELTA AI TEKMER ekip ve girişimci çalışma alanı'
   },
   {
-    id: 'img-yapay-zeka',
+    id: 'img-ic-giris',
     type: 'photo',
-    category: 'arge',
-    categoryLabel: 'Çekirdek İhtisas',
-    title: 'Yapay Zekâ, Yazılım, Büyük Veri ve Veri Analitiği İhtisası',
-    description: 'Yeni nesil teknoloji alanlarında proje geliştirme, Ar-Ge, prototipleme ve inovasyon faaliyetlerinin desteklenmesi.',
-    poster: 'assets/images/hero/hero-rd-lab.jpg',
-    src: 'assets/images/hero/hero-rd-lab.jpg',
-    alt: 'Yapay zekâ, yazılım ve büyük veri Ar-Ge çalışma alanı'
+    category: 'erisim',
+    categoryLabel: '03 / İç Mekân',
+    title: 'İç Giriş ve Yönlendirme Aksı',
+    description:
+      'Giriş, koridor ve ortak alanlar arasındaki akışı kolaylaştıran fotoselli cam kapı ve hissedilebilir zemin yönlendirme sistemi.',
+    poster: 'assets/images/campus/tekmer-interior-corridor.jpg',
+    src: 'assets/images/campus/tekmer-interior-corridor.jpg',
+    alt: 'DELTA AI TEKMER iç giriş kapısı, koridor ve hissedilebilir zemin yönlendirme aksı'
   },
   {
-    id: 'img-ekosistem',
+    id: 'img-dis-rampa',
     type: 'photo',
-    category: 'ekosistem',
-    categoryLabel: '5 Yıllık Hedefler',
-    title: 'Ön Kuluçkadan Uluslararası Pazarlara 5 Yıllık Yol Haritası',
-    description: 'İlk üç yılda 24, beş yıl içerisinde toplam 30 teknoloji girişimini destekleme ve en az 12 girişimin daha geniş pazarlara ulaşmasına katkı sağlama hedefi.',
-    poster: 'assets/images/hero/hero-hub.jpg',
-    src: 'assets/images/hero/hero-hub.jpg',
-    alt: 'DELTA AI TEKMER 5 yıllık girişim ve ölçeklenme hedefi görseli'
+    category: 'erisim',
+    categoryLabel: '03 / İç Mekân',
+    title: 'Dış Giriş / Rampa Bağlantısı',
+    description:
+      'Engelsiz erişim standartlarına uygun dış rampa, hissedilebilir yürüyüş yolu ve ana giriş saçak bağlantısı.',
+    poster: 'assets/images/campus/tekmer-entrance-ramp.jpg',
+    src: 'assets/images/campus/tekmer-entrance-ramp.jpg',
+    alt: 'DELTA AI TEKMER dış giriş rampası ve hissedilebilir yürüyüş yolu bağlantısı'
   }
 ];
