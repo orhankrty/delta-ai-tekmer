@@ -717,3 +717,37 @@ html[data-motion="off"] .flip-card:focus-within .flip-card__back {
   padding-inline: 1.35rem;
   border: 1.5px solid rgba(255, 255, 255, 0.25);
 }
+
+.company-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  border: 1px solid rgba(0, 160, 224, 0.24);
+  background: rgba(0, 160, 224, 0.08);
+  color: var(--tekmer-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.company-detail-btn:hover {
+  background: var(--tekmer-primary);
+  border-color: var(--tekmer-primary);
+  color: var(--palette-white);
+}
+
+.tekmer-soft-modal {
+  border-radius: 24px;
+  border: 1px solid rgba(14, 29, 97, 0.08);
+  box-shadow: 0 28px 68px -14px rgba(6, 16, 41, 0.22);
+}
+
+.company-modal-note {
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3f9ff 0%, #eaf4fe 100%);
+  border: 1px solid rgba(0, 160, 224, 0.2);
+}
