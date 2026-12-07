@@ -31,8 +31,8 @@ export function initFlipCards() {
                 <h3>${service.title}</h3>
                 <p>${service.shortDesc}</p>
               </div>
-              <a href="hizmetlerimiz.html#${service.id}" class="btn-tekmer btn-sm py-2 px-3">
-                <span>Detaylı Bilgi</span>
+              <a href="${service.homeHref || `hizmetlerimiz.html#${service.id}`}" class="btn-tekmer btn-sm py-2 px-3">
+                <span>${service.homeCta || 'Detaylı Bilgi'}</span>
                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
             </div>

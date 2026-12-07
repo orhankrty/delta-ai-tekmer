@@ -4,10 +4,22 @@ import { normalizeText, prefersReducedMotion } from '../core/utils.js';
 
 const SERVICE_GOALS = {
   all: null,
-  work: ['danismanlik', 'ofisler', 'toplantisalonu'],
-  build: ['fablab', 'danismanlik'],
-  media: ['etkinlik', 'podcast'],
-  social: ['teras', 'kafeterya', 'oyunalani']
+  incubation: ['on-kulucka', 'calisma-alani', 'egitim-mentorluk'],
+  ai: ['yapay-zeka-veri', 'arge-prototipleme'],
+  incentive: ['sirketlesme-5746', 'fikri-mulkiyet'],
+  growth: ['finansman-yatirim', 'global-isbirligi']
+};
+
+const SERVICE_TOUR_ROOM = {
+  'on-kulucka': 'giris-danisma',
+  'calisma-alani': 'ortak-calisma',
+  'yapay-zeka-veri': 'yapay-zeka-odagi',
+  'arge-prototipleme': 'milli-teknoloji',
+  'egitim-mentorluk': 'mentorluk-egitim',
+  'sirketlesme-5746': 'giris-danisma',
+  'fikri-mulkiyet': 'mentorluk-egitim',
+  'finansman-yatirim': 'finansman-yatirim',
+  'global-isbirligi': 'global-olceklenme'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,18 +48,6 @@ function renderSubnav() {
     `
   ).join('');
 }
-
-const SERVICE_TOUR_ROOM = {
-  danismanlik: 'lobi',
-  ofisler: 'kiralik-ofisler',
-  fablab: 'fablab',
-  etkinlik: 'etkinlik-salonu',
-  toplantisalonu: 'toplanti-salonu',
-  podcast: 'podcast-studyosu',
-  teras: 'kafeterya-teras',
-  kafeterya: 'kafeterya-teras',
-  oyunalani: 'kafeterya-teras'
-};
 
 function renderServiceBlocks() {
   const container = document.getElementById('servicesListContainer');
@@ -108,12 +108,12 @@ function renderServiceBlocks() {
 
               <div class="d-flex flex-wrap gap-2">
                 <a href="basvuru.html" class="btn-tekmer">
-                  <span>Bu Alandan Yararlan</span>
+                  <span>Bu Destekten Yararlan</span>
                   <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
-                <a href="sanal-tur.html?oda=${SERVICE_TOUR_ROOM[s.id] || 'lobi'}" class="btn-tekmer-outline">
+                <a href="sanal-tur.html?oda=${SERVICE_TOUR_ROOM[s.id] || 'giris-danisma'}" class="btn-tekmer-outline">
                   <i class="bi bi-compass" aria-hidden="true"></i>
-                  <span>Mekânı İnteraktif Gez</span>
+                  <span>İstasyonu Kokpitte Gör</span>
                 </a>
               </div>
             </div>
@@ -156,8 +156,8 @@ function initServiceQuickFinder() {
       const isFiltered = activeGoal !== 'all' || Boolean(q);
       statusEl.hidden = !isFiltered;
       statusEl.textContent = shown
-        ? `${shown} hizmet alanı gösteriliyor (toplam ${SERVICES_DATA.length})`
-        : 'Aramanızla eşleşen hizmet alanı bulunamadı. Farklı bir anahtar kelime deneyin.';
+        ? `${shown} destek alanı gösteriliyor (toplam ${SERVICES_DATA.length})`
+        : 'Aramanızla eşleşen destek alanı bulunamadı. Farklı bir anahtar kelime deneyin.';
     }
   };
 
