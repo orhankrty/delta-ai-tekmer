@@ -92,6 +92,18 @@ function initHeroSwiper() {
       syncPauseBtn();
     }
   });
+
+  const heroSection = el.closest('.hero-section');
+  if (heroSection && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (isPaused || prefersReducedMotion()) return;
+        if (entries[0]?.isIntersecting) swiper.autoplay?.start?.();
+        else swiper.autoplay?.stop?.();
+      },
+      { threshold: 0.02 }
+    ).observe(heroSection);
+  }
 }
 
 function initAnnouncementsSwiper() {

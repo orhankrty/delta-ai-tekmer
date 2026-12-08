@@ -252,13 +252,6 @@
   padding-block: clamp(3.75rem, 6.4vw, 5.6rem);
 }
 
-#tekmerParticles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .services-showcase__inner {
   position: relative;
   z-index: 2;

@@ -4,7 +4,6 @@ import { ANNOUNCEMENTS_DATA } from '../data/programs.js';
 import { initHomeMedia } from '../modules/hero.js';
 import { initFlipCards } from '../modules/flip-cards.js';
 import { initIncentiveSimulator } from '../modules/incentives.js';
-import { initParticles } from '../modules/particles.js';
 import { observeMotionElements } from '../modules/motion.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
   observeMotionElements();
   initIncentiveSimulator();
   initHomeMedia();
-  initParticles();
   initInteractiveProcessSteps();
 });
 
@@ -45,7 +43,7 @@ function initInteractiveProcessSteps() {
       s.classList.toggle('is-lit', i <= idx);
     });
     if (beamFill) {
-      beamFill.style.setProperty('--beam-ratio', ((idx + 1) / steps.length).toFixed(2));
+      beamFill.style.transform = `scaleX(${((idx + 1) / steps.length).toFixed(2)})`;
     }
     tagEl.textContent = data.tag;
     if (titleEl) titleEl.textContent = data.title;

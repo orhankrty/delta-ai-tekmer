@@ -1,25 +1,19 @@
 import { prefersReducedMotion } from '../core/utils.js';
-import { getCachedRect, registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
+import { getCachedRect, isScrolling, registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
 
 const instances = new Map();
 let globalListenersBound = false;
+let preloaderReady = typeof document !== 'undefined' && document.documentElement.classList.contains('is-preloader-done');
 let instanceSeq = 0;
 let spriteAtlas = null;
 
 const HOST_CONFIGS = [
-  { selector: '.hero-section', nodes: 32, meteors: true, density: 1.0 },
-  { selector: '.page-hero', nodes: 22, meteors: true, density: 0.88 },
-  { selector: '.section-dark', nodes: 20, meteors: true, density: 0.78 },
-  { selector: '.cta-showcase', nodes: 18, meteors: true, density: 0.8 },
-  { selector: '.ecosystem-banner', nodes: 22, meteors: true, density: 0.85 },
-  { selector: '.newsletter-band', nodes: 16, meteors: false, density: 0.72 }
-];
-
-const BUCKET_STYLES = [
-  'rgba(108, 214, 255, 0.08)',
-  'rgba(108, 214, 255, 0.14)',
-  'rgba(108, 214, 255, 0.22)',
-  'rgba(108, 214, 255, 0.32)'
+  { selector: '.hero-section', nodes: 30, meteors: true },
+  { selector: '.page-hero', nodes: 20, meteors: true },
+  { selector: '.section-dark', nodes: 24, meteors: true },
+  { selector: '.cta-showcase', nodes: 16, meteors: true },
+  { selector: '.ecosystem-banner', nodes: 20, meteors: true },
+  { selector: '.newsletter-band', nodes: 14, meteors: false }
 ];
 
 const DELTA_UNIT = [
@@ -84,11 +78,12 @@ function getSpriteAtlas() {
 export function initAmbientCanvases() {
   if (!globalListenersBound) {
     window.addEventListener('tekmer:motionchange', (e) => {
-      if (e.detail?.reduced) {
-        destroyAllCanvases();
-      } else {
-        mountAllCanvases();
-      }
+      if (e.detail?.reduced) destroyAllCanvases();
+      else mountAllCanvases();
+    });
+    window.addEventListener('tekmer:preloader-done', () => {
+      preloaderReady = true;
+      instances.forEach((inst) => inst.sync());
     });
     globalListenersBound = true;
   }
@@ -98,23 +93,15 @@ export function initAmbientCanvases() {
 }
 
 function mountAllCanvases() {
-  const isHighContrast = document.documentElement.getAttribute('data-contrast') === 'high';
-  if (isHighContrast || prefersReducedMotion()) return;
-
+  if (document.documentElement.getAttribute('data-contrast') === 'high' || prefersReducedMotion()) return;
   const isCompact = window.innerWidth < 768;
 
   HOST_CONFIGS.forEach((cfg) => {
     document.querySelectorAll(cfg.selector).forEach((host) => {
       if (instances.has(host)) return;
-      const nodeCount = Math.max(12, Math.round(cfg.nodes * (isCompact ? 0.6 : 1)));
-      const instance = createConstellationInstance(host, {
-        nodeCount,
-        meteors: cfg.meteors,
-        density: cfg.density
-      });
-      if (instance) {
-        instances.set(host, instance);
-      }
+      const nodeCount = Math.max(10, Math.round(cfg.nodes * (isCompact ? 0.58 : 1)));
+      const instance = createConstellationInstance(host, { nodeCount, meteors: cfg.meteors });
+      if (instance) instances.set(host, instance);
     });
   });
 }
@@ -140,34 +127,27 @@ function createConstellationInstance(host, opts) {
 
   const atlas = getSpriteAtlas();
   const taskId = `ambient-canvas-${++instanceSeq}`;
-  const linkDist = 148;
-  const linkDistSq = linkDist * linkDist;
-  const pointerDist = 185;
-  const pointerDistSq = pointerDist * pointerDist;
+  const pointerDistSq = 185 * 185;
 
   let width = 0;
   let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  let isVisible = true;
+  let isVisible = false;
   let isRegistered = false;
   let destroyed = false;
+  let lastDrawAt = 0;
 
   const pointer = { x: -9999, y: -9999, active: false };
   const nodes = [];
   const geos = [];
   const meteors = [];
   const ripples = [];
-  const pulses = [];
-  const buckets = [[], [], [], []];
-  const pointerLinks = [];
-  const grid = new Map();
   let nextMeteorAt = performance.now() + 1800 + Math.random() * 2400;
-  let nextPulseAt = performance.now() + 850 + Math.random() * 1100;
 
   function syncTaskState() {
-    const shouldRun = !destroyed && isVisible && !prefersReducedMotion() && width > 0 && height > 0;
+    const shouldRun = !destroyed && preloaderReady && isVisible && !prefersReducedMotion() && width > 0 && height > 0;
     if (shouldRun && !isRegistered) {
       isRegistered = true;
+      lastDrawAt = 0;
       registerFrameTask(taskId, step);
     } else if (!shouldRun && isRegistered) {
       isRegistered = false;
@@ -179,19 +159,14 @@ function createConstellationInstance(host, opts) {
     const rect = host.getBoundingClientRect();
     const nextW = Math.max(1, Math.floor(rect.width));
     const nextH = Math.max(1, Math.floor(rect.height));
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    if (nextW === width && nextH === height && nextDpr === dpr) return;
+    if (nextW === width && nextH === height) return;
 
     width = nextW;
     height = nextH;
-    dpr = nextDpr;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.width = width;
+    canvas.height = height;
 
-    if (nodes.length === 0) {
-      seedScene();
-    }
+    if (nodes.length === 0) seedScene();
     syncTaskState();
   }
 
@@ -207,7 +182,7 @@ function createConstellationInstance(host, opts) {
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         size: (8 + Math.random() * 11) * depth,
-        alpha: 0.28 + Math.random() * 0.48,
+        alpha: 0.3 + Math.random() * 0.48,
         phase: Math.random() * Math.PI * 2,
         cyan: Math.random() > 0.3
       });
@@ -277,16 +252,14 @@ function createConstellationInstance(host, opts) {
 
   function spawnMeteor() {
     if (!opts.meteors || meteors.length >= 2 || width < 320) return;
-    const startX = width * (0.14 + Math.random() * 0.76);
-    const startY = Math.random() * (height * 0.45);
     const angle = (22 + Math.random() * 18) * (Math.PI / 180);
     const speed = 3.2 + Math.random() * 2.2;
     const vx = Math.cos(angle) * speed;
     const vy = Math.sin(angle) * speed;
     const mag = Math.hypot(vx, vy) || 1;
     meteors.push({
-      x: startX,
-      y: startY,
+      x: width * (0.14 + Math.random() * 0.76),
+      y: Math.random() * (height * 0.45),
       vx,
       vy,
       dxNorm: vx / mag,
@@ -297,11 +270,19 @@ function createConstellationInstance(host, opts) {
     });
   }
 
-  function step(now, dt) {
+  function step(now) {
     if (destroyed || !isVisible || prefersReducedMotion()) {
       syncTaskState();
       return;
     }
+    if (isScrolling()) {
+      lastDrawAt = now;
+      return;
+    }
+    const minGap = pointer.active || ripples.length > 0 ? 16 : 22;
+    if (lastDrawAt && now - lastDrawAt < minGap) return;
+    const dt = lastDrawAt ? Math.min(2.6, (now - lastDrawAt) / 16.6667) : 1;
+    lastDrawAt = now;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -334,13 +315,6 @@ function createConstellationInstance(host, opts) {
       }
     }
 
-    grid.clear();
-    buckets[0].length = 0;
-    buckets[1].length = 0;
-    buckets[2].length = 0;
-    buckets[3].length = 0;
-    pointerLinks.length = 0;
-
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       n.x += n.vx * dt;
@@ -350,13 +324,10 @@ function createConstellationInstance(host, opts) {
         const pdx = pointer.x - n.x;
         const pdy = pointer.y - n.y;
         const pdSq = pdx * pdx + pdy * pdy;
-        if (pdSq < pointerDistSq && pdSq > 16) {
+        if (pdSq < pointerDistSq && pdSq > 576) {
           const pd = Math.sqrt(pdSq);
-          if (pd > 24) {
-            n.x += (pdx / pd) * 0.15 * dt;
-            n.y += (pdy / pd) * 0.15 * dt;
-          }
-          pointerLinks.push(n.x, n.y);
+          n.x += (pdx / pd) * 0.14 * dt;
+          n.y += (pdy / pd) * 0.14 * dt;
         }
       }
 
@@ -365,96 +336,10 @@ function createConstellationInstance(host, opts) {
       if (n.y < -12) n.y = height + 12;
       else if (n.y > height + 12) n.y = -12;
 
-      const cx = Math.floor(n.x / linkDist);
-      const cy = Math.floor(n.y / linkDist);
-      const key = (cx << 12) ^ cy;
-      let cell = grid.get(key);
-      if (!cell) {
-        cell = [];
-        grid.set(key, cell);
-      }
-      cell.push(i);
-    }
-
-    let pulseCandidate = null;
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      const cx = Math.floor(n.x / linkDist);
-      const cy = Math.floor(n.y / linkDist);
-
-      for (let ox = -1; ox <= 1; ox++) {
-        for (let oy = -1; oy <= 1; oy++) {
-          const cell = grid.get(((cx + ox) << 12) ^ (cy + oy));
-          if (!cell) continue;
-          for (let c = 0; c < cell.length; c++) {
-            const j = cell[c];
-            if (j <= i) continue;
-            const m = nodes[j];
-            const dx = n.x - m.x;
-            const dy = n.y - m.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < linkDistSq) {
-              const ratio = 1 - Math.sqrt(distSq) / linkDist;
-              const bIdx = Math.min(3, Math.floor(ratio * 4 * opts.density));
-              buckets[bIdx].push(n.x, n.y, m.x, m.y);
-              if (!pulseCandidate && distSq > 2304 && pulses.length < 6 && now >= nextPulseAt) {
-                pulseCandidate = [n, m];
-              }
-            }
-          }
-        }
-      }
-    }
-
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = 0.9;
-    for (let b = 0; b < 4; b++) {
-      const segs = buckets[b];
-      if (segs.length === 0) continue;
-      ctx.strokeStyle = BUCKET_STYLES[b];
-      ctx.beginPath();
-      for (let s = 0; s < segs.length; s += 4) {
-        ctx.moveTo(segs[s], segs[s + 1]);
-        ctx.lineTo(segs[s + 2], segs[s + 3]);
-      }
-      ctx.stroke();
-    }
-
-    if (pointer.active && pointerLinks.length > 0) {
-      ctx.strokeStyle = 'rgba(108, 214, 255, 0.28)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let p = 0; p < pointerLinks.length; p += 2) {
-        ctx.moveTo(pointerLinks[p], pointerLinks[p + 1]);
-        ctx.lineTo(pointer.x, pointer.y);
-      }
-      ctx.stroke();
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
       const pulse = 0.78 + Math.sin(now * 0.0014 + n.phase) * 0.22;
       const half = n.size * 0.5;
       ctx.globalAlpha = Math.min(1, n.alpha * pulse * 1.15);
       ctx.drawImage(n.cyan ? atlas.cyanNode : atlas.whiteNode, n.x - half, n.y - half, n.size, n.size);
-    }
-
-    if (pulseCandidate) {
-      pulses.push({ a: pulseCandidate[0], b: pulseCandidate[1], t: 0, speed: 0.018 + Math.random() * 0.014 });
-      nextPulseAt = now + 720 + Math.random() * 1050;
-    }
-
-    for (let p = pulses.length - 1; p >= 0; p--) {
-      const sp = pulses[p];
-      sp.t += sp.speed * dt;
-      if (sp.t >= 1) {
-        pulses.splice(p, 1);
-        continue;
-      }
-      const px = sp.a.x + (sp.b.x - sp.a.x) * sp.t;
-      const py = sp.a.y + (sp.b.y - sp.a.y) * sp.t;
-      ctx.globalAlpha = Math.sin(sp.t * Math.PI) * 0.95;
-      ctx.drawImage(atlas.pulseSpark, px - 10, py - 10, 20, 20);
     }
 
     if (opts.meteors && now >= nextMeteorAt) {
@@ -532,25 +417,12 @@ function createConstellationInstance(host, opts) {
   function onPointerDown(e) {
     if (prefersReducedMotion()) return;
     const rect = getCachedRect(host);
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    ripples.push({ x, y, radius: 8, alpha: 0.56 });
+    ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, radius: 8, alpha: 0.56 });
     if (ripples.length > 5) ripples.shift();
-
-    const origin = { x, y };
-    let sent = 0;
-    for (let i = 0; i < nodes.length && sent < 3; i++) {
-      const n = nodes[i];
-      const dx = n.x - x;
-      const dy = n.y - y;
-      if (dx * dx + dy * dy < pointerDistSq && pulses.length < 10) {
-        pulses.push({ a: origin, b: n, t: 0, speed: 0.032 + Math.random() * 0.014 });
-        sent++;
-      }
-    }
   }
 
   function onPointerMove(e) {
+    if (isScrolling()) return;
     const rect = getCachedRect(host);
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
@@ -566,7 +438,7 @@ function createConstellationInstance(host, opts) {
 
   const io = new IntersectionObserver(
     (entries) => {
-      isVisible = entries[0]?.isIntersecting ?? true;
+      isVisible = Boolean(entries[0]?.isIntersecting);
       syncTaskState();
     },
     { threshold: 0.02 }
@@ -586,6 +458,7 @@ function createConstellationInstance(host, opts) {
   resize();
 
   return {
+    sync: syncTaskState,
     destroy() {
       destroyed = true;
       isRegistered = false;
