@@ -1,0 +1,24 @@
+{
+  "name": "delta-ai-tekmer-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DELTA AI TEKMER 1080p 60fps Remotion Promotional Film Studio",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "node scripts/generate-audio.mjs",
+    "render": "remotion render DeltaPromoFilm ../assets/video/delta-ai-tekmer-tanitim.mp4 --codec=h264 --pixel-format=yuv420p --crf=20 --audio-codec=aac --audio-bitrate=192k",
+    "poster": "remotion still DeltaPromoPoster ../assets/video/delta-ai-tekmer-tanitim-poster.jpg --image-format=jpeg --jpeg-quality=88"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.2"
+  }
+}

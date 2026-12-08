@@ -12,3 +12,8 @@ desktop.ini
 npm-debug.log*
 .cache/
 tmp/
+
+# Remotion video studio dependencies and scratch output
+video-studio/node_modules/
+video-studio/out/
+video-studio/public/audio/*.wav
