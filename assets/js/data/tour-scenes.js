@@ -8,6 +8,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/giris-danisma-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-exterior-sign.jpg',
     capacity: 'Ballıca Kampüsü • 2026 Sonu Açılış Hedefi',
     description:
       'Samsun Üniversitesi Ballıca Kampüsü’nde konumlanan DELTA AI TEKMER’in karşılama, ön kuluçka yönlendirme ve ekosistem bilgilendirme noktası.',
@@ -43,6 +44,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/ortak-calisma-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-coworking.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-coworking.jpg',
     capacity: 'Samsun Üniversitesi Ballıca Kampüsü',
     description:
       'Öğrenciler, akademisyenler, girişimciler, araştırmacılar, teknoloji geliştiriciler ve iş dünyası ortakları için ortak buluşma ve üretim alanı.',
@@ -79,6 +81,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/yapay-zeka-odagi-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-team-office.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-team-office.jpg',
     capacity: 'Yapay Zekâ • Yazılım • Büyük Veri',
     description:
       'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri alanlarında 8 öncelikli sektörün dönüşümüne yönelik çözümlerin geliştirildiği ihtisas odağı.',
@@ -114,6 +117,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/milli-teknoloji-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-team-office.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-team-office.jpg',
     capacity: 'Samsun Üniversitesi Teknoloji Altyapısı',
     description:
       'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarıyla bütünleşik Ar-Ge ve prototipleme bağlantısı.',
@@ -149,6 +153,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/mentorluk-egitim-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-interior-corridor.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-interior-corridor.jpg',
     capacity: '19,5 Milyon TL KOSGEB Destekli Hizmetler',
     description:
       'Eğitim, mentörlük, danışmanlık, şirketleşme ile fikrî ve sınai mülkiyet hakları desteklerinin sürdürülebilir biçimde yürütüldüğü gelişim istasyonu.',
@@ -184,6 +189,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/sanayi-isbirligi-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-wide.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-exterior-wide.jpg',
     capacity: 'Üniversite • Özel Sektör • STK • Kamu',
     description:
       'Üniversitenin akademik bilgi birikimi, özel sektörün üretim deneyimi ve pazar bilgisi, STK iş birliği ağları ve kamu desteklerini birleştiren Dörtlü Sarmal istasyonu.',
@@ -219,6 +225,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/finansman-yatirim-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-entrance-ramp.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-entrance-ramp.jpg',
     capacity: '19,5 Milyon TL KOSGEB Onaylı Merkez',
     description:
       'Girişimciler için finansmana erişim, kamu destek mekanizmaları ve yatırımcı bağlantılarının geliştirildiği destek istasyonu.',
@@ -254,6 +261,7 @@ export const TOUR_SCENES = [
     ready: false,
     panorama: 'assets/media/360/global-olceklenme-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-sign.jpg',
+    thumb: 'assets/images/campus/thumbs/tekmer-exterior-sign.jpg',
     capacity: 'İlk 3 Yılda 24 • 5 Yılda 30 Girişim',
     description:
       'İlk üç yılda 24, beş yıl içinde 30 teknoloji girişimini destekleyerek en az 12 girişimin büyüyerek daha geniş ulusal ve uluslararası pazarlara ulaşmasına katkı sağlayan ölçeklenme odağı.',
