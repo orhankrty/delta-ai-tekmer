@@ -1,11 +1,25 @@
 export const MEDIA_CATEGORIES = [
   { id: 'all', label: 'Tümü' },
+  { id: 'video', label: 'Tanıtım Filmi' },
   { id: 'yerleske', label: 'Yerleşke & Dış Cephe' },
   { id: 'calisma', label: 'Çalışma Alanları' },
   { id: 'erisim', label: 'İç Mekân & Erişilebilirlik' }
 ];
 
 export const MEDIA_ITEMS = [
+  {
+    id: 'vid-tanitim-filmi',
+    type: 'video',
+    category: 'video',
+    categoryLabel: '00 / Tanıtım Filmi',
+    duration: '01:00 · 1080p HD',
+    title: 'DELTA AI TEKMER — Resmî Tanıtım Filmi (01:00)',
+    description:
+      'KOSGEB onayı, Dörtlü Sarmal modeli, 5 çekirdek teknoloji alanı, 8 dönüşüm sektörü ve Ballıca Kampüsü’nden gerçek mekân görüntülerini bir araya getiren 1080p 60 FPS kurumsal tanıtım filmi.',
+    poster: 'assets/video/delta-ai-tekmer-tanitim-poster.jpg',
+    src: 'assets/video/delta-ai-tekmer-tanitim.mp4',
+    alt: 'DELTA AI TEKMER 1 dakikalık 1080p HD kurumsal tanıtım filmi kapağı'
+  },
   {
     id: 'img-bina-tabela',
     type: 'photo',

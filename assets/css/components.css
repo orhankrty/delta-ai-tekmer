@@ -818,6 +818,213 @@ html[dir="rtl"] .bento-card:not(.bento-card--featured) .bento-play-btn {
   margin-bottom: 1.25rem;
 }
 
+.promo-film-showcase {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.35rem, 2.8vw, 2.2rem);
+  border-radius: 26px;
+  background: linear-gradient(138deg, #061029 0%, #0e1d61 56%, #132d7a 100%);
+  border: 1px solid rgba(124, 228, 255, 0.24);
+  box-shadow: 0 24px 60px -22px rgba(6, 16, 41, 0.44);
+}
+
+.promo-film-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.88rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(41, 189, 245, 0.14);
+  border: 1px solid rgba(124, 228, 255, 0.32);
+  color: #8ee7ff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.9rem;
+}
+
+.promo-film-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #050d26;
+  border: 1px solid rgba(124, 228, 255, 0.28);
+  box-shadow: 0 20px 48px -18px rgba(2, 8, 26, 0.65);
+}
+
+.promo-film-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #050d26;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: start;
+}
+
+.promo-film-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo), filter 0.3s ease;
+}
+
+.promo-film-poster-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 13, 38, 0.14) 0%, rgba(5, 13, 38, 0.32) 100%);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.promo-film-poster-btn:hover img,
+.promo-film-poster-btn:focus-visible img {
+  transform: scale(1.035);
+}
+
+.promo-film-poster-btn:hover::after,
+.promo-film-poster-btn:focus-visible::after {
+  opacity: 0.72;
+}
+
+.promo-film-badge {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(5, 13, 38, 0.82);
+  border: 1px solid rgba(124, 228, 255, 0.34);
+  color: #e8f6ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.promo-film-duration {
+  position: absolute;
+  bottom: 0.85rem;
+  inset-inline-end: 0.85rem;
+  z-index: 2;
+  padding: 0.24rem 0.64rem;
+  border-radius: 8px;
+  background: rgba(5, 13, 38, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.promo-film-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #29bdf5 0%, #008ad6 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  padding-inline-start: 0.18rem;
+  box-shadow: 0 0 0 12px rgba(41, 189, 245, 0.24), 0 14px 32px rgba(2, 8, 26, 0.5);
+  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease;
+}
+
+.promo-film-poster-btn:hover .promo-film-play,
+.promo-film-poster-btn:focus-visible .promo-film-play {
+  transform: translate(-50%, -50%) scale(1.09);
+  box-shadow: 0 0 0 16px rgba(41, 189, 245, 0.32), 0 16px 36px rgba(2, 8, 26, 0.55);
+}
+
+.promo-video-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #050d26;
+  object-fit: contain;
+}
+
+.promo-video-modal .modal-content {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #061029;
+  border: 1px solid rgba(124, 228, 255, 0.28);
+  box-shadow: 0 32px 84px -18px rgba(2, 8, 26, 0.78);
+}
+
+.promo-video-modal .modal-header {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(124, 228, 255, 0.16);
+  background: linear-gradient(135deg, rgba(14, 29, 97, 0.94) 0%, rgba(6, 16, 41, 0.96) 100%);
+}
+
+.promo-video-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.66rem;
+  border-radius: var(--tekmer-radius-pill);
+  background: rgba(41, 189, 245, 0.18);
+  border: 1px solid rgba(124, 228, 255, 0.34);
+  color: #8ee7ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.promo-video-modal__stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #040a1d;
+}
+
+.media-card__thumb--video {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+html[data-motion="off"] .promo-film-poster-btn img,
+html[data-motion="off"] .promo-film-play {
+  transition: none;
+}
+
+html[data-contrast="high"] .promo-film-showcase,
+html[data-contrast="high"] .promo-video-modal .modal-content {
+  border-color: #ffffff;
+}
+
+@media (max-width: 575.98px) {
+  .promo-film-badge {
+    display: none;
+  }
+
+  .promo-film-play {
+    width: 52px;
+    height: 52px;
+    font-size: 1.45rem;
+    box-shadow: 0 0 0 8px rgba(41, 189, 245, 0.24), 0 10px 24px rgba(2, 8, 26, 0.5);
+  }
+}
+
 @media print {
   .brand-identity-ribbon {
     background: #ffffff;

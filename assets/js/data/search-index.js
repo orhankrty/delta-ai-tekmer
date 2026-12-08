@@ -85,6 +85,14 @@ const CORE_PAGES = [
     keywords: '360 hd virtual tour rundgang جولة افتراضية kokpit istasyon galeri media medya'
   },
   {
+    category: 'media',
+    title: 'DELTA AI TEKMER Resmî Tanıtım Filmi (01:00)',
+    desc: '1080p 60 FPS kurumsal tanıtım filmi: 19,5 Milyon TL KOSGEB onayı, Dörtlü Sarmal, 8 sektör ve Ballıca Kampüsü mekânları.',
+    url: 'index.html#tanitim-filmi',
+    icon: 'bi-play-circle-fill',
+    keywords: 'video film tanıtım promo 1080p hd 60fps ballıca kampüsü remotion'
+  },
+  {
     category: 'pages',
     title: 'Ön Bilgi & Başvuru Formu',
     desc: '3 adımlı ön kuluçka, kuluçka ve proje ön bilgi formu.',

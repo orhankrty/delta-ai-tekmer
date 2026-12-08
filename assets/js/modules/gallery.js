@@ -24,25 +24,39 @@ function initMediaGallery() {
     if (countEl) countEl.textContent = `${items.length} görsel kart listeleniyor (toplam ${MEDIA_ITEMS.length})`;
 
     grid.innerHTML = items
-      .map(
-        (item, idx) => `
+      .map((item, idx) => {
+        const isVideo = item.type === 'video';
+        const thumbHtml = isVideo
+          ? `<button type="button" class="media-card__thumb media-card__thumb--video" data-open-promo-video aria-label="${item.title} videosunu oynat">
+              <img src="${item.poster}" alt="${item.alt}" width="1920" height="1080" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
+              <span class="media-card__type-badge">
+                <i class="bi bi-play-circle-fill text-info" aria-hidden="true"></i>
+                <span>${item.duration || item.categoryLabel}</span>
+              </span>
+              <span class="media-card__play" aria-hidden="true">
+                <i class="bi bi-play-fill"></i>
+              </span>
+            </button>`
+          : `<a href="${item.src}" class="media-card__thumb glightbox" data-gallery="delta-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} görselini büyüt">
+              <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
+              <span class="media-card__type-badge">
+                <i class="bi bi-image-fill text-info" aria-hidden="true"></i>
+                <span>${item.categoryLabel}</span>
+              </span>
+            </a>`;
+
+        return `
           <div class="col-md-6 col-lg-4 d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 60}">
             <article class="media-card w-100">
-              <a href="${item.src}" class="media-card__thumb glightbox" data-gallery="delta-media-hub" data-title="${item.title}" data-description="${item.description}" aria-label="${item.title} görselini büyüt">
-                <img src="${item.poster}" alt="${item.alt}" width="1376" height="768" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async">
-                <span class="media-card__type-badge">
-                  <i class="bi bi-image-fill text-info" aria-hidden="true"></i>
-                  <span>${item.categoryLabel}</span>
-                </span>
-              </a>
+              ${thumbHtml}
               <div class="media-card__body">
                 <div class="small fw-semibold text-info text-uppercase mb-1">${item.categoryLabel}</div>
                 <h3 class="h6 fw-bold mb-2">${item.title}</h3>
                 <p class="small text-secondary mb-0">${item.description}</p>
               </div>
             </article>
-          </div>`
-      )
+          </div>`;
+      })
       .join('');
 
     observeMotionElements(grid);

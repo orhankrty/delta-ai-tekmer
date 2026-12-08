@@ -9,6 +9,7 @@ import { initAmbientCanvases } from './modules/ambient-canvas.js';
 import { initKineticEngine } from './modules/kinetic.js';
 import { initI18n } from './modules/i18n.js';
 import { initSiteSearch } from './modules/site-search.js';
+import { initPromoVideoPlayer } from './modules/video-player.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   syncMotionAttr();
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAmbientCanvases();
   initKineticEngine();
   initSiteSearch();
+  initPromoVideoPlayer();
   initI18n();
   initCopyToClipboard();
   initNewsletterForm();
