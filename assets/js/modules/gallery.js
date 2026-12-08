@@ -1,5 +1,5 @@
 import { MEDIA_CATEGORIES, MEDIA_ITEMS } from '../data/media.js';
-import { prefersReducedMotion } from '../core/utils.js';
+import { initLightbox } from '../core/utils.js';
 import { observeMotionElements } from './motion.js';
 
 let lightboxInstance = null;
@@ -60,16 +60,7 @@ function initMediaGallery() {
       .join('');
 
     observeMotionElements(grid);
-    if (typeof window.GLightbox !== 'undefined') {
-      if (lightboxInstance) lightboxInstance.destroy();
-      lightboxInstance = window.GLightbox({
-        selector: '#mediaGalleryGrid .glightbox',
-        touchNavigation: true,
-        loop: true,
-        openEffect: prefersReducedMotion() ? 'none' : 'zoom',
-        closeEffect: prefersReducedMotion() ? 'none' : 'fade'
-      });
-    }
+    lightboxInstance = initLightbox('#mediaGalleryGrid .glightbox', lightboxInstance);
   };
 
   filtersEl.addEventListener('click', (e) => {

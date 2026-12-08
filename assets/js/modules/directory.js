@@ -1,7 +1,6 @@
 import { COMPANY_SECTORS, COMPANIES_DATA } from '../data/companies.js';
-import { normalizeText } from '../core/utils.js';
+import { bindClearableInput, normalizeText } from '../core/utils.js';
 import { observeMotionElements } from './motion.js';
-import { refreshKineticBindings } from './kinetic.js';
 
 document.addEventListener('DOMContentLoaded', initCompanyDirectory);
 
@@ -33,26 +32,25 @@ function initCompanyDirectory() {
   ).join('');
 
   if (distBar) {
-    const sectorsOnly = COMPANY_SECTORS.filter((s) => s.id !== 'all');
-    const trackHtml = sectorsOnly
-      .map((sec, idx) => {
-        const cnt = sectorCount(sec.id);
-        const pct = Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100);
-        const growClass = `seg-grow-${Math.min(6, Math.max(1, cnt))}`;
-        return `<button type="button" class="sector-share-seg sector-share-seg--t${idx % 6} ${growClass}" data-dist-sector="${sec.id}" aria-pressed="false" aria-label="${sec.label} %${pct}" title="${sec.label} • %${pct}"></button>`;
-      })
+    const shareRows = COMPANY_SECTORS.filter((s) => s.id !== 'all').map((sec, idx) => {
+      const cnt = sectorCount(sec.id);
+      return { sec, idx, cnt, pct: Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100) };
+    });
+    const trackHtml = shareRows
+      .map(
+        ({ sec, idx, cnt, pct }) =>
+          `<button type="button" class="sector-share-seg sector-share-seg--t${idx % 6} seg-grow-${Math.min(6, Math.max(1, cnt))}" data-dist-sector="${sec.id}" aria-pressed="false" aria-label="${sec.label} %${pct}" title="${sec.label} • %${pct}"></button>`
+      )
       .join('');
-    const legendHtml = sectorsOnly
-      .map((sec, idx) => {
-        const cnt = sectorCount(sec.id);
-        const pct = Math.round((cnt / Math.max(1, COMPANIES_DATA.length)) * 100);
-        return `
+    const legendHtml = shareRows
+      .map(
+        ({ sec, idx, pct }) => `
           <button type="button" class="sector-share-key" data-dist-sector="${sec.id}" aria-pressed="false">
             <span class="sector-share-dot sector-share-seg--t${idx % 6}" aria-hidden="true"></span>
             <span>${sec.label}</span>
             <span class="sector-share-pct" data-no-i18n>%${pct}</span>
-          </button>`;
-      })
+          </button>`
+      )
       .join('');
 
     distBar.innerHTML = `<div class="sector-share-track" role="group" aria-label="Sektör oranları">${trackHtml}</div><div class="sector-share-legend">${legendHtml}</div>`;
@@ -157,7 +155,6 @@ function initCompanyDirectory() {
       )
       .join('');
     observeMotionElements(grid);
-    refreshKineticBindings(grid);
   };
 
   grid.addEventListener('click', (e) => {
@@ -181,17 +178,8 @@ function initCompanyDirectory() {
     });
   });
 
-  searchInput?.addEventListener('input', () => {
-    query = searchInput.value;
-    render();
-  });
-
-  clearBtn?.addEventListener('click', () => {
-    query = '';
-    if (searchInput) {
-      searchInput.value = '';
-      searchInput.focus();
-    }
+  bindClearableInput(searchInput, clearBtn, (val) => {
+    query = val;
     render();
   });
 

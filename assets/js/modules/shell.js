@@ -37,6 +37,9 @@ const ddRows = (rows) =>
     )
     .join('');
 
+const mobGroup = (id, label, links) =>
+  `<li class="nav-item"><button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#${id}" aria-expanded="false"><span>${label}</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button><div class="collapse" id="${id}"><div class="offcanvas-sublinks">${links.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div></div></li>`;
+
 export function mountSiteShell() {
   const headerMount = document.getElementById('siteHeaderMount');
   const footerMount = document.getElementById('siteFooterMount');
@@ -195,18 +198,9 @@ export function mountSiteShell() {
           <nav aria-label="Mobil Navigasyon">
             <ul class="navbar-nav gap-1">
               <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
-              <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobKurumsal" aria-expanded="false"><span>Kurumsal</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobKurumsal"><div class="offcanvas-sublinks"><a href="biz-kimiz.html">Biz Kimiz &amp; Rektör Mesajı</a><a href="yonetim-kurulu.html">Yönetim Kurulu</a><a href="degerlendirme-kurulu.html">Kabul Kapsamı &amp; Hedef Kitle</a><a href="kvkk.html">KVKK &amp; Bilgilendirme</a></div></div>
-              </li>
-              <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobImkanlar" aria-expanded="false"><span>Destekler &amp; 360°</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobImkanlar"><div class="offcanvas-sublinks"><a href="hizmetlerimiz.html">Tüm Desteklerimiz (9 Alan)</a><a href="sanal-tur.html">Ekosistem Turu &amp; Medya</a></div></div>
-              </li>
-              <li class="nav-item">
-                <button type="button" class="nav-link w-100 text-start d-flex justify-content-between align-items-center border-0 bg-transparent" data-bs-toggle="collapse" data-bs-target="#mobEkosistem" aria-expanded="false"><span>Ekosistem</span><i class="bi bi-chevron-down mob-chevron" aria-hidden="true"></i></button>
-                <div class="collapse" id="mobEkosistem"><div class="offcanvas-sublinks"><a href="programlarimiz.html">Program &amp; Süreçler</a><a href="is-birligi-agi.html">Dörtlü Sarmal &amp; İş Birliği Ağı</a><a href="firmalar.html">İhtisas &amp; Dönüşüm Sektörleri</a></div></div>
-              </li>
+              ${mobGroup('mobKurumsal', 'Kurumsal', CORP_ITEMS.map(([h, , t]) => [h, t]))}
+              ${mobGroup('mobImkanlar', 'Destekler &amp; 360°', [['hizmetlerimiz.html', 'Tüm Desteklerimiz (9 Alan)'], ['sanal-tur.html', 'Ekosistem Turu &amp; Medya']])}
+              ${mobGroup('mobEkosistem', 'Ekosistem', ECO_ITEMS.map(([h, , t]) => [h, t]))}
               <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
             </ul>
           </nav>

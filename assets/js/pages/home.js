@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from '../core/site-config.js';
+import { formatTrNumber } from '../core/utils.js';
 import { ANNOUNCEMENTS_DATA } from '../data/programs.js';
 import { initHomeMedia } from '../modules/hero.js';
 import { initFlipCards } from '../modules/flip-cards.js';
@@ -75,10 +76,7 @@ function renderMetrics() {
   container.innerHTML = SITE_CONFIG.metrics
     .map((m, i) => {
       const decimals = m.decimals || 0;
-      const formatted = new Intl.NumberFormat(
-        'tr-TR',
-        decimals > 0 ? { minimumFractionDigits: decimals, maximumFractionDigits: decimals } : undefined
-      ).format(m.value);
+      const formatted = formatTrNumber(m.value, decimals);
       return `
       <div class="col-6 col-lg-3" data-reveal data-reveal-delay="${i * 75}">
         <div class="stat-card">

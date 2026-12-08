@@ -6,8 +6,6 @@ const STORAGE_KEYS = {
   textScale: 'tekmer_a11y_text_scale'
 };
 
-export { prefersReducedMotion };
-
 export function initA11yToolbar() {
   const root = document.documentElement;
   const motionSwitch = document.getElementById('a11yReducedMotion');

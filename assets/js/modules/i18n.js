@@ -119,7 +119,7 @@ function syncObserverState(lang) {
   }
 }
 
-export async function setLanguage(lang) {
+async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) return;
   if (lang !== 'tr' && !dictCache.has(lang)) {
     try {

@@ -3,7 +3,6 @@ import { prefersReducedMotion } from '../core/utils.js';
 export function initHomeMedia() {
   initHeroSwiper();
   initAnnouncementsSwiper();
-  initHomeLightbox();
 }
 
 function initHeroSwiper() {
@@ -120,16 +119,5 @@ function initAnnouncementsSwiper() {
       768: { slidesPerView: 2 },
       1200: { slidesPerView: 3 }
     }
-  });
-}
-
-function initHomeLightbox() {
-  if (typeof window.GLightbox === 'undefined') return;
-  window.GLightbox({
-    selector: '.glightbox',
-    touchNavigation: true,
-    loop: true,
-    openEffect: prefersReducedMotion() ? 'none' : 'zoom',
-    closeEffect: prefersReducedMotion() ? 'none' : 'fade'
   });
 }

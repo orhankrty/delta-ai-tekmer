@@ -12,7 +12,6 @@ const HOST_CONFIGS = [
   { selector: '.section-dark', nodes: 20, meteors: true, density: 0.78 },
   { selector: '.cta-showcase', nodes: 18, meteors: true, density: 0.8 },
   { selector: '.ecosystem-banner', nodes: 22, meteors: true, density: 0.85 },
-  { selector: '.tour-visit-panel', nodes: 14, meteors: false, density: 0.72 },
   { selector: '.newsletter-band', nodes: 16, meteors: false, density: 0.72 }
 ];
 
@@ -232,23 +231,31 @@ function createConstellationInstance(host, opts) {
     }
   }
 
-  function drawDeltaPrism(cx, cy, r, rot, alpha) {
+  function traceUnitPoly(pts, cx, cy, r, rot) {
     const cos = Math.cos(rot);
     const sin = Math.sin(rot);
-    const x0 = cx + (DELTA_UNIT[0][0] * cos - DELTA_UNIT[0][1] * sin) * r;
-    const y0 = cy + (DELTA_UNIT[0][0] * sin + DELTA_UNIT[0][1] * cos) * r;
-    const x1 = cx + (DELTA_UNIT[1][0] * cos - DELTA_UNIT[1][1] * sin) * r;
-    const y1 = cy + (DELTA_UNIT[1][0] * sin + DELTA_UNIT[1][1] * cos) * r;
-    const x2 = cx + (DELTA_UNIT[2][0] * cos - DELTA_UNIT[2][1] * sin) * r;
-    const y2 = cy + (DELTA_UNIT[2][0] * sin + DELTA_UNIT[2][1] * cos) * r;
+    let x0 = 0;
+    let y0 = 0;
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const px = cx + (pts[i][0] * cos - pts[i][1] * sin) * r;
+      const py = cy + (pts[i][0] * sin + pts[i][1] * cos) * r;
+      if (i === 0) {
+        x0 = px;
+        y0 = py;
+        ctx.moveTo(px, py);
+      } else {
+        ctx.lineTo(px, py);
+      }
+    }
+    ctx.closePath();
+    return [x0, y0];
+  }
 
+  function drawDeltaPrism(cx, cy, r, rot, alpha) {
+    const [x0, y0] = traceUnitPoly(DELTA_UNIT, cx, cy, r, rot);
     ctx.globalAlpha = alpha * 0.24;
     ctx.fillStyle = '#29bdf5';
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.lineTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.closePath();
     ctx.fill();
 
     ctx.globalAlpha = Math.min(1, alpha * 1.15);
@@ -261,21 +268,10 @@ function createConstellationInstance(host, opts) {
   }
 
   function drawHex(cx, cy, r, rot, alpha) {
-    const cos = Math.cos(rot);
-    const sin = Math.sin(rot);
+    traceUnitPoly(HEX_UNIT, cx, cy, r, rot);
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = '#6cd6ff';
     ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const ux = HEX_UNIT[i][0];
-      const uy = HEX_UNIT[i][1];
-      const px = cx + (ux * cos - uy * sin) * r;
-      const py = cy + (ux * sin + uy * cos) * r;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
     ctx.stroke();
   }
 
@@ -590,9 +586,6 @@ function createConstellationInstance(host, opts) {
   resize();
 
   return {
-    get isVisible() {
-      return isVisible;
-    },
     destroy() {
       destroyed = true;
       isRegistered = false;

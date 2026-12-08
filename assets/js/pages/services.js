@@ -1,6 +1,6 @@
 import { SERVICES_DATA } from '../data/services.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { normalizeText, prefersReducedMotion } from '../core/utils.js';
+import { bindClearableInput, initLightbox, normalizeText, prefersReducedMotion } from '../core/utils.js';
 
 const SERVICE_GOALS = {
   all: null,
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initServiceQuickFinder();
   observeMotionElements();
   initServiceScrollSpy();
-  initServiceLightbox();
+  initLightbox('.glightbox');
 });
 
 function renderSubnav() {
@@ -161,14 +161,7 @@ function initServiceQuickFinder() {
     }
   };
 
-  input?.addEventListener('input', applyFilter);
-  clearBtn?.addEventListener('click', () => {
-    if (input) {
-      input.value = '';
-      input.focus();
-    }
-    applyFilter();
-  });
+  bindClearableInput(input, clearBtn, applyFilter);
 
   goalButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -212,15 +205,4 @@ function initServiceScrollSpy() {
 
   const initialHash = window.location.hash.replace('#', '');
   if (initialHash) setActive(initialHash);
-}
-
-function initServiceLightbox() {
-  if (typeof window.GLightbox === 'undefined') return;
-  window.GLightbox({
-    selector: '.glightbox',
-    touchNavigation: true,
-    loop: true,
-    openEffect: prefersReducedMotion() ? 'none' : 'zoom',
-    closeEffect: prefersReducedMotion() ? 'none' : 'fade'
-  });
 }

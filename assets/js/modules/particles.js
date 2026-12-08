@@ -95,24 +95,16 @@ export async function initParticles() {
         sectionVisible = true;
       }
       syncPlayState();
-    } catch {
-
-    }
+    } catch {}
   };
 
   const stop = () => {
-    if (bootObserver) {
-      bootObserver.disconnect();
-      bootObserver = null;
-    }
-    if (visibilityObserver) {
-      visibilityObserver.disconnect();
-      visibilityObserver = null;
-    }
-    if (activeContainer) {
-      activeContainer.destroy();
-      activeContainer = null;
-    }
+    bootObserver?.disconnect();
+    bootObserver = null;
+    visibilityObserver?.disconnect();
+    visibilityObserver = null;
+    activeContainer?.destroy();
+    activeContainer = null;
   };
 
   const scheduleLazyBoot = () => {

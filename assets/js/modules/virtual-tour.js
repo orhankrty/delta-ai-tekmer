@@ -1,5 +1,5 @@
 import { TOUR_SCENES } from '../data/tour-scenes.js';
-import { announceA11y, prefersReducedMotion, showToast } from '../core/utils.js';
+import { announceA11y, prefersReducedMotion } from '../core/utils.js';
 import { registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
 
 let viewerInstance = null;
@@ -207,6 +207,14 @@ function tickStagePhysics(_now, dt) {
   }
 }
 
+function resetStageView() {
+  panX = 0;
+  panY = 0;
+  velX = 0;
+  velY = 0;
+  zoom = 1.08;
+}
+
 function renderArchScene(sceneId, animate = true) {
   const scene = TOUR_SCENES.find((s) => s.id === sceneId) || TOUR_SCENES[0];
   const img = document.getElementById('tourArchImage');
@@ -215,11 +223,7 @@ function renderArchScene(sceneId, animate = true) {
   if (!scene || !img) return;
 
   hidePinPopover();
-  panX = 0;
-  panY = 0;
-  velX = 0;
-  velY = 0;
-  zoom = 1.08;
+  resetStageView();
   breathPhase = 0;
 
   if (animate && !prefersReducedMotion()) {
@@ -298,9 +302,7 @@ function focusSceneMarker(scene, markerId) {
     });
     try {
       markersPlugin?.gotoMarker(`${scene.id}-${marker.id}`, prefersReducedMotion() ? 0 : 600);
-    } catch {
-
-    }
+    } catch {}
     return;
   }
 
@@ -553,29 +555,8 @@ function bindControls() {
       });
       return;
     }
-    panX = 0;
-    panY = 0;
-    velX = 0;
-    velY = 0;
-    zoom = 1.08;
+    resetStageView();
     applyStageTransform(true);
-  });
-
-  document.getElementById('tourShareBtn')?.addEventListener('click', async () => {
-    const COPIED = {
-      tr: 'İstasyon bağlantısı kopyalandı',
-      en: 'Station link copied',
-      de: 'Stations-Link kopiert',
-      ar: 'تم نسخ رابط المحطة'
-    };
-    const url = `${window.location.origin}${window.location.pathname}?oda=${activeSceneId}`;
-    const lang = document.documentElement.lang || 'tr';
-    try {
-      await navigator.clipboard?.writeText(url);
-      showToast(COPIED[lang] || COPIED.tr, 'bi-link-45deg');
-    } catch {
-      showToast(url, 'bi-link-45deg');
-    }
   });
 
   document.getElementById('tourFullscreenBtn')?.addEventListener('click', toggleFullscreen);

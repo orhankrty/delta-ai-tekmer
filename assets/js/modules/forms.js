@@ -1,6 +1,7 @@
 import { announceA11y, prefersReducedMotion } from '../core/utils.js';
 
 const DRAFT_KEY = 'delta_ai_tekmer_app_draft_v1';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const CAMPUS_INFO_TABS = {
   campus: {
@@ -143,19 +144,26 @@ function initTekmerForm(formId, config) {
         localStorage.removeItem(DRAFT_KEY);
         if (draftPill) draftPill.hidden = true;
       }
-    } catch {
-
-    }
+    } catch {}
   };
 
   const clearDraft = () => {
     if (!config.persistDraft) return;
     try {
       localStorage.removeItem(DRAFT_KEY);
-    } catch {
-
-    }
+    } catch {}
     if (draftPill) draftPill.hidden = true;
+  };
+
+  const resetFormFields = () => {
+    form.reset();
+    fields.forEach((f) => {
+      f.classList.remove('is-valid', 'is-invalid');
+      f.setAttribute('aria-invalid', 'false');
+      delete f.dataset.touched;
+    });
+    initCharCounters();
+    syncStepper();
   };
 
   if (config.persistDraft) {
@@ -174,20 +182,11 @@ function initTekmerForm(formId, config) {
           initCharCounters();
         }
       }
-    } catch {
-
-    }
+    } catch {}
 
     draftClearBtn?.addEventListener('click', () => {
-      form.reset();
-      fields.forEach((f) => {
-        f.classList.remove('is-valid', 'is-invalid');
-        f.setAttribute('aria-invalid', 'false');
-        delete f.dataset.touched;
-      });
       clearDraft();
-      initCharCounters();
-      syncStepper();
+      resetFormFields();
     });
   }
 
@@ -239,17 +238,10 @@ function initTekmerForm(formId, config) {
   });
 
   successPanel?.querySelector('[data-reset-form]')?.addEventListener('click', () => {
-    form.reset();
-    fields.forEach((f) => {
-      f.classList.remove('is-valid', 'is-invalid');
-      f.setAttribute('aria-invalid', 'false');
-      delete f.dataset.touched;
-    });
-    initCharCounters();
+    resetFormFields();
     if (summaryBox) summaryBox.hidden = true;
     successPanel.hidden = true;
     form.hidden = false;
-    syncStepper();
     fields[0]?.focus();
   });
 }
@@ -274,7 +266,7 @@ function validateField(field) {
   } else if (isRequired && !val) {
     errorMsg = field.dataset.errorMsg || 'Bu alanın doldurulması zorunludur.';
   } else if (val) {
-    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+    if (field.type === 'email' && !EMAIL_RE.test(val)) {
       errorMsg = 'Lütfen geçerli bir e-posta adresi girin.';
     } else if (field.hasAttribute('data-phone-mask')) {
       const digits = val.replace(/\D/g, '');
@@ -338,7 +330,7 @@ function createStepperSync(form) {
     if (f.type === 'checkbox') return f.checked;
     const v = f.value.trim();
     if (!v) return false;
-    if (f.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if (f.type === 'email') return EMAIL_RE.test(v);
     if (f.hasAttribute('data-phone-mask')) return v.replace(/\D/g, '').length === 11;
     if (f.dataset.minChars) return v.length >= Number(f.dataset.minChars);
     return true;

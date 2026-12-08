@@ -1,7 +1,6 @@
 import { PROGRAMS_TRACKS, PROGRAMS_FAQ } from '../data/programs.js';
-import { normalizeText } from '../core/utils.js';
+import { bindClearableInput, normalizeText } from '../core/utils.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { refreshKineticBindings } from '../modules/kinetic.js';
 
 const PROGRAM_STAGES = [
   { id: 'all', label: 'Tüm Programlar' },
@@ -141,7 +140,6 @@ function renderProgramTracks(stageId = 'all') {
     .join('');
 
   observeMotionElements(grid);
-  refreshKineticBindings(grid);
 }
 
 function renderFaq() {
@@ -197,10 +195,5 @@ function initFaqFilter() {
     if (emptyEl) emptyEl.hidden = visible > 0;
   };
 
-  input.addEventListener('input', filter);
-  clearBtn?.addEventListener('click', () => {
-    input.value = '';
-    filter();
-    input.focus();
-  });
+  bindClearableInput(input, clearBtn, filter);
 }

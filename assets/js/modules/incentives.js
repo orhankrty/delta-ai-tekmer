@@ -1,4 +1,4 @@
-import { showToast } from '../core/utils.js';
+import { copyToClipboard } from '../core/utils.js';
 
 const PROFILES = {
   ogrenci: {
@@ -88,8 +88,7 @@ export function initIncentiveSimulator() {
     }
   };
 
-  copyBtn?.addEventListener('click', async () => {
-    if (!latestSummary) return;
+  copyBtn?.addEventListener('click', () => {
     const COPIED = {
       tr: 'Destek özeti panoya kopyalandı',
       en: 'Support summary copied to clipboard',
@@ -97,12 +96,7 @@ export function initIncentiveSimulator() {
       ar: 'تم نسخ ملخص الدعم إلى الحافظة'
     };
     const lang = document.documentElement.lang || 'tr';
-    try {
-      await navigator.clipboard?.writeText(latestSummary);
-      showToast(COPIED[lang] || COPIED.tr, 'bi-clipboard-check');
-    } catch {
-      showToast(latestSummary, 'bi-info-circle');
-    }
+    copyToClipboard(latestSummary, COPIED[lang] || COPIED.tr, 'bi-clipboard-check');
   });
 
   profileButtons.forEach((btn) => {

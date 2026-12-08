@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from './core/site-config.js';
-import { normalizeText, showToast, syncMotionAttr } from './core/utils.js';
+import { bindClearableInput, copyToClipboard, normalizeText, positionFloatingPill, syncMotionAttr } from './core/utils.js';
 import { subscribeScroll } from './core/frame-bus.js';
 import { mountSiteShell } from './modules/shell.js';
 import { initPreloader } from './modules/preloader.js';
@@ -34,8 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLegalUtilities();
 });
 
-export { showToast };
-
 function initCopyToClipboard() {
   const COPIED = {
     tr: 'Panoya kopyalandı',
@@ -49,32 +47,17 @@ function initCopyToClipboard() {
     const text = btn?.dataset.copyText || '';
     if (!text) return;
 
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.className = 'visually-hidden';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      const lang = document.documentElement.lang || 'tr';
-      showToast(`${COPIED[lang] || COPIED.tr}: ${text}`, 'bi-check2-circle');
-      const icon = btn?.querySelector('i');
-      if (icon && !btn.dataset.copyMorphing) {
-        btn.dataset.copyMorphing = '1';
-        const prevClass = icon.className;
-        icon.className = 'bi bi-check2-circle text-success copy-morph-pop';
-        setTimeout(() => {
-          icon.className = prevClass;
-          delete btn.dataset.copyMorphing;
-        }, 1450);
-      }
-    } catch {
-      showToast(text, 'bi-info-circle');
+    const lang = document.documentElement.lang || 'tr';
+    const ok = await copyToClipboard(text, `${COPIED[lang] || COPIED.tr}: ${text}`);
+    const icon = ok ? btn?.querySelector('i') : null;
+    if (icon && !btn.dataset.copyMorphing) {
+      btn.dataset.copyMorphing = '1';
+      const prevClass = icon.className;
+      icon.className = 'bi bi-check2-circle text-success copy-morph-pop';
+      setTimeout(() => {
+        icon.className = prevClass;
+        delete btn.dataset.copyMorphing;
+      }, 1450);
     }
   });
 }
@@ -262,13 +245,7 @@ function initDropdownHoverPills() {
         pill.classList.remove('is-visible');
         return;
       }
-      const hRect = host.getBoundingClientRect();
-      const eRect = el.getBoundingClientRect();
-      if (!eRect.width || !hRect.width) return;
-      pill.style.width = `${eRect.width.toFixed(1)}px`;
-      pill.style.height = `${eRect.height.toFixed(1)}px`;
-      pill.style.transform = `translate3d(${(eRect.left - hRect.left).toFixed(1)}px, ${(eRect.top - hRect.top).toFixed(1)}px, 0)`;
-      pill.classList.add('is-visible');
+      positionFloatingPill(pill, host, el);
     };
 
     host.querySelectorAll('.dropdown-item').forEach((item) => {
@@ -405,18 +382,12 @@ function initLegalUtilities() {
   const clearBtn = document.getElementById('legalClauseClear');
   if (searchInput) {
     const sections = Array.from(article.querySelectorAll('.legal-section'));
-    const filterClauses = () => {
-      const q = normalizeText(searchInput.value.trim());
+    bindClearableInput(searchInput, clearBtn, (val) => {
+      const q = normalizeText(val.trim());
       if (clearBtn) clearBtn.hidden = !q.length;
       sections.forEach((sec) => {
         sec.hidden = Boolean(q) && !normalizeText(sec.textContent || '').includes(q);
       });
-    };
-    searchInput.addEventListener('input', filterClauses);
-    clearBtn?.addEventListener('click', () => {
-      searchInput.value = '';
-      filterClauses();
-      searchInput.focus();
     });
   }
 }

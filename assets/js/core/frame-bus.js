@@ -53,12 +53,24 @@ function ensureBus() {
   });
 }
 
+function buildViewportState(velocity = 0, dir = scrollDir) {
+  const y = window.scrollY;
+  const vh = window.innerHeight || 800;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+  return {
+    scrollY: y,
+    vh,
+    vw: window.innerWidth || 1280,
+    progress: Math.max(0, Math.min(1, y / maxScroll)),
+    velocity,
+    dir
+  };
+}
+
 function flushScroll() {
   scrollRaf = 0;
   const now = performance.now();
   const y = window.scrollY;
-  const vh = window.innerHeight || 800;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   const dy = y - lastScrollY;
   const elapsed = Math.max(8, now - (lastScrollAt || now - 16));
   const instVel = Math.max(-4.5, Math.min(4.5, dy / elapsed));
@@ -67,30 +79,13 @@ function flushScroll() {
   lastScrollY = y;
   lastScrollAt = now;
 
-  const state = {
-    scrollY: y,
-    vh,
-    vw: window.innerWidth || 1280,
-    progress: Math.max(0, Math.min(1, y / maxScroll)),
-    velocity: smoothVelocity,
-    dir: scrollDir
-  };
+  const state = buildViewportState(smoothVelocity, scrollDir);
   scrollListeners.forEach((fn) => fn(state));
 }
 
 function flushResize() {
   resizeRaf = 0;
-  const y = window.scrollY;
-  const vh = window.innerHeight || 800;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-  const state = {
-    scrollY: y,
-    vh,
-    vw: window.innerWidth || 1280,
-    progress: Math.max(0, Math.min(1, y / maxScroll)),
-    velocity: 0,
-    dir: scrollDir
-  };
+  const state = buildViewportState(0, scrollDir);
   resizeListeners.forEach((fn) => fn(state));
   scrollListeners.forEach((fn) => fn(state));
 }
@@ -135,19 +130,7 @@ export function unregisterFrameTask(id) {
 export function subscribeScroll(fn, immediate = true) {
   ensureBus();
   scrollListeners.add(fn);
-  if (immediate) {
-    const y = window.scrollY;
-    const vh = window.innerHeight || 800;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    fn({
-      scrollY: y,
-      vh,
-      vw: window.innerWidth || 1280,
-      progress: Math.max(0, Math.min(1, y / maxScroll)),
-      velocity: 0,
-      dir: 1
-    });
-  }
+  if (immediate) fn(buildViewportState(0, 1));
   return () => scrollListeners.delete(fn);
 }
 

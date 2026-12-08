@@ -1,7 +1,6 @@
 import { ECOSYSTEM_CHANNELS, ECOSYSTEM_TARGETS } from '../data/ecosystem-network.js';
-import { prefersReducedMotion } from '../core/utils.js';
+import { createMonogramSvg, ensureProfileModal, formatTrNumber, initLightbox } from '../core/utils.js';
 import { observeMotionElements } from '../modules/motion.js';
-import { refreshKineticBindings } from '../modules/kinetic.js';
 
 const CHANNEL_GROUPS = [
   { id: 'all', label: 'Tüm Kanallar', match: () => true },
@@ -34,63 +33,20 @@ document.addEventListener('DOMContentLoaded', () => {
   initChannelFilters();
   renderEcosystemTargets();
   observeMotionElements();
-
-  if (typeof window.GLightbox !== 'undefined') {
-    window.GLightbox({
-      selector: '.glightbox',
-      touchNavigation: true,
-      loop: true,
-      openEffect: prefersReducedMotion() ? 'none' : 'zoom'
-    });
-  }
+  initLightbox('.glightbox');
 });
 
-function createChannelVisual(initials, idx) {
-  const bgs = [['#061029', '#0e1d61'], ['#071836', '#0d3258'], ['#0c1a4b', '#192b75']];
-  const [c1, c2] = bgs[idx % bgs.length];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="260" fill="url(#cg)"/><g transform="translate(115, 22) scale(2.35)" opacity="0.16"><path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="none" stroke="#29bdf5" stroke-width="1"/><polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#29bdf5" fill-opacity="0.45"/></g><g transform="translate(20, 16) scale(0.30)" opacity="0.88"><path d="M34.3 2.9 C35.1 1.5 36.9 1.5 37.7 2.9 L42.5 13.8 L20.7 53.5 H38.0 L32.2 64 H3.6 C1.8 64 0.8 62.1 1.7 60.5 Z" fill="#ffffff"/><path d="M45.7 19.6 L68.3 60.5 C69.2 62.1 68.2 64 66.4 64 H37.4 L43.2 53.5 H51.3 L38.2 29.6 Z" fill="#38ccff"/><polygon points="36,36.5 42.6,48.5 29.4,48.5" fill="#7ce4ff"/></g><ellipse cx="200" cy="130" rx="145" ry="56" transform="rotate(-18 200 130)" fill="none" stroke="#29bdf5" stroke-opacity="0.24" stroke-width="1.8"/><circle cx="200" cy="122" r="46" fill="rgba(255,255,255,0.09)" stroke="#29bdf5" stroke-opacity="0.55" stroke-width="2"/><text x="200" y="135" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="32" fill="#ffffff">${initials}</text><text x="200" y="205" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="600" font-size="11" letter-spacing="1.6" fill="rgba(255,255,255,0.72)">DELTA AI TEKMER • DÖRTLÜ SARMAL</text></svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
 function ensureChannelModal() {
-  if (document.getElementById('channelDetailModal')) return;
-  const el = document.createElement('div');
-  el.className = 'modal fade';
-  el.id = 'channelDetailModal';
-  el.tabIndex = -1;
-  el.setAttribute('aria-labelledby', 'channelModalTitle');
-  el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content tekmer-soft-modal">
-        <div class="modal-header border-0 pb-0">
-          <div class="d-flex align-items-center gap-3">
-            <div class="board-modal-avatar" data-ch-initials aria-hidden="true">Δ</div>
-            <div>
-              <h2 class="modal-title h5 fw-bold text-primary mb-1" id="channelModalTitle" data-ch-name></h2>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="badge rounded-pill text-bg-primary fw-medium" data-ch-role></span>
-                <span class="badge rounded-pill text-bg-light border text-primary fw-medium" data-ch-focus></span>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Pencereyi kapat"></button>
-        </div>
-        <div class="modal-body pt-3">
-          <div class="small fw-semibold text-info mb-2" data-ch-org></div>
-          <p class="small text-secondary mb-3" data-ch-summary></p>
-          <div class="company-modal-note small">
-            <div class="fw-bold text-primary mb-1"><i class="bi bi-diagram-3-fill text-info me-1" aria-hidden="true"></i>Dörtlü Sarmal İş Birliği</div>
-            <span class="text-secondary">Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmaları Samsun Üniversitesi öncülüğünde bir araya getirilmektedir.</span>
-          </div>
-        </div>
-        <div class="modal-footer border-0 pt-0">
-          <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Kapat</button>
-          <a href="basvuru.html" class="btn-tekmer btn-sm"><span>Girişiminle Başvur</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </div>`;
-  document.body.appendChild(el);
+  ensureProfileModal({
+    id: 'channelDetailModal',
+    titleId: 'channelModalTitle',
+    prefix: 'ch',
+    bodyAttr: 'summary',
+    noteIcon: 'bi-diagram-3-fill',
+    noteTitle: 'Dörtlü Sarmal İş Birliği',
+    noteBody: 'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmaları Samsun Üniversitesi öncülüğünde bir araya getirilmektedir.',
+    ctaHtml: '<a href="basvuru.html" class="btn-tekmer btn-sm"><span>Girişiminle Başvur</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>'
+  });
 }
 
 function openChannelModal(idx) {
@@ -170,7 +126,7 @@ function renderChannels(groupId = 'all') {
       <div class="col-md-6 col-lg-4 d-flex filter-pop-in pop-d${idx % 3}" data-reveal data-reveal-delay="${(idx % 3) * 70}">
         <article class="board-card w-100">
           <div class="board-card__media ratio-16x10">
-            <img src="${createChannelVisual(ch.initials, idx)}" alt="${ch.name} — ${ch.role}" width="400" height="260" loading="lazy" decoding="async">
+            <img src="${createMonogramSvg({ initials: ch.initials, subtitle: 'DELTA AI TEKMER • DÖRTLÜ SARMAL', idx, compact: true })}" alt="${ch.name} — ${ch.role}" width="400" height="260" loading="lazy" decoding="async">
             <span class="board-card__role-pill">${ch.role}</span>
           </div>
           <div class="board-card__body">
@@ -199,7 +155,6 @@ function renderChannels(groupId = 'all') {
   }
 
   observeMotionElements(grid);
-  refreshKineticBindings(grid);
 }
 
 function renderEcosystemTargets() {
@@ -207,10 +162,7 @@ function renderEcosystemTargets() {
   if (!row) return;
   row.innerHTML = ECOSYSTEM_TARGETS.map((m) => {
     const decimals = m.decimals || 0;
-    const formatted = new Intl.NumberFormat(
-      'tr-TR',
-      decimals > 0 ? { minimumFractionDigits: decimals, maximumFractionDigits: decimals } : undefined
-    ).format(m.value);
+    const formatted = formatTrNumber(m.value, decimals);
     return `
       <div class="col-6 col-lg-3">
         <div class="ecosystem-stat h-100">

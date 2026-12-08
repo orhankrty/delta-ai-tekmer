@@ -540,8 +540,7 @@ function renderPreviewPane(item) {
     pane.innerHTML = `<div class="tekmer-search__preview-empty"><i class="bi bi-compass fs-2 text-info opacity-50 mb-2" aria-hidden="true"></i><div class="small text-secondary">${ui.empty}</div></div>`;
     return;
   }
-  const catLabels = { pages: ui.pages, services: ui.services, companies: ui.companies, programs: ui.programs, media: ui.media };
-  const catLabel = catLabels[item.category] || '';
+  const catLabel = ui[item.category] || '';
   const humanRoute = formatHumanRoute(item.url, ui, catLabel);
   pane.innerHTML = `
     <div class="tekmer-search__preview-flow">
@@ -587,16 +586,8 @@ function renderResults() {
     }
   }
 
-  const cats = [
-    ['all', ui.all],
-    ['pages', ui.pages],
-    ['services', ui.services],
-    ['companies', ui.companies],
-    ['programs', ui.programs],
-    ['media', ui.media]
-  ];
-  dialogEl.querySelector('#siteSearchCats').innerHTML = cats
-    .map(([id, label]) => `<button type="button" class="tekmer-search__cat-btn" data-search-cat="${id}" aria-pressed="${id === activeCategory}"><span>${label}</span><span class="tekmer-search__cat-count" data-no-i18n>${counts[id]}</span></button>`)
+  dialogEl.querySelector('#siteSearchCats').innerHTML = CAT_ORDER
+    .map((id) => `<button type="button" class="tekmer-search__cat-btn" data-search-cat="${id}" aria-pressed="${id === activeCategory}"><span>${ui[id]}</span><span class="tekmer-search__cat-count" data-no-i18n>${counts[id]}</span></button>`)
     .join('');
 
   const visible = matched
@@ -616,11 +607,10 @@ function renderResults() {
     return;
   }
 
-  const catLabels = { pages: ui.pages, services: ui.services, companies: ui.companies, programs: ui.programs, media: ui.media };
   listEl.innerHTML = visible
     .map(
       (item, idx) =>
-        `<li class="tekmer-search__item ${idx === activeIdx ? 'is-active' : ''}" data-result-idx="${idx}" role="option" aria-selected="${idx === activeIdx}"><a href="${item.url}"><span class="tekmer-search__item-icon" aria-hidden="true"><i class="bi ${item.icon}"></i></span><span class="tekmer-search__item-text"><span class="tekmer-search__item-title">${highlightMatches(item.localTitle, rawQ)}</span><span class="tekmer-search__item-desc">${highlightMatches(item.localDesc, rawQ)}</span></span><span class="tekmer-search__item-cat">${catLabels[item.category] || ''}</span></a></li>`
+        `<li class="tekmer-search__item ${idx === activeIdx ? 'is-active' : ''}" data-result-idx="${idx}" role="option" aria-selected="${idx === activeIdx}"><a href="${item.url}"><span class="tekmer-search__item-icon" aria-hidden="true"><i class="bi ${item.icon}"></i></span><span class="tekmer-search__item-text"><span class="tekmer-search__item-title">${highlightMatches(item.localTitle, rawQ)}</span><span class="tekmer-search__item-desc">${highlightMatches(item.localDesc, rawQ)}</span></span><span class="tekmer-search__item-cat">${ui[item.category] || ''}</span></a></li>`
     )
     .join('');
 

@@ -1,7 +1,7 @@
-import { prefersReducedMotion } from '../core/utils.js';
+import { positionFloatingPill, prefersReducedMotion } from '../core/utils.js';
 import { getCachedRect, invalidateRectCache, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
 
-const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .helix-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .tour-info-panel, .services-finder-card';
+const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .helix-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .services-finder-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
 const TILT_SELECTORS = '.hero-showcase-card, .bento-card, .stat-card, .pillar-card, .mv-card, .helix-card, .program-card, .board-card, .company-card';
 const MAGNETIC_SELECTORS = '.btn-tekmer-accent, .btn-tekmer, .back-to-top';
@@ -53,7 +53,6 @@ export function initKineticEngine() {
         resetAllTransforms();
       } else {
         startHeroTicker();
-        document.getElementById('a11yOsMotionChip')?.remove();
       }
     });
     window.addEventListener('tekmer:langchange', () => requestAnimationFrame(syncAllSlidingFilterPills));
@@ -186,7 +185,7 @@ function initUnifiedPointerEngine() {
 
   const hero = document.querySelector('.hero-section');
   const parallaxLayers = hero ? Array.from(hero.querySelectorAll('[data-mouse-parallax]')) : [];
-  const hoverSelector = 'a, button, .bento-card, .flip-card, .company-card, .media-card, .tour-room-btn, input[type="range"]';
+  const hoverSelector = 'a, button, .bento-card, .flip-card, .company-card, .media-card';
 
   let activeSpot = null;
   let activeTilt = null;
@@ -387,12 +386,7 @@ function initNavbarKineticPill() {
       pill.classList.remove('is-visible');
       return;
     }
-    const navRect = nav.getBoundingClientRect();
-    const elRect = el.getBoundingClientRect();
-    pill.style.width = `${elRect.width}px`;
-    pill.style.height = `${elRect.height}px`;
-    pill.style.transform = `translate3d(${(elRect.left - navRect.left).toFixed(1)}px, ${(elRect.top - navRect.top).toFixed(1)}px, 0)`;
-    pill.classList.add('is-visible');
+    positionFloatingPill(pill, nav, el);
   };
 
   nav.querySelectorAll(':scope > .nav-item > .nav-link').forEach((link) => {
@@ -461,13 +455,7 @@ function initSlidingFilterPills() {
         pill.classList.remove('is-visible');
         return;
       }
-      const gRect = group.getBoundingClientRect();
-      const aRect = active.getBoundingClientRect();
-      if (!aRect.width) return;
-      pill.style.width = `${aRect.width}px`;
-      pill.style.height = `${aRect.height}px`;
-      pill.style.transform = `translate3d(${(aRect.left - gRect.left).toFixed(1)}px, ${(aRect.top - gRect.top).toFixed(1)}px, 0)`;
-      pill.classList.add('is-visible');
+      positionFloatingPill(pill, group, active);
     };
 
     group.addEventListener('click', () => requestAnimationFrame(() => requestAnimationFrame(sync)));
@@ -666,21 +654,17 @@ function initVelocityMarquee() {
   const tracks = Array.from(document.querySelectorAll('.marquee-track'));
   if (!tracks.length) return;
   let decayTimer = 0;
+  const setRate = (rate) => {
+    tracks.forEach((track) => {
+      const anim = track.getAnimations?.()?.[0];
+      if (anim) anim.playbackRate = rate;
+    });
+  };
 
   subscribeScroll(({ velocity }) => {
     if (prefersReducedMotion()) return;
-    const boost = Math.min(2.4, Math.abs(velocity) * 0.85);
-    const rate = 1 + boost;
-    tracks.forEach((track) => {
-      const anims = track.getAnimations?.();
-      if (anims && anims[0]) anims[0].playbackRate = rate;
-    });
+    setRate(1 + Math.min(2.4, Math.abs(velocity) * 0.85));
     clearTimeout(decayTimer);
-    decayTimer = setTimeout(() => {
-      tracks.forEach((track) => {
-        const anims = track.getAnimations?.();
-        if (anims && anims[0]) anims[0].playbackRate = 1;
-      });
-    }, 180);
+    decayTimer = setTimeout(() => setRate(1), 180);
   }, false);
 }
