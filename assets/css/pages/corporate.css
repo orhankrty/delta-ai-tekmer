@@ -76,6 +76,7 @@
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-lg);
   height: 100%;
+  contain: layout style;
   box-shadow: var(--tekmer-shadow-sm);
   transition: transform var(--dur-med) var(--ease-out-expo), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease;
 }
@@ -237,8 +238,7 @@
   max-width: calc(100% - 1.7rem);
   padding: 0.28rem 0.72rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(6, 16, 41, 0.86);
-  backdrop-filter: blur(8px);
+  background: rgba(6, 16, 41, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--palette-white);
   font-size: 0.72rem;

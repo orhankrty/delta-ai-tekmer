@@ -268,7 +268,7 @@
   position: absolute;
   inset: 0;
   transform-origin: center center;
-  transform: scale(var(--stage-zoom, 1.08)) translate3d(var(--stage-pan-x, 0px), var(--stage-pan-y, 0px), 0);
+  transform: scale(1.08) translate3d(0, 0, 0);
   will-change: transform;
 }
 
@@ -339,9 +339,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(12, 23, 51, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(255, 255, 255, 0.84);
+  background: rgba(12, 23, 51, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.86);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -366,8 +365,7 @@
 .tour-stage-pin__label {
   padding: 0.28rem 0.68rem;
   border-radius: var(--tekmer-radius-pill);
-  background: rgba(12, 23, 51, 0.86);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 21, 48, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #ffffff;
   font-size: 0.72rem;
@@ -395,9 +393,9 @@
   max-width: min(440px, calc(100% - 17.5rem));
   padding: 0.78rem 1.02rem;
   border-radius: 16px;
-  background: rgba(8, 18, 44, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 18, 44, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 14px 34px -10px rgba(4, 10, 29, 0.45);
   color: #ffffff;
@@ -446,9 +444,9 @@
   width: min(370px, calc(100% - 2.2rem));
   padding: 1rem 1.15rem;
   border-radius: 18px;
-  background: linear-gradient(160deg, rgba(10, 24, 66, 0.94) 0%, rgba(6, 16, 41, 0.93) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(160deg, rgba(10, 24, 66, 0.95) 0%, rgba(6, 16, 41, 0.94) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(108, 214, 255, 0.44);
   color: #ffffff;
   box-shadow: 0 22px 48px rgba(4, 10, 29, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.15);
@@ -531,10 +529,8 @@
   gap: 0.34rem;
   padding: 0.38rem 0.82rem;
   border-radius: var(--tekmer-radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(8, 18, 44, 0.66);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 18, 44, 0.84);
   color: rgba(255, 255, 255, 0.95);
   font-size: 0.74rem;
   font-weight: 600;
@@ -782,6 +778,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  contain: layout style;
   box-shadow: 0 8px 24px rgba(14, 29, 97, 0.045);
   transition: transform var(--dur-med) var(--ease-out-expo),
               border-color var(--dur-fast) ease,

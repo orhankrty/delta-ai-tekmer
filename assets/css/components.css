@@ -90,6 +90,7 @@
   border-radius: var(--tekmer-radius-lg);
   height: 100%;
   overflow: hidden;
+  contain: layout style;
   box-shadow: var(--tekmer-shadow-sm);
   transition: transform var(--dur-med) var(--ease-out-expo), box-shadow var(--dur-med) ease, border-color var(--dur-med) ease;
 }
@@ -123,6 +124,7 @@
   line-height: 1.1;
   margin-bottom: 0.4rem;
   font-variant-numeric: tabular-nums;
+  contain: layout style;
 }
 
 .stat-card__label {
