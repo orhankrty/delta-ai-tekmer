@@ -9,8 +9,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/giris-danisma-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-sign.jpg',
     capacity: 'Ballıca Kampüsü • 2026 Sonu Açılış Hedefi',
-    specs: ['KOSGEB Resmî Onaylı', '19,5 Milyon TL Destek', 'Ön Kuluçka & Kuluçka'],
-    floor: { x: 170, y: 212, zone: 'Giriş' },
     description:
       'Samsun Üniversitesi Ballıca Kampüsü’nde konumlanan DELTA AI TEKMER’in karşılama, ön kuluçka yönlendirme ve ekosistem bilgilendirme noktası.',
     defaultYaw: '0deg',
@@ -46,8 +44,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/ortak-calisma-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-coworking.jpg',
     capacity: 'Samsun Üniversitesi Ballıca Kampüsü',
-    specs: ['Ortak Üretim Alanı', 'Bütüncül Destek', '2026 Sonu Açılış'],
-    floor: { x: 170, y: 138, zone: 'Merkez' },
     description:
       'Öğrenciler, akademisyenler, girişimciler, araştırmacılar, teknoloji geliştiriciler ve iş dünyası ortakları için ortak buluşma ve üretim alanı.',
     defaultYaw: '15deg',
@@ -84,8 +80,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/yapay-zeka-odagi-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-team-office.jpg',
     capacity: 'Yapay Zekâ • Yazılım • Büyük Veri',
-    specs: ['Veri Analitiği', 'Dijitalleşme', '8 Dönüşüm Sektörü'],
-    floor: { x: 270, y: 152, zone: 'İhtisas' },
     description:
       'Yapay zekâ, yazılım, büyük veri, veri analitiği ve dijitalleşme teknolojileri alanlarında 8 öncelikli sektörün dönüşümüne yönelik çözümlerin geliştirildiği ihtisas odağı.',
     defaultYaw: '0deg',
@@ -121,8 +115,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/milli-teknoloji-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-team-office.jpg',
     capacity: 'Samsun Üniversitesi Teknoloji Altyapısı',
-    specs: ['Millî Teknoloji Atölyesi', 'TEKNOFEST', 'Proje Tabanlı Eğitim'],
-    floor: { x: 105, y: 78, zone: 'Ar-Ge' },
     description:
       'Samsun Üniversitesi’nin araştırma projeleri, proje tabanlı eğitim yaklaşımı, Millî Teknoloji Atölyesi ve TEKNOFEST çalışmalarıyla bütünleşik Ar-Ge ve prototipleme bağlantısı.',
     defaultYaw: '0deg',
@@ -158,8 +150,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/mentorluk-egitim-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-interior-corridor.jpg',
     capacity: '19,5 Milyon TL KOSGEB Destekli Hizmetler',
-    specs: ['Eğitim & Mentörlük', 'Şirketleşme', 'Fikrî & Sınai Mülkiyet'],
-    floor: { x: 70, y: 184, zone: 'Kuluçka' },
     description:
       'Eğitim, mentörlük, danışmanlık, şirketleşme ile fikrî ve sınai mülkiyet hakları desteklerinin sürdürülebilir biçimde yürütüldüğü gelişim istasyonu.',
     defaultYaw: '0deg',
@@ -195,8 +185,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/sanayi-isbirligi-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-wide.jpg',
     capacity: 'Üniversite • Özel Sektör • STK • Kamu',
-    specs: ['Dörtlü Sarmal', 'Üniversite–Sanayi', 'STK İş Birliği Ağları'],
-    floor: { x: 268, y: 80, zone: 'Sanayi' },
     description:
       'Üniversitenin akademik bilgi birikimi, özel sektörün üretim deneyimi ve pazar bilgisi, STK iş birliği ağları ve kamu desteklerini birleştiren Dörtlü Sarmal istasyonu.',
     defaultYaw: '0deg',
@@ -232,8 +220,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/finansman-yatirim-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-entrance-ramp.jpg',
     capacity: '19,5 Milyon TL KOSGEB Onaylı Merkez',
-    specs: ['KOSGEB Desteği', 'Finansmana Erişim', 'Yatırımcı Bağlantıları'],
-    floor: { x: 185, y: 54, zone: 'Finansman' },
     description:
       'Girişimciler için finansmana erişim, kamu destek mekanizmaları ve yatırımcı bağlantılarının geliştirildiği destek istasyonu.',
     defaultYaw: '0deg',
@@ -269,8 +255,6 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/global-olceklenme-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-sign.jpg',
     capacity: 'İlk 3 Yılda 24 • 5 Yılda 30 Girişim',
-    specs: ['24 / 30 Girişim', 'En Az 12 Ölçeklenme', 'Uluslararası Pazarlar'],
-    floor: { x: 68, y: 112, zone: 'Ölçeklenme' },
     description:
       'İlk üç yılda 24, beş yıl içinde 30 teknoloji girişimini destekleyerek en az 12 girişimin büyüyerek daha geniş ulusal ve uluslararası pazarlara ulaşmasına katkı sağlayan ölçeklenme odağı.',
     defaultYaw: '0deg',
