@@ -245,14 +245,6 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 575.98px) {
-  .about-floating-badge {
-    position: static;
-    margin-top: 1rem;
-    max-width: none;
-  }
-}
-
 .services-showcase {
   position: relative;
   background: var(--tekmer-grad-dark);
@@ -317,6 +309,12 @@
 }
 
 @media (max-width: 575.98px) {
+  .about-floating-badge {
+    position: static;
+    margin-top: 1rem;
+    max-width: none;
+  }
+
   .hero-content .d-flex.flex-wrap > a,
   .hero-content .d-flex.flex-wrap > button {
     flex: 1 1 auto;

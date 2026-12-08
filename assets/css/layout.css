@@ -13,6 +13,7 @@
   width: 100%;
   height: 100%;
   background: var(--tekmer-grad-accent);
+  box-shadow: 0 0 12px rgba(41, 189, 245, 0.72);
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress, 0));
   will-change: transform;
@@ -29,27 +30,6 @@
 
 .tekmer-topbar.py-2 {
   padding-block: 0.36rem !important;
-}
-
-.a11y-motion-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.7rem;
-  border-radius: var(--tekmer-radius-pill);
-  border: 1px solid rgba(41, 189, 245, 0.55);
-  background: rgba(41, 189, 245, 0.16);
-  color: #dff7ff;
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-  min-height: 1.85rem;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
-}
-
-.a11y-motion-chip:hover {
-  background: rgba(41, 189, 245, 0.30);
-  border-color: var(--tekmer-accent-light);
 }
 
 .tekmer-topbar a {
@@ -242,9 +222,11 @@ html[dir="rtl"] .a11y-menu {
 
 .tekmer-header.is-scrolled .tekmer-navbar {
   padding-block: 0.45rem;
-  background-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 34px rgba(6, 16, 41, 0.08);
-  border-bottom-color: rgba(0, 160, 224, 0.14);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  box-shadow: 0 10px 30px rgba(6, 16, 41, 0.08);
+  border-bottom-color: rgba(var(--tekmer-accent-rgb), 0.16);
 }
 
 .tekmer-navbar .navbar-brand {
@@ -275,18 +257,6 @@ html[dir="rtl"] .a11y-menu {
 
 .tekmer-header.is-scrolled .navbar-brand img {
   height: 46px;
-}
-
-@media (max-width: 575.98px) {
-  .tekmer-navbar .navbar-brand,
-  .tekmer-header.is-scrolled .navbar-brand {
-    height: 40px;
-  }
-
-  .tekmer-navbar .navbar-brand img,
-  .tekmer-header.is-scrolled .navbar-brand img {
-    height: 42px;
-  }
 }
 
 .tekmer-navbar .nav-link {
@@ -856,6 +826,7 @@ html[dir="rtl"] .tekmer-navbar .dropdown-item:focus-visible .dd-item__arrow {
 
 .tekmer-offcanvas {
   --bs-offcanvas-width: min(86vw, 350px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .tekmer-offcanvas .offcanvas-header {
@@ -1395,36 +1366,46 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   opacity: 0.9;
 }
 
-.tekmer-search__input {
+.tekmer-search__input,
+.tekmer-soft-search__input {
   flex: 1;
+  min-width: 0;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--tekmer-ink-900);
-  font-size: 1.03rem;
   font-weight: 500;
-  min-width: 0;
 }
 
-.tekmer-search__input::placeholder {
+.tekmer-search__input {
+  font-size: 1.03rem;
+}
+
+.tekmer-search__input::placeholder,
+.tekmer-soft-search__input::placeholder {
   color: var(--palette-slate-400);
   font-weight: 400;
 }
 
-.tekmer-search__input::-webkit-search-cancel-button {
+.tekmer-search__input::-webkit-search-cancel-button,
+.tekmer-soft-search__input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
-.tekmer-search__clear {
+.tekmer-search__clear,
+.tekmer-soft-search__clear {
   border: 0;
   background: transparent;
   color: var(--tekmer-ink-600);
-  padding: 0.3rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.tekmer-search__clear {
+  padding: 0.3rem;
   opacity: 0.65;
   transition: opacity 150ms ease, color 150ms ease;
 }
@@ -1771,9 +1752,6 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
 .tekmer-search__action-desc {
   font-size: 0.72rem;
   color: var(--tekmer-ink-600);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .tekmer-soft-search {
@@ -1803,36 +1781,12 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
 }
 
 .tekmer-soft-search__input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--tekmer-ink-900);
   font-size: 0.95rem;
-  font-weight: 500;
   padding-block: 0.36rem;
 }
 
-.tekmer-soft-search__input::placeholder {
-  color: var(--palette-slate-400);
-  font-weight: 400;
-}
-
-.tekmer-soft-search__input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
 .tekmer-soft-search__clear {
-  border: 0;
-  background: transparent;
-  color: var(--tekmer-ink-600);
   padding: 0.25rem 0.32rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   transition: color 150ms ease;
 }
 
@@ -1953,20 +1907,23 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   gap: 0.08rem;
 }
 
-.tekmer-inline-search__txt strong {
-  font-size: 0.88rem;
-  color: var(--tekmer-primary);
+.tekmer-inline-search__txt strong,
+.tekmer-inline-search__txt span,
+.tekmer-search__action-desc,
+.tekmer-search__item-desc {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.tekmer-inline-search__txt strong {
+  font-size: 0.88rem;
+  color: var(--tekmer-primary);
+}
+
 .tekmer-inline-search__txt span {
   font-size: 0.77rem;
   color: var(--tekmer-ink-600);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .tekmer-inline-search__empty {
@@ -2066,9 +2023,6 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   display: block;
   font-size: 0.79rem;
   color: var(--tekmer-ink-600);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .tekmer-search__item-cat {
@@ -2172,6 +2126,15 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
 }
 
 @media (max-width: 575.98px) {
+  .tekmer-navbar .navbar-brand,
+  .tekmer-header.is-scrolled .navbar-brand {
+    height: 40px;
+  }
+
+  .tekmer-header.is-scrolled .navbar-brand img {
+    height: 42px;
+  }
+
   .tekmer-navbar .navbar-brand img {
     max-width: min(216px, 58vw);
     height: auto;
@@ -2184,10 +2147,7 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
     border-radius: 18px;
   }
 
-  .tekmer-search__foot {
-    display: none;
-  }
-
+  .tekmer-search__foot,
   .tekmer-search__item-cat {
     display: none;
   }
@@ -2201,8 +2161,4 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
     right: auto;
     left: max(1rem, env(safe-area-inset-left, 0px));
   }
-}
-
-.tekmer-offcanvas {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
