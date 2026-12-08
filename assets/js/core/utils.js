@@ -3,12 +3,15 @@ let toastTimer = null;
 export function syncMotionAttr() {
   const root = document.documentElement;
   const reduced = root.getAttribute('data-reduced-motion') === 'true';
-  root.setAttribute('data-motion', reduced ? 'off' : 'on');
+  const next = reduced ? 'off' : 'on';
+  if (root.getAttribute('data-motion') !== next) {
+    root.setAttribute('data-motion', next);
+  }
   return reduced;
 }
 
 export function prefersReducedMotion() {
-  return syncMotionAttr();
+  return document.documentElement.getAttribute('data-reduced-motion') === 'true';
 }
 
 export function announceA11y(message, targetId = 'a11yLiveRegion') {

@@ -1,6 +1,5 @@
 import { prefersReducedMotion } from '../core/utils.js';
 
-const SESSION_KEY = 'tekmer_preloader_seen';
 const COPY_BY_LANG = {
   tr: {
     sub: 'Fikirden Girişime, Projeden Ticarileşmeye',
@@ -40,7 +39,6 @@ export function initPreloader() {
 
   const savedLang = localStorage.getItem('tekmer_lang') || 'tr';
   const copy = COPY_BY_LANG[savedLang] || COPY_BY_LANG.tr;
-  const isRepeat = sessionStorage.getItem(SESSION_KEY) === '1';
 
   if (!overlay) {
     overlay = document.createElement('div');
@@ -49,8 +47,6 @@ export function initPreloader() {
     overlay.setAttribute('aria-hidden', 'true');
     document.body.prepend(overlay);
   }
-
-  if (isRepeat) overlay.classList.add('is-repeat');
 
   if (!overlay.querySelector('.tekmer-preloader__stage')) {
     overlay.innerHTML = `
@@ -117,23 +113,29 @@ export function initPreloader() {
   const phaseEl = overlay.querySelector('.tekmer-preloader__phase');
   const barFillEl = overlay.querySelector('.tekmer-preloader__bar-fill');
 
-  const targetDuration = isRepeat ? 1350 : 2450;
-  const holdDelay = isRepeat ? 200 : 320;
-  const exitDuration = isRepeat ? 560 : 720;
+  const targetDuration = 1220;
+  const holdDelay = 100;
+  const exitDuration = 480;
   const startTime = performance.now();
   let rafId = 0;
   let lastPhaseIdx = 0;
+  let lastPct = -1;
+  let lastDash = RING_CIRC;
 
   const setProgress = (val) => {
     const clamped = Math.max(0, Math.min(100, val));
-    if (arcEl) {
-      arcEl.style.strokeDashoffset = (RING_CIRC * (1 - clamped / 100)).toFixed(2);
-    }
-    if (pctEl) {
-      pctEl.textContent = `${String(Math.round(clamped)).padStart(2, '0')}%`;
-    }
     if (barFillEl) {
       barFillEl.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
+    }
+    const dash = RING_CIRC * (1 - clamped / 100);
+    if (arcEl && (Math.abs(dash - lastDash) >= 3 || clamped === 100)) {
+      lastDash = dash;
+      arcEl.style.strokeDashoffset = dash.toFixed(1);
+    }
+    const pctInt = Math.round(clamped);
+    if (pctEl && pctInt !== lastPct) {
+      lastPct = pctInt;
+      pctEl.textContent = `${String(pctInt).padStart(2, '0')}%`;
     }
     const phaseIdx = clamped >= 75 ? 2 : clamped >= 33 ? 1 : 0;
     if (phaseEl && phaseIdx !== lastPhaseIdx) {
@@ -146,11 +148,10 @@ export function initPreloader() {
     if (finished) return;
     finished = true;
     if (rafId) cancelAnimationFrame(rafId);
-    sessionStorage.setItem(SESSION_KEY, '1');
     setProgress(100);
     overlay.classList.add('is-complete');
-    const waitHold = immediate ? 40 : holdDelay;
-    const waitExit = immediate ? 420 : exitDuration;
+    const waitHold = immediate ? 30 : holdDelay;
+    const waitExit = immediate ? 320 : exitDuration;
     setTimeout(() => {
       overlay.classList.add('is-exiting');
       dispatchDone();
@@ -179,7 +180,7 @@ export function initPreloader() {
     }
   };
   window.addEventListener('keydown', onEsc);
-  setTimeout(() => dismiss(false), 5400);
+  setTimeout(() => dismiss(false), 3200);
 }
 
 function dispatchDone() {

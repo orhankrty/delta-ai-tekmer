@@ -1,6 +1,6 @@
 import { TOUR_SCENES } from '../data/tour-scenes.js';
 import { announceA11y, prefersReducedMotion } from '../core/utils.js';
-import { registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
+import { isScrolling, registerFrameTask, unregisterFrameTask } from '../core/frame-bus.js';
 
 let viewerInstance = null;
 let virtualTourPlugin = null;
@@ -14,6 +14,7 @@ let stageVisible = true;
 let stageWidth = 1120;
 let stageHeight = 520;
 let breathPhase = 0;
+let lastBreathAt = 0;
 let panX = 0;
 let panY = 0;
 let velX = 0;
@@ -167,9 +168,7 @@ function applyStageTransform(smooth = false) {
   if (!canvas) return;
   clampPan();
   canvas.classList.toggle('is-smooth', smooth && !prefersReducedMotion());
-  canvas.style.setProperty('--stage-zoom', zoom.toFixed(3));
-  canvas.style.setProperty('--stage-pan-x', `${panX.toFixed(1)}px`);
-  canvas.style.setProperty('--stage-pan-y', `${panY.toFixed(1)}px`);
+  canvas.style.transform = `scale(${zoom.toFixed(3)}) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
 }
 
 function syncStageLoop() {
@@ -181,13 +180,13 @@ function syncStageLoop() {
   }
 }
 
-function tickStagePhysics(_now, dt) {
+function tickStagePhysics(now, dt) {
   if (viewMode !== 'stage' || !stageVisible || prefersReducedMotion()) {
     syncStageLoop();
     return;
   }
 
-  if (dragging) return;
+  if (dragging || isScrolling()) return;
 
   if (Math.abs(velX) > 0.15 || Math.abs(velY) > 0.15) {
     panX += velX * dt;
@@ -200,7 +199,10 @@ function tickStagePhysics(_now, dt) {
   }
 
   if (!activeMarkerId) {
-    breathPhase += dt * (guidedTourActive ? 0.0085 : 0.0032);
+    if (lastBreathAt && now - lastBreathAt < 32) return;
+    const stepDt = lastBreathAt ? Math.min(3, (now - lastBreathAt) / 16.6667) : dt;
+    lastBreathAt = now;
+    breathPhase += stepDt * (guidedTourActive ? 0.0085 : 0.0032);
     const amp = Math.min(22, ((zoom - 1) * stageWidth) / (2.8 * zoom));
     panX = Math.sin(breathPhase) * amp;
     applyStageTransform(false);
@@ -520,7 +522,7 @@ function renderSpaceDeck() {
     (s, idx) => `
       <button type="button" class="tour-strip-card" data-tour-room="${s.id}" aria-current="${s.id === activeSceneId}">
         <span class="tour-strip-card__thumb">
-          <img src="${s.fallbackImage}" alt="" width="120" height="76" loading="eager" decoding="async">
+          <img src="${s.thumb || s.fallbackImage}" alt="" width="120" height="76" loading="eager" decoding="async">
           <span class="tour-strip-card__check" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
         </span>
         <span class="tour-strip-card__meta">

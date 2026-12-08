@@ -1,5 +1,5 @@
 import { positionFloatingPill, prefersReducedMotion } from '../core/utils.js';
-import { getCachedRect, invalidateRectCache, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
+import { getCachedRect, invalidateRectCache, isScrolling, registerFrameTask, unregisterFrameTask, subscribeScroll, subscribeResize } from '../core/frame-bus.js';
 
 const SPOTLIGHT_SELECTORS = '.stat-card, .pillar-card, .mv-card, .helix-card, .board-card, .law-card, .quick-nav-card, .service-block, .program-card, .company-card, .media-card, .news-card, .contact-info-card, .bento-card, .hero-showcase-card, .incentive-sim, .process-step, .form-card, .services-finder-card';
 const DARK_SPOTLIGHT_SELECTORS = '.hero-showcase-card, .bento-card';
@@ -45,7 +45,6 @@ export function initKineticEngine() {
     initHeroWordTicker();
     initClickShockwaves();
     initSectionDotRail();
-    initVelocityMarquee();
 
     window.addEventListener('tekmer:motionchange', (e) => {
       if (e.detail?.reduced) {
@@ -191,6 +190,7 @@ function initUnifiedPointerEngine() {
   let activeTilt = null;
   let activeMag = null;
   let cursorActive = false;
+  let cursorHovering = false;
   let targetX = -100;
   let targetY = -100;
   let curX = -100;
@@ -198,6 +198,10 @@ function initUnifiedPointerEngine() {
   let pointerRaf = 0;
   let haloActive = false;
   let lastTarget = null;
+
+  const setRingTransform = (x, y) => {
+    ring.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${cursorHovering ? 1 : 0.64})`;
+  };
 
   const clearHover = () => {
     if (activeTilt) {
@@ -231,14 +235,12 @@ function initUnifiedPointerEngine() {
     const dy = targetY - curY;
     curX += dx * factor;
     curY += dy * factor;
-    ring.style.setProperty('--cursor-x', `${curX.toFixed(1)}px`);
-    ring.style.setProperty('--cursor-y', `${curY.toFixed(1)}px`);
+    setRingTransform(curX, curY);
     dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
     if (Math.abs(dx) <= 0.3 && Math.abs(dy) <= 0.3) {
       curX = targetX;
       curY = targetY;
-      ring.style.setProperty('--cursor-x', `${curX.toFixed(1)}px`);
-      ring.style.setProperty('--cursor-y', `${curY.toFixed(1)}px`);
+      setRingTransform(curX, curY);
       haloActive = false;
       unregisterFrameTask('kinetic-cursor-halo');
     }
@@ -246,8 +248,14 @@ function initUnifiedPointerEngine() {
 
   const processFrame = () => {
     pointerRaf = 0;
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isScrolling()) return;
     const t = lastTarget;
+    const nextHover = Boolean(t?.closest?.(hoverSelector));
+    if (nextHover !== cursorHovering) {
+      cursorHovering = nextHover;
+      ring.classList.toggle('is-hovering', cursorHovering);
+      setRingTransform(curX, curY);
+    }
 
     const spot = t?.closest?.('.kinetic-spot') || null;
     if (spot !== activeSpot) {
@@ -318,11 +326,11 @@ function initUnifiedPointerEngine() {
         curX = targetX;
         curY = targetY;
         cursorActive = true;
+        setRingTransform(curX, curY);
         ring.classList.add('is-visible');
         dot.classList.add('is-visible');
       }
-      ring.classList.toggle('is-hovering', Boolean(e.target?.closest?.(hoverSelector)));
-      if (!pointerRaf) pointerRaf = requestAnimationFrame(processFrame);
+      if (!isScrolling() && !pointerRaf) pointerRaf = requestAnimationFrame(processFrame);
       if (!haloActive) {
         haloActive = true;
         registerFrameTask('kinetic-cursor-halo', tickHalo);
@@ -350,11 +358,11 @@ function initUnifiedPointerEngine() {
 
 function initViewportAnimationGate() {
   if (!('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.hero-section, .page-hero, .kinetic-section, .section-dark, .cta-showcase, .ecosystem-banner, .newsletter-band');
+  const targets = document.querySelectorAll('.hero-section, .page-hero, .kinetic-section, .section-dark, .services-showcase, .cta-showcase, .ecosystem-banner, .newsletter-band, .marquee-viewport');
   if (!targets.length) return;
   const obs = new IntersectionObserver(
     (entries) => entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)),
-    { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
+    { rootMargin: '0px', threshold: 0.01 }
   );
   targets.forEach((el) => obs.observe(el));
 }
@@ -506,17 +514,33 @@ function initProcessBeam() {
   const fill = document.getElementById('processBeamFill');
   if (!wrap || !fill) return;
   const steps = Array.from(wrap.querySelectorAll('.process-step'));
+  let beamVisible = !('IntersectionObserver' in window);
+  let lastLit = -1;
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        beamVisible = Boolean(entries[0]?.isIntersecting);
+      },
+      { rootMargin: '140px 0px 140px 0px', threshold: 0.01 }
+    ).observe(wrap);
+  }
+
   subscribeScroll(({ vh }) => {
     if (prefersReducedMotion()) {
-      fill.style.setProperty('--beam-ratio', '1');
+      fill.style.transform = 'scaleX(1)';
       steps.forEach((s) => s.classList.add('is-lit'));
       return;
     }
-    const rect = wrap.getBoundingClientRect();
+    if (!beamVisible) return;
+    const rect = getCachedRect(wrap);
     const ratio = Math.min(1, Math.max(0.16, (vh * 0.78 - rect.top) / Math.max(1, rect.height + vh * 0.25)));
-    fill.style.setProperty('--beam-ratio', ratio.toFixed(3));
+    fill.style.transform = `scaleX(${ratio.toFixed(3)})`;
     const lit = Math.max(1, Math.ceil(ratio * steps.length));
-    steps.forEach((s, i) => s.classList.toggle('is-lit', i < lit));
+    if (lit !== lastLit) {
+      lastLit = lit;
+      steps.forEach((s, i) => s.classList.toggle('is-lit', i < lit));
+    }
   });
 }
 
@@ -648,23 +672,4 @@ function initSectionDotRail() {
     { rootMargin: '-28% 0px -48% 0px', threshold: [0.05, 0.25, 0.5] }
   );
   sections.forEach((sec) => obs.observe(sec));
-}
-
-function initVelocityMarquee() {
-  const tracks = Array.from(document.querySelectorAll('.marquee-track'));
-  if (!tracks.length) return;
-  let decayTimer = 0;
-  const setRate = (rate) => {
-    tracks.forEach((track) => {
-      const anim = track.getAnimations?.()?.[0];
-      if (anim) anim.playbackRate = rate;
-    });
-  };
-
-  subscribeScroll(({ velocity }) => {
-    if (prefersReducedMotion()) return;
-    setRate(1 + Math.min(2.4, Math.abs(velocity) * 0.85));
-    clearTimeout(decayTimer);
-    decayTimer = setTimeout(() => setRate(1), 180);
-  }, false);
 }

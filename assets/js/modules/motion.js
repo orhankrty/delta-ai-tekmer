@@ -97,16 +97,21 @@ const LOCALE_BY_LANG = {
   ar: 'ar-EG'
 };
 
+const formatterCache = new Map();
+
 const formatNumber = (n, decimals = 0) => {
   const lang = document.documentElement.lang || 'tr';
   const locale = LOCALE_BY_LANG[lang] || 'tr-TR';
-  if (decimals > 0) {
-    return new Intl.NumberFormat(locale, {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals
-    }).format(n);
+  const key = `${locale}:${decimals}`;
+  let fmt = formatterCache.get(key);
+  if (!fmt) {
+    fmt = new Intl.NumberFormat(
+      locale,
+      decimals > 0 ? { minimumFractionDigits: decimals, maximumFractionDigits: decimals } : undefined
+    );
+    formatterCache.set(key, fmt);
   }
-  return new Intl.NumberFormat(locale).format(Math.round(n));
+  return fmt.format(decimals > 0 ? n : Math.round(n));
 };
 
 function formatCounterDisplay(value, prefix, suffix, decimals = 0) {
@@ -154,6 +159,7 @@ function animateCounter(el) {
   const suffix = el.dataset.suffix || '';
   const duration = 1150;
   const start = performance.now();
+  let lastText = el.textContent;
 
   const tick = (now) => {
     if (prefersReducedMotion()) {
@@ -162,7 +168,11 @@ function animateCounter(el) {
     }
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = formatCounterDisplay(target * eased, prefix, suffix, decimals);
+    const nextText = formatCounterDisplay(target * eased, prefix, suffix, decimals);
+    if (nextText !== lastText) {
+      lastText = nextText;
+      el.textContent = nextText;
+    }
     if (progress < 1) {
       requestAnimationFrame(tick);
     } else {

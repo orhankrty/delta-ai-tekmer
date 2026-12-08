@@ -1,6 +1,7 @@
 import { SERVICES_DATA } from '../data/services.js';
 import { observeMotionElements } from '../modules/motion.js';
 import { bindClearableInput, initLightbox, normalizeText, prefersReducedMotion } from '../core/utils.js';
+import { subscribeScrollEnd } from '../core/frame-bus.js';
 
 const SERVICE_GOALS = {
   all: null,
@@ -175,7 +176,20 @@ function initServiceQuickFinder() {
 function initServiceScrollSpy() {
   const sections = document.querySelectorAll('.service-block[id]');
   const navLinks = document.querySelectorAll('[data-service-nav]');
+  const track = document.getElementById('servicesSubnavTrack');
   if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
+
+  let activeLink = null;
+  let lastCenteredLink = null;
+  const centerActiveTab = () => {
+    if (!track || !activeLink || activeLink === lastCenteredLink) return;
+    lastCenteredLink = activeLink;
+    if (track.scrollWidth <= track.clientWidth + 2) return;
+    const left = activeLink.offsetLeft - (track.clientWidth - activeLink.offsetWidth) * 0.5;
+    track.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  };
+
+  subscribeScrollEnd(centerActiveTab);
 
   const setActive = (id) => {
     navLinks.forEach((link) => {
@@ -183,7 +197,7 @@ function initServiceScrollSpy() {
       link.classList.toggle('is-active', match);
       if (match) {
         link.setAttribute('aria-current', 'location');
-        link.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+        activeLink = link;
       } else {
         link.removeAttribute('aria-current');
       }

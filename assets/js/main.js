@@ -263,15 +263,20 @@ function initBackToTop() {
   const arc = btn.querySelector('.back-to-top__arc');
   const ringCirc = 135.09;
   let wasVisible = null;
+  let lastOffset = ringCirc;
   subscribeScroll(({ scrollY, progress }) => {
     const next = scrollY > 420;
     if (next !== wasVisible) {
       wasVisible = next;
       btn.classList.toggle('is-visible', next);
     }
-    if (arc) {
+    if (arc && next) {
       const ratio = Math.max(0, Math.min(1, progress || 0));
-      arc.style.strokeDashoffset = (ringCirc * (1 - ratio)).toFixed(2);
+      const offset = ringCirc * (1 - ratio);
+      if (Math.abs(offset - lastOffset) >= 1.5 || ratio <= 0.01 || ratio >= 0.99) {
+        lastOffset = offset;
+        arc.style.strokeDashoffset = offset.toFixed(1);
+      }
     }
   });
   btn.addEventListener('click', () => {

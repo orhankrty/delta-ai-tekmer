@@ -1,5 +1,6 @@
 const frameTasks = new Map();
 const scrollListeners = new Set();
+const scrollEndListeners = new Set();
 const resizeListeners = new Set();
 let rectCache = new WeakMap();
 
@@ -7,26 +8,65 @@ let rafId = 0;
 let lastNow = 0;
 let scrollRaf = 0;
 let resizeRaf = 0;
+let scrollIdleTimer = 0;
+let scrollingNow = false;
 let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
 let lastScrollAt = 0;
 let smoothVelocity = 0;
 let scrollDir = 1;
+let cachedVh = typeof window !== 'undefined' ? window.innerHeight || 800 : 800;
+let cachedVw = typeof window !== 'undefined' ? window.innerWidth || 1280 : 1280;
+let cachedMaxScroll = 1;
 let busBound = false;
+
+function refreshDocMetrics() {
+  cachedVh = window.innerHeight || 800;
+  cachedVw = window.innerWidth || 1280;
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+}
+
+function finishScroll() {
+  clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = 0;
+  if (!scrollingNow) return;
+  scrollingNow = false;
+  smoothVelocity = 0;
+  const state = buildViewportState(0, scrollDir);
+  scrollEndListeners.forEach((fn) => fn(state));
+}
 
 function ensureBus() {
   if (busBound || typeof window === 'undefined') return;
   busBound = true;
+  refreshDocMetrics();
 
   window.addEventListener(
     'scroll',
     () => {
       rectCache = new WeakMap();
+      scrollingNow = true;
+      clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = setTimeout(finishScroll, 130);
       if (!scrollRaf) {
         scrollRaf = requestAnimationFrame(flushScroll);
       }
     },
     { passive: true }
   );
+
+  if ('onscrollend' in window) {
+    window.addEventListener('scrollend', finishScroll, { passive: true });
+  }
+
+  if ('ResizeObserver' in window && document.body) {
+    const ro = new ResizeObserver((entries) => {
+      const h = entries[0]?.contentRect?.height;
+      if (h) cachedMaxScroll = Math.max(1, h - cachedVh);
+    });
+    ro.observe(document.body);
+  }
+
+  window.addEventListener('load', refreshDocMetrics, { passive: true });
 
   window.addEventListener(
     'resize',
@@ -55,13 +95,11 @@ function ensureBus() {
 
 function buildViewportState(velocity = 0, dir = scrollDir) {
   const y = window.scrollY;
-  const vh = window.innerHeight || 800;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
   return {
     scrollY: y,
-    vh,
-    vw: window.innerWidth || 1280,
-    progress: Math.max(0, Math.min(1, y / maxScroll)),
+    vh: cachedVh,
+    vw: cachedVw,
+    progress: Math.max(0, Math.min(1, y / cachedMaxScroll)),
     velocity,
     dir
   };
@@ -85,6 +123,7 @@ function flushScroll() {
 
 function flushResize() {
   resizeRaf = 0;
+  refreshDocMetrics();
   const state = buildViewportState(0, scrollDir);
   resizeListeners.forEach((fn) => fn(state));
   scrollListeners.forEach((fn) => fn(state));
@@ -127,11 +166,21 @@ export function unregisterFrameTask(id) {
   }
 }
 
+export function isScrolling() {
+  return scrollingNow;
+}
+
 export function subscribeScroll(fn, immediate = true) {
   ensureBus();
   scrollListeners.add(fn);
   if (immediate) fn(buildViewportState(0, 1));
   return () => scrollListeners.delete(fn);
+}
+
+export function subscribeScrollEnd(fn) {
+  ensureBus();
+  scrollEndListeners.add(fn);
+  return () => scrollEndListeners.delete(fn);
 }
 
 export function subscribeResize(fn) {
