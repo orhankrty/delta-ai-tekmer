@@ -39,6 +39,7 @@ export function initPreloader() {
 
   const savedLang = localStorage.getItem('tekmer_lang') || 'tr';
   const copy = COPY_BY_LANG[savedLang] || COPY_BY_LANG.tr;
+  document.documentElement.classList.add('is-preloader-active');
 
   if (!overlay) {
     overlay = document.createElement('div');
@@ -113,9 +114,9 @@ export function initPreloader() {
   const phaseEl = overlay.querySelector('.tekmer-preloader__phase');
   const barFillEl = overlay.querySelector('.tekmer-preloader__bar-fill');
 
-  const targetDuration = 1220;
-  const holdDelay = 100;
-  const exitDuration = 480;
+  const targetDuration = 1060;
+  const holdDelay = 180;
+  const exitDuration = 560;
   const startTime = performance.now();
   let rafId = 0;
   let lastPhaseIdx = 0;
@@ -149,8 +150,9 @@ export function initPreloader() {
     finished = true;
     if (rafId) cancelAnimationFrame(rafId);
     setProgress(100);
+    if (immediate) overlay.classList.add('is-fast-exit');
     overlay.classList.add('is-complete');
-    const waitHold = immediate ? 30 : holdDelay;
+    const waitHold = immediate ? 20 : holdDelay;
     const waitExit = immediate ? 320 : exitDuration;
     setTimeout(() => {
       overlay.classList.add('is-exiting');
@@ -158,14 +160,14 @@ export function initPreloader() {
       setTimeout(() => {
         overlay.classList.add('is-done');
         overlay.remove();
-      }, waitExit);
+      }, waitExit + 40);
     }, waitHold);
   };
 
   const tick = (now) => {
     if (finished) return;
     const linear = Math.min(1, (now - startTime) / targetDuration);
-    const eased = linear < 0.5 ? 2 * linear * linear : 1 - Math.pow(-2 * linear + 2, 2) / 2;
+    const eased = 0.5 - 0.5 * Math.cos(Math.PI * linear);
     setProgress(Math.min(99, eased * 100));
     if (linear >= 1 && document.readyState !== 'loading') dismiss(false);
     else rafId = requestAnimationFrame(tick);
@@ -184,6 +186,7 @@ export function initPreloader() {
 }
 
 function dispatchDone() {
+  document.documentElement.classList.remove('is-preloader-active');
   document.documentElement.classList.add('is-preloader-done');
   window.dispatchEvent(new CustomEvent('tekmer:preloader-done'));
 }
