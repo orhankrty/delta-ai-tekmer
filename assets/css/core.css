@@ -45,10 +45,10 @@
   --tekmer-grad-accent: linear-gradient(135deg, #0077b3 0%, #00a0e0 55%, #29bdf5 100%);
 
   --tekmer-font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --tekmer-text-hero: clamp(2.15rem, 4.1vw, 3.65rem);
-  --tekmer-text-h1: clamp(1.85rem, 3.2vw, 2.85rem);
-  --tekmer-text-h2: clamp(1.55rem, 2.6vw, 2.35rem);
-  --tekmer-text-lead: clamp(1rem, 1.2vw, 1.15rem);
+  --tekmer-text-hero: clamp(1.78rem, 1.12rem + 2.55vw, 3.55rem);
+  --tekmer-text-h1: clamp(1.62rem, 1.05rem + 2.1vw, 2.82rem);
+  --tekmer-text-h2: clamp(1.38rem, 1rem + 1.6vw, 2.32rem);
+  --tekmer-text-lead: clamp(0.96rem, 0.9rem + 0.35vw, 1.14rem);
 
   --tekmer-section-py: clamp(3.35rem, 5.5vw, 5.05rem);
   --tekmer-radius-sm: 0.65rem;
@@ -128,14 +128,14 @@ html[data-text-scale="xl"] { font-size: 122%; }
 }
 
 html {
-  scroll-padding-top: 7.5rem;
+  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 html[data-motion="on"] {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
 }
 
 body {
@@ -208,6 +208,10 @@ h1, h2, h3, h4, h5, h6 {
 
 h1, h2, h3 {
   text-wrap: balance;
+}
+
+h1, h2 {
+  hyphens: auto;
 }
 
 .section-pad {
@@ -786,6 +790,90 @@ html[dir="rtl"] .tekmer-hscroll {
   from { --fade-end: var(--fade-size); }
 }
 
+@media (max-height: 480px) {
+  .tekmer-preloader__inner {
+    gap: 0.72rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .tekmer-preloader__stage,
+  .tekmer-preloader__ring-svg {
+    width: 112px;
+    height: 112px;
+  }
+
+  .tekmer-preloader__crest {
+    width: 62px;
+    height: 58px;
+  }
+
+  .tekmer-preloader__crest svg {
+    width: 58px;
+    height: 54px;
+  }
+
+  .tekmer-preloader__skip {
+    bottom: 0.55rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .badge.rounded-pill {
+    white-space: normal;
+    text-align: start;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  .tekmer-preloader__title {
+    font-size: 1.08rem;
+    letter-spacing: 0.12em;
+  }
+
+  .tekmer-preloader__telemetry {
+    max-width: calc(100dvw - 2rem);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 991.98px), (pointer: coarse) {
+  .form-control,
+  .form-select,
+  .tekmer-inline-search__input,
+  .tekmer-search__input,
+  .tekmer-newsletter-input {
+    font-size: max(1rem, 16px);
+  }
+
+  .a11y-trigger,
+  .sim-preset-btn,
+  .edu-pill-btn,
+  .tekmer-inline-search__chip,
+  .service-goal-chip,
+  .company-detail-btn,
+  .legal-anchor-copy,
+  .board-card__linkedin {
+    min-block-size: 40px;
+  }
+
+  .legal-anchor-copy {
+    min-inline-size: 40px;
+  }
+
+  .flip-card__toggle,
+  .tour-stage-pin {
+    position: absolute;
+  }
+
+  .flip-card__toggle::after,
+  .tour-stage-pin::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
 @media (pointer: coarse) {
   .topbar-social a,
   .footer-social a {
@@ -811,6 +899,13 @@ html[dir="rtl"] .tekmer-hscroll {
   .sector-filter-btn,
   .tour-bar-btn,
   .tour-strip-arrow,
+  .sim-preset-btn,
+  .edu-pill-btn,
+  .tekmer-inline-search__chip,
+  .service-goal-chip,
+  .company-detail-btn,
+  .legal-anchor-copy,
+  .board-card__linkedin,
   .btn-sm {
     min-block-size: 44px;
     min-inline-size: 44px;

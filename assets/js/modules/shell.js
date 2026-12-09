@@ -56,7 +56,7 @@ export function mountSiteShell() {
         <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center gap-3">
             <ul class="topbar-social" data-site-socials aria-label="Resmî bağlantılar"></ul>
-            <span class="d-none d-md-inline-flex align-items-center gap-1 opacity-75">
+            <span class="d-none d-lg-inline-flex align-items-center gap-1 opacity-75">
               <i class="bi bi-geo-alt-fill text-info" aria-hidden="true"></i>
               <span>Samsun Üniversitesi Ballıca Kampüsü, Samsun</span>
             </span>
@@ -104,7 +104,7 @@ export function mountSiteShell() {
               <img src="assets/images/brand/delta-ai-tekmer-logo-dark.svg" alt="DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi (TEKMER)" width="291" height="54">
             </a>
             <div class="d-flex align-items-center gap-2 d-xl-none">
-              <button type="button" class="nav-search-btn px-2" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
+              <button type="button" class="nav-search-btn" data-open-search aria-label="Site içi arama"><i class="bi bi-search" aria-hidden="true"></i></button>
               <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-controls="mobileNavDrawer" aria-label="Mobil menüyü aç">
                 <i class="bi bi-list fs-4" aria-hidden="true"></i>
               </button>

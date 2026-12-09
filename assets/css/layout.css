@@ -122,8 +122,9 @@
   top: 100%;
   inset-inline-end: 0;
   inset-inline-start: auto;
-  min-width: 20.5rem;
-  max-width: min(22.25rem, calc(100vw - 1.5rem));
+  width: min(21rem, calc(100dvw - 1.5rem));
+  min-width: 0;
+  max-width: calc(100dvw - 1.5rem);
   padding: 1.2rem 1.3rem;
   margin-top: 0.55rem;
   border: 1px solid rgba(14, 29, 97, 0.085);
@@ -812,6 +813,16 @@ html[dir="rtl"] .tekmer-navbar .dropdown-item:focus-visible .dd-item__arrow {
   .mega-service-label {
     white-space: normal;
   }
+
+  .tekmer-navbar .d-xl-none .nav-search-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--tekmer-radius-md);
+  }
 }
 
 .navbar-toggler {
@@ -824,8 +835,8 @@ html[dir="rtl"] .tekmer-navbar .dropdown-item:focus-visible .dd-item__arrow {
 }
 
 .tekmer-offcanvas {
-  --bs-offcanvas-width: min(86vw, 350px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bs-offcanvas-width: min(88dvw, 340px);
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }
 
 .tekmer-offcanvas .offcanvas-header {
@@ -834,12 +845,16 @@ html[dir="rtl"] .tekmer-navbar .dropdown-item:focus-visible .dd-item__arrow {
 }
 
 .tekmer-offcanvas .offcanvas-header img {
-  height: 44px;
+  height: 40px;
+  max-width: 72%;
   width: auto;
 }
 
 .tekmer-offcanvas .nav-link {
   padding: 0.68rem 0.85rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--tekmer-ink-900);
@@ -873,7 +888,10 @@ html[dir="rtl"] .tekmer-navbar .dropdown-item:focus-visible .dd-item__arrow {
 }
 
 .offcanvas-sublinks a {
-  padding: 0.52rem 0.78rem;
+  padding: 0.56rem 0.78rem;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--tekmer-ink-700);
@@ -2089,7 +2107,7 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   position: fixed;
   left: 50%;
   bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100dvw - 1.5rem);
   z-index: 1090;
   display: inline-flex;
   align-items: center;
@@ -2102,6 +2120,7 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   box-shadow: 0 16px 38px rgba(6, 16, 41, 0.28);
   font-size: 0.84rem;
   font-weight: 600;
+  text-align: center;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 14px) scale(0.96);
@@ -2118,6 +2137,40 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   font-size: 0.95rem;
 }
 
+@media (max-width: 991.98px) {
+  .tekmer-footer__top {
+    padding-block: 3rem 2.5rem;
+  }
+
+  .tekmer-footer__logo {
+    height: clamp(44px, 6vw, 56px);
+  }
+}
+
+@media (max-width: 991.98px), (pointer: coarse) {
+  .tekmer-soft-search__input {
+    font-size: max(1rem, 16px);
+  }
+
+  .a11y-trigger {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 767.98px), (max-height: 520px) {
+  .back-to-top {
+    width: 42px;
+    height: 42px;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+
+  html[dir="rtl"] .back-to-top {
+    right: auto;
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+  }
+}
+
 @media (max-width: 575.98px) {
   .tekmer-navbar .navbar-brand {
     height: 40px;
@@ -2128,12 +2181,12 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   }
 
   .tekmer-navbar .navbar-brand img {
-    max-width: min(216px, 58vw);
+    max-width: min(216px, 56vw);
     height: auto;
   }
 
   .tekmer-search-dialog {
-    width: calc(100vw - 1rem);
+    width: calc(100dvw - 1rem);
     max-height: 86dvh;
     margin-top: max(0.75rem, env(safe-area-inset-top, 0px));
     border-radius: 18px;
@@ -2144,13 +2197,16 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
     display: none;
   }
 
-  .back-to-top {
-    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-    right: max(1rem, env(safe-area-inset-right, 0px));
+  .tekmer-footer__top {
+    padding-block: 2.4rem 2rem;
   }
 
-  html[dir="rtl"] .back-to-top {
-    right: auto;
-    left: max(1rem, env(safe-area-inset-left, 0px));
+  .tekmer-footer__bottom .container {
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  .a11y-menu {
+    padding: 1rem 1.05rem;
   }
 }
