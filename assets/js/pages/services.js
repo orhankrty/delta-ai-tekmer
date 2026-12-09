@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderServiceBlocks();
   initServiceQuickFinder();
   observeMotionElements();
+  initSubnavControls();
   initServiceScrollSpy();
   initLightbox('.glightbox');
 });
@@ -173,6 +174,84 @@ function initServiceQuickFinder() {
   });
 }
 
+function initSubnavControls() {
+  const subnav = document.querySelector('.services-subnav');
+  const track = document.getElementById('servicesSubnavTrack');
+  const prevBtn = document.getElementById('servicesSubnavPrev');
+  const nextBtn = document.getElementById('servicesSubnavNext');
+  if (!subnav || !track) return;
+
+  const root = document.documentElement;
+  let lastH = 0;
+  const syncHeight = () => {
+    const h = Math.round(subnav.getBoundingClientRect().height);
+    if (h > 0 && h !== lastH) {
+      lastH = h;
+      root.style.setProperty('--tekmer-subnav-h', `${h}px`);
+    }
+  };
+
+  const syncArrows = () => {
+    if (!prevBtn || !nextBtn) return;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const offset = Math.abs(track.scrollLeft);
+    prevBtn.hidden = maxScroll <= 4 || offset <= 4;
+    nextBtn.hidden = maxScroll <= 4 || offset >= maxScroll - 4;
+  };
+
+  const scrollByStep = (dir) => {
+    const isRtl = document.documentElement.dir === 'rtl';
+    const step = Math.max(220, Math.round(track.clientWidth * 0.55));
+    track.scrollBy({
+      left: (isRtl ? -dir : dir) * step,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    });
+  };
+
+  prevBtn?.addEventListener('click', () => scrollByStep(-1));
+  nextBtn?.addEventListener('click', () => scrollByStep(1));
+  track.addEventListener('scroll', syncArrows, { passive: true });
+  window.addEventListener('tekmer:langchange', () => requestAnimationFrame(() => {
+    syncHeight();
+    syncArrows();
+  }));
+
+  syncHeight();
+  syncArrows();
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      syncHeight();
+      syncArrows();
+    });
+    ro.observe(subnav);
+    ro.observe(track);
+  } else {
+    window.addEventListener('resize', () => {
+      syncHeight();
+      syncArrows();
+    }, { passive: true });
+  }
+
+  if (!window.CSS?.supports?.('container-type', 'scroll-state') && 'IntersectionObserver' in window) {
+    const sentinel = document.createElement('div');
+    sentinel.className = 'visually-hidden';
+    sentinel.setAttribute('aria-hidden', 'true');
+    subnav.parentNode?.insertBefore(sentinel, subnav);
+    let io = null;
+    const bindSentinel = () => {
+      io?.disconnect();
+      const navH = parseFloat(getComputedStyle(root).getPropertyValue('--tekmer-nav-h')) || 72;
+      io = new IntersectionObserver(
+        ([entry]) => subnav.classList.toggle('is-stuck', !entry.isIntersecting && entry.boundingClientRect.top <= navH + 2),
+        { rootMargin: `-${Math.round(navH)}px 0px 0px 0px`, threshold: 0 }
+      );
+      io.observe(sentinel);
+    };
+    bindSentinel();
+    window.addEventListener('resize', bindSentinel, { passive: true });
+  }
+}
+
 function initServiceScrollSpy() {
   const sections = document.querySelectorAll('.service-block[id]');
   const navLinks = document.querySelectorAll('[data-service-nav]');
@@ -185,8 +264,10 @@ function initServiceScrollSpy() {
     if (!track || !activeLink || activeLink === lastCenteredLink) return;
     lastCenteredLink = activeLink;
     if (track.scrollWidth <= track.clientWidth + 2) return;
-    const left = activeLink.offsetLeft - (track.clientWidth - activeLink.offsetWidth) * 0.5;
-    track.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    const trackRect = track.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const delta = linkRect.left + linkRect.width * 0.5 - (trackRect.left + trackRect.width * 0.5);
+    track.scrollBy({ left: delta, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
   subscribeScrollEnd(centerActiveTab);

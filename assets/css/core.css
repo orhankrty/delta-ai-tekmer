@@ -51,6 +51,8 @@
   --tekmer-text-lead: clamp(0.96rem, 0.9rem + 0.35vw, 1.14rem);
 
   --tekmer-section-py: clamp(3.35rem, 5.5vw, 5.05rem);
+  --tekmer-nav-h: 72px;
+  --tekmer-subnav-h: 56px;
   --tekmer-radius-sm: 0.65rem;
   --tekmer-radius-md: 1rem;
   --tekmer-radius-lg: 1.35rem;
@@ -128,7 +130,7 @@ html[data-text-scale="xl"] { font-size: 122%; }
 }
 
 html {
-  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--tekmer-nav-h, 72px) + 1rem + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
@@ -160,6 +162,11 @@ body {
 
 #siteHeaderMount {
   min-height: 112px;
+}
+
+#siteHeaderMount[data-mounted="1"] {
+  display: contents;
+  min-height: 0;
 }
 
 .skip-link {
@@ -669,10 +676,6 @@ html[dir="rtl"] .bi-arrow-up-right {
 html[dir="rtl"] .tekmer-navbar .navbar-brand {
   margin-right: 0;
   margin-left: 1.5rem;
-}
-
-html[dir="rtl"] .tekmer-navbar .dropdown-item:hover {
-  transform: translateX(-2px);
 }
 
 html[dir="rtl"] .offcanvas-sublinks {

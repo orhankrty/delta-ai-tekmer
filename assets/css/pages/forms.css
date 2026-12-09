@@ -440,7 +440,7 @@
 
 .apply-aside {
   position: sticky;
-  top: 6.25rem;
+  top: calc(var(--tekmer-nav-h, 72px) + 1.5rem);
 }
 
 .apply-guide-card {
@@ -691,7 +691,7 @@
 
 .legal-toc {
   position: sticky;
-  top: 6.25rem;
+  top: calc(var(--tekmer-nav-h, 72px) + 1.5rem);
   background: var(--tekmer-card-bg);
   border: 1px solid var(--tekmer-border);
   border-radius: var(--tekmer-radius-xl);
@@ -736,7 +736,7 @@
 }
 
 .legal-section {
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: calc(var(--tekmer-nav-h, 72px) + 1.5rem);
   padding-bottom: 2rem;
   margin-bottom: 2rem;
   border-bottom: 1px solid var(--tekmer-border);

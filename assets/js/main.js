@@ -92,9 +92,30 @@ function hydrateSiteConfig() {
   });
 }
 
+function syncActiveDropdownItems() {
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const currentHash = window.location.hash || '';
+  document.querySelectorAll('.tekmer-navbar .dropdown-menu a[href]').forEach((item) => {
+    const href = item.getAttribute('href') || '';
+    const [pathPart, hashPart] = href.split('#');
+    const isSamePage = pathPart === currentFile;
+    const isExactMatch = isSamePage && (!hashPart || currentHash === `#${hashPart}`);
+    if (isExactMatch) {
+      item.setAttribute('aria-current', 'page');
+      if (item.classList.contains('dropdown-item')) item.classList.add('active');
+    } else {
+      item.removeAttribute('aria-current');
+      if (item.classList.contains('dropdown-item')) item.classList.remove('active');
+    }
+    if (isSamePage) {
+      item.closest('.dropdown')?.querySelector('.dropdown-toggle')?.classList.add('is-parent-active');
+    }
+  });
+}
+
 function markActiveNavigation() {
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.tekmer-navbar a.nav-link, .tekmer-offcanvas a.nav-link').forEach((link) => {
+  document.querySelectorAll('.tekmer-navbar a.nav-link, .tekmer-offcanvas a.nav-link, .offcanvas-sublinks a[href]').forEach((link) => {
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) return;
     const normalized = href.split('#')[0];
@@ -103,18 +124,38 @@ function markActiveNavigation() {
     }
   });
 
-  document.querySelectorAll('.tekmer-navbar .dropdown-menu a[href]').forEach((item) => {
-    const href = item.getAttribute('href');
-    if (!href || href.split('#')[0] !== currentFile) return;
-    item.setAttribute('aria-current', 'page');
-    if (item.classList.contains('dropdown-item')) item.classList.add('active');
-    item.closest('.dropdown')?.querySelector('.dropdown-toggle')?.classList.add('is-parent-active');
+  syncActiveDropdownItems();
+  window.addEventListener('hashchange', syncActiveDropdownItems);
+
+  document.querySelectorAll('.tekmer-navbar .dropdown-menu a[href*="#"]').forEach((item) => {
+    item.addEventListener('click', () => {
+      const [pathPart] = (item.getAttribute('href') || '').split('#');
+      if (pathPart !== currentFile) return;
+      const toggle = item.closest('.dropdown')?.querySelector(':scope > .dropdown-toggle');
+      if (toggle) window.bootstrap?.Dropdown?.getInstance(toggle)?.hide();
+    });
   });
 }
 
 function initStickyHeader() {
   const header = document.querySelector('.tekmer-header');
   if (!header) return;
+  const root = document.documentElement;
+  let lastH = 0;
+  const syncNavHeight = () => {
+    const h = Math.round(header.getBoundingClientRect().height);
+    if (h > 0 && h !== lastH) {
+      lastH = h;
+      root.style.setProperty('--tekmer-nav-h', `${h}px`);
+    }
+  };
+  syncNavHeight();
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(syncNavHeight);
+    ro.observe(header);
+  } else {
+    window.addEventListener('resize', syncNavHeight, { passive: true });
+  }
   let wasScrolled = null;
   subscribeScroll(({ scrollY }) => {
     const next = scrollY > 36;

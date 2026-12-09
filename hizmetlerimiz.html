@@ -61,8 +61,18 @@
     </section>
 
     <nav class="services-subnav" aria-label="Destek bölümleri hızlı gezinme">
-      <div class="container">
-        <div id="servicesSubnavTrack" class="services-subnav__track"></div>
+      <div class="services-subnav__bar">
+        <div class="container">
+          <div class="services-subnav__shell">
+            <button type="button" id="servicesSubnavPrev" class="services-subnav__arrow services-subnav__arrow--prev" aria-label="Önceki destek kategorilerini göster" hidden>
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div id="servicesSubnavTrack" class="services-subnav__track"></div>
+            <button type="button" id="servicesSubnavNext" class="services-subnav__arrow services-subnav__arrow--next" aria-label="Sonraki destek kategorilerini göster" hidden>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
       </div>
     </nav>
 
