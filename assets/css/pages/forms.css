@@ -779,6 +779,8 @@
 @media (max-width: 991.98px) {
   .legal-toc {
     position: static;
+    max-width: 100%;
+    overflow: hidden;
     padding: 1rem;
     margin-bottom: 1.25rem;
   }
@@ -786,6 +788,7 @@
   .legal-toc__list {
     display: flex;
     flex-wrap: nowrap;
+    max-width: 100%;
     overflow-x: auto;
     gap: 0.45rem;
     padding-bottom: 0.2rem;
@@ -804,11 +807,45 @@
 
   .legal-toc__link {
     white-space: nowrap;
+    min-height: 40px;
     border: 1px solid var(--tekmer-border);
     background: var(--tekmer-surface);
     border-radius: var(--tekmer-radius-pill);
     padding: 0.45rem 0.9rem;
     font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 991.98px), (pointer: coarse) {
+  .tekmer-form .form-control,
+  .tekmer-form .form-select {
+    font-size: max(1rem, 16px);
+  }
+
+  .contact-copy-btn,
+  .contact-pill-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .form-card {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .legal-article {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .contact-map-frame {
+    min-height: 250px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .contact-map-frame {
+    min-height: 210px;
+    max-height: 240px;
   }
 }
 

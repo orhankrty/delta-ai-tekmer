@@ -479,3 +479,41 @@
   color: var(--palette-white);
   box-shadow: 0 8px 18px -6px rgba(14, 29, 97, 0.24);
 }
+
+@media (max-width: 991.98px), (pointer: coarse) {
+  .service-goal-chip {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .services-subnav {
+    top: 62px;
+  }
+
+  .services-subnav__track {
+    padding-block: 0.55rem;
+  }
+
+  .services-subnav__link {
+    min-height: 42px;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .services-finder-card {
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+
+  .service-block {
+    scroll-margin-top: 8.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .service-block .d-flex.flex-wrap > a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
