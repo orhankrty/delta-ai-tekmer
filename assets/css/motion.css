@@ -377,8 +377,37 @@
 
 @media (max-width: 575.98px) {
   .about-floating-badge--top { top: 0.85rem; right: 0.85rem; font-size: 0.76rem; padding: 0.45rem 0.85rem; }
-  .hero-ticker { font-size: 0.78rem; padding: 0.34rem 0.75rem; gap: 0.4rem; max-width: 100%; }
-  .hero-ticker__window { min-width: min(13.2rem, 56vw); }
+  .hero-ticker {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.78rem;
+    padding: 0.36rem 0.78rem;
+    gap: 0.42rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-ticker__window {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hero-ticker__word {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-ticker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    border-radius: 14px;
+    padding: 0.48rem 0.78rem;
+  }
+  .hero-ticker__window {
+    width: 100%;
+  }
 }
 
 .kinetic-spot {
@@ -446,7 +475,7 @@
 .btn-tekmer-accent,
 .btn-tekmer {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   transition: transform 420ms var(--ease-spring-snappy), box-shadow var(--dur-fast) ease, filter var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
@@ -462,11 +491,12 @@
   content: "";
   position: absolute;
   top: -20%;
-  left: 0;
+  inset-inline-start: 0;
   width: 48%;
   height: 140%;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
-  transform: translate3d(-165%, 0, 0) skewX(-22deg);
+  opacity: 0;
+  transform: none;
   pointer-events: none;
 }
 
@@ -840,7 +870,7 @@ main > section.section-surface {
 @keyframes waveGlideReverse { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 @keyframes satFloatA { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
 @keyframes satFloatB { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 10px, 0); } }
-@keyframes tekmerBtnSweep { from { transform: translate3d(-165%, 0, 0) skewX(-22deg); } to { transform: translate3d(340%, 0, 0) skewX(-22deg); } }
+@keyframes tekmerBtnSweep { from { opacity: 1; transform: translate3d(-165%, 0, 0) skewX(-22deg); } to { opacity: 1; transform: translate3d(340%, 0, 0) skewX(-22deg); } }
 @keyframes servicesAuroraSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes beamEdgeGlide { from { transform: translate3d(-120%, 0, 0); } to { transform: translate3d(320%, 0, 0); } }
 @keyframes filterPopIn { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }

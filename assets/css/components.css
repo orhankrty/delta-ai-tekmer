@@ -7,6 +7,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 46px;
+  max-width: 100%;
   padding: 0.65rem 1.45rem;
   font-weight: 600;
   font-size: 0.94rem;
@@ -282,15 +283,16 @@
 
 .flip-card {
   perspective: 1100px;
-  min-height: 206px;
-  height: 212px;
+  height: 100%;
   position: relative;
 }
 
 .flip-card__inner {
+  display: grid;
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: 224px;
   transform-style: preserve-3d;
   transition: transform 0.65s var(--ease-out-expo);
   border-radius: var(--tekmer-radius-lg);
@@ -303,12 +305,12 @@
 }
 
 .flip-card__face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: var(--tekmer-radius-lg);
-  padding: 1.25rem 1.15rem;
+  padding: 1.35rem 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -374,7 +376,7 @@
 .flip-card__toggle {
   position: absolute;
   top: 0.65rem;
-  right: 0.65rem;
+  inset-inline-end: 0.65rem;
   z-index: 3;
   width: 34px;
   height: 34px;
@@ -499,6 +501,16 @@ html[data-motion="off"] .flip-card:focus-within .flip-card__back {
   margin: 0;
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .process-timeline {
+    gap: 0.85rem;
+  }
+
+  .process-step {
+    padding: 1.05rem 0.8rem;
+  }
+}
+
 @media (max-width: 991.98px) {
   .process-timeline {
     grid-template-columns: 1fr;
@@ -508,7 +520,7 @@ html[data-motion="off"] .flip-card:focus-within .flip-card__back {
     display: none;
   }
   .process-step {
-    text-align: left;
+    text-align: start;
     display: flex;
     align-items: flex-start;
     gap: 1rem;
@@ -1005,7 +1017,31 @@ html[data-contrast="high"] .promo-video-modal .modal-content {
   border-color: #ffffff;
 }
 
+@media (max-width: 991.98px), (pointer: coarse) {
+  .sim-preset-btn,
+  .edu-pill-btn,
+  .company-detail-btn,
+  .tekmer-inline-search__chip,
+  .legal-anchor-copy {
+    min-height: 40px;
+  }
+
+  .legal-anchor-copy {
+    min-width: 40px;
+  }
+}
+
 @media (max-width: 575.98px) {
+  .btn-tekmer,
+  .btn-tekmer-accent,
+  .btn-tekmer-outline,
+  .btn-tekmer-glass {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    padding-inline: 1.1rem;
+  }
+
   .promo-film-badge {
     display: none;
   }
@@ -1016,6 +1052,26 @@ html[data-contrast="high"] .promo-video-modal .modal-content {
     font-size: 1.45rem;
     box-shadow: 0 0 0 8px rgba(41, 189, 245, 0.24), 0 10px 24px rgba(2, 8, 26, 0.5);
   }
+
+  .bento-card--featured {
+    min-height: 260px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .promo-video-modal .modal-dialog {
+    max-width: min(92dvw, 680px);
+    margin-block: 0.5rem;
+  }
+
+  .promo-video-modal__stage {
+    max-height: calc(100dvh - 4.5rem);
+  }
+}
+
+.tekmer-soft-modal .modal-body {
+  max-height: calc(100dvh - 10rem);
+  overflow-y: auto;
 }
 
 @media print {
