@@ -280,6 +280,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--stage-pos-x, 50%) var(--stage-pos-y, 95%);
   display: block;
   pointer-events: none;
   transition: opacity 260ms ease, transform 420ms var(--ease-out-expo);
@@ -363,6 +364,9 @@
 }
 
 .tour-stage-pin__label {
+  position: absolute;
+  inset-inline-start: calc(100% + 0.42rem);
+  top: 50%;
   padding: 0.28rem 0.68rem;
   border-radius: var(--tekmer-radius-pill);
   background: rgba(10, 21, 48, 0.92);
@@ -373,7 +377,7 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-4px);
+  transform: translateY(-50%) translateX(-4px);
   box-shadow: 0 6px 16px rgba(4, 10, 29, 0.24);
   transition: opacity 180ms ease, transform 200ms var(--ease-out-expo), background-color 180ms ease;
 }
@@ -382,7 +386,7 @@
 .tour-stage-pin:focus-visible .tour-stage-pin__label,
 .tour-stage-pin.is-open .tour-stage-pin__label {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(-50%) translateX(0);
 }
 
 .tour-stage-caption {
@@ -390,8 +394,8 @@
   inset-inline-start: 1.1rem;
   bottom: 1rem;
   z-index: 18;
-  max-width: min(440px, calc(100% - 17.5rem));
-  padding: 0.78rem 1.02rem;
+  max-width: min(392px, calc(100% - 17.5rem));
+  padding: 0.72rem 0.96rem;
   border-radius: 16px;
   background: rgba(8, 18, 44, 0.78);
   backdrop-filter: blur(8px);
@@ -914,6 +918,23 @@
   padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 
+@media (max-width: 991.98px) {
+  .tour-stage-caption {
+    padding: 0.46rem 0.74rem;
+    max-width: min(310px, calc(100% - 14.5rem));
+  }
+
+  .tour-stage-caption__kicker {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tour-stage-caption__desc {
+    display: none;
+  }
+}
+
 @media (max-width: 767.98px) {
   .tour-stage-pin__label,
   .tour-portals-bar {
@@ -921,22 +942,15 @@
   }
 
   .tour-stage-caption {
-    inset-inline: 0.65rem;
-    bottom: 0.65rem;
+    inset-inline: 0.55rem;
+    bottom: 0.5rem;
     max-width: none;
-    padding: 0.52rem 0.74rem;
+    padding: 0.38rem 0.66rem;
   }
 
   .tour-stage-caption__title {
-    font-size: 0.85rem;
-  }
-
-  .tour-stage-caption__desc {
-    font-size: 0.72rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 0.84rem;
+    margin-bottom: 0;
   }
 
   .tour-pin-popover {

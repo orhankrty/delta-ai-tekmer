@@ -27,7 +27,7 @@ export const MEDIA_ITEMS = [
     categoryLabel: '01 / Yerleşke',
     title: 'DELTA AI TEKMER — Bina Dış Cephe ve Ana Giriş',
     description:
-      'Samsun Üniversitesi Ballıca Kampüsü’ndeki DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi binasının ana giriş ve tabela görünümü.',
+      'Samsun Üniversitesi Ballıca Kampüsü’ndeki merkez binasının giriş katında konumlanan DELTA AI Yapay Zekâ ve Dijitalleşme Teknoloji Merkezi’nin ana giriş ve tabela görünümü.',
     poster: 'assets/images/campus/tekmer-exterior-sign.jpg',
     src: 'assets/images/campus/tekmer-exterior-sign.jpg',
     alt: 'Samsun Üniversitesi Ballıca Kampüsü DELTA AI TEKMER bina dış cephesi ve ana giriş tabelası'
@@ -39,7 +39,7 @@ export const MEDIA_ITEMS = [
     categoryLabel: '01 / Yerleşke',
     title: 'Ballıca Kampüsü Genel Görünümü & Erişilebilir Giriş',
     description:
-      'Rampa ve ana giriş aksının birlikte çözüldüğü fiziksel erişim noktası, otopark imkânı ve bilgi işlem birim altyapısıyla TEKMER yerleşkesi.',
+      'Giriş katında konumlanan DELTA AI TEKMER’in engelsiz rampa ve ana giriş aksının birlikte çözüldüğü fiziksel erişim noktası, otopark imkânı ve bilgi işlem birim altyapısı.',
     poster: 'assets/images/campus/tekmer-exterior-wide.jpg',
     src: 'assets/images/campus/tekmer-exterior-wide.jpg',
     alt: 'DELTA AI TEKMER fiziki yerleşiminin Ballıca Kampüsü içindeki genel görünümü'

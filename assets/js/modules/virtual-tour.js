@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindStageInteractions();
   bindControls();
   observeStageGeometry();
+  document.getElementById('tourArchImage')?.addEventListener('load', syncRenderedPins);
   applyViewMode(viewMode, false);
   syncAllUI(activeSceneId);
   renderArchScene(activeSceneId, false);
@@ -64,6 +65,7 @@ function observeStageGeometry() {
     stageWidth = Math.max(1, stage.clientWidth);
     stageHeight = Math.max(1, stage.clientHeight);
     applyStageTransform(false);
+    syncRenderedPins();
   };
 
   if ('ResizeObserver' in window) {
@@ -143,12 +145,12 @@ async function buildCleanSphereTexture(scene) {
     ctx.fillStyle = topFade;
     ctx.fillRect(0, 0, width, height * 0.3);
 
-    const botFade = ctx.createLinearGradient(0, height * 0.72, 0, height);
+    const botFade = ctx.createLinearGradient(0, height * 0.8, 0, height);
     botFade.addColorStop(0, 'rgba(5, 13, 36, 0)');
-    botFade.addColorStop(0.55, 'rgba(5, 13, 36, 0.55)');
-    botFade.addColorStop(1, 'rgba(4, 10, 26, 0.98)');
+    botFade.addColorStop(0.55, 'rgba(5, 13, 36, 0.5)');
+    botFade.addColorStop(1, 'rgba(4, 10, 26, 0.96)');
     ctx.fillStyle = botFade;
-    ctx.fillRect(0, height * 0.7, width, height * 0.3);
+    ctx.fillRect(0, height * 0.78, width, height * 0.22);
   }
 
   const url = canvas.toDataURL('image/jpeg', 0.9);
@@ -217,6 +219,58 @@ function resetStageView() {
   zoom = 1.08;
 }
 
+function getSceneFocus(scene) {
+  return {
+    x: scene?.stageFocus?.x ?? 50,
+    y: scene?.stageFocus?.y ?? 50
+  };
+}
+
+function projectPinToStage(marker, scene, img) {
+  if (!marker?.imagePos) {
+    return { x: marker?.stagePos?.x ?? 50, y: marker?.stagePos?.y ?? 50 };
+  }
+  const natW = img?.naturalWidth || 1440;
+  const natH = img?.naturalHeight || 900;
+  const imgRatio = natW / natH;
+  const stageRatio = stageWidth / stageHeight;
+  let drawW = stageWidth;
+  let drawH = stageHeight;
+  if (stageRatio > imgRatio) {
+    drawW = stageWidth;
+    drawH = stageWidth / imgRatio;
+  } else {
+    drawH = stageHeight;
+    drawW = stageHeight * imgRatio;
+  }
+  const focus = getSceneFocus(scene);
+  const offX = (stageWidth - drawW) * (focus.x / 100);
+  const offY = (stageHeight - drawH) * (focus.y / 100);
+  const px = ((offX + (marker.imagePos.x / 100) * drawW) / stageWidth) * 100;
+  const py = ((offY + (marker.imagePos.y / 100) * drawH) / stageHeight) * 100;
+  return {
+    x: Math.max(6, Math.min(94, px)),
+    y: Math.max(8, Math.min(92, py))
+  };
+}
+
+function syncRenderedPins() {
+  const scene = TOUR_SCENES.find((s) => s.id === activeSceneId) || TOUR_SCENES[0];
+  const img = document.getElementById('tourArchImage');
+  const pinsLayer = document.getElementById('tourPinsLayer');
+  if (!scene || !pinsLayer) return;
+  const byId = new Map((scene.markers || []).map((m) => [m.id, m]));
+  pinsLayer.querySelectorAll('.tour-stage-pin').forEach((pin) => {
+    const marker = byId.get(pin.dataset.pinId);
+    if (!marker) return;
+    const pos = projectPinToStage(marker, scene, img);
+    pin.dataset.x = pos.x.toFixed(2);
+    pin.dataset.y = pos.y.toFixed(2);
+    pin.style.setProperty('--pin-x', `${pos.x.toFixed(2)}%`);
+    pin.style.setProperty('--pin-y', `${pos.y.toFixed(2)}%`);
+  });
+}
+
 function renderArchScene(sceneId, animate = true) {
   const scene = TOUR_SCENES.find((s) => s.id === sceneId) || TOUR_SCENES[0];
   const img = document.getElementById('tourArchImage');
@@ -228,30 +282,37 @@ function renderArchScene(sceneId, animate = true) {
   resetStageView();
   breathPhase = 0;
 
-  if (animate && !prefersReducedMotion()) {
-    img.classList.add('is-swapping');
-    setTimeout(() => {
-      img.src = scene.fallbackImage;
-      img.alt = scene.name;
-      applyStageTransform(false);
-      requestAnimationFrame(() => img.classList.remove('is-swapping'));
-    }, 140);
-  } else {
+  const focus = getSceneFocus(scene);
+  const applyImage = () => {
+    img.style.setProperty('--stage-pos-x', `${focus.x}%`);
+    img.style.setProperty('--stage-pos-y', `${focus.y}%`);
     img.src = scene.fallbackImage;
     img.alt = scene.name;
     applyStageTransform(false);
+    syncRenderedPins();
+  };
+
+  if (animate && !prefersReducedMotion()) {
+    img.classList.add('is-swapping');
+    setTimeout(() => {
+      applyImage();
+      requestAnimationFrame(() => img.classList.remove('is-swapping'));
+    }, 140);
+  } else {
+    applyImage();
   }
 
   if (pinsLayer) {
     pinsLayer.innerHTML = (scene.markers || [])
-      .map(
-        (m) => `
-        <button type="button" class="tour-stage-pin" data-pin-id="${m.id}" data-x="${m.stagePos?.x ?? 50}" data-y="${m.stagePos?.y ?? 50}" aria-label="${m.tooltip}">
+      .map((m) => {
+        const pos = projectPinToStage(m, scene, img);
+        return `
+        <button type="button" class="tour-stage-pin" data-pin-id="${m.id}" data-x="${pos.x.toFixed(2)}" data-y="${pos.y.toFixed(2)}" aria-label="${m.tooltip}">
           <span class="tour-stage-pin__ring" aria-hidden="true"></span>
           <span class="tour-stage-pin__dot" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
           <span class="tour-stage-pin__label">${m.tooltip}</span>
-        </button>`
-      )
+        </button>`;
+      })
       .join('');
 
     pinsLayer.querySelectorAll('.tour-stage-pin').forEach((pin) => {
@@ -308,10 +369,11 @@ function focusSceneMarker(scene, markerId) {
     return;
   }
 
-  if (marker.stagePos) {
+  if (marker.imagePos || marker.stagePos) {
+    const pos = projectPinToStage(marker, scene, document.getElementById('tourArchImage'));
     zoom = Math.max(zoom, 1.22);
-    panX = ((50 - marker.stagePos.x) / 100) * stageWidth * 0.42;
-    panY = ((50 - marker.stagePos.y) / 100) * stageHeight * 0.34;
+    panX = ((50 - pos.x) / 100) * stageWidth * 0.42;
+    panY = ((50 - pos.y) / 100) * stageHeight * 0.34;
     applyStageTransform(true);
   }
 
@@ -370,10 +432,11 @@ async function ensureSphereViewer() {
       sphereCorrection: { pan: scene.defaultYaw || '0deg' }
     });
 
+    const initialScene = TOUR_SCENES.find((s) => s.id === activeSceneId) || TOUR_SCENES[0];
     viewerInstance = new Viewer({
       container,
-      defaultYaw: '0deg',
-      defaultPitch: '0deg',
+      defaultYaw: initialScene?.defaultYaw || '0deg',
+      defaultPitch: initialScene?.defaultPitch || '0deg',
       defaultZoomLvl: 48,
       loadingTxt: '360° Küre Hazırlanıyor...',
       navbar: false,
@@ -399,8 +462,11 @@ async function ensureSphereViewer() {
     virtualTourPlugin = viewerInstance.getPlugin(VirtualTourPlugin);
     markersPlugin = viewerInstance.getPlugin(MarkersPlugin);
     await virtualTourPlugin.setCurrentNode(activeSceneId);
+    rotateSphereToScene(initialScene);
 
     virtualTourPlugin.addEventListener('node-changed', ({ node }) => {
+      const nextScene = TOUR_SCENES.find((s) => s.id === node.id);
+      rotateSphereToScene(nextScene);
       if (node.id === activeSceneId) return;
       activeSceneId = node.id;
       visitedScenes.add(node.id);
@@ -413,6 +479,16 @@ async function ensureSphereViewer() {
   } finally {
     sphereLoading = false;
   }
+}
+
+function rotateSphereToScene(scene) {
+  if (!viewerInstance || !scene) return;
+  try {
+    viewerInstance.rotate({
+      yaw: scene.defaultYaw || '0deg',
+      pitch: scene.defaultPitch || '0deg'
+    });
+  } catch {}
 }
 
 function applyViewMode(mode, notify = true) {
@@ -430,7 +506,8 @@ function applyViewMode(mode, notify = true) {
   if (viewMode === 'sphere') {
     syncStageLoop();
     ensureSphereViewer().then(() => {
-      virtualTourPlugin?.setCurrentNode(activeSceneId).catch(() => {});
+      const scene = TOUR_SCENES.find((s) => s.id === activeSceneId);
+      virtualTourPlugin?.setCurrentNode(activeSceneId).then(() => rotateSphereToScene(scene)).catch(() => {});
       viewerInstance?.autoSize?.();
     });
     if (notify) announceA11y('360 derece küre görünümüne geçildi.', 'tourLiveAnnouncer');
@@ -641,7 +718,7 @@ function selectScene(sceneId, keepGuided = false) {
   syncAllUI(sceneId);
   renderArchScene(sceneId, true);
   if (viewMode === 'sphere' && virtualTourPlugin) {
-    virtualTourPlugin.setCurrentNode(sceneId).catch(() => {});
+    virtualTourPlugin.setCurrentNode(sceneId).then(() => rotateSphereToScene(scene)).catch(() => {});
   }
   announceSceneChange(scene.name);
 }
@@ -651,14 +728,18 @@ function syncAllUI(sceneId) {
   const scene = TOUR_SCENES[idx] || TOUR_SCENES[0];
   if (!scene) return;
 
+  const deck = document.getElementById('tourSpaceDeck');
   document.querySelectorAll('[data-tour-room]').forEach((el) => {
     const isActive = el.dataset.tourRoom === sceneId;
     const isVisited = visitedScenes.has(el.dataset.tourRoom);
     el.setAttribute('aria-current', String(isActive));
     el.classList.toggle('is-active', isActive);
     el.classList.toggle('is-visited', isVisited);
-    if (isActive && el.classList.contains('tour-strip-card')) {
-      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    if (isActive && deck && el.classList.contains('tour-strip-card') && deck.scrollWidth > deck.clientWidth + 2) {
+      const deckRect = deck.getBoundingClientRect();
+      const cardRect = el.getBoundingClientRect();
+      const delta = cardRect.left + cardRect.width * 0.5 - (deckRect.left + deckRect.width * 0.5);
+      deck.scrollBy({ left: delta, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
   });
 

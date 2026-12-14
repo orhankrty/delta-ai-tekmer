@@ -9,29 +9,32 @@ export const TOUR_SCENES = [
     panorama: 'assets/media/360/giris-danisma-360.jpg',
     fallbackImage: 'assets/images/campus/tekmer-exterior-sign.jpg',
     thumb: 'assets/images/campus/thumbs/tekmer-exterior-sign.jpg',
-    capacity: 'Ballıca Kampüsü • 2026 Sonu Açılış Hedefi',
+    capacity: 'Ballıca Kampüsü • Giriş Katı · 2026 Sonu Açılış Hedefi',
     description:
-      'Samsun Üniversitesi Ballıca Kampüsü’nde konumlanan DELTA AI TEKMER’in karşılama, ön kuluçka yönlendirme ve ekosistem bilgilendirme noktası.',
+      'Samsun Üniversitesi Ballıca Kampüsü’ndeki merkez binasının giriş katında konumlanan DELTA AI TEKMER’in karşılama, ön kuluçka yönlendirme ve ekosistem bilgilendirme noktası.',
+    stageFocus: { x: 50, y: 95 },
     defaultYaw: '0deg',
-    defaultPitch: '0deg',
+    defaultPitch: '-18deg',
     links: [
-      { nodeId: 'ortak-calisma', position: { yaw: '35deg', pitch: '-4deg' } },
-      { nodeId: 'mentorluk-egitim', position: { yaw: '-55deg', pitch: '-4deg' } }
+      { nodeId: 'ortak-calisma', position: { yaw: '34deg', pitch: '-32deg' } },
+      { nodeId: 'mentorluk-egitim', position: { yaw: '-12deg', pitch: '-32deg' } }
     ],
     markers: [
       {
         id: 'm-danisma',
-        position: { yaw: '10deg', pitch: '-6deg' },
-        stagePos: { x: 56, y: 54 },
+        position: { yaw: '11deg', pitch: '-36deg' },
+        imagePos: { x: 56, y: 76 },
+        stagePos: { x: 56, y: 65 },
         tooltip: 'KOSGEB Resmî Onaylı TEKMER',
         content: 'KOSGEB Teknoloji Merkezi Destek Programı kapsamında TEKMER adı kullanım hakkı ve 3 yıl boyunca 19,5 Milyon TL geri ödemesiz kuruluş desteği.'
       },
       {
         id: 'm-kabul',
-        position: { yaw: '-25deg', pitch: '-2deg' },
-        stagePos: { x: 26, y: 44 },
+        position: { yaw: '-34deg', pitch: '-33deg' },
+        imagePos: { x: 31, y: 74 },
+        stagePos: { x: 31, y: 61 },
         tooltip: 'Ön Kuluçka & Kuluçka Yönlendirmesi',
-        content: 'Öğrenciler, akademisyenler, girişimciler, araştırmacılar ve teknoloji geliştiriciler için fikirden girişime başlangıç noktası.'
+        content: 'Merkez binasının giriş katında öğrenciler, akademisyenler, girişimciler, araştırmacılar ve teknoloji geliştiriciler için fikirden girişime başlangıç noktası.'
       }
     ]
   },
@@ -193,24 +196,27 @@ export const TOUR_SCENES = [
     capacity: 'Üniversite • Özel Sektör • STK • Kamu',
     description:
       'Üniversitenin akademik bilgi birikimi, özel sektörün üretim deneyimi ve pazar bilgisi, STK iş birliği ağları ve kamu desteklerini birleştiren Dörtlü Sarmal istasyonu.',
+    stageFocus: { x: 50, y: 95 },
     defaultYaw: '0deg',
-    defaultPitch: '0deg',
+    defaultPitch: '-18deg',
     links: [
-      { nodeId: 'yapay-zeka-odagi', position: { yaw: '-140deg', pitch: '-4deg' } },
-      { nodeId: 'finansman-yatirim', position: { yaw: '45deg', pitch: '-4deg' } }
+      { nodeId: 'yapay-zeka-odagi', position: { yaw: '-140deg', pitch: '-24deg' } },
+      { nodeId: 'finansman-yatirim', position: { yaw: '45deg', pitch: '-24deg' } }
     ],
     markers: [
       {
         id: 'm-sarmal',
-        position: { yaw: '10deg', pitch: '-5deg' },
-        stagePos: { x: 54, y: 46 },
+        position: { yaw: '9deg', pitch: '-38deg' },
+        imagePos: { x: 55, y: 78 },
+        stagePos: { x: 55, y: 68 },
         tooltip: 'Dörtlü Sarmal İş Birliği Modeli',
         content: 'Üniversite, özel sektör, sivil toplum kuruluşları ve kamu destek mekanizmalarının bütüncül iş birliği ortamı.'
       },
       {
         id: 'm-pilot',
-        position: { yaw: '-24deg', pitch: '-6deg' },
-        stagePos: { x: 28, y: 56 },
+        position: { yaw: '-34deg', pitch: '-35deg' },
+        imagePos: { x: 31, y: 76 },
+        stagePos: { x: 31, y: 63 },
         tooltip: 'Sanayi Deneyimi & Pazar Bilgisi',
         content: 'Özel sektör ortaklarının üretim deneyimi ve pazar bilgisinin akademik araştırma altyapısıyla buluşması.'
       }
@@ -229,24 +235,27 @@ export const TOUR_SCENES = [
     capacity: '19,5 Milyon TL KOSGEB Onaylı Merkez',
     description:
       'Girişimciler için finansmana erişim, kamu destek mekanizmaları ve yatırımcı bağlantılarının geliştirildiği destek istasyonu.',
+    stageFocus: { x: 50, y: 58 },
     defaultYaw: '0deg',
-    defaultPitch: '0deg',
+    defaultPitch: '-6deg',
     links: [
-      { nodeId: 'milli-teknoloji', position: { yaw: '-130deg', pitch: '-4deg' } },
-      { nodeId: 'global-olceklenme', position: { yaw: '35deg', pitch: '-4deg' } }
+      { nodeId: 'milli-teknoloji', position: { yaw: '-130deg', pitch: '-6deg' } },
+      { nodeId: 'global-olceklenme', position: { yaw: '35deg', pitch: '-6deg' } }
     ],
     markers: [
       {
         id: 'm-kosgeb',
-        position: { yaw: '0deg', pitch: '-10deg' },
-        stagePos: { x: 48, y: 52 },
+        position: { yaw: '14deg', pitch: '0deg' },
+        imagePos: { x: 58, y: 50 },
+        stagePos: { x: 58, y: 48 },
         tooltip: '19,5 Milyon TL KOSGEB Kuruluş Desteği',
         content: '3 yıl boyunca geri ödemesiz kuruluş desteğiyle personel, eğitim, danışmanlık, organizasyon, tanıtım ve operasyonel giderlerin desteklenmesi.'
       },
       {
         id: 'm-yatirimci',
-        position: { yaw: '26deg', pitch: '-4deg' },
-        stagePos: { x: 74, y: 38 },
+        position: { yaw: '-36deg', pitch: '3deg' },
+        imagePos: { x: 30, y: 48 },
+        stagePos: { x: 30, y: 45 },
         tooltip: 'Finansmana Erişim & Yatırımcı Bağlantıları',
         content: 'Bütüncül destek modeli kapsamında girişimcilerin finansmana erişim ve yatırımcı bağlantılarıyla güçlendirilmesi.'
       }
@@ -265,24 +274,27 @@ export const TOUR_SCENES = [
     capacity: 'İlk 3 Yılda 24 • 5 Yılda 30 Girişim',
     description:
       'İlk üç yılda 24, beş yıl içinde 30 teknoloji girişimini destekleyerek en az 12 girişimin büyüyerek daha geniş ulusal ve uluslararası pazarlara ulaşmasına katkı sağlayan ölçeklenme odağı.',
+    stageFocus: { x: 50, y: 95 },
     defaultYaw: '0deg',
-    defaultPitch: '0deg',
+    defaultPitch: '-18deg',
     links: [
-      { nodeId: 'mentorluk-egitim', position: { yaw: '-145deg', pitch: '-4deg' } },
-      { nodeId: 'giris-danisma', position: { yaw: '150deg', pitch: '-4deg' } }
+      { nodeId: 'mentorluk-egitim', position: { yaw: '-145deg', pitch: '-24deg' } },
+      { nodeId: 'giris-danisma', position: { yaw: '150deg', pitch: '-24deg' } }
     ],
     markers: [
       {
         id: 'm-hedef',
-        position: { yaw: '20deg', pitch: '-4deg' },
-        stagePos: { x: 60, y: 46 },
+        position: { yaw: '11deg', pitch: '-36deg' },
+        imagePos: { x: 56, y: 76 },
+        stagePos: { x: 56, y: 65 },
         tooltip: '24 / 30 Girişim & En Az 12 Ölçeklenme',
         content: 'İlk üç yılda 24, beş yıl içinde toplam 30 teknoloji girişimi ve en az 12 girişimin daha geniş pazarlara ulaşma hedefi.'
       },
       {
         id: 'm-ihracat',
-        position: { yaw: '-24deg', pitch: '-6deg' },
-        stagePos: { x: 28, y: 58 },
+        position: { yaw: '-34deg', pitch: '-34deg' },
+        imagePos: { x: 31, y: 75 },
+        stagePos: { x: 31, y: 62 },
         tooltip: 'Samsun’dan Uluslararası Pazarlara',
         content: 'Kuluçka sonrası süreçte yüksek katma değerli ürünlerle ulusal ve uluslararası pazarlara açılma desteği.'
       }
