@@ -22,8 +22,8 @@ Tüm sayfalardaki üst bar, alt bilgi, konum, resmî bağlantılar, iş birliği
 
 ## 3. 360° Çekimler & Görselleri Değiştirme
 - **360° Panoramalar:** `assets/media/360/README.md`
-- **Videolar:** `assets/media/videos/README.md`
-- **Fotoğraflar:** `assets/images/hero/` ve `assets/images/services/` altındaki görselleri değiştirerek güncelleyebilirsiniz.
+- **Video:** `assets/video/` (kaynağı `video-studio/`)
+- **Fotoğraflar:** `assets/images/campus/` (küçük boyutları `thumbs/`) ve `assets/images/board/` altındaki görselleri değiştirerek güncelleyebilirsiniz.
 
 ## 4. Marka Renklerini & Temayı Değiştirme (Tek Dosya)
 - **Dosya:** `assets/css/core.css`

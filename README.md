@@ -17,7 +17,7 @@
 
 ### Kurumsal & Soft-Kinetik Arayüz
 - **Tek Kaynak Sayfa İskeleti (`shell.js`):** 13 sayfanın tamamında ortak üst bilgi çubuğu, buzlu cam efektli açılır menüler (`Kurumsal`, `Destekler` Mega-Menü, `Ekosistem`, `Dil Seçici`), masaüstü **hover-intent** koordinatörü, mobil offcanvas çekmecesi, alt bilgi ve KVKK modalları tek modülden yönetilir.
-- **3 Fazlı Preloader & Birleşik VSync Hareket Motoru:** `frame-bus.js` tek VSync veri yolu, görünüm alanı dışındaki animasyonları uyutan `IntersectionObserver` kapısı, `Synaptic Neural Canvas v4`, `tsParticles` ve `html[data-motion="on"|"off"]` tek durum geçişi.
+- **3 Fazlı Preloader & Birleşik VSync Hareket Motoru:** `frame-bus.js` tek VSync veri yolu, görünüm alanı dışındaki animasyonları uyutan `IntersectionObserver` kapısı, `Synaptic Neural Canvas v4` ve `html[data-motion="on"|"off"]` tek durum geçişi.
 - **%100 Resmî `samsun.edu.tr` Verileri & Birebir Rektör Açıklamaları:** KOSGEB 19,5 Milyon TL kuruluş desteği, ilk 3 yılda 24 / 5 yılda 30 girişim ve en az 12 girişimin ölçeklenme hedefi, 5 çekirdek ihtisas alanı, 8 öncelikli dönüşüm sektörü, Rektör Prof. Dr. Mahmut Aydın’ın birebir açıklamaları ve etkileşimli Ekosistem Destek Rehberi.
 - **Piksel-Simetrik İletişim & Ön Başvuru Deneyimi:** Ballıca Kampüsü konum haritası, doğrulanmış `samsun.edu.tr` duyuru bağlantıları, hızlı konu çipleri, otomatik taslak kayıtlı 3 adımlı ön bilgi formu ve IMask telefon maskelemesi.
 
@@ -45,7 +45,7 @@
 
 | Sayfa | Kapsam & Öne Çıkan Bileşenler |
 |---|---|
-| `index.html` | Hero slider (Swiper v14), tsParticles arka plan, 9'lu 3D flip destek kartları, Ekosistem Destek Rehberi, 4'lü Bento, çift marquee, resmî duyurular |
+| `index.html` | Hero slider (Swiper v14), sinir ağı canvas arka planı, 9'lu 3D flip destek kartları, Ekosistem Destek Rehberi, 4'lü Bento, çift marquee, resmî duyurular |
 | `biz-kimiz.html` | Samsun Üniversitesi & KOSGEB kurumsal kimliği, Dörtlü Sarmal modeli, 8 dönüşüm sektörü, Rektör Prof. Dr. Mahmut Aydın’ın birebir açıklamaları ve 19,5 Milyon TL destek kapsamı |
 | `yonetim-kurulu.html` | Dörtlü Sarmal yönetişim temsil yapısı (Samsun Üniversitesi / Prof. Dr. Mahmut Aydın, Özel Sektör, STK, KOSGEB) |
 | `degerlendirme-kurulu.html` | 6 hedef kitle grubu, çekirdek ihtisas/destek süreçleri ve fikirden ticarileşmeye 4 dönüşüm aşaması |
@@ -66,11 +66,28 @@
 | Katman | Teknoloji / Sürüm | Kullanım |
 |---|---|---|
 | **Çekirdek** | HTML5, CSS3, Vanilla JS (ES Modules) | Build adımı olmadan doğrudan tarayıcıda çalışır |
-| **CSS Çatısı** | **Bootstrap v5.3.9 (Yerel)** | `assets/css/bootstrap-5.3.9-dist/` (LTR + RTL CSS & JS bundle, 0 CDN) |
+| **CSS Çatısı** | **Bootstrap v5.3.9 (Yerel)** | `assets/vendor/bootstrap/` (LTR + RTL CSS & JS bundle) |
 | **360° Ekosistem Turu** | Photo Sphere Viewer `v5.15.1` + Three.js `0.185.1` | `sanal-tur.html` üzerinde `importmap` ile yüklenir |
-| **Medya & Görsel** | Swiper `v14`, GLightbox, tsParticles `v4` | Hero vitrin, görsel inceleme kutusu ve parçacık ağı |
+| **Medya & Görsel** | Swiper `v14.5.0`, GLightbox `v3.3.1` | Hero vitrin ve görsel inceleme kutusu |
 | **Form & İkon** | IMask `v7.6.1`, Bootstrap Icons `v1.13.2` | Telefon maskeleme ve vektör ikon seti |
-| **Tipografi** | Google Fonts — `Poppins` & `Cairo` | Latin dilleri için Poppins, Arapça RTL için dinamik Cairo |
+| **Tipografi** | `Poppins` & `Cairo` (Yerel, `assets/vendor/fonts/`) | Latin dilleri için Poppins, Arapça RTL için dinamik Cairo |
+
+---
+
+## Güvenlik
+
+- **Yerel kütüphaneler:** Tüm kütüphane ve fontlar sabit sürümle `assets/vendor/` altındadır. Dışarıya yalnızca `iletisim.html` üzerindeki OpenStreetMap haritası bağlanır.
+- **Bütünlük (SRI):** Kütüphane dosyaları SHA-384 özetiyle doğrulanır. `assets/vendor/` içindeki bir CSS veya JS dosyası değişirse HTML'deki, `importmap` içindeki, `boot.js` ve `i18n.js` dosyalarındaki özeti de yenilenmelidir. `sanal-tur.html` içindeki `importmap` değişirse aynı sayfanın CSP satırındaki özet de yenilenmelidir.
+- **İçerik politikası (CSP):** Her sayfanın `<head>` bölümündedir. Yeni bir dış kaynak veya form gönderim adresi eklenirse buraya da yazılmalıdır.
+- **Başvuru taslağı:** Tarayıcıda AES-256-GCM ile şifreli saklanır (`assets/js/core/draft-vault.js`).
+
+**Yayına alırken** sunucuda HTTPS (TLS 1.3) açılmalı ve şu başlıklar eklenmelidir:
+
+```
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+```
 
 ---
 
