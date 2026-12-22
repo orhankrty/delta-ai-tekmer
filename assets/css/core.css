@@ -333,9 +333,6 @@ img {
 .mw-44 { max-width: 44rem; }
 .w-33 { width: 33.333%; }
 .w-66 { width: 66.666%; }
-.w-80 { width: 80%; }
-.w-90 { width: 90%; }
-.w-95 { width: 95%; }
 .ratio-16x10 { aspect-ratio: 16 / 10; }
 .pop-d0 { animation-delay: 0ms; }
 .pop-d1 { animation-delay: 45ms; }
@@ -906,9 +903,7 @@ html[data-text-scale] main .badge.rounded-pill {
 @media (max-width: 991.98px), (pointer: coarse) {
   .form-control,
   .form-select,
-  .tekmer-inline-search__input,
-  .tekmer-search__input,
-  .tekmer-newsletter-input {
+  .tekmer-search__input {
     font-size: max(1rem, 16px);
   }
 

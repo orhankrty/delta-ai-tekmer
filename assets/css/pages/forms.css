@@ -424,20 +424,6 @@
   box-shadow: 0 12px 26px rgba(22, 163, 74, 0.25);
 }
 
-.form-success-panel__ref {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 1rem;
-  border-radius: var(--tekmer-radius-pill);
-  background: var(--tekmer-primary);
-  color: var(--palette-white);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-}
-
 .apply-aside {
   position: sticky;
   top: calc(var(--tekmer-nav-h, 72px) + 1.5rem);
@@ -558,12 +544,6 @@
   background: rgba(22, 163, 74, 0.10);
   color: #15803d;
   border: 1px solid rgba(22, 163, 74, 0.22);
-}
-
-.campus-status-pill.is-closed {
-  background: rgba(217, 119, 6, 0.10);
-  color: #b45309;
-  border-color: rgba(217, 119, 6, 0.22);
 }
 
 .campus-status-pill__dot {
