@@ -853,6 +853,36 @@ html[dir="rtl"] .tekmer-hscroll {
   }
 }
 
+@media (min-width: 576px) and (max-width: 1199.98px) {
+  main .badge.rounded-pill {
+    white-space: normal;
+    text-align: start;
+    max-width: 100%;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  html[lang="de"] main {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+}
+
+html[lang="de"][data-text-scale] main {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+html[data-text-scale] main .badge.rounded-pill {
+  white-space: normal;
+  text-align: start;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
 @media (max-width: 575.98px) {
   .badge.rounded-pill {
     white-space: normal;
@@ -907,6 +937,24 @@ html[dir="rtl"] .tekmer-hscroll {
     content: "";
     position: absolute;
     inset: -6px;
+  }
+
+  .tekmer-topbar a.fw-medium,
+  .tekmer-footer a.text-white,
+  main a.fw-semibold.text-decoration-none {
+    position: relative;
+  }
+
+  .tekmer-topbar a.fw-medium::after,
+  .tekmer-footer a.text-white::after,
+  main a.fw-semibold.text-decoration-none::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+
+  .board-card__body .badge {
+    font-size: 0.6875rem;
   }
 }
 

@@ -822,6 +822,20 @@
     font-size: max(1rem, 16px);
   }
 
+  .consent-box .form-check-label {
+    position: relative;
+  }
+
+  .consent-box .form-check-label::before {
+    content: "";
+    position: absolute;
+    top: -0.45rem;
+    inset-inline-start: -2rem;
+    width: 2rem;
+    height: 2.5rem;
+    cursor: pointer;
+  }
+
   .contact-copy-btn,
   .contact-pill-btn {
     min-height: 40px;
@@ -831,6 +845,15 @@
 @media (max-width: 575.98px) {
   .form-card {
     padding: 1.25rem 1.05rem;
+  }
+
+  .form-section__title,
+  .consent-box {
+    overflow-wrap: anywhere;
+  }
+
+  html[lang="de"] :is(.form-section__title, .consent-box) {
+    hyphens: auto;
   }
 
   .legal-article {

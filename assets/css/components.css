@@ -204,10 +204,29 @@
   box-shadow: var(--tekmer-shadow-md);
 }
 
+.incentive-meter > .flex-shrink-0 {
+  max-width: 100%;
+}
+
 @container incentive (max-width: 480px) {
   .edu-pill-btn {
     flex: 1 1 100%;
     justify-content: center;
+  }
+
+  .incentive-meter > .flex-shrink-0 {
+    flex-shrink: 1 !important;
+    width: 100%;
+  }
+
+  .incentive-meter > .flex-shrink-0 > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  html[lang="de"] .incentive-meter > .flex-shrink-0 > * {
+    padding-inline: 0.6rem;
+    font-size: clamp(0.74rem, 3.4vw, 0.94rem);
   }
 }
 
@@ -488,6 +507,15 @@ html[data-motion="off"] .flip-card:focus-within .flip-card__back {
   box-shadow: 0 6px 16px rgba(var(--tekmer-primary-rgb), 0.22);
   border: 3px solid var(--palette-white);
   transition: transform 420ms var(--ease-spring-snappy), background 320ms ease, box-shadow 320ms ease;
+}
+
+.process-step :is(h3, p) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html[lang="de"] .process-step :is(h3, p) {
+  hyphens: auto;
 }
 
 .process-step h3 {
@@ -1037,6 +1065,7 @@ html[data-contrast="high"] .promo-video-modal .modal-content {
   .btn-tekmer-outline,
   .btn-tekmer-glass {
     white-space: normal;
+    overflow-wrap: anywhere;
     text-align: center;
     line-height: 1.3;
     padding-inline: 1.1rem;

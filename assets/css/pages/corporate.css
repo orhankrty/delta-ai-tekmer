@@ -295,9 +295,8 @@
   color: var(--palette-white);
   font-size: 0.72rem;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .board-card__role-pill--chair {

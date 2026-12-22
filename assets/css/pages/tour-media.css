@@ -925,9 +925,21 @@
   }
 
   .tour-stage-caption__kicker {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    line-height: 1.35;
+  }
+
+  .tour-strip-card__num {
+    font-size: 0.6875rem;
+  }
+
+  .tour-stage-pin__label {
+    width: max-content;
+    max-width: 9.5rem;
+    border-radius: 12px;
+    line-height: 1.3;
+    white-space: normal;
   }
 
   .tour-stage-caption__desc {
@@ -987,6 +999,8 @@
   .tour-room-badge {
     width: 100%;
     max-width: 100%;
+    white-space: normal;
+    border-radius: 16px;
   }
 
   .tour-topbar__center {

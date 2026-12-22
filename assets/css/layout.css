@@ -365,6 +365,34 @@ html[dir="rtl"] .tekmer-navbar .navbar-brand img {
   }
 }
 
+@media (min-width: 1200px) {
+  html[data-text-scale] .tekmer-navbar .navbar-nav {
+    gap: 0 !important;
+  }
+
+  html[data-text-scale] .tekmer-navbar .navbar-brand {
+    margin-inline-end: 0.4rem;
+  }
+
+  html[data-text-scale] .tekmer-navbar .navbar-brand img {
+    height: 42px;
+  }
+
+  html[data-text-scale] .tekmer-navbar .nav-link {
+    padding-inline: 0.36rem;
+    font-size: 0.8rem;
+  }
+
+  html[data-text-scale] .nav-search-btn kbd {
+    display: none !important;
+  }
+
+  html[data-text-scale] .nav-actions-group .btn-tekmer-accent {
+    padding-inline: 0.72rem;
+    font-size: 0.8rem;
+  }
+}
+
 .tekmer-navbar .nav-link:hover,
 .tekmer-navbar .nav-link:focus-visible,
 .tekmer-navbar .nav-link[aria-current="page"],
@@ -2316,6 +2344,15 @@ html[data-motion="off"] dialog.tekmer-search-dialog::backdrop {
   .tekmer-navbar .navbar-brand img {
     max-width: min(216px, 56vw);
     height: auto;
+  }
+
+  html[dir="rtl"] .tekmer-navbar .navbar-brand,
+  html[data-text-scale] .tekmer-navbar .navbar-brand {
+    margin-inline: 0;
+  }
+
+  html[data-text-scale] .tekmer-navbar .navbar-brand img {
+    max-width: min(200px, 48vw);
   }
 
   .tekmer-search-dialog {
