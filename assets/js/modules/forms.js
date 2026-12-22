@@ -61,7 +61,7 @@ function initTopicChips() {
   const sync = () => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topicValue === select.value)));
 
   const preset = new URLSearchParams(window.location.search).get('konu');
-  if (preset && select.querySelector(`option[value="${preset}"]`)) select.value = preset;
+  if (preset && Array.from(select.options).some((o) => o.value === preset)) select.value = preset;
 
   wrap.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-topic-value]');
