@@ -2,9 +2,20 @@ import { announceA11y, store } from '../core/utils.js';
 
 const STORAGE_KEY = 'tekmer_lang';
 const SUPPORTED = ['tr', 'en', 'de', 'ar'];
-const BS_LTR_URL = 'assets/vendor/bootstrap/bootstrap.min.css';
-const BS_RTL_URL = 'assets/vendor/bootstrap/bootstrap.rtl.min.css';
-const ARABIC_FONT_URL = 'assets/vendor/fonts/cairo/cairo.css';
+const BOOTSTRAP_CSS = {
+  ltr: {
+    href: 'assets/vendor/bootstrap/bootstrap.min.css',
+    integrity: 'sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX'
+  },
+  rtl: {
+    href: 'assets/vendor/bootstrap/bootstrap.rtl.min.css',
+    integrity: 'sha384-fFMX5LqaHoT6olm8r/JTe3Dg4+vFEFXrVlhIo8IGs96iA+JhgKLLYwY4y2fHeyMY'
+  }
+};
+const ARABIC_FONT = {
+  href: 'assets/vendor/fonts/cairo/cairo.css',
+  integrity: 'sha384-8MEbRLuyCkf6qQl0yGhKgGfphUy9tQEptAlG1e5U3r9RhZ8GF8bGAV3k+B2yU+pK'
+};
 
 const LANG_META = {
   tr: { code: 'TR', label: 'Türkçe', dir: 'ltr' },
@@ -311,10 +322,10 @@ function translateSplitHeading(h1, lang) {
 function applyBootstrapDirection(isRtl) {
   const link = document.getElementById('tekmerBootstrapCss') || document.querySelector('link[href*="bootstrap"]');
   if (!link) return;
-  const target = isRtl ? BS_RTL_URL : BS_LTR_URL;
-  if (link.getAttribute('href') !== target) {
-    link.removeAttribute('integrity');
-    link.setAttribute('href', target);
+  const target = isRtl ? BOOTSTRAP_CSS.rtl : BOOTSTRAP_CSS.ltr;
+  if (link.getAttribute('href') !== target.href) {
+    link.setAttribute('integrity', target.integrity);
+    link.setAttribute('href', target.href);
   }
 }
 
@@ -323,7 +334,8 @@ function ensureArabicFont() {
   const link = document.createElement('link');
   link.id = 'tekmerArabicFont';
   link.rel = 'stylesheet';
-  link.href = ARABIC_FONT_URL;
+  link.integrity = ARABIC_FONT.integrity;
+  link.href = ARABIC_FONT.href;
   document.head.appendChild(link);
 }
 

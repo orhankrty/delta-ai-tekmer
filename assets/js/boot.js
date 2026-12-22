@@ -22,7 +22,10 @@
     if (lg === 'ar') {
       d.setAttribute('dir', 'rtl');
       var bs = document.getElementById('tekmerBootstrapCss');
-      if (bs) bs.setAttribute('href', 'assets/vendor/bootstrap/bootstrap.rtl.min.css');
+      if (bs) {
+        bs.setAttribute('integrity', 'sha384-fFMX5LqaHoT6olm8r/JTe3Dg4+vFEFXrVlhIo8IGs96iA+JhgKLLYwY4y2fHeyMY');
+        bs.setAttribute('href', 'assets/vendor/bootstrap/bootstrap.rtl.min.css');
+      }
     }
   }
 })();
