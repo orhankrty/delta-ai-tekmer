@@ -1,4 +1,4 @@
-import { announceA11y } from '../core/utils.js';
+import { announceA11y, store } from '../core/utils.js';
 
 const STORAGE_KEY = 'tekmer_lang';
 const SUPPORTED = ['tr', 'en', 'de', 'ar'];
@@ -100,7 +100,7 @@ export function initI18n() {
     }
   });
 
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = store.get(STORAGE_KEY);
   const initial = SUPPORTED.includes(saved) ? saved : 'tr';
   syncLanguageUI(initial);
   if (initial !== 'tr') setLanguage(initial);
@@ -131,7 +131,7 @@ async function setLanguage(lang) {
   }
 
   currentLang = lang;
-  localStorage.setItem(STORAGE_KEY, lang);
+  store.set(STORAGE_KEY, lang);
 
   const meta = LANG_META[lang];
   document.documentElement.setAttribute('lang', lang);

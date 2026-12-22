@@ -1,9 +1,16 @@
 (function () {
   var d = document.documentElement;
-  var rm = localStorage.getItem('tekmer_a11y_reduced_motion');
-  var ct = localStorage.getItem('tekmer_a11y_contrast');
-  var sc = localStorage.getItem('tekmer_a11y_text_scale');
-  var lg = localStorage.getItem('tekmer_lang');
+  var read = function (key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  };
+  var rm = read('tekmer_a11y_reduced_motion');
+  var ct = read('tekmer_a11y_contrast');
+  var sc = read('tekmer_a11y_text_scale');
+  var lg = read('tekmer_lang');
   var reduced = rm === 'true';
 
   if (reduced) d.setAttribute('data-reduced-motion', 'true');

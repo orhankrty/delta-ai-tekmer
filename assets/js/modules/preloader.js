@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from '../core/utils.js';
+import { prefersReducedMotion, store } from '../core/utils.js';
 
 const COPY_BY_LANG = {
   tr: {
@@ -37,7 +37,7 @@ export function initPreloader() {
     return;
   }
 
-  const savedLang = localStorage.getItem('tekmer_lang') || 'tr';
+  const savedLang = store.get('tekmer_lang') || 'tr';
   const copy = COPY_BY_LANG[savedLang] || COPY_BY_LANG.tr;
   document.documentElement.classList.add('is-preloader-active');
 

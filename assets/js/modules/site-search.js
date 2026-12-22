@@ -1,5 +1,5 @@
 import { buildSearchIndex, QUICK_ACTIONS } from '../data/search-index.js';
-import { escapeHtml, normalizeText } from '../core/utils.js';
+import { escapeHtml, normalizeText, store } from '../core/utils.js';
 import { translateText, getCurrentLang } from './i18n.js';
 
 const RECENT_KEY = 'tekmer_recent_searches';
@@ -389,7 +389,7 @@ function createSearchDialog() {
       renderResults();
       input.focus();
     } else if (e.target.closest('[data-clear-recents]')) {
-      localStorage.removeItem(RECENT_KEY);
+      store.remove(RECENT_KEY);
       renderQuickPanel();
     }
   });
@@ -438,8 +438,8 @@ const getUi = () => UI_STRINGS[getCurrentLang()] || UI_STRINGS.tr;
 
 function getRecents() {
   try {
-    const p = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(p) ? p.slice(0, MAX_RECENTS) : [];
+    const p = JSON.parse(store.get(RECENT_KEY) || '[]');
+    return Array.isArray(p) ? p.filter((t) => typeof t === 'string').slice(0, MAX_RECENTS) : [];
   } catch {
     return [];
   }
@@ -449,11 +449,7 @@ function saveRecent(term) {
   const clean = term.trim();
   if (clean.length < 2) return;
   const next = [clean, ...getRecents().filter((r) => r.toLowerCase() !== clean.toLowerCase())].slice(0, MAX_RECENTS);
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-  } catch {
-    return;
-  }
+  store.set(RECENT_KEY, JSON.stringify(next));
 }
 
 function refreshDialogChrome() {

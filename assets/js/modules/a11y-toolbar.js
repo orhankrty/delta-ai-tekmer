@@ -1,4 +1,4 @@
-import { announceA11y, prefersReducedMotion, syncMotionAttr } from '../core/utils.js';
+import { announceA11y, prefersReducedMotion, store, syncMotionAttr } from '../core/utils.js';
 
 const STORAGE_KEYS = {
   reducedMotion: 'tekmer_a11y_reduced_motion',
@@ -33,10 +33,10 @@ export function initA11yToolbar() {
     const enabled = motionSwitch.checked;
     if (enabled) {
       root.setAttribute('data-reduced-motion', 'true');
-      localStorage.setItem(STORAGE_KEYS.reducedMotion, 'true');
+      store.set(STORAGE_KEYS.reducedMotion, 'true');
     } else {
       root.removeAttribute('data-reduced-motion');
-      localStorage.removeItem(STORAGE_KEYS.reducedMotion);
+      store.remove(STORAGE_KEYS.reducedMotion);
     }
     syncMotionAttr();
     window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: enabled } }));
@@ -47,11 +47,11 @@ export function initA11yToolbar() {
     const enabled = contrastSwitch.checked;
     if (enabled) {
       root.setAttribute('data-contrast', 'high');
-      localStorage.setItem(STORAGE_KEYS.contrast, 'high');
+      store.set(STORAGE_KEYS.contrast, 'high');
       announceA11y('Yüksek kontrast modu açıldı.');
     } else {
       root.removeAttribute('data-contrast');
-      localStorage.removeItem(STORAGE_KEYS.contrast);
+      store.remove(STORAGE_KEYS.contrast);
       announceA11y('Standart renk kontrastına dönüldü.');
     }
   });
@@ -61,10 +61,10 @@ export function initA11yToolbar() {
       const scale = btn.dataset.a11yScale || 'md';
       if (scale === 'md') {
         root.removeAttribute('data-text-scale');
-        localStorage.removeItem(STORAGE_KEYS.textScale);
+        store.remove(STORAGE_KEYS.textScale);
       } else {
         root.setAttribute('data-text-scale', scale);
-        localStorage.setItem(STORAGE_KEYS.textScale, scale);
+        store.set(STORAGE_KEYS.textScale, scale);
       }
       syncUI();
       const labels = { md: '%100 standart', lg: '%112 büyük', xl: '%125 ekstra büyük' };
@@ -76,7 +76,7 @@ export function initA11yToolbar() {
     root.removeAttribute('data-reduced-motion');
     root.removeAttribute('data-contrast');
     root.removeAttribute('data-text-scale');
-    Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+    Object.values(STORAGE_KEYS).forEach((k) => store.remove(k));
     syncUI();
     window.dispatchEvent(new CustomEvent('tekmer:motionchange', { detail: { reduced: prefersReducedMotion() } }));
     announceA11y('Erişilebilirlik ayarları varsayılana sıfırlandı.');

@@ -369,7 +369,12 @@ function initViewportAnimationGate() {
 
 function initHashSpotlight() {
   const pulse = () => {
-    const id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    let id = '';
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
+    }
     const el = id ? document.getElementById(id) : null;
     if (!el || prefersReducedMotion()) return;
     el.classList.remove('search-target-pulse');
