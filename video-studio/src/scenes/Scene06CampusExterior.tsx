@@ -1,9 +1,10 @@
 import React from 'react';
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, useCurrentFrame } from 'remotion';
+import { CAMPUS_PHOTOS, type CampusPhotoFile } from '../campus-photos';
 import { COLORS, FONT_FAMILY } from '../theme';
 
 export interface CampusSlideItem {
-  file: string;
+  file: CampusPhotoFile;
   step: string;
   title: string;
   subtitle: string;
@@ -61,7 +62,7 @@ export const CampusPhotoMontage: React.FC<{
         return (
           <AbsoluteFill key={sl.file} style={{ opacity }}>
             <Img
-              src={staticFile(`campus/${sl.file}`)}
+              src={CAMPUS_PHOTOS[sl.file]}
               style={{
                 width: '100%',
                 height: '100%',

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { AbsoluteFill, Img } from 'remotion';
+import { CAMPUS_PHOTOS } from './campus-photos';
 import { ArchitecturalBackdrop } from './components/Backdrop';
 import { DeltaWordmarkLockup } from './components/DeltaLogo';
 import { COLORS, FONT_FAMILY } from './theme';
@@ -9,7 +10,7 @@ export const DeltaPromoPoster: React.FC = () => (
     <ArchitecturalBackdrop orbX={50} orbY={50} intensity={1.15} showWatermark={false} />
     <AbsoluteFill style={{ opacity: 0.16 }}>
       <Img
-        src={staticFile('campus/tekmer-exterior-sign.jpg')}
+        src={CAMPUS_PHOTOS['tekmer-exterior-sign.jpg']}
         style={{
           width: '100%',
           height: '100%',
