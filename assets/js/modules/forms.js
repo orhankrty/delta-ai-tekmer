@@ -1,6 +1,8 @@
+import { createDraftVault } from '../core/draft-vault.js';
 import { announceA11y, prefersReducedMotion } from '../core/utils.js';
 
-const DRAFT_KEY = 'delta_ai_tekmer_app_draft_v1';
+const DRAFT_KEY = 'delta_ai_tekmer_app_draft_v2';
+const LEGACY_DRAFT_KEY = 'delta_ai_tekmer_app_draft_v1';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const CAMPUS_INFO_TABS = {
@@ -123,10 +125,12 @@ function initTekmerForm(formId, config) {
   );
   const syncStepper = config.hasStepper ? createStepperSync(form) : () => {};
   const draftPill = config.persistDraft ? document.getElementById('applyDraftPill') : null;
+  const draftVault = config.persistDraft ? createDraftVault(DRAFT_KEY, LEGACY_DRAFT_KEY) : null;
+  const editedFields = new Set();
   const draftClearBtn = config.persistDraft ? document.getElementById('applyDraftClear') : null;
 
   const saveDraft = () => {
-    if (!config.persistDraft) return;
+    if (!draftVault) return;
     const payload = {};
     let hasValue = false;
     fields.forEach((f) => {
@@ -136,23 +140,35 @@ function initTekmerForm(formId, config) {
         hasValue = true;
       }
     });
-    try {
-      if (hasValue) {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
-        if (draftPill) draftPill.hidden = false;
-      } else {
-        localStorage.removeItem(DRAFT_KEY);
-        if (draftPill) draftPill.hidden = true;
-      }
-    } catch {}
+    if (!hasValue) {
+      clearDraft();
+      return;
+    }
+    draftVault.save(payload);
+    if (draftPill) draftPill.hidden = false;
   };
 
   const clearDraft = () => {
-    if (!config.persistDraft) return;
-    try {
-      localStorage.removeItem(DRAFT_KEY);
-    } catch {}
+    if (!draftVault) return;
+    draftVault.clear();
     if (draftPill) draftPill.hidden = true;
+  };
+
+  const restoreDraft = async () => {
+    const saved = await draftVault.load();
+    if (!saved || typeof saved !== 'object') return;
+    let restored = false;
+    fields.forEach((f) => {
+      if (!f.name || f.type === 'checkbox' || editedFields.has(f)) return;
+      if (typeof saved[f.name] !== 'string' || !saved[f.name]) return;
+      f.value = saved[f.name];
+      restored = true;
+    });
+    if (!restored) return;
+    if (draftPill) draftPill.hidden = false;
+    initCharCounters();
+    syncStepper();
+    if (editedFields.size) saveDraft();
   };
 
   const resetFormFields = () => {
@@ -166,24 +182,8 @@ function initTekmerForm(formId, config) {
     syncStepper();
   };
 
-  if (config.persistDraft) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-      if (saved && typeof saved === 'object') {
-        let restored = false;
-        fields.forEach((f) => {
-          if (f.name && f.type !== 'checkbox' && typeof saved[f.name] === 'string' && saved[f.name]) {
-            f.value = saved[f.name];
-            restored = true;
-          }
-        });
-        if (restored) {
-          if (draftPill) draftPill.hidden = false;
-          initCharCounters();
-        }
-      }
-    } catch {}
-
+  if (draftVault) {
+    restoreDraft();
     draftClearBtn?.addEventListener('click', () => {
       clearDraft();
       resetFormFields();
@@ -194,6 +194,7 @@ function initTekmerForm(formId, config) {
     if (!field.hasAttribute('aria-invalid')) field.setAttribute('aria-invalid', 'false');
     const ev = field.type === 'checkbox' || field.tagName === 'SELECT' ? 'change' : 'input';
     field.addEventListener(ev, () => {
+      editedFields.add(field);
       if (field.classList.contains('is-invalid') || field.dataset.touched === '1') validateField(field);
       syncStepper(field);
       saveDraft();
