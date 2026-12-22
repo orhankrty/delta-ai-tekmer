@@ -2,9 +2,9 @@ import { announceA11y, store } from '../core/utils.js';
 
 const STORAGE_KEY = 'tekmer_lang';
 const SUPPORTED = ['tr', 'en', 'de', 'ar'];
-const BS_LTR_URL = 'assets/css/bootstrap-5.3.9-dist/css/bootstrap.min.css';
-const BS_RTL_URL = 'assets/css/bootstrap-5.3.9-dist/css/bootstrap.rtl.min.css';
-const CAIRO_FONT_URL = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap';
+const BS_LTR_URL = 'assets/vendor/bootstrap/bootstrap.min.css';
+const BS_RTL_URL = 'assets/vendor/bootstrap/bootstrap.rtl.min.css';
+const ARABIC_FONT_URL = 'assets/vendor/fonts/cairo/cairo.css';
 
 const LANG_META = {
   tr: { code: 'TR', label: 'Türkçe', dir: 'ltr' },
@@ -323,7 +323,7 @@ function ensureArabicFont() {
   const link = document.createElement('link');
   link.id = 'tekmerArabicFont';
   link.rel = 'stylesheet';
-  link.href = CAIRO_FONT_URL;
+  link.href = ARABIC_FONT_URL;
   document.head.appendChild(link);
 }
 
